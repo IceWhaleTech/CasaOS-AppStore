@@ -2,7 +2,7 @@ name: kwnt
 services:
   # Docker creates /DATA/AppData/kwnt/data as root; kwnt runs as uid 10001, so hand it the folder first.
   kwnt-init:
-    image: ghcr.io/alexsergivan/kwnt:0.9.17@sha256:8ce673fe74fe309d408f0a93b3b55659d263a0aa5abbe17a202ffa07a7f62ae3
+    image: ghcr.io/alexsergivan/kwnt:0.9.58@sha256:dd6690fcbc1dc7877150e604fad83679c99a8fb0076a5be1de10767d107ac105
     user: "0:0"
     entrypoint:
       - /bin/sh
@@ -16,7 +16,7 @@ services:
     network_mode: none
     restart: "no"
   kwnt:
-    image: ghcr.io/alexsergivan/kwnt:0.9.17@sha256:8ce673fe74fe309d408f0a93b3b55659d263a0aa5abbe17a202ffa07a7f62ae3
+    image: ghcr.io/alexsergivan/kwnt:0.9.58@sha256:dd6690fcbc1dc7877150e604fad83679c99a8fb0076a5be1de10767d107ac105
     container_name: kwnt
     depends_on:
       kwnt-init:
@@ -87,11 +87,11 @@ x-casaos:
         kwant's menu, choose Terminal, run `kwnt token --raw` and paste what it prints. The browser
         then stays signed in for a year. Add an AI account in the app to start; this image has no
         AI command-line tools inside.
-  version: "0.9.17"
-  update_at: "2026-11-16"
+  version: "0.9.58"
+  update_at: "2026-11-28"
   release_notes:
     en_US: |-
-      - kwnt 0.9.17. What's new: https://github.com/alexsergivan/kwant/releases/tag/mac-v0.9.17
+      - kwnt 0.9.58. What's new: https://github.com/alexsergivan/kwant/releases/tag/mac-v0.9.58
   website: https://kwant.si
   repo: https://github.com/alexsergivan/kwant
   support: https://github.com/alexsergivan/kwant/issues
