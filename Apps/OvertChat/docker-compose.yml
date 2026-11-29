@@ -1,0 +1,157 @@
+name: overtchat
+services:
+  overtchat:
+    image: ghcr.io/yoloyash/overtchat-app:0.37.0
+    container_name: overtchat
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    ports:
+      - target: 4717
+        published: "4718"
+        protocol: tcp
+    environment:
+      BETTER_AUTH_URL: http://localhost:4718
+      HOST_CONNECTOR_URL: http://localhost:4718
+      REDIS_URL: redis://overtchat-redis:6379
+      # This package has no bundled search or speech containers.
+      OVERTCHAT_INSTALLED_CAPABILITIES: ""
+      # Update notices point at the image version instead of the management CLI.
+      OVERTCHAT_UPDATE_METHOD: compose
+    volumes:
+      - type: bind
+        # A fixed folder: if AppID were empty, /DATA/AppData itself would be
+        # mounted and overtchat-init would change the owner of every app's files.
+        source: /DATA/AppData/overtchat/data
+        target: /app/data
+      - type: bind
+        source: /DATA/AppData/overtchat/secrets
+        target: /run/overtchat
+        read_only: true
+    # BETTER_AUTH_SECRET comes from the file that overtchat-init generates, so
+    # every install gets its own secret.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -a
+        . /run/overtchat/secrets.env
+        set +a
+        exec docker-entrypoint.sh node apps/web/server.js
+    depends_on:
+      overtchat-init:
+        condition: service_completed_successfully
+      overtchat-redis:
+        condition: service_started
+    networks:
+      - overtchat
+    x-casaos:
+      ports:
+        - container: "4717"
+          description:
+            en_US: WebUI HTTP Port
+      volumes:
+        - container: /app/data
+          description:
+            en_US: Accounts, chats, and files (one SQLite database)
+        - container: /run/overtchat
+          description:
+            en_US: Generated session secret
+      envs:
+        - container: BETTER_AUTH_URL
+          description:
+            en_US: The address you use to open OvertChat, for example http://192.168.1.10:4718
+        - container: HOST_CONNECTOR_URL
+          description:
+            en_US: The address a Host Connector on another computer uses to reach OvertChat, normally the same as BETTER_AUTH_URL
+
+  # Generates the session secret on first start and fixes folder ownership:
+  # the app runs as UID 1001, but Docker creates bind-mounted folders as root.
+  overtchat-init:
+    image: alpine:3.20
+    container_name: overtchat-init
+    restart: "no"
+    command:
+      - /bin/sh
+      - -c
+      # ZimaOS interpolates this file twice, so even escaped shell variables
+      # arrive empty. This script uses none.
+      - |
+        set -e
+        cd /secrets
+        if [ ! -f secrets.env ]; then
+          umask 077
+          {
+            printf 'BETTER_AUTH_SECRET='
+            head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n'
+            printf '\n'
+          } > secrets.env.tmp
+          mv secrets.env.tmp secrets.env
+        fi
+        chown -R 1001:1001 /secrets /data
+        chmod 700 /secrets
+        chmod 600 /secrets/secrets.env
+    volumes:
+      - type: bind
+        source: /DATA/AppData/overtchat/data
+        target: /data
+      - type: bind
+        source: /DATA/AppData/overtchat/secrets
+        target: /secrets
+
+  # Lets an interrupted response resume after a page reload or reconnect.
+  # Nothing is stored on disk.
+  overtchat-redis:
+    image: redis:8-alpine
+    container_name: overtchat-redis
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    networks:
+      - overtchat
+
+networks:
+  overtchat:
+    name: overtchat
+
+x-casaos:
+  id: com.overtchat.overtchat
+  main: overtchat
+  index: /
+  port_map: "4718"
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+  author: Yash Khurana
+  developer: Yash Khurana
+  category: AI
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OvertChat/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OvertChat/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OvertChat/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OvertChat/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OvertChat/screenshot-3.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OvertChat/screenshot-4.png
+  title:
+    en_US: OvertChat
+  tagline:
+    en_US: AI chat for local and hosted models, with clients for every screen
+  description:
+    en_US: OvertChat is a chat app for the models you already run. Point it at Ollama, vLLM, llama.cpp, LM Studio, or any OpenAI-compatible server, add hosted providers such as OpenAI, Anthropic, Gemini, and OpenRouter when you want them, and use the same conversations from the browser and the desktop, Android, and iOS apps. Projects, file attachments, web search through your own search provider, and accounts for the household are included. Coding agents such as Claude Code and Codex run on your own computer through the Host Connector and can be driven from any client. Accounts, chats, and files live in one SQLite database in the app folder.
+  tips:
+    before_install:
+      en_US: |
+        Before installing, set BETTER_AUTH_URL and HOST_CONNECTOR_URL to the address you will open OvertChat at, for example http://192.168.1.10:4718 (use your ZimaOS IP or domain). With the default, http://localhost:4718, sign-in only works from the ZimaOS device itself.
+
+        On the first start, open the app log and copy the one-time setup code, then open OvertChat and create the first account. Add models in Settings.
+
+        Coding agents are optional. To pair a Host Connector over a plain http:// LAN address, add HOST_CONNECTOR_ALLOW_INSECURE_HTTP=true and accept that anyone on the network path can read the connector token. Behind HTTPS this is not needed. See https://github.com/yoloyash/overtchat/blob/main/docs/deploy.md
+  website: https://overtchat.com
+  repo: https://github.com/yoloyash/overtchat
+  docs: https://github.com/yoloyash/overtchat/blob/main/docs/deploy.md
+  support: https://github.com/yoloyash/overtchat/issues
+  version: "0.37.0"
+  update_at: "2026-11-29"
+  release_notes:
+    en_US: First version in the ZimaOS App Store.
