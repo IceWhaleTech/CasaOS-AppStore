@@ -1,0 +1,67 @@
+name: nemoclaw
+services:
+  nemoclaw:
+    image: shmayro/nemoclaw:0.0.145
+    container_name: nemoclaw
+    restart: unless-stopped
+    # NemoClaw reaches its OpenShell gateway on localhost.
+    network_mode: host
+    volumes:
+      # NemoClaw creates its agent sandboxes as containers on the host Docker.
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+      # Same path on both sides: sandboxes are host containers that mount files from it by path.
+      - /DATA/AppData/nemoclaw:/DATA/AppData/nemoclaw
+    environment:
+      NEMOCLAW_DATA: /DATA/AppData/nemoclaw
+      TTYD_PASS: ""
+      NEMOCLAW_AGENT: ""
+      NEMOCLAW_PROVIDER: ""
+      NEMOCLAW_MODEL: ""
+      NVIDIA_API_KEY: ""
+      OPENROUTER_API_KEY: ""
+      OPENAI_API_KEY: ""
+      ANTHROPIC_API_KEY: ""
+      GEMINI_API_KEY: ""
+
+x-casaos:
+  id: com.github.shmayro.nemoclaw
+  main: nemoclaw
+  index: /
+  port_map: "7681"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/NemoClaw/icon.svg
+  title:
+    en_US: NemoClaw
+  tagline:
+    en_US: NVIDIA NemoClaw AI agents in sandboxes, with a web terminal
+  description:
+    en_US: |
+      NVIDIA NemoClaw runs AI agents (OpenClaw, Hermes, LangChain Deep Agents) inside OpenShell sandboxes. This app gives you its CLI and a browser terminal behind a login.
+
+      On first open it asks which agent, which inference provider (a free NVIDIA key from build.nvidia.com, OpenRouter, OpenAI, or Ollama on the same host) and your key, then builds the sandbox (5 to 15 minutes the first time) and gives you a link to the agent's dashboard. Or set NEMOCLAW_AGENT and a provider key and it onboards on its own.
+
+      The image is rebuilt and tested on amd64 and arm64 every time NemoClaw ships a release. Community image, not affiliated with NVIDIA.
+
+      Needs at least 8 GB RAM and 25 GB free disk.
+  author: Shmayro
+  developer: NVIDIA
+  category: Developer
+  architectures:
+    - amd64
+    - arm64
+  version: "0.0.145"
+  update_at: "2026-12-01"
+  release_notes:
+    en_US: First release in the store, NemoClaw v0.0.145.
+  website: https://github.com/NVIDIA/NemoClaw
+  repo: https://github.com/Shmayro/nemoclaw
+  support: https://github.com/Shmayro/nemoclaw/issues
+  docs: https://github.com/Shmayro/nemoclaw#readme
+  tips:
+    before_install:
+      en_US: |
+        This app uses the host Docker socket (it gives the app root on the host) and host networking: NemoClaw creates its agent sandboxes as containers on this host.
+        The web login password is generated on first start. Find it in the app logs, or run:
+        docker exec nemoclaw cat /DATA/AppData/nemoclaw/.ttyd-credentials
