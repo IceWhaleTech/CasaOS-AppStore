@@ -1,0 +1,91 @@
+name: shredarr
+services:
+  shredarr:
+    image: ghcr.io/jimbos-slop-shop/shredarr:2.5.1
+    container_name: shredarr
+    restart: unless-stopped
+    network_mode: bridge
+    environment:
+      TZ: $TZ
+    ports:
+      - target: 8089
+        published: "8089"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /config
+      - type: bind
+        source: /DATA
+        target: /data
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    x-casaos:
+      envs:
+        - container: TZ
+          description:
+            en_US: Time zone
+      ports:
+        - container: "8089"
+          description:
+            en_US: WebUI HTTP Port
+      volumes:
+        - container: /config
+          description:
+            en_US: Settings, history, saved .torrent files and the password hash.
+        - container: /data
+          description:
+            en_US: Must be the same folder Sonarr, Radarr and your torrent client see as /data (usually /DATA).
+x-casaos:
+  id: io.github.jimbos-slop-shop.shredarr
+  main: shredarr
+  index: /
+  port_map: "8089"
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+  author: jimbos-slop-shop
+  developer: jimbos-slop-shop
+  category: Media
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Shredarr/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Shredarr/thumbnail.jpg
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Shredarr/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Shredarr/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Shredarr/screenshot-3.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Shredarr/screenshot-4.png
+  title:
+    en_US: Shredarr
+  tagline:
+    en_US: Delete it in Jellyfin or Plex, and it's gone everywhere
+  description:
+    en_US: |
+      When you delete a movie, show, season or episode in Jellyfin or Plex, Shredarr cleans it up everywhere else: Sonarr and Radarr (including extra instances such as a 4K one), Seerr (Jellyseerr/Overseerr) and your torrent client (qBittorrent, Transmission or Deluge).
+
+      It keeps the torrent seeding until your seeding rule is met, then removes the torrent and its download. An Undo is available in the meantime and a Redownload afterwards.
+
+      **Key Features:**
+      - One delete, everywhere: Radarr, Sonarr, Seerr and your torrent client.
+      - Seeding rules by minimum time and/or ratio, with extra rules per category, show or movie, or tracker.
+      - Season packs and cross-seeds are handled safely; data another torrent still seeds from is never deleted.
+      - Undo while the torrent is still seeding, and Redownload from History afterwards.
+      - Optional deletion delay, Delete now with a preview, and a Never delete protection.
+
+      **Learn More:**
+      - [Shredarr on GitHub](https://github.com/jimbos-slop-shop/shredarr)
+  tips:
+    before_install:
+      en_US: |
+        Shredarr needs the same /data folder that Sonarr, Radarr and your torrent client use, so it can match files by identity on disk. It is mounted from /DATA by default; change it if your apps use a different folder. Open the WebUI on port 8089 to set a password and connect your apps.
+  version: "2.5.1"
+  update_at: "2026-12-01"
+  release_notes:
+    en_US: |
+      Logo and name at the top are no longer a link. Updated dependencies (FastAPI 0.165.0, python-multipart 0.0.34). New screenshots.
+  website: https://github.com/jimbos-slop-shop/shredarr
+  repo: https://github.com/jimbos-slop-shop/shredarr
+  support: https://github.com/jimbos-slop-shop/shredarr/issues
+  docs: https://github.com/jimbos-slop-shop/shredarr#readme
