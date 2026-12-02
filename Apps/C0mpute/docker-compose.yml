@@ -1,12 +1,13 @@
 name: c0mpute
 services:
   c0mpute:
-    image: ghcr.io/profullstack/c0mpute-worker:0.3.103@sha256:6e9443d62ac8721e9f6e41a7d7ab88c25c1da5c2b1ce95f909aeb6ae9e0b8719
+    image: ghcr.io/profullstack/c0mpute-worker:0.3.146@sha256:56963760220e4422456f18c01b0a910af8d8d8779327b6880088af02b2aa216e
     container_name: c0mpute
     restart: unless-stopped
     stop_grace_period: 1m
     environment:
       C0MPUTE_UI_BIND: "0.0.0.0:8080"
+      C0MPUTE_REF: casaos
     ports:
       - target: 8080
         published: "8337"
@@ -20,6 +21,9 @@ services:
         - container: C0MPUTE_UI_BIND
           description:
             en_US: Address of the status page inside the container
+        - container: C0MPUTE_REF
+          description:
+            en_US: Install source shown on c0mpute.com/nodes (counts nodes per app store, no payout)
       ports:
         - container: "8080"
           description:
@@ -52,7 +56,7 @@ x-casaos:
     en_US: |
       c0mpute is an open, decentralized compute network. This app runs a c0mpute worker on your device so it can serve jobs from the network: AI inference on open-weight models (through Infernet), speech, transcoding and storage.
 
-      The worker runs jobs from other people on your hardware, inside this app's container. Paid demand on the network is early: earnings depend on what the network asks for and vary, and estimates are not payouts.
+      The worker runs jobs from other people on your hardware, inside this app's container. Operators keep 95% of what buyers pay for jobs their node runs. Paid demand on the network is early: earnings depend on what the network asks for and vary, and estimates are not payouts.
 
       **Getting started:**
       - Open the app to see the worker's status, node id and roles.
@@ -69,8 +73,8 @@ x-casaos:
     before_install:
       en_US: |
         The worker downloads several GB of models and runtimes on first start and runs jobs from the c0mpute network on this device. Earnings vary and are not guaranteed.
-  version: "0.3.103"
-  update_at: "2026-11-22"
+  version: "0.3.146"
+  update_at: "2026-12-02"
   release_notes:
     en_US: |-
       - First release on the CasaOS App Store.
