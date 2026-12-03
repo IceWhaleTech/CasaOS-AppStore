@@ -1,0 +1,103 @@
+name: easy-reader
+services:
+  easy-reader:
+    image: dls7788/easy-reader:1.10.3
+    container_name: easy-reader
+    restart: unless-stopped
+    environment:
+      TZ: $TZ
+    ports:
+      - target: 3000
+        published: "8080"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /app/data
+      - type: bind
+        source: /DATA/Media/Books
+        target: /app/books
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        reservations:
+          memory: "128M"
+    network_mode: bridge
+
+x-casaos:
+  id: uk.ucool.easyreader
+  main: easy-reader
+  index: /
+  port_map: "8080"
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+  category: Media
+  author: zmfy
+  developer: zmfy
+  version: "1.10.3"
+  update_at: "2026-12-03"
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/EasyReader/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/EasyReader/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/EasyReader/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/EasyReader/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/EasyReader/screenshot-3.png
+  title:
+    en_US: easy-Reader
+    zh_CN: 简单书房
+  tagline:
+    en_US: Self-hosted novel reader for your NAS — AI TOC cleanup, read-aloud, sync
+    zh_CN: 自托管的 NAS 小说阅读器：TXT 目录 AI 整理、听书、多端同步
+  description:
+    en_US: |
+      easy-Reader is a self-hosted reading server for your NAS, built for Chinese web novels and e-books. Put your books into the library folder, scan them in, and read or listen in any browser — or connect KOReader and other reading apps via OPDS. Your books and reading data never leave your device.
+
+      - TXT / EPUB / PDF / UMD, with automatic encoding (GBK, BIG5, UTF-8…) and chapter detection; huge TXT files open instantly
+      - AI table-of-contents cleanup for TXT: the body text is never sent to the AI, an admin reviews before applying, one-click restore
+      - 10 reading themes; progress and bookmarks sync across devices
+      - Read aloud with AI voices or the browser's built-in TTS, auto next chapter, sleep timer
+      - Spoiler-free AI recap and Q&A based only on what you have already read
+      - Library housekeeping: AI-filled author, summary, category and cover; duplicate detection and series grouping
+      - Multi-user with invite codes; AI providers: DeepSeek, MiniMax or local Ollama — all optional
+    zh_CN: |
+      简单书房是面向 NAS 的自托管小说阅读平台。把书放进书库目录、扫描入库，就能在电脑、平板、手机的浏览器里阅读和听书，也可以用 KOReader、静读天下等阅读 App 通过 OPDS 连接书库。书和阅读数据只留在你自己的设备上。
+
+      - 支持 TXT / EPUB / PDF / UMD，自动识别编码和章节，万章大书秒开
+      - TXT 目录 AI 整理：正文不发给 AI、一字不改，管理员审核后生效，可一键恢复原书
+      - 10 种阅读主题；进度、书签跟着账号走，换设备接着读
+      - 听书：AI 语音或浏览器自带语音，自动翻章、定时停止
+      - AI 前情提要与问书：只根据你已读过的内容回答，不剧透
+      - 书库自动整理：AI 补全作者、简介、分类和封面，判重、系列归类
+      - 家人共用：邀请码注册；AI 可选 DeepSeek、MiniMax 或本地 Ollama，不开 AI 也能完整阅读
+  tips:
+    before_install:
+      en_US: |
+        Put your books (txt / epub / pdf / umd) into `/DATA/Media/Books`. The folder must be writable: GBK/BIG5 TXT files are converted to UTF-8 in place during scans.
+
+        Default login: `admin` / `admin123`. You must change the password on first login, then click "Scan" on the Library page.
+      zh_CN: |
+        把书（txt / epub / pdf / umd）放进 `/DATA/Media/Books`。该目录需要可写：扫描时会把 GBK、BIG5 编码的 TXT 原地转为 UTF-8。
+
+        默认账号 `admin` / `admin123`，首次登录必须先修改密码，然后在书库页点「扫描导入」。
+  release_notes:
+    en_US: |-
+      - Mobile: book detail and page header buttons no longer wrap into a cramped second row
+      - Mobile: the problem-books table keeps the title column visible
+      - Scan batch details show the user name instead of a user ID
+    zh_CN: |-
+      - 手机：书籍详情、页面标题栏的操作按钮不再挤成两行
+      - 手机：问题书籍管理表格能看到书名
+      - 扫描批次详情显示用户名而不是用户 ID
+  website: https://easyreader.ucool.uk/
+  repo: https://github.com/zmfy/easy-Reader
+  support: https://github.com/zmfy/easy-Reader/issues
+  docs: https://easyreader.ucool.uk/guides
