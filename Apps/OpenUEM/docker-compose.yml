@@ -1,32 +1,57 @@
 name: openuem
 
-x-openuem-db-url: &openuem-db-url postgres://openuem:openuem-secret@openuem-db:5432/openuem
-
 services:
+  openuem-secrets-init:
+    container_name: openuem-secrets-init
+    image: alpine:3.21.3
+    network_mode: none
+    command:
+      - /bin/sh
+      - -c
+      - |
+        set -eu
+        umask 077
+        password_file=/run/openuem-secrets/postgres_password
+        if [ ! -s "$$password_file" ]; then
+          head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$$password_file.tmp"
+          mv "$$password_file.tmp" "$$password_file"
+        fi
+        password=$$(cat "$$password_file")
+        printf 'openuem-db:5432:openuem:openuem:%s\n' "$$password" > /run/openuem-secrets/pgpass.tmp
+        mv /run/openuem-secrets/pgpass.tmp /run/openuem-secrets/pgpass
+        chmod 600 "$$password_file" /run/openuem-secrets/pgpass
+        chmod 700 /run/openuem-secrets
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /run/openuem-secrets
+
   openuem-db:
     container_name: openuem-db
     image: postgres:17
     restart: always
     environment:
       POSTGRES_USER: openuem
-      POSTGRES_PASSWORD: openuem-secret
+      POSTGRES_PASSWORD_FILE: /run/openuem-secrets/postgres_password
       POSTGRES_DB: openuem
     volumes:
       - type: bind
         source: /DATA/AppData/$AppID/pgdata
         target: /var/lib/postgresql/data
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /run/openuem-secrets
+        read_only: true
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U openuem" ]
       interval: 5s
       timeout: 5s
       retries: 20
+    depends_on:
+      openuem-secrets-init:
+        condition: service_completed_successfully
     networks:
       - openuem
-    x-casaos:
-      envs:
-        - container: POSTGRES_PASSWORD
-          description:
-            en_US: Password for the OpenUEM PostgreSQL database. It is only reachable inside the app network, but changing it is recommended.
 
   openuem-certs:
     container_name: openuem-certs
@@ -41,11 +66,12 @@ services:
       COUNTRY: US
       DOMAIN: openuem.local
       OCSP: http://ocsp.openuem.local:8000
-      DATABASE_URL: *openuem-db-url
       SERVER_NAME: console.openuem.local
       REVERSE_PROXY_SERVER: ""
       NATS_SERVER: nats.openuem.local
       NATS_PORT: 4433
+      DATABASE_URL: postgres://openuem@openuem-db:5432/openuem
+      PGPASSFILE: /run/openuem-secrets/pgpass
     volumes:
       - type: bind
         source: /DATA/AppData/$AppID/certificates
@@ -53,6 +79,10 @@ services:
       - type: bind
         source: /DATA/AppData/$AppID/nats
         target: /etc/nats
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /run/openuem-secrets
+        read_only: true
     depends_on:
       openuem-db:
         condition: service_healthy
@@ -66,7 +96,8 @@ services:
     restart: always
     environment:
       OCSP_PORT: 8000
-      DATABASE_URL: *openuem-db-url
+      DATABASE_URL: postgres://openuem@openuem-db:5432/openuem
+      PGPASSFILE: /run/openuem-secrets/pgpass
     ports:
       - target: 8000
         published: "8000"
@@ -81,6 +112,10 @@ services:
       - type: bind
         source: /DATA/AppData/$AppID/certificates/ca/ca.cer
         target: /usr/bin/certificates/ca.cer
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /run/openuem-secrets
+        read_only: true
     healthcheck:
       test: curl -f http://localhost:8000/health || exit 1
       interval: 30s
@@ -149,7 +184,8 @@ services:
     restart: always
     environment:
       NATS_SERVERS: nats.openuem.local:4433
-      DATABASE_URL: *openuem-db-url
+      DATABASE_URL: postgres://openuem@openuem-db:5432/openuem
+      PGPASSFILE: /run/openuem-secrets/pgpass
     volumes:
       - type: bind
         source: /DATA/AppData/$AppID/certificates/notification-worker/worker.cer
@@ -160,6 +196,10 @@ services:
       - type: bind
         source: /DATA/AppData/$AppID/certificates/ca/ca.cer
         target: /tmp/certificates/ca.cer
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /run/openuem-secrets
+        read_only: true
     depends_on:
       openuem-certs:
         condition: service_completed_successfully
@@ -178,7 +218,8 @@ services:
     environment:
       OCSP: http://ocsp.openuem.local:8000
       NATS_SERVERS: nats.openuem.local:4433
-      DATABASE_URL: *openuem-db-url
+      DATABASE_URL: postgres://openuem@openuem-db:5432/openuem
+      PGPASSFILE: /run/openuem-secrets/pgpass
     volumes:
       - type: bind
         source: /DATA/AppData/$AppID/certificates/cert-manager-worker/worker.cer
@@ -189,6 +230,10 @@ services:
       - type: bind
         source: /DATA/AppData/$AppID/certificates/ca/ca.cer
         target: /tmp/certificates/ca.cer
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /run/openuem-secrets
+        read_only: true
       - type: bind
         source: /DATA/AppData/$AppID/certificates/ca/ca.key
         target: /tmp/certificates/ca.key
@@ -209,7 +254,8 @@ services:
     restart: always
     environment:
       NATS_SERVERS: nats.openuem.local:4433
-      DATABASE_URL: *openuem-db-url
+      DATABASE_URL: postgres://openuem@openuem-db:5432/openuem
+      PGPASSFILE: /run/openuem-secrets/pgpass
     volumes:
       - type: bind
         source: /DATA/AppData/$AppID/certificates/agents-worker/worker.cer
@@ -220,6 +266,10 @@ services:
       - type: bind
         source: /DATA/AppData/$AppID/certificates/ca/ca.cer
         target: /tmp/certificates/ca.cer
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /run/openuem-secrets
+        read_only: true
     depends_on:
       openuem-certs:
         condition: service_completed_successfully
@@ -237,7 +287,8 @@ services:
     command: "start"
     environment:
       NATS_SERVERS: nats.openuem.local:4433
-      DATABASE_URL: *openuem-db-url
+      DATABASE_URL: postgres://openuem@openuem-db:5432/openuem
+      PGPASSFILE: /run/openuem-secrets/pgpass
       JWT_KEY: change-me-to-a-long-random-string
       SERVER_NAME: console.openuem.local
       CONSOLE_PORT: 1323
@@ -274,6 +325,10 @@ services:
       - type: bind
         source: /DATA/AppData/$AppID/certificates/ca/ca.cer
         target: /bin/certificates/ca.cer
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /run/openuem-secrets
+        read_only: true
     depends_on:
       openuem-certs:
         condition: service_completed_successfully
@@ -351,7 +406,7 @@ x-casaos:
       en_US: |
         The console is served over HTTPS with a self-signed certificate; your browser will warn you on first access.
 
-        Change JWT_KEY and POSTGRES_PASSWORD before using this in production. OpenUEM agents on your endpoints must be able to reach this machine on TCP port 4433 (NATS) — see the official docs for agent installation.
+        Change JWT_KEY before using this in production. The PostgreSQL password is generated randomly on first install and stored outside this compose file. OpenUEM agents on your endpoints must be able to reach this machine on TCP port 4433 (NATS) — see the official docs for agent installation.
   index: /
   port_map: "1323"
   scheme: https
