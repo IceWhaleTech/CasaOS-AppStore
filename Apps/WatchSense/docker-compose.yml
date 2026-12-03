@@ -1,7 +1,7 @@
 name: watchsense
 services:
   watchsense:
-    image: ghcr.io/peppeg/watchsense:1.1.1
+    image: ghcr.io/peppeg/watchsense:1.1.2
     container_name: watchsense
     restart: unless-stopped
     network_mode: bridge
@@ -133,13 +133,15 @@ x-casaos:
   architectures:
     - amd64
     - arm64
-  version: "1.1.1"
-  update_at: "2026-10-22"
+  version: "1.1.2"
+  update_at: "2026-12-01"
   release_notes:
     en_US: |
+      - Netflix: sync and bookmarklet work again with the new viewing history page; each sync reads everything since the last one instead of the latest 20 views.
       - Error messages follow the app language (English or Italian); server logs in English.
       - PUID/PGID support: at startup the container gives /app/data to PUID:PGID and then drops root.
     it_IT: |
+      - Netflix: sync e bookmarklet funzionano di nuovo con la nuova pagina della cronologia; ogni sync legge tutto dall'ultima invece delle ultime 20 visioni.
       - I messaggi d'errore seguono la lingua dell'app (inglese o italiano); log del server in inglese.
       - Supporto PUID/PGID: all'avvio il container assegna /app/data a PUID:PGID e poi rinuncia ai privilegi di root.
   website: https://github.com/peppeg/watchsense
