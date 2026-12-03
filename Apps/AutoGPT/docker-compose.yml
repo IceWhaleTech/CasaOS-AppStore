@@ -1,0 +1,101 @@
+name: autogpt
+services:
+  autogpt:
+    image: significantgravitas/autogpt:v0.12.2
+    container_name: autogpt
+    restart: unless-stopped
+    network_mode: bridge
+    deploy:
+      resources:
+        reservations:
+          # Version 0.12.2 used about 8.6 GiB once running in our tests.
+          memory: 9G
+    # The bundled PostgreSQL and browser tooling need more shared memory than
+    # Docker's 64 MB default.
+    shm_size: 2g
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    environment:
+      # Must be exactly the address you open AutoGPT at, for example
+      # http://192.168.1.20:3300. Sign-in fails until it matches.
+      AUTOGPT_PUBLIC_URL: http://localhost:3300
+      # Only this email address can create an account. The placeholder matches
+      # no address, so nobody can sign up until you put your own email here.
+      AUTH_SIGNUP_ALLOWLIST: replace-with-your-email
+      AUTH_ALLOW_NEW_ACCOUNTS: "true"
+      OPEN_ROUTER_API_KEY: ""
+      OPENAI_API_KEY: ""
+    ports:
+      - target: 3000
+        published: "3300"
+        protocol: tcp
+    volumes:
+      - type: bind
+        # A fixed folder: if AppID were empty, /DATA/AppData itself would be
+        # mounted, and the container sets the owner of the folders it creates.
+        source: /DATA/AppData/autogpt
+        target: /data
+        bind:
+          create_host_path: true
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/autogpt-healthcheck"]
+      interval: 30s
+      timeout: 45s
+      retries: 10
+      start_period: 5m
+    logging:
+      driver: json-file
+      options:
+        max-size: 50m
+        max-file: "5"
+x-casaos:
+  id: co.agpt.autogpt
+  main: autogpt
+  index: /
+  port_map: "3300"
+  scheme: http
+  version: "0.12.2"
+  update_at: "2026-12-03"
+  release_notes:
+    en_US: First version in the ZimaOS App Store.
+  architectures:
+    - amd64
+    - arm64
+  category: AI
+  author: AutoGPT
+  developer: Significant Gravitas
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AutoGPT/icon.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AutoGPT/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AutoGPT/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AutoGPT/screenshot-3.png
+  title:
+    en_US: AutoGPT
+  tagline:
+    en_US: A team of AI experts for research, content, sales and operations
+  description:
+    en_US: |
+      AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.
+
+      This app runs the single-container edition: the web app, APIs and workers, with PostgreSQL, RabbitMQ, Valkey and FalkorDB bundled. Everything it keeps is in /DATA/AppData/autogpt.
+  tips:
+    before_install:
+      en_US: |
+        AutoGPT needs a lot of memory: plan for 10 GiB or more free (version 0.12.2 used about 8.6 GiB once running in our tests, before any work), plus 5.2 GB of disk for the image and room for its data to grow. SSD storage is recommended.
+
+        Before you open it, edit the app's settings:
+        - AUTH_SIGNUP_ALLOWLIST: the email address you will sign up with. Only that address can create an account. The address is not verified, so sign up straight away.
+        - AUTOGPT_PUBLIC_URL: exactly the address you open AutoGPT at, for example http://192.168.1.20:3300. Sign-in fails until it matches.
+
+        The first start runs database migrations for several minutes. Wait until AutoGPT opens, and don't stop it during that time.
+
+        After you sign up, run `docker exec autogpt autogpt-admin promote <your email>` on the device (prefix it with sudo if you're not root), then sign out and back in to get the administrator role. To close signup, set AUTH_ALLOW_NEW_ACCOUNTS to false.
+
+        For chat, set OPEN_ROUTER_API_KEY (and OPENAI_API_KEY for memory), or use another model provider from the guide: https://agpt.co/docs/platform/self-hosting/single-container
+        AutoGPT is served over plain HTTP on your network. Put it behind HTTPS before you use it from outside your network.
+  website: https://agpt.co
+  repo: https://github.com/Significant-Gravitas/AutoGPT
+  support: https://github.com/Significant-Gravitas/AutoGPT/issues
+  docs: https://agpt.co/docs/platform/self-hosting/single-container
