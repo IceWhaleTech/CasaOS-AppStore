@@ -1,7 +1,7 @@
 name: easy-reader
 services:
   easy-reader:
-    image: dls7788/easy-reader:1.11.0
+    image: dls7788/easy-reader:1.11.1
     container_name: easy-reader
     restart: unless-stopped
     environment:
@@ -43,8 +43,8 @@ x-casaos:
   category: Media
   author: zmfy
   developer: zmfy
-  version: "1.11.0"
-  update_at: "2026-12-03"
+  version: "1.11.1"
+  update_at: "2026-12-04"
   icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/EasyReader/icon.png
   thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/EasyReader/thumbnail.png
   screenshot_link:
@@ -90,13 +90,9 @@ x-casaos:
         默认账号 `admin` / `admin123`，首次登录必须先修改密码，然后在书库页点「扫描导入」。
   release_notes:
     en_US: |-
-      - Offline reading: recently read chapters are cached automatically; download whole books to the device and keep reading without a network, progress syncs back when online
-      - AI TXT organizing first learns how the book writes its headings (e.g. volume-prefixed chapters) and recovers headings the built-in rules miss
-      - Problem books: TXT books whose table of contents looks wrong are flagged for admins
+      - Reading themes: tinted themes now give the page a clear colour with a deeper surround of the same hue, so switching themes is easy to see
     zh_CN: |-
-      - 离线阅读：自动缓存最近读的章节，可整本下载到本机，断网也能读，联网后进度自动补传
-      - TXT 目录 AI 整理先让 AI 认出这本书的标题写法（如「上卷 第一回…」），补上规则漏掉的标题
-      - 问题书籍：目录可能没切好的 TXT 书会提示管理员
+      - 阅读主题：彩色主题的阅读区有明显底色，外围用同色系深一档的颜色，换主题一眼能看出
   website: https://easyreader.ucool.uk/
   repo: https://github.com/zmfy/easy-Reader
   support: https://github.com/zmfy/easy-Reader/issues
