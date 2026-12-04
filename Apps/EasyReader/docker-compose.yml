@@ -1,7 +1,7 @@
 name: easy-reader
 services:
   easy-reader:
-    image: dls7788/easy-reader:1.11.1
+    image: dls7788/easy-reader:1.11.2
     container_name: easy-reader
     restart: unless-stopped
     environment:
@@ -43,7 +43,7 @@ x-casaos:
   category: Media
   author: zmfy
   developer: zmfy
-  version: "1.11.1"
+  version: "1.11.2"
   update_at: "2026-12-04"
   icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/EasyReader/icon.png
   thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/EasyReader/thumbnail.png
@@ -90,9 +90,13 @@ x-casaos:
         默认账号 `admin` / `admin123`，首次登录必须先修改密码，然后在书库页点「扫描导入」。
   release_notes:
     en_US: |-
-      - Reading themes: tinted themes now give the page a clear colour with a deeper surround of the same hue, so switching themes is easy to see
+      - Reading themes switch instantly, and turning night mode off returns to the theme used before
+      - Page width is now a share of the screen (up to 90%), so widening it works on large screens
+      - Maximum font size raised to 48px
     zh_CN: |-
-      - 阅读主题：彩色主题的阅读区有明显底色，外围用同色系深一档的颜色，换主题一眼能看出
+      - 阅读主题：换主题、开关夜间立刻生效；关夜间回到原来的主题
+      - 页面宽度按屏幕百分比计算（最大 90%），大屏上调宽真的变宽
+      - 字号最大提高到 48px
   website: https://easyreader.ucool.uk/
   repo: https://github.com/zmfy/easy-Reader
   support: https://github.com/zmfy/easy-Reader/issues
