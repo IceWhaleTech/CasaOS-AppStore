@@ -1,0 +1,51 @@
+name: serangkai
+services:
+  serangkai:
+    image: ghcr.io/sewadahapp/serangkai:0.9.0
+    container_name: serangkai
+    restart: unless-stopped
+    ports:
+      - target: 3000
+        published: "3000"
+        protocol: tcp
+    environment:
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: change-me-after-first-login
+      JWT_SECRET: change-me-to-a-long-random-string
+      SHARE_SECRET: change-me-to-a-different-random-string
+      STORAGE_PATH: /data/storage
+      DATABASE_PATH: /data/serangkai.db
+    volumes:
+      - source: /DATA/AppData/$AppID/data
+        target: /data
+        type: bind
+x-casaos:
+  id: com.sewadahapp.serangkai
+  main: serangkai
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Serangkai/icon.png
+  title:
+    en_US: Serangkai
+  tagline:
+    en_US: A home for the work your agents make
+  description:
+    en_US: Serangkai is a self-hosted workspace where you and your AI agents publish reports, dashboards, diagrams, charts, and small HTML apps. Agents write through MCP with scoped, revocable permissions, and every piece of work gets its own page, folder, version history, and optional share link.
+  author: Wicaksana Pratama
+  developer: sewadahapp
+  category: Productivity
+  architectures:
+    - amd64
+    - arm64
+  version: "0.9.0"
+  update_at: "2026-12-05"
+  website: https://sewadahapp.github.io/serangkai/
+  repo: https://github.com/sewadahapp/serangkai
+  docs: https://github.com/sewadahapp/serangkai#readme
+  screenshot_link:
+    - screenshot-1.png
+  tips:
+    before_install:
+      en_US: |
+        Change ADMIN_PASSWORD, JWT_SECRET, and SHARE_SECRET in the app settings before you expose Serangkai outside your network. Rotating JWT_SECRET signs everyone out; rotating SHARE_SECRET invalidates existing share links. All data is stored under /data.
