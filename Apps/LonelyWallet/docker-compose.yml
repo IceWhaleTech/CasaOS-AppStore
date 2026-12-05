@@ -1,0 +1,96 @@
+name: lonely-wallet
+services:
+  lonely-wallet:
+    image: lonker/lonely-wallet@sha256:ccf9e394e836338a72c9b13631c2d0e602982c5c47b3562747214988686ab2a4
+    container_name: lonely-wallet
+    restart: unless-stopped
+    network_mode: bridge
+    ports:
+      - target: 8080
+        published: "8085"
+        protocol: tcp
+    environment:
+      BRAPI_TOKEN: ""
+      BRAPI_MAX_TICKERS_PER_REQUEST: "1"
+      BRAPI_REQUEST_GAP_SECONDS: "0.35"
+      PLUGGY_REQUEST_GAP_SECONDS: "1.0"
+      ASSETS_DB_PATH: /data/ativos.db
+      TOKEN_DB_PATH: /data/tokens.db
+      USER_DB_PATH: /data/users.db
+      DB_PATH: /data/carteira.db
+      TZ: America/Sao_Paulo
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+    healthcheck:
+      test: ["CMD", "python", "/srv/scripts/healthcheck.py"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 4GB
+          cpus: "1.00"
+        reservations:
+          memory: 256MB
+          cpus: "0.00"
+
+x-casaos:
+  id: com.lonker.lonelywallet
+  main: lonely-wallet
+  index: /
+  port_map: "8085"
+  scheme: http
+  icon: https://raw.githubusercontent.com/L0nker/lonely-wallet/2db304c1605215bdcbff4fd448d3782122853682/app/static/lonely-wallet-logo.png
+  title:
+    en_US: Lonely Wallet
+    pt_BR: Lonely Wallet
+  tagline:
+    en_US: Self-hosted investment portfolio manager for tracking holdings, performance, and dividends.
+    pt_BR: Gerenciador auto-hospedado de carteira de investimentos, posições, rentabilidade e proventos.
+  description:
+    en_US: |
+      Lonely Wallet is a self-hosted investment portfolio manager designed to help individuals organize their variable-income assets, monitor portfolio performance, and follow dividend and distribution history.
+
+      Features include portfolio and position tracking, transaction management, dividend and income dashboards, asset allocation, market rankings, favorites, valuation calculators, and integrations with supported market-data providers. Portfolio data and application databases are stored in the persistent /data volume.
+
+      Lonely Wallet is an independent project and is not affiliated with any brokerage, exchange, or third-party market-data website. Market information availability depends on the configured providers and their terms, rate limits, and service availability.
+    pt_BR: |
+      O Lonely Wallet é um gerenciador auto-hospedado de carteira de investimentos, desenvolvido para organizar ativos de renda variável, acompanhar o desempenho da carteira e consultar o histórico de dividendos e demais proventos.
+
+      Entre os recursos estão acompanhamento de carteira e posições, gerenciamento de lançamentos, painéis de proventos e rendimentos, distribuição de ativos, rankings de mercado, favoritos, calculadoras de valuation e integração com provedores de dados de mercado compatíveis. Os dados da carteira e os bancos de dados da aplicação ficam armazenados no volume persistente /data.
+
+      O Lonely Wallet é um projeto independente e não possui vínculo com corretoras, bolsas de valores ou sites de terceiros que fornecem dados de mercado. A disponibilidade das informações depende dos provedores configurados, de seus termos de uso, limites de consulta e disponibilidade dos serviços.
+  author: L0nker
+  developer: L0nker
+  category: Finance
+  architectures:
+    - amd64
+  version: "7.0.37"
+  update_at: "2026-12-05"
+  release_notes:
+    en_US: Initial ZimaOS App Store packaging for Lonely Wallet 7.0.37, using a pinned container image digest and persistent application storage.
+    pt_BR: Primeira publicação do pacote do Lonely Wallet 7.0.37 para a loja do ZimaOS, com imagem Docker fixada por digest e armazenamento persistente.
+  website: https://github.com/L0nker/lonely-wallet
+  repo: https://github.com/L0nker/lonely-wallet
+  support: https://github.com/L0nker/lonely-wallet/issues
+  docs: https://github.com/L0nker/lonely-wallet#readme
+  tips:
+    before_install:
+      en_US: |
+        - This package currently supports amd64 hosts only.
+        - The web interface is exposed on host port 8085. Choose another available host port if 8085 is already in use.
+        - Application databases and configuration are stored in the persistent /data volume. Keep regular backups of this directory.
+        - A memory limit of 4 GB and a CPU limit of 1 core are configured for the container.
+        - Market quotes and optional integrations require network access and may require credentials configured inside the application.
+      pt_BR: |
+        - Este pacote oferece suporte somente a servidores amd64.
+        - A interface web é exposta na porta 8085 do host. Escolha outra porta disponível caso a 8085 já esteja em uso.
+        - Os bancos de dados e as configurações ficam no volume persistente /data. Mantenha backups regulares desse diretório.
+        - O container está configurado com limite de memória de 4 GB e limite de CPU de 1 núcleo.
+        - Cotações e integrações opcionais precisam de acesso à internet e podem exigir credenciais configuradas dentro da aplicação.
