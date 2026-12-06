@@ -1,0 +1,88 @@
+name: browserbox
+services:
+  browserbox:
+    image: ghcr.io/browserbox/browserbox:latest
+    container_name: browserbox
+    restart: unless-stopped
+    shm_size: 1gb
+    cap_add:
+      - SYS_NICE
+    stop_grace_period: 5m
+    network_mode: bridge
+    ports:
+      - target: 8886
+        published: "8886"
+        protocol: tcp
+      - target: 8887
+        published: "8887"
+        protocol: tcp
+      - target: 8888
+        published: "8888"
+        protocol: tcp
+      - target: 8889
+        published: "8889"
+        protocol: tcp
+    environment:
+      LICENSE_KEY: ""
+      BBX_TEST_AGREEMENT: "true"
+      BBX_HOSTNAME: browser.example.com
+      BBX_TLS_MODE: external
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/home
+        target: /home/bbuser
+    x-casaos:
+      envs:
+        - container: LICENSE_KEY
+          description:
+            en_US: Your BrowserBox license key (required)
+        - container: BBX_HOSTNAME
+          description:
+            en_US: HTTPS hostname you control that reaches this server
+        - container: BBX_TLS_MODE
+          description:
+            en_US: external = your reverse proxy terminates HTTPS on 8886-8889
+      ports:
+        - container: "8888"
+          description:
+            en_US: Main browser
+        - container: "8886"
+          description:
+            en_US: Audio
+        - container: "8887"
+          description:
+            en_US: Documents
+        - container: "8889"
+          description:
+            en_US: DevTools
+      volumes:
+        - container: /home/bbuser
+          description:
+            en_US: BrowserBox home (settings, profile, login link)
+x-casaos:
+  id: com.browserbox.browserbox
+  main: browserbox
+  index: /
+  port_map: "8888"
+  scheme: https
+  architectures:
+    - amd64
+    - arm64
+  author: DOSAYGO
+  developer: DOSAYGO
+  category: Utilities
+  icon: https://raw.githubusercontent.com/browserbox/casaos-appstore/main/Apps/BrowserBox/icon.svg
+  thumbnail: https://raw.githubusercontent.com/browserbox/casaos-appstore/main/Apps/BrowserBox/thumbnail.png
+  title:
+    en_US: BrowserBox (BYOL)
+  tagline:
+    en_US: Remote browser isolation you host yourself. Bring your own license key.
+  description:
+    en_US: |-
+      BrowserBox is commercial remote browser isolation software. This app runs the official image and will not start without your own license key (set LICENSE_KEY). Get a license or a 7-day evaluation at https://browserbox.io/go/cat-casaos?to=evaluate
+      BrowserBox needs HTTPS on a hostname you control (BBX_HOSTNAME). Put a reverse proxy in front for ports 8886-8889, or use BBX_TLS_MODE=provided with certificates.
+  tips:
+    before_install:
+      en_US: |-
+        Commercial software, bring your own license key: https://browserbox.io/go/cat-casaos?to=evaluate
+        Set LICENSE_KEY and BBX_HOSTNAME before starting. Needs 4 GB RAM or more.
