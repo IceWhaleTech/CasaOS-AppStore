@@ -1,7 +1,7 @@
 name: easy-reader
 services:
   easy-reader:
-    image: dls7788/easy-reader:1.11.3
+    image: dls7788/easy-reader:1.11.4
     container_name: easy-reader
     restart: unless-stopped
     environment:
@@ -43,8 +43,8 @@ x-casaos:
   category: Media
   author: zmfy
   developer: zmfy
-  version: "1.11.3"
-  update_at: "2026-12-06"
+  version: "1.11.4"
+  update_at: "2026-12-07"
   icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/EasyReader/icon.png
   thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/EasyReader/thumbnail.png
   screenshot_link:
@@ -90,15 +90,9 @@ x-casaos:
         默认账号 `admin` / `admin123`，首次登录必须先修改密码，然后在书库页点「扫描导入」。
   release_notes:
     en_US: |-
-      - Set new password: a Generate strong password button fills both fields and can copy it
-      - PDF reading: fits the whole page on screen by default; switch to fit width anytime
-      - The container can run as a regular user (the fnOS package now uses its own app account instead of root); upgrades need no action
-      - External catalog import: file write errors now show save failed instead of cannot connect
+      - Stealth mode: press ` to move the text into a small always-on-top window in the screen corner with a low-contrast look; press again to return
     zh_CN: |-
-      - 设置新密码：新增「生成强密码」按钮，一键生成并填好，可直接复制
-      - PDF 阅读：默认「适合高度」，一页完整显示在一屏内；可切换「适合宽度」
-      - 容器支持以普通用户运行（飞牛版自动改用应用账号，不再以 root 运行），升级无需操作
-      - 外部书源导入：写文件失败时提示「保存失败」，不再误报「连不上」
+      - 摸鱼模式：按 ` 键，正文进入屏幕右下角的小窗，只显示正文、低对比配色；再按一次回到正常阅读
   website: https://easyreader.ucool.uk/
   repo: https://github.com/zmfy/easy-Reader
   support: https://github.com/zmfy/easy-Reader/issues
