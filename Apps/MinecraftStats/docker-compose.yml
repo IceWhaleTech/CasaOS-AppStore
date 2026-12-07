@@ -1,0 +1,131 @@
+name: minecraft-stats
+
+services:
+  minecraft-stats:
+    container_name: minecraft-stats
+    image: ghcr.io/aggthelegoman/minecraft-stats-js:0.1.1
+    restart: unless-stopped
+    depends_on:
+      minecraft-stats-db:
+        condition: service_healthy
+    ports:
+      - target: 3000
+        published: "8781"
+        protocol: tcp
+    environment:
+      PORT: "3000"
+      DB_HOST: minecraft-stats-db
+      DB_PORT: "3306"
+      DB_NAME: minecraft_stats
+      DB_USER: minecraft_user
+      DB_PASSWORD: change-this-database-password
+      ADMIN_USER: admin
+      ADMIN_PASSWORD: change-this-admin-password
+      SESSION_SECRET: change-this-session-secret-to-a-long-random-string
+      SITE_TITLE: Minecraft Server Stats
+      FETCH_HEADS_ON_DEMAND: "1"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/skins
+        target: /app/player_skins
+    networks:
+      - minecraft-stats-net
+    x-casaos:
+      envs:
+        - container: DB_PASSWORD
+          description:
+            en_US: Password for the app database user. Change it here and in the bundled database before first start.
+        - container: ADMIN_USER
+          description:
+            en_US: Username for the /admin page.
+        - container: ADMIN_PASSWORD
+          description:
+            en_US: Password for the /admin page. Change the default before exposing the site.
+        - container: SESSION_SECRET
+          description:
+            en_US: Long random string used to sign admin sessions.
+        - container: SITE_TITLE
+          description:
+            en_US: Title shown in the header and browser tab.
+        - container: FETCH_HEADS_ON_DEMAND
+          description:
+            en_US: Set to 0 to disable outbound player-head downloads.
+      ports:
+        - container: "3000"
+          description:
+            en_US: Web interface
+      volumes:
+        - container: /app/player_skins
+          description:
+            en_US: Cached player head images. Safe to delete.
+
+  minecraft-stats-db:
+    container_name: minecraft-stats-db
+    image: mariadb:11.8
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: minecraft_stats
+      MARIADB_USER: minecraft_user
+      MARIADB_PASSWORD: change-this-database-password
+      MARIADB_ROOT_PASSWORD: change-this-root-password
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/db
+        target: /var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - minecraft-stats-net
+
+networks:
+  minecraft-stats-net:
+
+x-casaos:
+  id: com.github.aggthelegoman.minecraftstats
+  architectures:
+    - amd64
+    - arm64
+  main: minecraft-stats
+  author: aggthelegoman
+  category: Others
+  description:
+    en_US: |
+      A fast, self-hosted web front end for a Minecraft server's statistics.
+      Shows leaderboards, per-player stat pages, play time, blocks, deaths,
+      kills, crafted and picked-up items, and advancements. Supports both the
+      legacy stats format used by Minecraft 1.8 - 1.12 and the modern format
+      used by 1.13 and newer.
+
+      A MariaDB database is bundled. On first start the app creates its tables
+      automatically. Use the Python ingestion scripts from the project README
+      to copy the server's world/stats and world/advancements folders into the
+      database.
+  developer: aggthelegoman
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/MinecraftStats/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/MinecraftStats/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/MinecraftStats/thumbnail.png
+  tagline:
+    en_US: Leaderboards and player pages for Minecraft server stats.
+  tips:
+    before_install:
+      en_US: |
+        Change the default database password, root password, admin password and
+        session secret before first start. The bundled database only reads its
+        passwords when its data folder is first created; changing them later
+        requires changing them inside MariaDB as well.
+  title:
+    en_US: Minecraft Stats
+  index: /
+  scheme: http
+  port_map: "8781"
+  version: "0.1.1"
+  update_at: "2026-12-07"
+  website: https://github.com/aggthelegoman/minecraft-stats-js
+  repo: https://github.com/aggthelegoman/minecraft-stats-js
+  support: https://github.com/aggthelegoman/minecraft-stats-js/issues
+  docs: https://github.com/aggthelegoman/minecraft-stats-js#readme
