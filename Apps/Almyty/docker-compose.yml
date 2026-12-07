@@ -1,0 +1,194 @@
+name: almyty
+services:
+  almyty:
+    image: almyty/almyty:0.2.59
+    container_name: almyty
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          memory: 384M
+    ports:
+      - target: 3000
+        published: "10310"
+        protocol: tcp
+    environment:
+      PORT: "3000"
+      DATABASE_HOST: almyty-db
+      DATABASE_PORT: "5432"
+      DATABASE_USERNAME: almyty
+      DATABASE_NAME: almyty
+      DB_SSL: "false"
+      REDIS_HOST: almyty-redis
+      REDIS_PORT: "6379"
+      # ZimaOS serves apps over plain http on the LAN. This drops HSTS,
+      # upgrade-insecure-requests and the Secure cookie flag, which would
+      # otherwise leave the page blank on http://<ip>:10310.
+      ALLOW_INSECURE_HTTP: "true"
+    # JWT_SECRET, ENCRYPTION_KEY and DATABASE_PASSWORD come from the file
+    # almyty-init generates, so every install gets its own secrets.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -a
+        . /secrets/secrets.env
+        set +a
+        exec node dist-ee/src/main
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+        read_only: true
+    depends_on:
+      almyty-init:
+        condition: service_completed_successfully
+      almyty-db:
+        condition: service_healthy
+      almyty-redis:
+        condition: service_started
+    networks:
+      - almyty
+    x-casaos:
+      ports:
+        - container: "3000"
+          description:
+            en_US: WebUI HTTP Port
+      volumes:
+        - container: /secrets
+          description:
+            en_US: Generated secrets (JWT_SECRET, ENCRYPTION_KEY, database password)
+
+  # Generates the secrets on first start. The app runs as UID 1001 and the
+  # pgvector Postgres image as UID 999, but Docker creates bind-mounted
+  # folders as root.
+  almyty-init:
+    image: alpine:3.20
+    container_name: almyty-init
+    restart: "no"
+    command:
+      - /bin/sh
+      - -c
+      # ZimaOS interpolates this file twice, so even escaped shell
+      # variables arrive empty. This script uses none.
+      - |
+        set -e
+        cd /secrets
+        if [ ! -f secrets.env ]; then
+          umask 077
+          {
+            printf 'JWT_SECRET='
+            head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n'
+            printf '\nENCRYPTION_KEY='
+            head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n'
+            printf '\nDATABASE_PASSWORD='
+            # Keep the database password if Postgres already has one.
+            if [ -s /db-secret/password ]; then
+              tr -d '\n' < /db-secret/password
+            else
+              head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n'
+            fi
+            printf '\n'
+          } > secrets.env.tmp
+          mv secrets.env.tmp secrets.env
+        fi
+        umask 077
+        sed -n 's/^DATABASE_PASSWORD=//p' secrets.env | tr -d '\n' > /db-secret/password
+        chown 999:999 /db-secret/password
+        chown -R 1001:1001 /secrets
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+      - type: bind
+        source: /DATA/AppData/$AppID/db-secret
+        target: /db-secret
+
+  almyty-db:
+    # almyty's memory migration needs the pgvector extension.
+    image: pgvector/pgvector:0.8.7-pg16
+    container_name: almyty-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: almyty
+      POSTGRES_PASSWORD_FILE: /run/almyty/password
+      POSTGRES_DB: almyty
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/postgres
+        target: /var/lib/postgresql/data
+      - type: bind
+        source: /DATA/AppData/$AppID/db-secret
+        target: /run/almyty
+        read_only: true
+    depends_on:
+      almyty-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U almyty -d almyty"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - almyty
+    x-casaos:
+      volumes:
+        - container: /var/lib/postgresql/data
+          description:
+            en_US: PostgreSQL database
+
+  almyty-redis:
+    image: redis:7-alpine
+    container_name: almyty-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/redis
+        target: /data
+    networks:
+      - almyty
+    x-casaos:
+      volumes:
+        - container: /data
+          description:
+            en_US: Redis data (job queue)
+
+networks:
+  almyty:
+    name: almyty
+
+x-casaos:
+  id: com.almyty.almyty
+  main: almyty
+  index: /
+  port_map: "10310"
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+  author: Almyty Inc.
+  developer: Almyty Inc.
+  category: AI
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Almyty/icon.svg
+  title:
+    en_US: almyty
+  tagline:
+    en_US: Open platform for building, deploying, and running AI agents
+  description:
+    en_US: Build your team's AI assistant with the models and tools you choose, then use it in Slack, web chat or your application.
+  tips:
+    before_install:
+      en_US: |
+        After installing, open almyty and register. The first account on a new install is confirmed automatically, because this package sets up no email provider. Later sign-ups need a verification email, so set up mail (RESEND_API_KEY) before adding more people.
+
+        Model providers (OpenAI, Anthropic, Ollama and others) are connected in the app under Models.
+
+        Self-hosting guide: https://docs.almyty.com/self-hosting
+  website: https://almyty.com
+  repo: https://github.com/almyty-inc/almyty
+  docs: https://docs.almyty.com/self-hosting
+  support: https://github.com/almyty-inc/almyty/issues
+  version: "0.2.59"
+  update_at: "2026-12-06"
+  release_notes:
+    en_US: First version in the ZimaOS App Store.
