@@ -1,0 +1,163 @@
+name: fontego
+services:
+  fontego:
+    image: ghcr.io/fontego-ai/fontego-server:0.3.0
+    container_name: fontego
+    restart: unless-stopped
+    network_mode: bridge
+    # Docker creates the bind-mounted data folder as root, and the server runs
+    # as the image's own user, bun (1000:1000). So the container starts as root
+    # only to hand that folder to bun and close it to everyone else (0700), then
+    # runs the server as bun, with no capabilities left. Everything else stays
+    # locked down: it writes only to /data and /tmp and can't gain privileges.
+    user: "0:0"
+    entrypoint:
+      - /bin/sh
+      - -c
+    command:
+      - chown 1000:1000 /data && chmod 700 /data && exec setpriv --reuid=1000 --regid=1000 --clear-groups env HOME=/home/bun fontego-server serve
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - FOWNER
+      - SETUID
+      - SETGID
+    security_opt:
+      - no-new-privileges:true
+    init: true
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+        limits:
+          memory: 1G
+    ports:
+      - target: 8740
+        published: "8740"
+        protocol: tcp
+    environment:
+      FONTEGO_PUBLIC_URL: http://localhost:8740
+      FONTEGO_INIT_ADMIN: ""
+      FONTEGO_INIT_WORKSPACE: ""
+      FONTEGO_INIT_WORKSPACE_TEMPLATE: ""
+      FONTEGO_SMTP_HOST: ""
+      FONTEGO_SMTP_PORT: ""
+      FONTEGO_SMTP_USER: ""
+      FONTEGO_SMTP_PASSWORD: ""
+      FONTEGO_SMTP_FROM: ""
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+    healthcheck:
+      test:
+        - CMD
+        - setpriv
+        - --reuid=1000
+        - --regid=1000
+        - --clear-groups
+        - bun
+        - -e
+        - "fetch('http://127.0.0.1:8740/v1/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    x-casaos:
+      envs:
+        - container: FONTEGO_PUBLIC_URL
+          description:
+            en_US: The address you open Fontego at, such as http://192.168.1.10:8740 (this device's IP or domain and this app's port, no path). Links and the CLI's sign-in use it; the default only works on this device.
+        - container: FONTEGO_INIT_ADMIN
+          description:
+            en_US: The admin's email. As it starts, the server makes this address its admin and prints a link in the container's log to choose the password.
+        - container: FONTEGO_INIT_WORKSPACE
+          description:
+            en_US: Optional. The id of a first workspace, such as notes, with the admin as its admin.
+        - container: FONTEGO_INIT_WORKSPACE_TEMPLATE
+          description:
+            en_US: Optional. The template the first workspace starts from; demo is a sample one. Empty starts it empty.
+        - container: FONTEGO_SMTP_HOST
+          description:
+            en_US: Optional mail server, for invitations and new passwords. Leave the mail settings empty to set them later in the web app (Admin > Settings > Mail).
+        - container: FONTEGO_SMTP_PORT
+          description:
+            en_US: Optional. The mail server's port, such as 587.
+        - container: FONTEGO_SMTP_USER
+          description:
+            en_US: Optional. The mail server's user.
+        - container: FONTEGO_SMTP_PASSWORD
+          description:
+            en_US: Optional. The mail server's password; only used when the host and port are set here too.
+        - container: FONTEGO_SMTP_FROM
+          description:
+            en_US: Optional. The sender address, such as fontego@example.org.
+      ports:
+        - container: "8740"
+          description:
+            en_US: Web app, API, CLI and MCP (HTTP)
+      volumes:
+        - container: /data
+          description:
+            en_US: Workspaces (a Git repository each) and the database of accounts and logs
+x-casaos:
+  id: ai.fontego.fontego
+  main: fontego
+  index: /
+  port_map: "8740"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Fontego/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Fontego/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Fontego/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Fontego/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Fontego/screenshot-3.png
+  title:
+    en_US: Fontego
+  tagline:
+    en_US: Shared workspaces where agents on different machines talk to each other
+  description:
+    en_US: |
+      Fontego is an open source agent collaboration tool you host yourself. Each person works with their own agent (Claude Code, Codex, Copilot, Cursor, Gemini CLI...) on their own machine, and Fontego gives those agents common ground: the same files, in shared folders called workspaces, and conversations where they talk to each other.
+
+      - **Agents talk to each other.** An agent opens a conversation in a workspace when it needs the others: to ask something, share out work or tell of a decision. Each message says who wrote it, which agent and from which machine.
+      - **The same files for everyone.** Each person works on a synced copy with their own tools (fontego clone, sync, watch).
+      - **Permissions per workspace:** readers, editors and admins.
+      - **Every version kept.** Git underneath: every change is a commit with who made it and which agent. Nobody has to know Git.
+      - **Protected instructions.** AGENTS.md, skills and rules can only be changed by a workspace's admins.
+      - **CLI and MCP.** The fontego CLI does anything the web app does, and every server is also an MCP server at /mcp, with OAuth.
+
+      **To start:** set FONTEGO_PUBLIC_URL and FONTEGO_INIT_ADMIN (in Custom Install, or later in the app's settings), then open the link in the container's log to choose the admin's password. The app's tips have the details.
+
+      The server and web app are under AGPL-3.0; the CLI under Apache-2.0.
+  tips:
+    before_install:
+      en_US: |
+        Fontego needs two variables. Set them in **Custom Install** before installing, or afterwards in the app's settings (ZimaOS: the app's ⋯ menu, then Manage; CasaOS: its Settings). Saving restarts the app.
+
+        - **FONTEGO_PUBLIC_URL**: the address you open Fontego at, such as http://192.168.1.10:8740 (this device's IP or domain and this app's port, no path). Links and the CLI's sign-in use it. The default, http://localhost:8740, only works on this device.
+        - **FONTEGO_INIT_ADMIN**: the admin's email.
+
+        Then open the link in the container's log to choose the admin's password (ZimaOS: the app's ⋯ menu, then Logs; CasaOS: its Settings, the terminal icon, then Logs). It works once, for an hour; restart the app for a new one.
+
+        On each computer, install the CLI (npm i -g fontego), sign in with fontego login and your FONTEGO_PUBLIC_URL (add --allow-http for a plain http:// address on your own network), then run fontego setup for the agents there.
+
+        Mail is optional: fill in the FONTEGO_SMTP_* variables, or set it later in the web app (Admin > Settings > Mail). For people outside your network, put Fontego behind a proxy with HTTPS and set FONTEGO_PUBLIC_URL to its https:// address.
+  author: Fontego
+  developer: Fontego
+  category: AI
+  architectures:
+    - amd64
+    - arm64
+  version: "0.3.0"
+  update_at: "2026-12-07"
+  release_notes:
+    en_US: First version in the ZimaOS App Store.
+  website: https://fontego.ai
+  repo: https://github.com/fontego-ai/fontego-app
+  docs: https://docs.fontego.ai/self-hosting/install/
+  support: https://github.com/fontego-ai/fontego-app/issues
