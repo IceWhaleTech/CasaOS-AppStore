@@ -9,7 +9,7 @@ services:
       published: '8080'
       protocol: tcp
     environment:
-      VO_DATABASE_URL: postgresql+psycopg://vo:valeriaone@valeria-one-db:5432/valeria_one
+      VO_DATABASE_URL: postgresql+psycopg://vo:ChangeThisDbPassword@valeria-one-db:5432/valeria_one
       VO_SIGNUP: closed
     volumes:
     - type: bind
@@ -34,7 +34,7 @@ services:
     container_name: valeria-one-db
     environment:
       POSTGRES_USER: vo
-      POSTGRES_PASSWORD: valeriaone
+      POSTGRES_PASSWORD: ChangeThisDbPassword
       POSTGRES_DB: valeria_one
     volumes:
     - type: bind
