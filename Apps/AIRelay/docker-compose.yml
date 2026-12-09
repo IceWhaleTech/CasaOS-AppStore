@@ -1,8 +1,26 @@
 name: ai-relay
 services:
+  ai-relay-init:
+    image: ghcr.io/moyufamily/ai-relay:3.3.2
+    user: "0:0"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID
+        target: /app/data
+        bind:
+          create_host_path: true
+    entrypoint:
+      - /bin/sh
+      - -c
+    command:
+      - chown -R 1001:1001 /app/data
+    restart: "no"
   ai-relay:
     image: ghcr.io/moyufamily/ai-relay:3.3.2
     container_name: ai-relay
+    depends_on:
+      ai-relay-init:
+        condition: service_completed_successfully
     restart: unless-stopped
     network_mode: bridge
     environment:
@@ -15,7 +33,7 @@ services:
         protocol: tcp
     volumes:
       - type: bind
-        source: /DATA/AppData/ai-relay
+        source: /DATA/AppData/$AppID
         target: /app/data
         bind:
           create_host_path: true
@@ -59,7 +77,7 @@ x-casaos:
       en_US: |
         Open the WebUI (/admin) after installation to complete first-time setup,
         generate your relay access key, and add upstream API providers.
-        All configuration, logs, and stats are persisted in /DATA/AppData/ai-relay.
+        All configuration, logs, and stats are persisted in /DATA/AppData/$AppID.
   website: https://airelay.moyuday.com/demo
   repo: https://github.com/MoyuFamily/ai-relay
   support: https://github.com/MoyuFamily/ai-relay/issues
