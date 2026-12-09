@@ -1,0 +1,115 @@
+name: zurg
+services:
+  zurg:
+    image: ghcr.io/debridmediamanager/zurg-public:v1.0.1
+    container_name: zurg
+    # Run from /config so config.yml, the library cache and the logs all stay
+    # in the app folder across updates.
+    entrypoint: ["/app/zurg"]
+    working_dir: /config
+    restart: unless-stopped
+    environment:
+      TOKEN: ""
+      LOG_LEVEL: INFO
+      TZ: $TZ
+    ports:
+      - target: 9999
+        published: "9999"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/zurg/config
+        target: /config
+        bind:
+          create_host_path: true
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:9999/http/version.txt"]
+      interval: 10s
+      timeout: 10s
+      start_period: 60s
+      retries: 1000
+
+  rclone:
+    image: rclone/rclone:1.76.1
+    container_name: zurg-rclone
+    restart: unless-stopped
+    depends_on:
+      zurg:
+        condition: service_healthy
+    command:
+      - mount
+      - ":webdav,url='http://zurg:9999/dav/',vendor=other,pacer_min_sleep=0:"
+      - /data
+      - --allow-other
+      - --allow-non-empty
+      - --uid=1000
+      - --gid=1000
+      - --dir-cache-time=10s
+      - --vfs-cache-mode=full
+      - --cache-dir=/cache
+    cap_add:
+      - SYS_ADMIN
+    devices:
+      - /dev/fuse:/dev/fuse
+    security_opt:
+      - apparmor:unconfined
+    volumes:
+      - type: bind
+        source: /DATA/Media/zurg
+        target: /data
+        bind:
+          propagation: rshared
+          create_host_path: true
+      - type: bind
+        source: /DATA/AppData/zurg/rclone-cache
+        target: /cache
+        bind:
+          create_host_path: true
+
+x-casaos:
+  id: com.debridmediamanager.zurg
+  main: zurg
+  index: /
+  port_map: "9999"
+  scheme: http
+  version: "1.0.1"
+  update_at: "2026-12-09"
+  release_notes:
+    en_US: First version in the ZimaOS App Store.
+  architectures:
+    - amd64
+    - arm64
+  category: Media
+  author: debridmediamanager
+  developer: debridmediamanager
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/zurg/icon.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/zurg/screenshot-1.png
+  title:
+    en_US: zurg
+  tagline:
+    en_US: Your Real-Debrid library as a folder for Plex and Jellyfin
+  description:
+    en_US: |
+      zurg shows the movies and shows in your Real-Debrid account as a normal
+      folder. Plex, Jellyfin and other media servers scan and play them like
+      local files, while the files stay on Real-Debrid and stream when played.
+
+      This app runs zurg's WebDAV server and an rclone mount beside it. The
+      library appears at /DATA/Media/zurg, which the Plex and Jellyfin apps
+      see as /Media/zurg.
+
+      zurg is free, closed-source software from Debrid Media Manager.
+  tips:
+    before_install:
+      en_US: |
+        Set TOKEN to your Real-Debrid API token from
+        https://real-debrid.com/apitoken before installing. zurg will not
+        start without it.
+        Install Plex or Jellyfin after zurg, or restart it once zurg is
+        running, so it sees the mounted library at /Media/zurg.
+        zurg's settings are in /DATA/AppData/zurg/config/config.yml.
+  website: https://zurg.debridmediamanager.com/
+  repo: https://github.com/debridmediamanager/zurg-public
+  support: https://github.com/debridmediamanager/zurg-public/issues
+  docs: https://notes.debridmediamanager.com/zurg/
