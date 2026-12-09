@@ -4,8 +4,16 @@ services:
     image: ghcr.io/debridmediamanager/zurg-public:v1.0.1
     container_name: zurg
     # Run from /config so config.yml, the library cache and the logs all stay
-    # in the app folder across updates.
-    entrypoint: ["/app/zurg"]
+    # in the app folder across updates. A first start without TOKEN writes
+    # config.yml with a placeholder token; once TOKEN is set, the placeholder
+    # is replaced so the token set later takes effect. Other edits are kept.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        if [ -n "$$TOKEN" ] && [ -f config.yml ]; then
+          sed -i "s|^token: YOUR_RD_API_TOKEN_HERE$$|token: $$TOKEN|" config.yml
+        fi
+        exec /app/zurg
     working_dir: /config
     restart: unless-stopped
     environment:
