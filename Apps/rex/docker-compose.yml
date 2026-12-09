@@ -1,0 +1,92 @@
+name: rex
+services:
+  rex:
+    image: ghcr.io/debridmediamanager/rex:0.6.0
+    container_name: rex
+    restart: unless-stopped
+    # Host networking, as for Plex: LAN discovery, and sources registered at
+    # their own addresses stay reachable.
+    network_mode: host
+    environment:
+      TZ: $TZ
+    volumes:
+      - type: bind
+        source: /DATA/AppData/rex/config
+        target: /config
+        bind:
+          create_host_path: true
+    stop_grace_period: 30s
+
+  rex-addons:
+    image: ghcr.io/debridmediamanager/rex-addons:0.12.0
+    container_name: rex-addons
+    restart: unless-stopped
+    # Talks to rex at 127.0.0.1:32400 and keeps its settings page on
+    # 127.0.0.1:32410, reachable from this machine only.
+    network_mode: host
+    depends_on:
+      - rex
+    volumes:
+      # rex-addons runs as uid 1000; a named volume keeps /data writable for it.
+      - rex-addons-data:/data
+
+volumes:
+  rex-addons-data:
+
+x-casaos:
+  id: com.debridmediamanager.rex
+  main: rex
+  index: /web
+  port_map: "32400"
+  scheme: http
+  version: "0.6.0"
+  update_at: "2026-12-10"
+  release_notes:
+    en_US: First version in the ZimaOS App Store.
+  architectures:
+    - amd64
+    - arm64
+  category: Media
+  author: debridmediamanager
+  developer: debridmediamanager
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/rex/icon.svg
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/rex/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/rex/screenshot-2.png
+  title:
+    en_US: rex
+  tagline:
+    en_US: A media server that owns no files, for every Plex app
+  description:
+    en_US: |
+      rex shows movies and shows to the Plex apps as a normal server, and when
+      you press play it streams the file straight from where it lives: a
+      debrid service, a Usenet provider or any web server. Nothing is
+      downloaded first and nothing is scanned. Posters, summaries, watch state,
+      Continue Watching and Fix Match work as on Plex.
+
+      This app runs rex with rex-addons, which brings public domain films from
+      the Internet Archive with no setup. Any source that speaks rex's feed can
+      add more, zurg among them.
+
+      rex is source-available and free for noncommercial use. It is not made
+      by Plex.
+  tips:
+    before_install:
+      en_US: |
+        rex uses port 32400, so it cannot run beside the Plex app.
+        After installing, claim rex so it appears in your Plex apps. Claiming
+        is at your own risk: rex is not made by Plex, so use a fresh free Plex
+        account made for rex and share the server with your own account.
+        1. Signed in as that account, copy the claim-... token from
+           https://www.plex.tv/claim (valid for about five minutes).
+        2. From any computer on your network, run:
+           curl -X POST "http://<this device's IP>:32400/myplex/claim?token=claim-xxxx"
+        3. In app.plex.tv, as that account, share the server with your own
+           account under Settings, Manage Library Access.
+        The Internet Archive films appear about 10 minutes after the first
+        start. Setup and FAQ: https://notes.debridmediamanager.com/rex/
+  website: https://rex.debridmediamanager.com/
+  repo: https://github.com/debridmediamanager/rex
+  support: https://github.com/debridmediamanager/rex/issues
+  docs: https://notes.debridmediamanager.com/rex/
