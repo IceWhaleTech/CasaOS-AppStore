@@ -11,8 +11,12 @@ services:
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
-        if [ -n "$$TOKEN" ] && [ -f config.yml ]; then
-          sed -i "s|^token: .*|token: $$TOKEN|" config.yml
+        if [ -f config.yml ]; then
+          if [ -n "$$(tail -c 1 config.yml)" ]; then echo >> config.yml; fi
+          if [ -n "$$TOKEN" ]; then
+            sed -i -E "/^[\"']?token[\"']?[[:space:]]*:/d" config.yml
+            printf "token: '%s'\n" "$$TOKEN" >> config.yml
+          fi
         fi
         exec /app/zurg
     working_dir: /config
