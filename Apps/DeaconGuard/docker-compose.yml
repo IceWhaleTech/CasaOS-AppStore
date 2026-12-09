@@ -1,7 +1,7 @@
 name: deaconguard
 services:
   deaconguard:
-    image: ghcr.io/cloudopsshell/deaconguard:1.36.2
+    image: ghcr.io/cloudopsshell/deaconguard:1.38.0
     command: [serve, --listen, "0.0.0.0:8443", --agent-listen, "0.0.0.0:8444"]
     environment:
       DEACONGUARD_HOME: /home/nonroot
@@ -80,10 +80,10 @@ x-casaos:
     before_install:
       en_US: |
         Set DEACONGUARD_ADMIN_PASSWORD (at least 12 characters) before installing; the app won't start without it. Then sign in as "admin". The dashboard uses a self-signed certificate, so your browser warns once; the server's log shows its fingerprint. Port 8444 is for agents only.
-  version: "1.36.2"
+  version: "1.38.0"
   update_at: "2026-12-06"
   release_notes:
-    en_US: "- 1.36.2 updates libraries; 1.36.1 rates Debian and Ubuntu CVEs the distribution hasn't rated, using their CVSS score."
+    en_US: "- 1.38.0 checks whether SSH and TLS use post-quantum key exchange; 1.37.0 finds secrets left in files and shows library licences."
   website: https://deaconguard.io
   repo: https://github.com/Cloudopsshell/deaconguard
   support: https://github.com/Cloudopsshell/deaconguard/issues
