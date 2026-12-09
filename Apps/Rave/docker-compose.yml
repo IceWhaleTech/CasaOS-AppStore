@@ -1,0 +1,452 @@
+# Rave for CasaOS and ZimaOS: the webmail, Dovecot as its mailbox store, and
+# Apache Tika for attachment search, as one app. See docs/casaos.md.
+#
+# The same file is the source for the ZimaOS/CasaOS App Store
+# (Apps/Rave/docker-compose.yml there) and works as a custom install
+# (CasaOS: + -> Install a customized app -> Import; ZimaOS: + -> Install
+# Custom App -> YAML).
+#
+# Rules for the scripts and configs below (configs: content:), all found
+# the hard way on CasaOS 0.4.15 and ZimaOS 1.8.1:
+#   - NO DOLLAR SIGNS: CasaOS and ZimaOS interpolate this file (twice on
+#     ZimaOS), so even an escaped shell variable arrives empty. The
+#     scripts read the environment with printenv instead. ($AppID and
+#     $TZ outside them are meant to be filled in by CasaOS.)
+#   - NO ANGLE BRACKETS anywhere: ZimaOS takes them for placeholders and
+#     refuses to install.
+#   - SHORT LINES (under about 70 characters) in the configs: ZimaOS
+#     rewrites a script with long lines and can then no longer save the
+#     app's settings ("generated override does not reproduce submitted
+#     Compose"), so the image tag could not be changed.
+#   - Service names start with "rave": CasaOS opens the settings on the
+#     first one in alphabetical order.
+
+name: rave
+
+services:
+  rave:
+    image: ghcr.io/henrikekblad/rave:0.10.3
+    container_name: rave
+    restart: unless-stopped
+    depends_on:
+      rave-dovecot:
+        condition: service_healthy
+      rave-tika:
+        condition: service_started
+    # Locks down the data folder (configs: rave-start.sh), then starts Rave.
+    # The first administrator is made in the browser: Rave shows "Create the
+    # first administrator" while there are no users, with a setup code that
+    # it prints in this container's log.
+    entrypoint: ["/bin/sh", "/stack/rave-start.sh"]
+    configs:
+      - source: rave-start.sh
+        target: /stack/rave-start.sh
+    environment:
+      # --- Administrators -------------------------------------------------
+      # Empty: the login made on the first-run page is the administrator.
+      RAVE_ADMINS: ""
+      # --- Web on the LAN and behind HTTPS ---------------------------------
+      ENVIRONMENT: production
+      # auto: Secure cookies over https, not over http on the LAN.
+      COOKIE_SECURE: auto
+      # Administrators need two-step verification (an authenticator app)
+      # before Settings -> Administration opens.
+      RAVE_ADMIN_REQUIRE_2FA: "true"
+      TZ: $TZ
+      # --- Mail store (the rave-dovecot service) -------------------------------
+      IMAP_HOST: rave-dovecot
+      IMAP_PORT: "143"
+      TLS_ENABLED: "false"
+      ALLOW_CUSTOM_MAIL_SERVERS: "false"
+      SIEVE_HOST: rave-dovecot
+      SIEVE_PORT: "4190"
+      SIEVE_SCRIPT: active
+      LMTP_HOST: rave-dovecot
+      LMTP_PORT: "24"
+      LMTP_RECIPIENT: "{login}"
+      LOGIN_CASE: lower
+      LOGIN_REQUIRE_ADDRESS: "false"
+      PASSWORD_CHANGE_COMMAND: /app/rav-email-server user-directory passwd-file /etc/dovecot/auth/passwd
+      USER_DIRECTORY_COMMAND: /app/rav-email-server user-directory passwd-file /etc/dovecot/auth/passwd
+      DOVEADM_API_URL: http://rave-dovecot:8080/doveadm/v1
+      DOVEADM_API_KEY_FILE: /etc/dovecot/auth/doveadm-api.key
+      # --- Search -----------------------------------------------------------
+      TIKA_URL: http://rave-tika:9998
+      SERVER_SEARCH: "off"
+      # --- Connected accounts ----------------------------------------------
+      FETCH_ACCOUNTS_ENABLED: "true"
+      IDENTITY_SMTP_ENABLED: "true"
+      FETCH_MAX_ACCOUNTS: "10"
+      BACKGROUND_WATCH: "true"
+      # --- Sessions -----------------------------------------------------------
+      SESSION_PERSIST: "true"
+      SESSION_TIMEOUT_HOURS: "720"
+      # Empty: the port is open to the LAN, and a listed address could
+      # claim any client address (and dodge the sign-in limits). Behind a
+      # reverse proxy, set the proxy's own address.
+      TRUSTED_PROXIES: ""
+      DATA_DIR: /data
+      RUST_LOG: info,tantivy=warn,async_imap=warn
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+      - type: bind
+        source: /DATA/AppData/$AppID/auth
+        target: /etc/dovecot/auth
+      - type: bind
+        source: /DATA/AppData/$AppID/mail
+        target: /srv/vmail
+        read_only: true
+    ports:
+      - target: 3001
+        published: "3011"
+        protocol: tcp
+    networks:
+      - rave-internal
+      - rave-edge
+    x-casaos:
+      ports:
+        - container: "3001"
+          description:
+            en_US: Web UI (http)
+      volumes:
+        - container: /data
+          description:
+            en_US: Rave's settings, caches, search index and the keys that encrypt connected accounts
+        - container: /etc/dovecot/auth
+          description:
+            en_US: The user list (shared with Dovecot)
+        - container: /srv/vmail
+          description:
+            en_US: The mailboxes, read-only (for user export)
+      envs:
+        - container: RAVE_ADMINS
+          description:
+            en_US: Optional. Administrator logins, comma-separated. Empty, the login made on the first-run page is the administrator.
+        - container: TRUSTED_PROXIES
+          description:
+            en_US: Empty unless an HTTPS reverse proxy is in front; then only that proxy's address (e.g. 192.168.1.5).
+        - container: COOKIE_SECURE
+          description:
+            en_US: auto marks the sign-in cookies Secure over https and not over plain http on the LAN; true always.
+        - container: RAVE_ADMIN_REQUIRE_2FA
+          description:
+            en_US: true makes administrators set up an authenticator app before they can manage users.
+
+  rave-dovecot:
+    # The -root variant starts as root and runs mail as UID 1000.
+    image: dovecot/dovecot:2.4.5-root
+    container_name: rave-dovecot
+    restart: unless-stopped
+    command: ["sh", "/stack/dovecot-start.sh"]
+    configs:
+      - source: dovecot.conf
+        target: /etc/dovecot/dovecot.conf
+      - source: dovecot-start.sh
+        target: /stack/dovecot-start.sh
+      - source: rave-flags.sieve
+        target: /stack/rave-flags.sieve
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/auth
+        target: /etc/dovecot/auth
+      - type: bind
+        source: /DATA/AppData/$AppID/mail
+        target: /srv/vmail
+    # The doveadm HTTP port, not IMAP: a bare connection to IMAP logs
+    # "Login aborted" every 10 s, and CasaOS shows all three services in
+    # one log, where that buried the setup code. Dovecot opens all its
+    # ports together.
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "8080"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 5s
+    networks:
+      - rave-internal
+    x-casaos:
+      volumes:
+        - container: /srv/vmail
+          description:
+            en_US: The mailboxes (Maildir), owned by UID 1000
+        - container: /etc/dovecot/auth
+          description:
+            en_US: The user list and the doveadm API key
+
+  rave-tika:
+    # Reads PDF and Office attachments for search. Uses up to about 1.5 GB
+    # while it parses; idle it needs a few hundred MB.
+    image: apache/tika:3.4.0.0
+    container_name: rave-tika
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "/stack/tika-start.sh"]
+    configs:
+      - source: tika-start.sh
+        target: /stack/tika-start.sh
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx256m
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+    # No ports and no internet: it parses untrusted files.
+    networks:
+      - rave-internal
+
+networks:
+  # Rave, Dovecot and Tika; no way out, no published ports.
+  rave-internal:
+    name: rave-internal
+    internal: true
+  # Rave's way out (fetching other accounts, sending, OAuth) and the web port.
+  rave-edge:
+    name: rave-edge
+
+configs:
+  rave-start.sh:
+    content: |
+      # Rave for CasaOS. No dollar signs (see the top of
+      # docker-compose.yml), and short lines: ZimaOS rewrites long ones
+      # and then cannot save the app's settings.
+      #
+      # CasaOS creates the app's folders world-writable; this one holds
+      # the keys that decrypt connected accounts.
+      chmod 0700 /data
+      cd /app
+      exec /app/rav-email-server
+
+  dovecot-start.sh:
+    content: |
+      # Dovecot for Rave on CasaOS: deploy/stack/dovecot/start.sh with
+      # the stack's defaults (no dollar signs, short lines).
+      set -eu
+      # Readable by the mail user, who runs the flags script on delivery.
+      mkdir -p /etc/dovecot/sieve
+      chmod 0755 /etc/dovecot/sieve
+      umask 077
+      mkdir -p /etc/dovecot/auth
+      cd /etc/dovecot/auth
+      # CasaOS creates the app's folders world-writable: the user list
+      # is for root only (Rave and Dovecot's auth process).
+      chmod 0700 .
+      : >> passwd
+      # The doveadm API key Rave uses: made once, kept here.
+      if [ ! -s doveadm-api.key ]; then
+        od -An -tx1 -N32 /dev/urandom | tr -d ' \n' > key.new
+        mv key.new doveadm-api.key
+      fi
+      chmod 0600 doveadm-api.key
+      {
+        printf 'doveadm_api_key = '
+        cat doveadm-api.key
+        echo
+      } > /etc/dovecot/doveadm-api.conf
+      umask 022
+      # A new mail folder belongs to root: hand its top directory to
+      # the mail user. An existing one keeps its owner.
+      find /srv/vmail -maxdepth 0 -user 0 \
+        -exec chown 1000:1000 {} + -exec chmod 0750 {} +
+      # Keeps fetched mail's read, starred and answered state.
+      cd /etc/dovecot/sieve
+      cp /stack/rave-flags.sieve rave-flags.sieve
+      /dovecot/bin/sievec rave-flags.sieve
+      exec /dovecot/sbin/dovecot -F
+
+  rave-flags.sieve:
+    content: |
+      # Rave puts X-Rave-Flags on the fetched mail it delivers.
+      require "imap4flags";
+      if header :contains "X-Rave-Flags" "seen" {
+        addflag "\\Seen";
+      }
+      if header :contains "X-Rave-Flags" "flagged" {
+        addflag "\\Flagged";
+      }
+      if header :contains "X-Rave-Flags" "answered" {
+        addflag "\\Answered";
+      }
+
+  dovecot.conf:
+    content: |
+      # Dovecot for Rave on CasaOS: deploy/stack/dovecot/dovecot.conf
+      # with the stack's default storage settings written in.
+      dovecot_config_version = 2.4.3
+      dovecot_storage_version = 2.4.3
+      protocols = imap lmtp sieve
+      log_path = /dev/stdout
+
+      # Users: Rave's user list (Settings -> Administration -> Users).
+      passdb passwd-file {
+        passwd_file_path = /etc/dovecot/auth/passwd
+      }
+      userdb passwd-file {
+        passwd_file_path = /etc/dovecot/auth/passwd
+      }
+      service auth {
+        user = root
+      }
+      auth_username_format = %{user | lower}
+      # Only Rave reaches Dovecot, on the app's internal network.
+      auth_allow_cleartext = yes
+      auth_cache_size = 0
+
+      # Mail: Maildir per user, owned by UID 1000.
+      mail_uid = 1000
+      mail_gid = 1000
+      first_valid_uid = 1
+      first_valid_gid = 1
+      mail_driver = maildir
+      mail_home = /srv/vmail/%{user | domain}/%{user | username}
+      mail_path = %{home}/Maildir
+      mailbox_list_layout = maildir++
+      namespace inbox {
+        inbox = yes
+        separator = /
+        mailbox Sent {
+          special_use = \Sent
+          auto = subscribe
+        }
+        mailbox Drafts {
+          special_use = \Drafts
+          auto = subscribe
+        }
+        mailbox Junk {
+          special_use = \Junk
+          auto = subscribe
+        }
+        mailbox Trash {
+          special_use = \Trash
+          auto = subscribe
+        }
+        mailbox Archive {
+          special_use = \Archive
+          auto = subscribe
+        }
+      }
+
+      service imap-login {
+        inet_listener imap {
+          port = 143
+        }
+      }
+      ssl = no
+
+      # Fetched mail is delivered over LMTP, through the user's filters.
+      service lmtp {
+        inet_listener lmtp {
+          port = 24
+        }
+      }
+      protocol lmtp {
+        mail_plugins {
+          sieve = yes
+        }
+      }
+      lda_mailbox_autocreate = yes
+      lda_mailbox_autosubscribe = yes
+
+      # Filters: edited in Rave over ManageSieve.
+      service managesieve-login {
+        inet_listener sieve {
+          port = 4190
+        }
+      }
+      sieve_script personal {
+        driver = file
+        path = ~/sieve
+        active_path = ~/.dovecot.sieve
+      }
+      sieve_script rave_flags {
+        type = before
+        driver = file
+        path = /etc/dovecot/sieve/rave-flags.sieve
+      }
+      sieve_extensions {
+        vacation = no
+        enotify = no
+      }
+      sieve_max_redirects = 0
+
+      # doveadm HTTP API: user export and deletion from Rave.
+      service doveadm {
+        inet_listener http {
+          port = 8080
+        }
+      }
+      !include /etc/dovecot/doveadm-api.conf
+
+  tika-start.sh:
+    content: |
+      # Tika for Rave on CasaOS: deploy/stack/tika/tika-config.xml,
+      # then the image's own start command. printf writes the XML with
+      # octal escapes for the angle brackets: ZimaOS takes anything in
+      # them for a placeholder and refuses the file. (No dollar signs,
+      # short lines: see rave-start.sh.)
+      #   taskTimeoutMillis: Rave gives up on an attachment after 30 s.
+      #   maxFiles: restart the parsing process now and then.
+      #   forkedJvmArgs: its heap, below the memory limit.
+      cd /tmp
+      {
+        printf '\074properties\076\074server\076\074params\076'
+        printf '\074taskTimeoutMillis\07660000'
+        printf '\074/taskTimeoutMillis\076'
+        printf '\074maxFiles\0762000\074/maxFiles\076'
+        printf '\074forkedJvmArgs\076'
+        printf '\074arg\076-Xmx1g\074/arg\076'
+        printf '\074arg\076-XX:+ExitOnOutOfMemoryError\074/arg\076'
+        printf '\074/forkedJvmArgs\076'
+        printf '\074/params\076\074/server\076\074/properties\076\n'
+      } > tika-config.xml
+      printenv TIKA_VERSION > tika-version
+      exec java \
+        -cp "/tika-server-standard-`cat tika-version`.jar:/tika-extras/*" \
+        org.apache.tika.server.core.TikaServerCli \
+        -h 0.0.0.0 -c /tmp/tika-config.xml
+
+x-casaos:
+  id: se.sensnology.rave
+  main: rave
+  index: /
+  port_map: "3011"
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+  author: Henrik Ekblad
+  developer: Henrik Ekblad
+  category: Productivity
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Rave/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Rave/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Rave/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Rave/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Rave/screenshot-3.png
+  title:
+    en_US: Rave
+  tagline:
+    en_US: All your mail in one self-hosted mailbox
+  description:
+    en_US: |
+      Rave is a fast webmail that collects the mail of your Gmail, Outlook.com, work and other accounts into a mailbox of your own. It runs your filters on everything, sends each reply through the account it belongs to, and searches all of it, including the text inside PDF and Office attachments.
+
+      Threads, quick filters, tags, snooze, scheduled send, templates, a calendar with CalDAV and Google sync, keyboard shortcuts, and an installable app for phones and desktops. Several people can each have their own mailbox.
+
+      This app includes Dovecot (the mailbox store) and Apache Tika (attachment search). There is no mail server facing the internet: Rave fetches from your existing accounts and sends through their SMTP servers.
+  tips:
+    before_install:
+      en_US: |
+        After the install, open Rave: it asks you to create the first administrator. It wants a setup code, which Rave prints in its log when it starts: open the app's log (CasaOS: the app card's menu, Settings, the terminal icon at the top right, Logs tab; ZimaOS: the app card's menu, Logs, rave tab) and copy the code from the lines "Rave first-run setup". The code changes when Rave restarts.
+
+        Then sign in and add your mail accounts under Settings -> My account -> Accounts. More people: Settings -> Administration -> Users (the administrator needs an authenticator app first).
+
+        Rave runs over plain http on the LAN. For use outside your home, put it behind an HTTPS reverse proxy: the sign-in cookies then become Secure by themselves (COOKIE_SECURE=auto). Needs about 2 GB of free memory with attachment search.
+  website: https://rave.sensnology.se
+  repo: https://github.com/henrikekblad/rave
+  docs: https://rave.sensnology.se/docs/casaos
+  support: https://github.com/henrikekblad/rave/issues
+  version: "0.10.3"
+  update_at: "2026-12-09"
+  release_notes:
+    en_US: First version in the App Store (Rave 0.10.3). The first administrator is created in the browser with a setup code from the app's log; there is no default password.
