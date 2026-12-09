@@ -1,0 +1,66 @@
+name: ai-relay
+services:
+  ai-relay:
+    image: ghcr.io/moyufamily/ai-relay:3.3.2
+    container_name: ai-relay
+    restart: unless-stopped
+    network_mode: bridge
+    environment:
+      NODE_ENV: production
+      RELAY_DATA_DIR: /app/data
+      ENABLE_SELF_HOSTED_CRON: "true"
+    ports:
+      - target: 3000
+        published: "8742"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/ai-relay
+        target: /app/data
+        bind:
+          create_host_path: true
+    stop_grace_period: 15s
+x-casaos:
+  id: io.github.moyufamily.ai-relay
+  main: ai-relay
+  index: /admin
+  port_map: "8742"
+  scheme: http
+  version: "3.3.2"
+  update_at: "2026-12-09"
+  release_notes:
+    en_US: First version in the CasaOS / ZimaOS App Store.
+  architectures:
+    - amd64
+    - arm64
+  category: AI
+  author: MoyuFamily
+  developer: MoyuFamily
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AIRelay/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AIRelay/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AIRelay/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AIRelay/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AIRelay/screenshot-3.png
+  title:
+    en_US: AI Relay
+  tagline:
+    en_US: Personal multi-relay AI API gateway for OpenAI, Claude, and Gemini
+  description:
+    en_US: |
+      AI Relay is a lightweight, MIT-licensed personal multi-relay AI API gateway
+      unifying OpenAI (/v1/chat/completions, /v1/responses), Claude (/v1/messages),
+      and Gemini Native (/v1beta) for Claude Code, Codex, Antigravity, Cursor, and
+      Cherry Studio. Aggregate official API keys and third-party NewAPI/OneAPI relays
+      with Tier 1-2-3 cost routing, 429 cooldown, 402/401 quarantine, unified balance
+      probing, and a visual Admin Console with zero external database required.
+  tips:
+    before_install:
+      en_US: |
+        Open the WebUI (/admin) after installation to complete first-time setup,
+        generate your relay access key, and add upstream API providers.
+        All configuration, logs, and stats are persisted in /DATA/AppData/ai-relay.
+  website: https://airelay.moyuday.com/demo
+  repo: https://github.com/MoyuFamily/ai-relay
+  support: https://github.com/MoyuFamily/ai-relay/issues
+  docs: https://github.com/MoyuFamily/ai-relay#readme
