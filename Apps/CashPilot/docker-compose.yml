@@ -2,7 +2,7 @@ name: cashpilot
 
 services:
   cashpilot-ui:
-    image: drumsergio/cashpilot:1.42.0
+    image: drumsergio/cashpilot:3.6.0
     container_name: cashpilot-ui
     deploy:
       resources:
@@ -23,8 +23,11 @@ services:
     environment:
       TZ: $TZ
       CASHPILOT_SECRET_KEY: ""
+      CASHPILOT_READONLY_API_KEY: ""
+      CASHPILOT_METRICS_ENABLED: "false"
+      CASHPILOT_METRICS_TOKEN: ""
     networks:
-      - cashpilot-network
+      - cashpilot_owned
     init: true
     security_opt:
       - no-new-privileges:true
@@ -37,7 +40,16 @@ services:
             en_US: Timezone
         - container: CASHPILOT_SECRET_KEY
           description:
-            en_US: Signs login sessions. Leave empty and CashPilot generates one on first start and keeps it in /data.
+            en_US: Signs login sessions. Leave empty and CashPilotClub generates one on first start and keeps it in /data.
+        - container: CASHPILOT_READONLY_API_KEY
+          description:
+            en_US: Optional key for reporting only, for Home Assistant, Grafana or cashpilot-mcp in read-only mode. It reads earnings and cannot change anything. Leave empty for none.
+        - container: CASHPILOT_METRICS_ENABLED
+          description:
+            en_US: Set to true to serve Prometheus metrics at /metrics.
+        - container: CASHPILOT_METRICS_TOKEN
+          description:
+            en_US: Optional token for /metrics. When set, a scraper must send Authorization Bearer with it. Leave empty for none.
       ports:
         - container: "8080"
           description:
@@ -51,8 +63,113 @@ services:
           description:
             en_US: Enrolment key shared between the UI and the worker
 
+  # Runs once at every install or update, before the proxy, and exits. Older
+  # releases made service volumes and the LAN fence's network without the
+  # proxy's owner label, which Docker cannot add later: this moves each onto a
+  # labelled one, data checked, and keeps the original as <volume>-pre-isolation.
+  # It holds the raw socket only while it runs.
+  cashpilot-migrate:
+    image: drumsergio/cashpilot-worker:3.6.0
+    container_name: cashpilot-migrate
+    user: "0:0"
+    entrypoint: ["python", "-m", "app.owner_migrate"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      # A folder, not a volume, so Compose never asks the proxy about it.
+      - type: bind
+        source: /DATA/AppData/$AppID/migrate-state
+        target: /state
+    network_mode: none
+    restart: "no"
+    healthcheck:
+      disable: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  # Holds the host's Docker socket so the worker does not have to. It serves
+  # a filtered copy in the cashpilot_docker_api volume and refuses every call
+  # the worker does not make: a privileged container, a bind of / or of the
+  # socket, a capability or device outside the catalog's, exec of anything but
+  # the catalog's readers, swarm, plugins, builds. The policy is the configs
+  # block below. docs/security-defaults.md has the details.
+  # Same service, same policy as the repository's docker-compose.yml;
+  # scripts/socket_proxy_policy.py writes the policy into both.
+  cashpilot-socket-proxy:
+    image: codeswhat/sockguard:3.0.0@sha256:5c30287664fe38b127bf244bee21fe86dc70d8f4beb7c21690627daef3b5ed7a
+    container_name: cashpilot-socket-proxy
+    # Root with no capabilities: uid 0 opens the root-owned host socket, and
+    # group 1000 (the worker's) lets it give the worker its socket.
+    user: "0:0"
+    group_add:
+      - "1000"
+    cap_drop:
+      - ALL
+    # One capability it never uses, and that no container the worker creates
+    # may ask for. A container that joins this one's process namespace then
+    # holds less than the proxy does, so the kernel refuses it the proxy's
+    # files (/proc/1/root), the host socket among them.
+    cap_add:
+      - WAKE_ALARM
+    security_opt:
+      - no-new-privileges:true
+    # Unix sockets only; it needs no network at all.
+    network_mode: none
+    restart: unless-stopped
+    # It peaks near 45 MB, streams included; the cap only stops a leak
+    # from taking the host's memory with it.
+    mem_limit: 256m
+    # One log line per Docker call (refusals included), so the log is capped.
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+    # `sockguard verify` asks the host's Docker through the socket this proxy
+    # holds, so a stale or missing host socket (a Docker update replaced it,
+    # docs/faq.md) turns it unhealthy. Exec form: the image has no shell.
+    healthcheck:
+      test: ["CMD", "/sockguard", "verify"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - cashpilot_docker_api:/run/cashpilot-docker
+    environment:
+      # Host paths containers may bind (each folder a service keeps its data
+      # in, Storj's identity and data folders for example), comma-separated.
+      # The proxy binds a listed path only as itself, never a folder under
+      # it, and refuses to start on a path with a trailing slash, `//`, `.` or
+      # `..`. The placeholders sit under
+      # /dev/null, where no directory can ever exist, so they allow nothing.
+      # Written out, not as ${VAR:-default}: CasaOS turns an unset variable
+      # into "$VAR" on import and then into an empty string, and an empty
+      # entry would allow every folder.
+      - SOCKGUARD_REQUEST_BODY_CONTAINER_CREATE_ALLOWED_BIND_MOUNTS=/dev/null/cashpilot-compose-dir-unset,/dev/null/cashpilot-bind-mounts-unset
+      # The policy's fingerprint. Compose does not recreate a container when
+      # only its config's content changes, so this line is what makes
+      # `docker compose up -d` restart the proxy on a new policy.
+      - CASHPILOT_PROXY_POLICY=bf36af85a1e0f393
+    configs:
+      - source: cashpilot_socket_policy
+        target: /etc/sockguard/sockguard.yaml
+    depends_on:
+      cashpilot-migrate:
+        condition: service_completed_successfully
+    x-casaos:
+      envs:
+        - container: SOCKGUARD_REQUEST_BODY_CONTAINER_CREATE_ALLOWED_BIND_MOUNTS
+          description:
+            en_US: Host paths service containers may bind, comma-separated. Each one binds only as itself, never a folder under it. Write each as an exact absolute path with no trailing slash, // , . or .. (the proxy does not start otherwise). Put the same list in the worker's CASHPILOT_PROXY_BIND_MOUNTS.
+
   cashpilot-worker:
-    image: drumsergio/cashpilot-worker:1.42.0
+    image: drumsergio/cashpilot-worker:3.6.0
+    # The proxy's owner label, so the worker may read its own container.
+    labels:
+      cashpilot.deployed-by: worker
     container_name: cashpilot-worker
     deploy:
       resources:
@@ -62,11 +179,11 @@ services:
     expose:
       - "8081"
     volumes:
-      - type: bind
-        source: /var/run/docker.sock
-        target: /var/run/docker.sock
-      # Kept apart from the UI's /data on purpose: the worker holds the Docker
-      # socket and must not read the credential store.
+      # No Docker socket here: the worker reaches Docker through the proxy's
+      # filtered socket in this volume (DOCKER_HOST below).
+      - cashpilot_docker_api:/run/cashpilot-docker
+      # Kept apart from the UI's /data on purpose: the worker drives Docker and
+      # must not read the credential store.
       - type: bind
         source: /DATA/AppData/$AppID/worker-data
         target: /data
@@ -74,11 +191,21 @@ services:
         source: /DATA/AppData/$AppID/fleet
         target: /fleet
     environment:
-      TZ: $TZ
-      CASHPILOT_UI_URL: http://cashpilot-ui:8080
-      CASHPILOT_WORKER_NAME: local
+      - TZ=$TZ
+      - CASHPILOT_UI_URL=http://cashpilot-ui:8080
+      - CASHPILOT_WORKER_NAME=local
+      - DOCKER_HOST=unix:///run/cashpilot-docker/docker.sock
+      # The proxy policy's fingerprint (scripts/socket_proxy_policy.py), so the
+      # worker can say when its image needs a newer policy than this file has.
+      - CASHPILOT_PROXY_POLICY=bf36af85a1e0f393
+      # The folders the proxy allows, so the worker can say what to set before
+      # the proxy refuses a host-folder bind. Empty means none.
+      - CASHPILOT_COMPOSE_DIR=
+      - CASHPILOT_PROXY_BIND_MOUNTS=
+    depends_on:
+      - cashpilot-socket-proxy
     networks:
-      - cashpilot-network
+      - cashpilot_owned
     init: true
     security_opt:
       - no-new-privileges:true
@@ -91,14 +218,17 @@ services:
             en_US: Timezone
         - container: CASHPILOT_UI_URL
           description:
-            en_US: URL of the CashPilot UI service
+            en_US: URL of the CashPilotClub UI service
         - container: CASHPILOT_WORKER_NAME
           description:
             en_US: Name of this worker in the dashboard
-      volumes:
-        - container: /var/run/docker.sock
+        - container: CASHPILOT_PROXY_BIND_MOUNTS
           description:
-            en_US: Docker socket, which the worker needs to start and stop service containers
+            en_US: Host paths service containers may bind, comma-separated, each only as itself, never a folder under it. Must match the socket proxy's SOCKGUARD_REQUEST_BODY_CONTAINER_CREATE_ALLOWED_BIND_MOUNTS.
+      volumes:
+        - container: /run/cashpilot-docker
+          description:
+            en_US: The socket proxy's filtered Docker socket, which the worker uses to start and stop service containers
         - container: /data
           description:
             en_US: Worker identity and key
@@ -107,8 +237,160 @@ services:
             en_US: Enrolment key shared between the UI and the worker
 
 networks:
-  cashpilot-network:
-    name: cashpilot-network
+  # Carries the proxy's owner label, so the worker may use the network it is on.
+  # A new name: Compose never adds a label to a network that exists.
+  cashpilot_owned:
+    name: cashpilot-owned
+    labels:
+      cashpilot.deployed-by: worker
+
+volumes:
+  # Fixed name, as in the repository's compose files: the worker and the proxy
+  # meet on the filtered socket in it.
+  cashpilot_docker_api:
+    name: cashpilot-docker-api-owned
+    labels:
+      cashpilot.deployed-by: worker
+
+# The Docker socket proxy's policy. scripts/socket_proxy_policy.py writes it
+# from the catalog. Each `$` is written four times because CasaOS interpolates
+# the file twice (once on import, once when Compose loads what it saved).
+configs:
+  cashpilot_socket_policy:
+    content: |
+      # BEGIN socket proxy policy: written by scripts/socket_proxy_policy.py, do not edit by hand
+      listen:
+        socket: /run/cashpilot-docker/docker.sock
+        # The worker runs as uid/gid 1000 (Dockerfile.worker). The proxy runs as
+        # root with no capabilities and joins group 1000, so it can hand the socket
+        # to that group without asking for the host's docker group id.
+        socket_mode: "0660"
+        socket_gid: 1000
+      upstream:
+        socket: /var/run/docker.sock
+        # Image pulls and container waits take minutes; the default cuts them at 60 s.
+        request_timeout: "off"
+      log:
+        level: info
+        format: json
+        # One line per call, refusals included: docker logs cashpilot-socket-proxy
+        # shows what was refused and why. The compose file caps the log's size.
+        access_log: true
+      health:
+        enabled: false
+      # The worker reads its own containers' logs and files (backups, the update check).
+      insecure_allow_read_exfiltration: true
+      response:
+        # A refusal carries the rule's reason, which the worker shows to you.
+        deny_verbosity: verbose
+        # The worker reads Env, Mounts and IPAM back (recreates, the isolation check).
+        redact_container_env: false
+        redact_mount_paths: false
+        redact_network_topology: false
+      request_body:
+        container_create:
+          allow_privileged: false
+          # The LAN fence helper and the isolation check's control probe run on the
+          # host network; no earner does (the worker refuses it for every catalog
+          # service, and the catalog refuses it to any service with NET_ADMIN).
+          allow_host_network: true
+          allow_host_pid: false
+          allow_host_ipc: false
+          allow_host_userns: false
+          allow_host_cgroupns: false
+          allowed_capabilities: [NET_ADMIN, NET_RAW, SETUID, SETGID]
+          allowed_devices: [/dev/net/tun, /dev/dri/renderD128, /dev/dri/renderD129, /dev/dri/renderD130, /dev/dri/renderD131, /dev/dri/renderD132, /dev/dri/renderD133, /dev/dri/renderD134, /dev/dri/renderD135, /dev/kfd, /dev/ttyUSB0, /dev/ttyUSB1, /dev/ttyUSB2, /dev/ttyUSB3, /dev/ttyUSB4, /dev/ttyUSB5, /dev/ttyUSB6, /dev/ttyUSB7, /dev/ttyUSB8, /dev/ttyUSB9, /dev/ttyACM0, /dev/ttyACM1, /dev/ttyACM2, /dev/ttyACM3, /dev/ttyACM4, /dev/ttyACM5, /dev/ttyACM6, /dev/ttyACM7, /dev/ttyACM8, /dev/ttyACM9]
+          allowed_device_requests: [{driver: nvidia, allowed_capabilities: [[gpu]]}]
+          allowed_runtimes: [runc, runsc, runsc-hostnet, runsc-hostnet-raw]
+          allow_sysctls: true               # the tunnel sidecar turns IPv6 off in its own namespace
+          require_no_new_privileges: true
+          deny_unconfined_seccomp: true
+          deny_unconfined_apparmor: true
+          deny_unconfined_system_paths: true
+          # Host folders containers may bind come from CASHPILOT_COMPOSE_DIR and
+          # CASHPILOT_PROXY_BIND_MOUNTS, through the proxy service's environment.
+          allowed_bind_mounts: []
+        container_remove:
+          allow_force: true
+          allow_remove_volumes: true
+        container_archive:
+          # The only folder the worker writes into a container: the tunnel
+          # sidecar's proxy settings.
+          allowed_paths: [/run/cashpilot-secret]
+          allow_setid: false
+          allow_device_nodes: false
+          allow_escaping_links: false
+        exec:
+          allow_privileged: false
+          allow_root_user: true
+          # The worker's exec calls send no environment. This name is never sent,
+          # so any Env entry (PATH, LD_PRELOAD) is refused.
+          allowed_env_vars: [CASHPILOT_EXEC_SENDS_NO_ENV]
+          allowed_commands:
+            - ["cat", "/run/ready"]
+            - ["sh", "-c", "id=$$$$(wget -qO- -T 5 http://127.0.0.1:4050/identities | grep -o '0x[0-9a-fA-F]\\{40\\}' | head -1) && wget -qO- -T 5 \"http://127.0.0.1:4050/identities/$$$$id\" && { echo; wget -qO- -T 5 \"http://127.0.0.1:4050/transactor/settle/history?page_size=1000\" || true; }"]
+            - ["sh", "-c", "id=$$$$(wget -qO- -T 5 http://127.0.0.1:4050/identities | grep -o '0x[0-9a-fA-F]\\{40\\}' | head -1) && wget -qO- -T 5 \"http://127.0.0.1:4050/identities/$$$$id/beneficiary\""]
+            - ["timeout", "12", "sh", "-c", "if m=$$$$(wget -qO- -Y off -T 5 http://127.0.0.1:4050/node/monitoring-status); then\n  echo \"monitoring read: $$$$m\"\nfi\nset -o pipefail\nif s=$$$$(wget -qO- -Y off -T 5 \"http://127.0.0.1:4050/sessions?direction=Provided&status=Completed&page_size=100\") &&\n  sorted=$$$$(echo \"$$$$s\" | sed 's/},{/}\\n{/g' | awk '\n    match($$$$0, /\"created_at\":\"[^\"]+\"/) {\n      t = substr($$$$0, RSTART + 14, 19); gsub(/[-T:]/, \" \", t)\n      d = 0; if (match($$$$0, /\"duration\":[0-9]+/)) d = substr($$$$0, RSTART + 11, RLENGTH - 11)\n      print mktime(t) + d, $$$$0\n    }' | sort -rn); then\n  [ -z \"$$$$sorted\" ] || echo \"$$$$sorted\" | head -5\n  echo \"sessions read: all\"\nfi"]
+            - ["sh", "-c", "T=\"\"; command -v timeout >/dev/null 2>&1 && T=\"timeout 5\"; $$$$T iptables-nft -t nat -S MYST 2>/dev/null; if grep -qx nat /proc/net/ip_tables_names 2>/dev/null; then $$$$T iptables-legacy -t nat -S MYST 2>/dev/null; $$$$T iptables -t nat -S MYST 2>/dev/null; else case \"$$$$($$$$T iptables -V 2>/dev/null)\" in *nf_tables*) $$$$T iptables -t nat -S MYST 2>/dev/null;; esac; fi"]
+            - ["cat", "/etc/anon/anonrc"]
+        image_pull:
+          allow_all_registries: true        # catalog and custom services come from many registries
+        network:
+          # The LAN fence (app/lan_fence.py) creates its bridge with three driver
+          # options (interface name, no masquerade, no inter-container traffic) and
+          # moves an earner across with a forced disconnect. Custom drivers, swarm
+          # scope, custom IPAM and endpoint settings stay refused.
+          allow_driver_options: true
+          allow_disconnect_force: true
+        volume:
+          # Plain local volumes only: driver options could point one at a host folder.
+          allow_custom_drivers: false
+          allow_driver_opts: false
+      # The worker sees and touches only what carries the owner label below: what
+      # it created through this proxy, and what app/owner_migrate.py labelled. The
+      # UI's container and its data volume never carry it.
+      ownership:
+        owner: worker
+        label_key: cashpilot.deployed-by
+        # Images carry no owner: one pulled for an earner is shared with the host.
+        allow_unowned_images: true
+        allow_cross_owner_namespace_sharing: false
+      rules:
+        - {match: {method: GET, path: "/_ping"}, action: allow}
+        - {match: {method: HEAD, path: "/_ping"}, action: allow}
+        - {match: {method: GET, path: "/version"}, action: allow}
+        - {match: {method: GET, path: "/info"}, action: allow}
+        - {match: {method: GET, path: "/containers/json"}, action: allow}
+        - {match: {method: GET, path: "/containers/*/json"}, action: allow}
+        - {match: {method: POST, path: "/containers/create"}, action: allow}
+        - {match: {method: POST, path: "/containers/*/start"}, action: allow}
+        - {match: {method: POST, path: "/containers/*/stop"}, action: allow}
+        - {match: {method: POST, path: "/containers/*/restart"}, action: allow}
+        - {match: {method: POST, path: "/containers/*/pause"}, action: allow}
+        - {match: {method: POST, path: "/containers/*/unpause"}, action: allow}
+        - {match: {method: POST, path: "/containers/*/wait"}, action: allow}
+        - {match: {method: POST, path: "/containers/*/rename"}, action: allow}
+        - {match: {method: DELETE, path: "/containers/*"}, action: allow}
+        - {match: {method: GET, path: "/containers/*/logs"}, action: allow}
+        - {match: {method: GET, path: "/containers/*/stats"}, action: allow}
+        - {match: {method: GET, path: "/containers/*/archive"}, action: allow}
+        - {match: {method: PUT, path: "/containers/*/archive"}, action: allow}
+        - {match: {method: POST, path: "/containers/*/exec"}, action: allow}
+        - {match: {method: POST, path: "/exec/*/start"}, action: allow}
+        - {match: {method: GET, path: "/exec/*/json"}, action: allow}
+        - {match: {method: GET, path: "/images/**/json"}, action: allow}
+        - {match: {method: POST, path: "/images/create"}, action: allow}
+        - {match: {method: GET, path: "/networks"}, action: allow}
+        - {match: {method: GET, path: "/networks/*"}, action: allow}
+        - {match: {method: POST, path: "/networks/create"}, action: allow}
+        - {match: {method: POST, path: "/networks/*/connect"}, action: allow}
+        - {match: {method: POST, path: "/networks/*/disconnect"}, action: allow}
+        - {match: {method: DELETE, path: "/networks/*"}, action: allow}
+        - {match: {method: POST, path: "/volumes/create"}, action: allow}
+        - {match: {method: GET, path: "/volumes/*"}, action: allow}
+        - {match: {method: DELETE, path: "/volumes/*"}, action: allow}
+        - {match: {method: "*", path: "/**"}, action: deny, reason: "the CashPilot worker does not use this Docker API call"}
+      # END socket proxy policy
 
 x-casaos:
   id: org.icewhale.cashpilot
@@ -123,40 +405,51 @@ x-casaos:
   screenshot_link:
     - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/CashPilot/screenshot-1.png
   title:
-    en_US: CashPilot
+    en_US: CashPilotClub
   tagline:
     en_US: Run passive income services and see what they earn
     zh_CN: 运行被动收入服务并查看收益
   description:
     en_US: |
-      CashPilot runs passive income services on your own server and shows what they earn in one web dashboard. Two containers start the services that run in Docker, keep track of those that run as a browser extension, a desktop app or a GPU node, and read the providers' balances into one earnings history.
+      CashPilotClub runs passive income services on your own server and shows what they earn in one web dashboard. Its containers start the services that run in Docker, keep track of those that run as a browser extension, a desktop app or a GPU node, and read the providers' balances into one earnings history.
 
       Start a service with one click from the catalog, with no compose file to write. Balances are kept as history, a balance drop is offered to you as a probable payout to confirm, and stored credentials are encrypted at rest. One worker per server and one dashboard run a whole fleet.
 
-      Only the worker container touches the Docker socket, which it needs to start and stop the service containers.
+      The socket proxy mounts the Docker socket read-only and filters the worker's Docker calls. The migration container mounts the socket while it labels older containers and volumes, then exits before the proxy starts.
     zh_CN: |
-      CashPilot 在你自己的服务器上运行被动收入服务，并在一个 Web 仪表板中显示它们的收益。两个容器负责启动在 Docker 中运行的服务，跟踪以浏览器扩展、桌面应用或 GPU 节点形式运行的服务，并把各服务商的余额汇总为一份收益历史。
+      CashPilotClub 在你自己的服务器上运行被动收入服务，并在一个 Web 仪表板中显示它们的收益。它的容器负责启动在 Docker 中运行的服务，跟踪以浏览器扩展、桌面应用或 GPU 节点形式运行的服务，并把各服务商的余额汇总为一份收益历史。
 
       从目录中一键启动服务，无需编写 compose 文件。余额会保存为历史记录，余额下降会作为可能的提现请你确认，保存的凭据会加密存储。每台服务器一个 worker，一个仪表板即可管理整个集群。
 
-      只有 worker 容器会访问 Docker socket，它需要用它来启动和停止服务容器。
+      socket 代理以只读方式挂载 Docker socket，并过滤 worker 的 Docker 调用。迁移容器挂载 socket 为旧容器和数据卷添加标签，然后在代理启动前退出。
   tips:
     before_install:
       en_US: |
-        The dashboard can command the worker, and the worker holds the Docker socket, so keep port 8080 on your LAN and never forward it to the internet.
+        The dashboard can command the worker, and the worker drives Docker on this host, so keep port 8080 on your LAN and never forward it to the internet.
 
-        On the first visit CashPilot asks for a setup token. Find it in the logs of the cashpilot-ui container, in the line that says "setup token". It then creates the owner account and opens the setup wizard.
+        On the first visit CashPilotClub asks for a setup token. Find it in the logs of the cashpilot-ui container, in the line that says "setup token". It then creates the owner account and opens the setup wizard.
 
         Back up /DATA/AppData/cashpilot/data/.fernet_key: without it the stored credentials cannot be decrypted.
   index: /
   port_map: "8080"
   scheme: http
-  version: "1.42.0"
-  update_at: "2026-10-15"
+  version: "3.6.0"
+  update_at: "2026-12-09"
   release_notes:
     en_US: |-
-      - First listing in the store, on CashPilot 1.42.0.
-      - Warns before a stored token expires, using the expiry date the token carries.
+      - CashPilotClub 3.6.0. CashPilot is now called CashPilotClub; only the name changed.
+      - The socket proxy moves to sockguard 3.0.0, which refuses a container that replaces Docker's list of masked paths.
+      - Each server can lock out updates from the dashboard (Announce only is the default since 3.4.0).
+      - Each user picks the web UI's language, and the catalog is translated into 19 languages.
+      - The owner chooses runc or gVisor for each earner, and each host reports which of the two it can run.
+      - Since 3.0.0, a redeploy replaces only the container you approved, by its ID.
+      - Mining in beta: XMRig, unMineable, SRBMiner-Multi and KRig, and pool balances read from your public payout address.
+      - GPU grants in beta: a catalog service that declares a GPU gets that one device, and every other container that CashPilotClub runs is kept off the GPU.
+      - Since 2.0.0:
+      - The worker reaches Docker through a socket proxy. The migration container mounts the Docker socket during migration and exits before the proxy starts.
+      - The proxy keeps the worker away from the dashboard's data and environment: it reaches only containers, volumes and networks labelled cashpilot.deployed-by=worker.
+      - New installs fence the earners off your LAN, the host, a tailnet and cloud metadata; host-networked Mysterium is not covered.
+      - Proxied copies run an extra copy of an earner through a SOCKS5, HTTP CONNECT or Tailscale exit-node proxy, so one box earns on several IPs.
       - The first visit asks for the setup token printed in the cashpilot-ui log, then creates the owner account.
   website: https://geiserx.github.io/CashPilot/
   repo: https://github.com/GeiserX/CashPilot
