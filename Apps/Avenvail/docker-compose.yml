@@ -7,7 +7,7 @@ services:
     user: "0:0"
     ports:
       - target: 8080
-        published: "8080"
+        published: "8456"
         protocol: tcp
     volumes:
       - type: bind
@@ -17,14 +17,14 @@ services:
         source: /DATA/AppData/avenvail/backups
         target: /backups
     environment:
-      Avenvail__BaseUrl: http://casaos.local:8080
+      Avenvail__BaseUrl: http://casaos.local:8456
       PUID: $PUID
       PGID: $PGID
     x-casaos:
       envs:
         - container: Avenvail__BaseUrl
           description:
-            en_us: The address you open Avenvail at, such as http://192.168.1.10:8080. Sign-in only works from it.
+            en_us: The address you open Avenvail at, such as http://192.168.1.10:8456. Sign-in only works from it.
         - container: PUID
           description:
             en_us: User Avenvail runs as and gives its folders to
@@ -46,7 +46,7 @@ x-casaos:
   id: dev.avenvail.avenvail
   main: avenvail
   index: /
-  port_map: "8080"
+  port_map: "8456"
   scheme: http
   icon: icon.svg
   thumbnail: thumbnail.png
@@ -66,7 +66,7 @@ x-casaos:
   tips:
     before_install:
       en_US: |
-        Set Avenvail__BaseUrl to the exact address you will open Avenvail at, such as http://192.168.1.10:8080. Sign-in is refused from any other address.
+        Set Avenvail__BaseUrl to the exact address you will open Avenvail at, such as http://192.168.1.10:8456. Sign-in is refused from any other address.
 
         After it starts, open the Files app and read AppData/avenvail/data/bootstrap-secret (or run `cat /data/bootstrap-secret` in the app's terminal). Enter that one-time secret to create the administrator.
   author: Avenvail
