@@ -1,0 +1,70 @@
+name: smartfin
+services:
+  smartfin:
+    image: ghcr.io/jensmjahle/smartfin-jellyfinclient-web:v0.6.7
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    environment:
+      JELLYFIN_SERVER_URL: ""
+    ports:
+      - target: 3000
+        published: "3096"
+        protocol: tcp
+    restart: unless-stopped
+    network_mode: bridge
+    x-casaos:
+      envs:
+        - container: JELLYFIN_SERVER_URL
+          description:
+            en_US: Optional. Address of your Jellyfin server, e.g. http://192.168.1.10:8097. Pre-fills the login screen; leave empty to enter it on first launch.
+      ports:
+        - container: "3000"
+          description:
+            en_US: WebUI HTTP Port
+x-casaos:
+  id: io.github.jensmjahle.smartfin
+  architectures:
+    - amd64
+    - arm64
+  main: smartfin
+  index: /
+  port_map: "3096"
+  scheme: http
+  author: jensmjahle
+  developer: Jens Martin Jahle
+  category: Media
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/SmartFin/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/SmartFin/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/SmartFin/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/SmartFin/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/SmartFin/screenshot-3.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/SmartFin/screenshot-4.png
+  title:
+    en_US: SmartFin
+  tagline:
+    en_US: A friendly Jellyfin client for friends and family
+  description:
+    en_US: |
+      SmartFin is a web client for your Jellyfin server, made for the people you share it with. Jellyfin's own interface stays the place to run the server; SmartFin is where everyone watches.
+
+      **Key Features:**
+      - Living home page with Continue Watching, "Because you watched", trending and personal picks.
+      - Poster-first browsing of movies, series, genres and collections.
+      - Resume or start from the beginning, with progress synced to Jellyfin.
+      - Optional Jellyseerr integration for discovering and requesting new titles.
+      - Several themes, available in multiple languages.
+      - Companion apps for Android, Android TV, Windows, macOS and Linux.
+
+      SmartFin needs an existing Jellyfin server (for example the Jellyfin app from this store). It stores no data of its own; you sign in with your Jellyfin account.
+  tips:
+    before_install:
+      en_US: SmartFin connects to an existing Jellyfin server. Set JELLYFIN_SERVER_URL to pre-fill its address, or enter it in the app on first launch.
+  version: "0.6.7"
+  update_at: "2026-12-10"
+  website: https://jensmjahle.github.io/SmartFin-JellyfinClient/
+  release_notes:
+    en_US: |-
+      - Fix CasaOS app-store PR submission with the existing token scope
