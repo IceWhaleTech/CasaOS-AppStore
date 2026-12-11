@@ -1,0 +1,79 @@
+name: valeria-one
+services:
+  valeria-one:
+    image: ghcr.io/valeriaone/valeria-one-app:latest
+    container_name: valeria-one
+    hostname: valeria-one
+    ports:
+    - target: 8000
+      published: '8080'
+      protocol: tcp
+    environment:
+      VO_DATABASE_URL: postgresql+psycopg://vo:ChangeThisDbPassword@valeria-one-db:5432/valeria_one
+      VO_SIGNUP: closed
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /data
+    depends_on:
+    - valeria-one-db
+    restart: unless-stopped
+    networks:
+    - valeria-one
+    x-casaos:
+      ports:
+      - container: '8000'
+        description:
+          en_US: Web UI
+      volumes:
+      - container: /data
+        description:
+          en_US: App data (secret key)
+  valeria-one-db:
+    image: postgres:16
+    container_name: valeria-one-db
+    environment:
+      POSTGRES_USER: vo
+      POSTGRES_PASSWORD: ChangeThisDbPassword
+      POSTGRES_DB: valeria_one
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/db
+      target: /var/lib/postgresql/data
+    restart: unless-stopped
+    x-casaos:
+      volumes:
+      - container: /var/lib/postgresql/data
+        description:
+          en_US: Database storage
+    hostname: valeria-one-db
+    networks:
+    - valeria-one
+networks:
+  valeria-one: {}
+x-casaos:
+  id: mx.valai.valeriaone
+  architectures:
+  - amd64
+  - arm64
+  main: valeria-one
+  author: valAI
+  developer: valAI
+  category: Productivity
+  description:
+    en_US: 'Valeria One is a self-hosted business back office in one app — a website with an online store and bookings, a CRM with follow-ups and NPS, invoicing (including Mexican CFDI 4.0), gift cards,
+      and an AI website assistant. AI, messaging and payments use your own provider accounts, so it runs with no third-party service required. First run: open the app''s logs in CasaOS, find the line ending
+      in "open this link once to create your admin account", and open that link. The app makes and keeps its own secret key.'
+  tagline:
+    en_US: The open-source back office for any business
+  title:
+    en_US: Valeria One
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/ValeriaOne/icon.svg
+  screenshot_link:
+  - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/ValeriaOne/screenshot-1.png
+  - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/ValeriaOne/screenshot-2.png
+  - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/ValeriaOne/screenshot-3.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/ValeriaOne/thumbnail.png
+  index: /
+  port_map: '8080'
+  version: 0.67.7
