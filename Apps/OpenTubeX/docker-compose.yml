@@ -1,0 +1,143 @@
+name: opentubex
+services:
+  opentubex:
+    image: ghcr.io/opentubex/opentubex-web:0.38.5-beta
+    container_name: opentubex
+    restart: unless-stopped
+    environment:
+      # This package has no Invidious server of its own
+      OPENTUBEX_INVIDIOUS: "false"
+    ports:
+      # Browsers only store app data on HTTPS pages, so the WebUI uses this port
+      - target: 443
+        published: "8443"
+        protocol: tcp
+      # Plain HTTP, for a reverse proxy that adds HTTPS
+      - target: 80
+        published: "8080"
+        protocol: tcp
+    volumes:
+      # Keeps the HTTPS certificate and its root across updates
+      - type: bind
+        source: /DATA/AppData/opentubex/data
+        target: /data
+        bind:
+          create_host_path: true
+    x-casaos:
+      ports:
+        - container: "443"
+          description:
+            en_US: WebUI HTTPS Port
+            de_DE: HTTPS-Port der Weboberfläche
+        - container: "80"
+          description:
+            en_US: HTTP Port for a reverse proxy
+            de_DE: HTTP-Port für einen Reverse Proxy
+      volumes:
+        - container: /data
+          description:
+            en_US: HTTPS certificate and its root certificate
+            de_DE: HTTPS-Zertifikat und sein Stammzertifikat
+      envs:
+        - container: OPENTUBEX_INVIDIOUS
+          description:
+            en_US: Keep false, this package has no Invidious server
+            de_DE: Auf false lassen, dieses Paket hat keinen Invidious-Server
+x-casaos:
+  id: org.opentubex.opentubex
+  main: opentubex
+  index: /
+  port_map: "8443"
+  scheme: https
+  version: "0.38.5-beta"
+  update_at: "2026-12-06"
+  release_notes:
+    en_US: First version in the ZimaOS App Store.
+    de_DE: Erste Version im ZimaOS App Store.
+  architectures:
+    - amd64
+    - arm64
+  category: Media
+  author: OpenTubeX
+  developer: OpenTubeX
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OpenTubeX/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OpenTubeX/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OpenTubeX/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OpenTubeX/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OpenTubeX/screenshot-3.png
+  title:
+    en_US: OpenTubeX
+  tagline:
+    en_US: Privacy-focused YouTube client in your browser
+    de_DE: Datenschutzfreundlicher YouTube-Client im Browser
+  description:
+    en_US: |
+      OpenTubeX is an open-source, privacy-focused YouTube client. It plays
+      videos without ads, and you don't need a Google account. This app is its
+      web version: open it in any browser on your network. Your subscriptions,
+      playlists and history are stored in that browser.
+
+      Sort subscriptions into profiles, open videos in tabs, skip sponsored
+      segments with SponsorBlock, and pick one of more than 40 themes.
+
+      This package doesn't include an Invidious server. OpenTubeX loads YouTube
+      through the OpenTubeX Local API browser extension, or uses public
+      Invidious instances without it. You can also enter your own Invidious
+      instance in the app's settings.
+    de_DE: |
+      OpenTubeX ist ein quelloffener, datenschutzfreundlicher YouTube-Client.
+      Er spielt Videos ohne Werbung ab, und du brauchst kein Google-Konto.
+      Diese App ist die Webversion: Öffne sie in einem beliebigen Browser in
+      deinem Netzwerk. Deine Abos, Playlists und dein Verlauf werden in diesem
+      Browser gespeichert.
+
+      Sortiere Abos in Profile, öffne Videos in Tabs, überspringe gesponserte
+      Abschnitte mit SponsorBlock und wähle eines von über 40 Designs.
+
+      Dieses Paket enthält keinen Invidious-Server. OpenTubeX lädt YouTube über
+      die Browsererweiterung OpenTubeX Local API oder nutzt ohne sie öffentliche
+      Invidious-Instanzen. Du kannst in den Einstellungen der App auch deine
+      eigene Invidious-Instanz eintragen.
+  tips:
+    before_install:
+      en_US: |
+        Browsers only store app data on HTTPS pages, so OpenTubeX opens over
+        HTTPS on port 8443 with a self-signed certificate. Your browser warns
+        about it the first time; accept the warning to continue.
+        To avoid the warning, install the root certificate
+        /DATA/AppData/opentubex/data/caddy/pki/authorities/local/root.crt as
+        trusted on your devices, and open OpenTubeX by the server's name (such
+        as zimaos.local) instead of its IP address. The certificate stays the
+        same across updates.
+
+        Each browser keeps its own library for each address, so keep opening
+        OpenTubeX on the same address, or turn on sync in the app.
+
+        To load YouTube through your browser instead of public Invidious
+        instances, install the OpenTubeX Local API extension and add this
+        server's https:// address in its options. The documentation explains
+        how.
+      de_DE: |
+        Browser speichern App-Daten nur auf HTTPS-Seiten, daher öffnet sich
+        OpenTubeX per HTTPS auf Port 8443 mit einem selbstsignierten Zertifikat.
+        Dein Browser warnt beim ersten Aufruf davor; akzeptiere die Warnung, um
+        fortzufahren. Um die Warnung zu vermeiden, installiere das
+        Stammzertifikat
+        /DATA/AppData/opentubex/data/caddy/pki/authorities/local/root.crt auf
+        deinen Geräten als vertrauenswürdig und öffne OpenTubeX über den Namen
+        des Servers (etwa zimaos.local) statt über seine IP-Adresse. Das
+        Zertifikat bleibt bei Updates gleich.
+
+        Jeder Browser speichert für jede Adresse eine eigene Bibliothek. Öffne
+        OpenTubeX daher immer unter derselben Adresse oder aktiviere die
+        Synchronisierung in der App.
+
+        Um YouTube über deinen Browser statt über öffentliche Invidious-Instanzen
+        zu laden, installiere die Erweiterung OpenTubeX Local API und trage die
+        https://-Adresse dieses Servers in ihren Optionen ein. Die Dokumentation
+        erklärt, wie das geht.
+  website: https://opentubex.org
+  repo: https://github.com/OpenTubeX/OpenTubeX
+  support: https://github.com/OpenTubeX/OpenTubeX/discussions
+  docs: https://opentubex.org/docs/self-hosting/
