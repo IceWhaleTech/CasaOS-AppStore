@@ -1,7 +1,7 @@
 name: easy-reader
 services:
   easy-reader:
-    image: dls7788/easy-reader:1.11.5
+    image: dls7788/easy-reader:1.11.6
     container_name: easy-reader
     restart: unless-stopped
     environment:
@@ -43,8 +43,8 @@ x-casaos:
   category: Media
   author: zmfy
   developer: zmfy
-  version: "1.11.5"
-  update_at: "2026-12-08"
+  version: "1.11.6"
+  update_at: "2026-12-11"
   icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/EasyReader/icon.png
   thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/EasyReader/thumbnail.png
   screenshot_link:
@@ -90,13 +90,9 @@ x-casaos:
         默认账号 `admin` / `admin123`，首次登录必须先修改密码，然后在书库页点「扫描导入」。
   release_notes:
     en_US: |-
-      - New simple-password option when setting a password (8+ characters, after confirming the risk)
-      - Large PDFs now load page by page, so files over 100 MB open quickly
-      - Library page size now fills whole rows at any window width
+      - New OpenAI-compatible API plugin for OpenAI, SiliconFlow, Qwen, OpenRouter and similar services (untested, feedback welcome)
     zh_CN: |-
-      - 设置密码新增「使用简单密码」选项，确认风险后只要求 8 位以上
-      - 大 PDF 改为看到哪页下载哪页，超过 100MB 也能快速打开
-      - 书库每页本数按屏幕宽度取整行，全屏时不再留空位
+      - AI 插件新增「OpenAI 兼容接口」，可接 OpenAI、硅基流动、通义千问、OpenRouter 等服务（未实测，欢迎反馈）
   website: https://easyreader.ucool.uk/
   repo: https://github.com/zmfy/easy-Reader
   support: https://github.com/zmfy/easy-Reader/issues
