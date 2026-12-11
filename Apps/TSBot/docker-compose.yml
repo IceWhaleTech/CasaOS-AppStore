@@ -1,0 +1,197 @@
+name: tsbot
+services:
+  web:
+    image: yumi118/neteasetsbot-web:v1.3.0
+    container_name: tsbot-web
+    restart: unless-stopped
+    depends_on:
+      - backend
+    networks:
+      - tsbot
+    environment:
+      TZ: ${TZ:-UTC}
+    ports:
+      - target: 8080
+        published: "8080"
+        protocol: tcp
+    x-casaos:
+      ports:
+        - container: "8080"
+          description:
+            en_US: TSBot Web Console HTTP port
+            zh_CN: TSBot Web 控制台访问端口
+
+  backend:
+    image: yumi118/neteasetsbot-backend:v1.3.0
+    container_name: tsbot-backend
+    restart: unless-stopped
+    depends_on:
+      - voice-service
+    networks:
+      - tsbot
+    # Auto-generate and persist a random TSBOT_COOKIE_KEY on first start when
+    # none is provided, using Python without shell `$` expansion so ZimaOS
+    # double-interpolation cannot strip variables and no default secret is hardcoded.
+    entrypoint:
+      - python3
+      - -c
+    command:
+      - |
+        import os, pathlib, secrets, sys
+        key = os.environ.get("TSBOT_COOKIE_KEY", "").strip()
+        if not key:
+            key_file = pathlib.Path("/app/data/.cookie_key")
+            key_file.parent.mkdir(parents=True, exist_ok=True)
+            if key_file.is_file() and key_file.read_text(encoding="utf-8").strip():
+                key = key_file.read_text(encoding="utf-8").strip()
+            else:
+                key = secrets.token_hex(32)
+                fd = os.open(str(key_file), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+                with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                    fh.write(key)
+            os.environ["TSBOT_COOKIE_KEY"] = key
+        os.execvpe(
+            sys.executable,
+            [sys.executable, "-m", "uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8009"],
+            os.environ,
+        )
+    environment:
+      TZ: ${TZ:-UTC}
+      TSBOT_HOST: 0.0.0.0
+      TSBOT_PORT: "8009"
+      TSBOT_VOICE_GRPC_ADDR: voice-service:50051
+      TSBOT_VOICE_CONFIG_FILE: /app/logs/voice-service.json
+      TSBOT_INITIAL_PASSWORD_FILE: /app/logs/initial-admin-password.txt
+      TSBOT_COOKIE_KEY: ""
+      TSBOT_LOCAL_MUSIC_DIR: /app/music
+      DATABASE_URL: sqlite:///./data/tsbot.db
+    volumes:
+      - type: bind
+        source: /DATA/AppData/tsbot/data
+        target: /app/data
+        bind:
+          create_host_path: true
+      - type: bind
+        source: /DATA/AppData/tsbot/logs
+        target: /app/logs
+        bind:
+          create_host_path: true
+      - type: bind
+        source: /DATA/Media/Music
+        target: /app/music
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: volume
+        source: voicetmp
+        target: /app/tmp
+    x-casaos:
+      envs:
+        - container: TSBOT_COOKIE_KEY
+          description:
+            en_US: Optional custom encryption key for stored credentials (leave empty to auto-generate and persist in /app/data/.cookie_key)
+            zh_CN: 可选自定义凭据加密密钥（留空时首次启动将自动生成并持久化保存在 /app/data/.cookie_key）
+      volumes:
+        - container: /app/data
+          description:
+            en_US: SQLite database, persisted cookie key, and uploaded bot avatars
+            zh_CN: SQLite 数据库、自动持久化密钥与机器人头像等文件
+        - container: /app/logs
+          description:
+            en_US: Logs, shared voice-service.json, and initial-admin-password.txt
+            zh_CN: 日志、共享配置及首次登录密码 initial-admin-password.txt
+        - container: /app/music
+          description:
+            en_US: Local music library folder (read-only, supports sidecar .lrc lyrics)
+            zh_CN: 本地音频库目录（只读挂载，支持同名 .lrc 歌词）
+
+  voice-service:
+    image: yumi118/neteasetsbot-voice-service:v1.3.0
+    container_name: tsbot-voice
+    restart: unless-stopped
+    networks:
+      - tsbot
+    environment:
+      TZ: ${TZ:-UTC}
+      TSBOT_VOICE_CONFIG_FILE: /app/logs/voice-service.json
+    volumes:
+      - type: bind
+        source: /DATA/AppData/tsbot/data
+        target: /app/data
+        bind:
+          create_host_path: true
+      - type: bind
+        source: /DATA/AppData/tsbot/logs
+        target: /app/logs
+        bind:
+          create_host_path: true
+      - type: bind
+        source: /DATA/Media/Music
+        target: /app/music
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: volume
+        source: voicetmp
+        target: /app/tmp
+
+networks:
+  tsbot:
+    driver: bridge
+
+volumes:
+  voicetmp:
+
+x-casaos:
+  id: io.github.yichen11818.tsbot
+  main: web
+  index: /
+  port_map: "8080"
+  scheme: http
+  version: "1.3.0"
+  update_at: "2026-12-09"
+  release_notes:
+    en_US: Initial release of TSBot v1.3.0 with multi-arch amd64/arm64 images, universal audio sources (yt-dlp, direct URLs, local library), bilingual EN/ZH Web UI, 16 themes, and 5 panoramic player layouts.
+    zh_CN: 首次上架 TSBot v1.3.0：支持 amd64/arm64 双架构、yt-dlp/直链电台/本地音频与 QQ/B站/网易云音源、中英双语界面、16 套主题与 5 套全景播放页。
+  architectures:
+    - amd64
+    - arm64
+  category: Media
+  author: yichen11818
+  developer: yichen11818
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TSBot/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TSBot/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TSBot/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TSBot/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TSBot/screenshot-3.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TSBot/screenshot-4.png
+  title:
+    en_US: TSBot
+    zh_CN: TSBot 音乐机器人
+  tagline:
+    en_US: Self-hosted TeamSpeak 3/6 & Discord music bot with panoramic Web UI
+    zh_CN: TeamSpeak 3/6 与 Discord 多平台音乐机器人（带黑胶/磁带全景播放页）
+  description:
+    en_US: |
+      Modern self-hosted music bot for TeamSpeak 3/6 (native Rust Opus streamer) and optional Discord (DAVE E2EE).
+      Supports YouTube/SoundCloud/1,000+ sites via yt-dlp, direct audio/radio URLs with SSRF protection, local music library with sidecar .lrc lyrics, QQ Music, Bilibili, and optional NeteaseCloudMusicApi.
+      Features bilingual English/Chinese Web UI, 16 WCAG-checked themes, 5 switchable panoramic player layouts, WebGL ambient shaders, and live stereo Audio FX.
+    zh_CN: |
+      基于 Rust + FastAPI + Vue 3 的开源自托管 TeamSpeak 3/6（及可选 Discord）多平台音乐机器人。
+      支持 yt-dlp（YouTube / SoundCloud 等千余站点）、直链/网络电台（默认 SSRF 防护）、本地音频库（支持同名 .lrc 歌词）、内建 QQ 音乐与 B 站音频，并可选对接 NeteaseCloudMusicApi。
+      自带中英双语界面、16 套高对比度主题、5 套可切换全景播放页（AMLL / 黑胶唱机 / Hi-Fi 磁带机）与实时输出音效。
+  tips:
+    before_install:
+      en_US: |
+        A random TSBOT_COOKIE_KEY is automatically generated and saved in /DATA/AppData/tsbot/data/.cookie_key on first start if left empty.
+        After startup, check /DATA/AppData/tsbot/logs/initial-admin-password.txt for the one-time admin password, log in, and configure your TeamSpeak server under Settings.
+        To use Discord (DAVE E2EE) instead of TeamSpeak, swap the voice-service image to yumi118/neteasetsbot-discord-voice:v1.3.0.
+      zh_CN: |
+        首次启动时若 TSBOT_COOKIE_KEY 留空，将自动生成随机密钥并持久化保存在 /DATA/AppData/tsbot/data/.cookie_key。
+        启动后请查看 /DATA/AppData/tsbot/logs/initial-admin-password.txt 获取一次性管理员初始密码，登录改密后在系统设置中填入 TeamSpeak 连接信息。
+        如需改用 Discord 语音驱动（支持 DAVE E2EE），将 voice-service 镜像替换为 yumi118/neteasetsbot-discord-voice:v1.3.0 即可。
+  website: https://yichen11818.github.io/NeteaseTSBot/
+  repo: https://github.com/yichen11818/NeteaseTSBot
+  support: https://github.com/yichen11818/NeteaseTSBot/issues
+  docs: https://github.com/yichen11818/NeteaseTSBot/blob/main/HOWTOSTART.md
