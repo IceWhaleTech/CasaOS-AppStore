@@ -1,0 +1,90 @@
+name: deaconguard
+services:
+  deaconguard:
+    image: ghcr.io/cloudopsshell/deaconguard:1.38.0
+    command: [serve, --listen, "0.0.0.0:8443", --agent-listen, "0.0.0.0:8444"]
+    environment:
+      DEACONGUARD_HOME: /home/nonroot
+      # The first account. Set a password of at least 12 characters before
+      # installing; it is only read while there is no account.
+      DEACONGUARD_ADMIN_USER: admin
+      DEACONGUARD_ADMIN_PASSWORD: ""
+    ports:
+      - target: 8443
+        published: "8443"
+        protocol: tcp
+      - target: 8444
+        published: "8444"
+        protocol: tcp
+    volumes:
+      - type: volume
+        source: data
+        target: /home/nonroot
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    container_name: deaconguard
+    x-casaos:
+      envs:
+        - container: DEACONGUARD_ADMIN_PASSWORD
+          description:
+            en_US: Password for the first account, "admin" (at least 12 characters). Required.
+        - container: DEACONGUARD_ADMIN_USER
+          description:
+            en_US: Name of the first account
+      ports:
+        - container: "8443"
+          description:
+            en_US: Dashboard (HTTPS)
+        - container: "8444"
+          description:
+            en_US: Agents only (HTTPS)
+volumes:
+  data:
+x-casaos:
+  id: io.deaconguard.deaconguard
+  architectures:
+    - amd64
+    - arm64
+  main: deaconguard
+  index: /
+  scheme: https
+  port_map: "8443"
+  author: CloudOpsShell
+  developer: CloudOpsShell
+  category: Networking
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/DeaconGuard/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/DeaconGuard/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/DeaconGuard/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/DeaconGuard/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/DeaconGuard/screenshot-3.png
+  title:
+    en_US: DeaconGuard
+  tagline:
+    en_US: Find what's vulnerable, misconfigured or compromised on your servers
+  description:
+    en_US: |
+      DeaconGuard checks Linux servers, Kubernetes clusters and container images for vulnerable packages, risky configuration and signs of compromise, and shows it all in one dashboard. Free and open source (MIT).
+
+      This app runs the server and its dashboard. To scan this machine and others, open Agents in the dashboard, create a token, and install the agent on each machine with the command shown there.
+  tips:
+    before_install:
+      en_US: |
+        Set DEACONGUARD_ADMIN_PASSWORD (at least 12 characters) before installing; the app won't start without it. Then sign in as "admin". The dashboard uses a self-signed certificate, so your browser warns once; the server's log shows its fingerprint. Port 8444 is for agents only.
+  version: "1.38.0"
+  update_at: "2026-12-06"
+  release_notes:
+    en_US: "- 1.38.0 checks whether SSH and TLS use post-quantum key exchange; 1.37.0 finds secrets left in files and shows library licences."
+  website: https://deaconguard.io
+  repo: https://github.com/Cloudopsshell/deaconguard
+  support: https://github.com/Cloudopsshell/deaconguard/issues
+  docs: https://docs.deaconguard.io
