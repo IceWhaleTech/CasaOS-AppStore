@@ -1,0 +1,151 @@
+name: boxbox
+services:
+  boxbox:
+    image: ghcr.io/jr4dh3y/boxbox:v0.4.1
+    user: "0:0"
+    restart: unless-stopped
+    ports:
+      - target: 8080
+        published: "8080"
+        protocol: tcp
+    environment:
+      TZ: $TZ
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      CONFIG_PATH: /app/config.yaml
+      TMPDIR: /tmp/boxbox
+      BOXBOX_JWT_SECRET: $BOXBOX_JWT_SECRET
+      BOXBOX_RATE_LIMIT_RPS: ${BOXBOX_RATE_LIMIT_RPS:-2}
+      BOXBOX_ALLOWED_ORIGINS: ${BOXBOX_ALLOWED_ORIGINS:-}
+      BOXBOX_TRUSTED_PROXIES: ${BOXBOX_TRUSTED_PROXIES:-}
+      BOXBOX_PUBLIC_URL: ${BOXBOX_PUBLIC_URL:-}
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+      - type: bind
+        source: /DATA/AppData/$AppID/tmp
+        target: /tmp/boxbox
+      - type: bind
+        source: /DATA
+        target: /home/user
+    privileged: false
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - SETUID
+      - SETGID
+      - SETPCAP
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 128M
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health | grep -q 'ok' || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    x-casaos:
+      envs:
+        - container: TZ
+          description:
+            en_US: Timezone, for example Asia/Calcutta.
+        - container: PUID
+          description:
+            en_US: User ID that can read and write your files under /DATA.
+        - container: PGID
+          description:
+            en_US: Group ID that can read and write your files under /DATA.
+        - container: BOXBOX_JWT_SECRET
+          description:
+            en_US: Required. A long random secret, at least 32 characters. Generate one with openssl rand -base64 32.
+        - container: BOXBOX_RATE_LIMIT_RPS
+          description:
+            en_US: Sign-in rate limit per IP, in requests per second. Set 0 to disable. Default 2.
+        - container: BOXBOX_ALLOWED_ORIGINS
+          description:
+            en_US: Optional comma-separated WebSocket origins. Leave empty for same-origin only.
+        - container: BOXBOX_TRUSTED_PROXIES
+          description:
+            en_US: Optional comma-separated proxy IPs or CIDRs allowed to set forwarded-for headers.
+        - container: BOXBOX_PUBLIC_URL
+          description:
+            en_US: Optional public origin for share-link previews, such as https://files.example.com. Leave empty to derive it from each request.
+      volumes:
+        - container: /data
+          description:
+            en_US: App data, including the first-run account, shares, and sign-in sessions. Keep this volume so admin-account.json survives restarts.
+        - container: /tmp/boxbox
+          description:
+            en_US: Temporary storage used while assembling large uploads.
+        - container: /home/user
+          description:
+            en_US: Your CasaOS DATA folder, shown in BoxBox as home.
+x-casaos:
+  id: dev.radhey.boxbox
+  main: boxbox
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/BoxBox/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/BoxBox/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/BoxBox/screenshot-1.jpg
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/BoxBox/screenshot-2.jpg
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/BoxBox/screenshot-3.jpg
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/BoxBox/screenshot-4.jpg
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/BoxBox/screenshot-5.jpg
+  title:
+    en_US: BoxBox
+  tagline:
+    en_US: A self-hosted file manager for your homelab
+  description:
+    en_US: >
+      BoxBox is a self-hosted file manager for the files on your server.
+      Open it in a browser to browse folders, upload large files, preview
+      photos and videos, edit text, and create share links that can expire.
+  tips:
+    before_install:
+      en_US: |
+        Set BOXBOX_JWT_SECRET to a long random string before you start
+        the app. You can generate one with `openssl rand -base64 32`.
+
+        Do not set a password hash. On first open, BoxBox asks you to
+        choose a username and password. It also asks for a setup token.
+        Because this app is easy to reach on your LAN, the token is a
+        random value printed in the container log, not a shared default.
+
+        Open the BoxBox logs (Settings, then Terminal and Logs) and look
+        for `setup_token=`. Treat that line as a secret until setup is
+        done. After you finish setup, sign in with the account you created.
+        The account is saved as admin-account.json in the app data folder
+        and is kept across restarts.
+
+        You can set BOXBOX_SETUP_TOKEN yourself to at least 16 characters
+        if you would rather choose the token. BoxBox then does not print
+        it. Leave it unset if you want the log token. Do not set it to an
+        empty or short value, or the app will not start.
+
+        Your CasaOS DATA folder is mounted as home. Set PUID and PGID to
+        an identity that can read and write that folder.
+  author: Radhey Kalra
+  developer: Radhey Kalra
+  category: Productivity
+  architectures:
+    - amd64
+    - arm64
+  version: "0.4.1"
+  update_at: "2026-12-08"
+  website: https://boxbox.radhey.dev
+  repo: https://github.com/jR4dh3y/BoxBox
+  support: https://github.com/jR4dh3y/BoxBox/issues
+  docs: https://boxbox.radhey.dev/docs/
+  release_notes:
+    en_US: First CasaOS App Store listing for BoxBox, including first-run setup.
