@@ -1,0 +1,40 @@
+name: upload-assistant
+services:
+  upload-assistant:
+    image: ghcr.io/wastaken7/upload-assistant:v4.9
+    container_name: upload-assistant
+    command: ["--webui", "0.0.0.0:5000"]
+    restart: unless-stopped
+    network_mode: bridge
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      TZ: $TZ
+      UA_BROWSE_ROOTS: /data/torrents,/state/tmp
+      XDG_CONFIG_HOME: /state/config
+    ports:
+      - target: 5000
+        published: "5000"
+        protocol: tcp
+    volumes:
+      - type: bind
+        # A fixed folder: if AppID were empty, /DATA/AppData itself would be
+        # mounted and the entrypoint would change the owner of every app's files.
+        source: /DATA/AppData/upload-assistant
+        target: /state
+        bind:
+          create_host_path: true
+      - type: bind
+        source: /DATA/Downloads
+        target: /data/torrents
+    stop_grace_period: 15s
+x-casaos:
+  id: io.github.wastaken7.upload-assistant
+  main: upload-assistant
+  index: /
+  port_map: "5000"
+  scheme: http
+  version: "4.9.0"
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@gh-pages/apps/io.github.wastaken7.upload-assistant/assets/icon.png
+  title:
+    en_US: Upload Assistant
