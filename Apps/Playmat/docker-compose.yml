@@ -1,0 +1,51 @@
+name: playmat
+services:
+  playmat:
+    image: ghcr.io/arcanite24/playmat:v0.4.0
+    container_name: playmat
+    restart: unless-stopped
+    network_mode: bridge
+    ports:
+      - target: 8080
+        published: "8080"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - XMAGE_MEMORY=2g
+      - XMAGE_SERVER_NAME=Playmat
+      - XMAGE_CAREER=on
+    x-casaos:
+      ports:
+        - container: "8080"
+          description:
+            en_US: WebUI HTTP Port
+      volumes:
+        - container: /data
+          description:
+            en_US: Persistent databases, card cache, logs, and replays
+x-casaos:
+  id: io.github.arcanite24.playmat
+  architectures:
+    - amd64
+    - arm64
+  main: playmat
+  author: arcanite24
+  category: Games
+  description:
+    en_US: Self-hosted web client and server for XMage, the open-source Magic: The Gathering rules engine. Play against AI, single-player Career mode, or friends in any browser. Fan-made hobby project, not affiliated with Wizards of the Coast.
+  developer: arcanite24
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Playmat/icon.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Playmat/screenshot-1.webp
+  tagline:
+    en_US: Self-hosted browser client and server for XMage (Magic: The Gathering)
+  title:
+    en_US: Playmat
+  index: /
+  port_map: "8080"
+  scheme: http
