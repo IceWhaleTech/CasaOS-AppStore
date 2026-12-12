@@ -1,0 +1,76 @@
+name: nightingale
+services:
+  nightingale:
+    image: flashcatcloud/nightingale:9.4.0
+    container_name: nightingale
+    network_mode: bridge
+    restart: unless-stopped
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        cd /app
+        sed -i 's|^DSN = "n9e.db"|DSN = "data/n9e.db"|;s/^PProf = true/PProf = false/;s/^ExposeMetrics = true/ExposeMetrics = false/' etc/config.toml
+        grep -q '^DSN = "data/n9e.db"' etc/config.toml
+        exec /app/n9e
+    ports:
+      - target: 17000
+        published: "17000"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /app/data
+    x-casaos:
+      ports:
+        - container: "17000"
+          description:
+            en_US: Nightingale web interface and API
+            zh_CN: 夜莺控制台和 API
+      volumes:
+        - container: /app/data
+          description:
+            en_US: SQLite database and embedded time-series data
+            zh_CN: SQLite 数据库和内嵌时序数据
+x-casaos:
+  id: io.n9e.nightingale
+  main: nightingale
+  architectures:
+    - amd64
+    - arm64
+  author: 710leo
+  developer: n9e
+  category: Developer
+  title:
+    en_US: Nightingale
+    zh_CN: 夜莺监控
+  tagline:
+    en_US: Open-Source Alerting for Your Existing Stack
+    zh_CN: 开源监控告警专家
+  description:
+    en_US: |
+      Nightingale (n9e) is an open-source alerting engine. Manage rules for Prometheus, VictoriaMetrics, Elasticsearch and ClickHouse in one place and route alerts to Slack or PagerDuty. The built-in AI agent helps write rules and explain why they did not fire.
+      This single-node installation uses SQLite and the embedded time-series database. Both store their data in the app data directory.
+    zh_CN: |
+      夜莺（n9e）是一款开源告警引擎。接入已有的 Prometheus、VictoriaMetrics、Elasticsearch 和 ClickHouse，统一管理告警规则、降噪和通知分发。内置 AI Agent 可用自然语言编写规则，排查告警未触发的原因。
+      此模板部署单机版，SQLite 和内嵌时序库共用应用数据目录。
+  tips:
+    before_install:
+      en_US: |
+        Install on a trusted network. Sign in as root with the initial password root.2020 and change it immediately. Keep port 17000 off the public internet. Back up the data directory before upgrading.
+      zh_CN: |
+        在可信内网安装。首次用 root 和初始密码 root.2020 登录，立即修改密码。请勿将 17000 端口暴露到公网。升级前备份数据目录。
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Nightingale/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Nightingale/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Nightingale/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Nightingale/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Nightingale/screenshot-3.png
+  index: /
+  port_map: "17000"
+  version: "9.4.0"
+  update_at: "2026-12-12"
+  website: https://n9e.io/
+  repo: https://github.com/ccfos/nightingale
+  support: https://github.com/ccfos/nightingale/issues
+  docs: https://n9e.io/docs/
