@@ -34,6 +34,12 @@ services:
           exec tailscale web --listen 0.0.0.0:5253
         ) &
         exec tailscaled --state=/var/lib/tailscale/tailscaled.state
+    healthcheck:
+      test: ["CMD-SHELL", "exec tailscale status --json --peers=false >/dev/null"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     x-casaos:
       volumes:
         - container: /var/lib/tailscale
