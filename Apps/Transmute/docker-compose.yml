@@ -1,0 +1,62 @@
+name: transmute
+services:
+  transmute:
+    image: ghcr.io/transmute-app/transmute:2.3.0
+    container_name: transmute
+    restart: unless-stopped
+    ports:
+      - "3313:3313"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /app/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "--tries=1", "http://localhost:3313/api/health/ready"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    x-casaos:
+      ports:
+        - container: "3313"
+          description:
+            en_US: Transmute web interface and REST API
+      volumes:
+        - container: /app/data
+          description:
+            en_US: Database, uploaded files and job results
+x-casaos:
+  id: org.icewhale.transmute
+  main: transmute
+  category: Productivity
+  author: Transmute
+  developer: Transmute
+  architectures:
+    - amd64
+    - arm64
+  port_map: "3313"
+  scheme: http
+  index: /
+  title:
+    en_US: Transmute
+  tagline:
+    en_US: Convert and compress files on your server, in batches or through a REST API.
+  description:
+    en_US: |-
+      Transmute is an open-source file converter that runs on your server. Drop a photo, a document and a video into one batch, then choose WebP, PDF and MP4 as their respective outputs. You can also shrink PDFs, images and videos without changing formats.
+
+      Each user gets a separate workspace and job history. Use the REST API to automate conversions from scripts or n8n. Your files are processed on the server you control.
+  tips:
+    before_install:
+      en_US: Use a trusted network. Open Transmute after installation and create the first administrator account before sharing access.
+  version: "2.3.0"
+  update_at: "2026-12-12"
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Transmute/icon.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Transmute/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Transmute/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Transmute/screenshot-3.png
+  website: https://transmute.sh/
+  repo: https://github.com/transmute-app/transmute
+  support: https://github.com/transmute-app/transmute/issues
+  docs: https://transmute.sh/docs/
