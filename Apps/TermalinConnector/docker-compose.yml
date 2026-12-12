@@ -1,0 +1,122 @@
+name: termalin-connector
+services:
+  termalin-connector:
+    image: termalin/termalin-connector:0.2.13
+    container_name: termalin-connector
+    restart: unless-stopped
+    # No published port: the Connector listens on nothing, it only dials out.
+    network_mode: bridge
+    # Inside the container 127.0.0.1 is the container itself. This name is the
+    # machine the container runs on, for its SSH server and its apps.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        reservations:
+          memory: 16M
+    environment:
+      TERMALIN_TOKEN: ""
+      TERMALIN_TARGET: "host.docker.internal:22"
+      TERMALIN_USER: ""
+      TERMALIN_NAME: zimaos
+    volumes:
+      - type: bind
+        # A fixed folder: termalin-connector-init changes the owner of this
+        # folder, and an empty AppID would point it at /DATA/AppData itself.
+        source: /DATA/AppData/termalin-connector/data
+        target: /data
+        bind:
+          create_host_path: true
+    depends_on:
+      termalin-connector-init:
+        condition: service_completed_successfully
+    x-casaos:
+      envs:
+        - container: TERMALIN_TOKEN
+          description:
+            en_US: Enrolment token from the Termalin cabinet. Used only on the first start.
+        - container: TERMALIN_TARGET
+          description:
+            en_US: The host:port of the SSH server that terminals, commands and files go to. host.docker.internal:22 is this machine.
+        - container: TERMALIN_USER
+          description:
+            en_US: Optional. Login user on that SSH server. Empty means the account's default.
+        - container: TERMALIN_NAME
+          description:
+            en_US: Name shown in the Termalin cabinet.
+      volumes:
+        - container: /data
+          description:
+            en_US: The Connector's enrolment
+
+  # The Connector runs as uid 10001, but Docker creates a bind-mounted folder
+  # as root. This one-shot container hands the folder over and exits.
+  termalin-connector-init:
+    image: busybox:1.37.0
+    container_name: termalin-connector-init
+    restart: "no"
+    network_mode: none
+    command: ["chown", "-R", "10001:10001", "/data"]
+    volumes:
+      - type: bind
+        source: /DATA/AppData/termalin-connector/data
+        target: /data
+        bind:
+          create_host_path: true
+
+x-casaos:
+  id: in.termal.connector
+  main: termalin-connector
+  index: /
+  port_map: ""
+  version: "0.2.13"
+  update_at: "2026-12-03"
+  release_notes:
+    en_US: First release in this store.
+  architectures:
+    - amd64
+    - arm64
+    - arm
+  category: Networking
+  author: Termalin
+  developer: Termalin
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TermalinConnector/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TermalinConnector/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TermalinConnector/screenshot-1.png
+  title:
+    en_US: Termalin Connector
+  tagline:
+    en_US: Outbound-only agent for Termalin, an SSH client
+  description:
+    en_US: |
+      Termalin Connector is the outbound-only agent of Termalin, an SSH client for Windows, macOS, Linux, iOS and Android. It runs in one container, dials out to Termalin and reaches this machine and the servers, internal sites and desktops on its network, with no inbound port open.
+
+      What opens in Termalin through it:
+
+      - Terminal, commands, files over SFTP, metrics and backups for the SSH server set as TERMALIN_TARGET (by default this machine), signed in with Termalin's short-lived certificates.
+      - Internal sites: the web apps on this machine and on its network. The Connector connects to the site's own host:port directly, with no SSH server needed.
+      - Remote desktops: RDP and VNC desktops on the network, with no SSH server needed.
+
+      The image is about 5 MB: the static Connector, CA certificates and nothing else (no shell, no package manager, no SSH server). It runs as uid 10001 and keeps its enrolment in /DATA/AppData/termalin-connector/data. Dial targets must be on the private network. The Connector is not a relay to the internet, and cloud metadata addresses are always refused.
+
+      The Connector is a hosted feature, so it needs a Termalin account on Pro or the 14-day trial. The image is free to pull.
+  tips:
+    before_install:
+      en_US: |
+        1. The Connector needs a Termalin account on Pro or the 14-day trial.
+        2. Get an enrolment token in the Termalin cabinet at https://termal.in/account (Servers > Add a server > type Connector > Get install command). The token is the last part of the install link shown there, after https://termal.in/i/.
+        3. Put the token into TERMALIN_TOKEN in the app's settings. With no token the container says so and exits.
+        4. On the first start the Connector enrols and prints a sign-in line in its log. Put that line into ~/.ssh/authorized_keys of the login user on this machine (one line, file mode 600), and turn SSH on if it is off. Without it, terminals and commands are refused. Internal sites and desktops don't need it.
+
+        Inside the container 127.0.0.1 is the container itself. This machine is host.docker.internal, or its LAN address.
+
+        The token, TERMALIN_TARGET, TERMALIN_USER and TERMALIN_NAME are used only on the first start. To enrol again, delete /DATA/AppData/termalin-connector/data and start with a new token.
+  website: https://termal.in
+  repo: https://github.com/termalinapp/termalin
+  support: https://termal.in/support/
+  docs: https://termal.in/connector-docker/
