@@ -1,0 +1,84 @@
+name: litmus-nvr
+services:
+  litmus-nvr:
+    container_name: litmus-nvr
+    image: litmusnvr/litmus-nvr:2.11.0
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    # Host networking: needed to search the local network for cameras and for Home Assistant discovery.
+    network_mode: host
+    restart: unless-stopped
+    # Litmus closes recordings and its databases when stopped.
+    stop_grace_period: 30s
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/id
+        target: /data
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /etc/litmus
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /var/litmus
+      - type: bind
+        source: /DATA/AppData/$AppID/log
+        target: /var/log/litmus
+      - type: bind
+        source: /DATA/AppData/$AppID/secure
+        target: /var/lib/.syscache-litmus
+      - type: bind
+        source: /DATA/AppData/$AppID/zigbee
+        target: /usr/lib/litmus/zigbee
+x-casaos:
+  id: com.litmusnvr.litmus-nvr
+  architectures:
+    - amd64
+    - arm64
+  main: litmus-nvr
+  author: Litmus NVR
+  developer: Litmus NVR
+  category: Home
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/LitmusNVR/icon.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/LitmusNVR/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/LitmusNVR/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/LitmusNVR/screenshot-3.png
+  title:
+    en_US: Litmus NVR
+    ko_KR: Litmus NVR
+  tagline:
+    en_US: AI NVR for your IP cameras. Find any person or vehicle in seconds
+    ko_KR: IP 카메라용 AI 녹화기. 사람과 차량을 바로 찾습니다
+  description:
+    en_US: |-
+      Litmus NVR records your IP cameras and runs AI detection on this device. It detects people, faces, vehicles and license plates, animals, fire, falls, loitering and sounds, and turns everyone it sees into a card you can search by appearance, attributes or a short text description.
+
+      Cameras on your network are found automatically, so you usually don't need RTSP addresses. Setup takes three steps in the browser. Works with Home Assistant and Apple Home.
+
+      Local use is free with every feature and no camera limit. Footage stays on this device. Optional paid plans only add relay data for remote viewing.
+    ko_KR: |-
+      Litmus NVR은 IP 카메라를 녹화하고 이 디바이스에서 AI 감지를 실행합니다. 사람, 얼굴, 차량·번호판, 동물, 화재, 쓰러짐, 배회, 소리를 감지하고, 찍힌 사람을 카드로 만들어 겉모습·속성·문장으로 찾을 수 있습니다.
+
+      같은 네트워크의 카메라를 자동으로 찾아 RTSP 주소를 몰라도 됩니다. 설정은 브라우저에서 3단계입니다. Home Assistant와 Apple 홈을 지원합니다.
+
+      로컬 사용은 모든 기능을 카메라 대수 제한 없이 무료로 씁니다. 영상은 이 디바이스에만 저장됩니다. 유료 플랜은 원격 접속용 중계 용량만 더합니다.
+  tips:
+    before_install:
+      en_US: |-
+        On first start, open Litmus NVR and enter the 8-digit setup code to create your local account. The code is in the app's logs.
+      ko_KR: |-
+        처음 실행하면 Litmus NVR을 열고 8자리 설정 코드를 넣어 로컬 계정을 만드세요. 코드는 앱 로그에 있습니다.
+  index: /
+  scheme: http
+  port_map: "8128"
+  version: "2.11.0"
+  update_at: "2026-12-12"
+  release_notes:
+    en_US: First release in the app store.
+    ko_KR: 앱 스토어 첫 등록입니다.
+  website: https://litmusnvr.com
+  repo: https://github.com/grablo/litmus-docker
+  support: https://github.com/grablo/litmus-docker/issues
+  docs: https://litmusnvr.com/manual
