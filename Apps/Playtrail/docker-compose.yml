@@ -1,0 +1,71 @@
+name: playtrail
+services:
+  playtrail:
+    image: ghcr.io/limcrfudeag51/playtrail:v0.4.3
+    container_name: playtrail
+    user: "0:0"
+    restart: unless-stopped
+    network_mode: bridge
+    ports:
+      - target: 4110
+        published: "4110"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/playtrail
+        target: /data
+        bind:
+          create_host_path: true
+    environment:
+      PLAYTRAIL_PASSWORD: playtrail-casaos
+      PLAYTRAIL_TZ: ${TZ:-UTC}
+x-casaos:
+  id: io.github.limcrfudeag51.playtrail
+  main: playtrail
+  index: /
+  port_map: "4110"
+  scheme: http
+  version: "0.4.3"
+  update_at: "2026-12-13"
+  release_notes:
+    en_US: First version in the CasaOS / ZimaOS App Store (Playtrail v0.4.3).
+  architectures:
+    - amd64
+    - arm64
+  category: Media
+  author: limcrfudeag51
+  developer: limcrfudeag51
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Playtrail/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Playtrail/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Playtrail/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Playtrail/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Playtrail/screenshot-3.png
+  title:
+    en_US: Playtrail
+  tagline:
+    en_US: Self-hosted music statistics and listening history for Navidrome, Spotify, Tidal and more
+  description:
+    en_US: |
+      Playtrail keeps track of all the music you listen to on your own server
+      and collects what you play across your music apps into one clean history.
+
+      Features:
+      - Top artists, albums and tracks for today, this week, month, year or all time.
+      - Full listening history showing which app played each track, plus artist and album pages.
+      - Year overview and "Your year" swipeable story slides with a shareable summary image.
+      - ListenBrainz-compatible endpoint for Pano Scrobbler and multi-scrobbler (Spotify, Tidal, Apple Music, Jellyfin, Plex), plus direct Navidrome integration.
+      - Importers for ListenBrainz, Last.fm, Spotify, Tidal, Maloja and Koito databases.
+      - Eight colour themes in light and dark mode, English and Dutch UI, and multi-user accounts.
+  tips:
+    before_install:
+      en_US: |
+        Default password: playtrail-casaos
+        Please change PLAYTRAIL_PASSWORD (at least 8 characters) in the app
+        settings before or right after installing. After logging in, open
+        Settings to create an API key for your scrobblers, connect Navidrome,
+        or import your listening history.
+  website: https://github.com/limcrfudeag51/playtrail
+  repo: https://github.com/limcrfudeag51/playtrail
+  support: https://github.com/limcrfudeag51/playtrail/issues
+  docs: https://github.com/limcrfudeag51/playtrail#readme
