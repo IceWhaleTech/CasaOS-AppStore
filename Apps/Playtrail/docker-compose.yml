@@ -17,7 +17,7 @@ services:
         bind:
           create_host_path: true
     environment:
-      PLAYTRAIL_PASSWORD: playtrail-casaos
+      PLAYTRAIL_PASSWORD: ""
       PLAYTRAIL_TZ: ${TZ:-UTC}
 x-casaos:
   id: io.github.limcrfudeag51.playtrail
@@ -60,11 +60,10 @@ x-casaos:
   tips:
     before_install:
       en_US: |
-        Default password: playtrail-casaos
-        Please change PLAYTRAIL_PASSWORD (at least 8 characters) in the app
-        settings before or right after installing. After logging in, open
-        Settings to create an API key for your scrobblers, connect Navidrome,
-        or import your listening history.
+        Before installing, use Custom Install (or open App Settings right after
+        installing) and set PLAYTRAIL_PASSWORD to a password of at least 8
+        characters. After logging in, open Settings to create an API key for
+        your scrobblers, connect Navidrome, or import your listening history.
   website: https://github.com/limcrfudeag51/playtrail
   repo: https://github.com/limcrfudeag51/playtrail
   support: https://github.com/limcrfudeag51/playtrail/issues
