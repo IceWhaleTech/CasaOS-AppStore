@@ -1,7 +1,7 @@
 name: tinybench
 services:
   tinybench:
-    image: ghcr.io/techeretic/tinybench:1.1.0@sha256:2d0acfb5a6cd79f16e17aef802f5579ba5426d2d77aadcad0ebc5234a2d4f05b
+    image: ghcr.io/techeretic/tinybench:1.1.2@sha256:03c6ca2a1c9c46fe2e3412d799ffd830bcee324744342482ff36ed58dc7efaaf
     container_name: tinybench
     restart: unless-stopped
     network_mode: bridge
@@ -15,14 +15,20 @@ services:
       - target: 80
         published: "8287"
         protocol: tcp
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "http://127.0.0.1:80/"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 x-casaos:
   id: tools.tinybench.tinybench
   main: tinybench
   index: /
   port_map: "8287"
   scheme: http
-  version: "1.1.0"
-  update_at: "2026-12-14"
+  version: "1.1.2"
+  update_at: "2026-12-15"
   release_notes:
     en_US: First version in the ZimaOS App Store.
   architectures:
@@ -51,6 +57,9 @@ x-casaos:
         The AI tools and offline use need HTTPS or localhost, because browsers
         allow them only in a secure context. Open TinyBench.Tools through an
         HTTPS reverse proxy to use them. Every other tool works over plain http.
+
+        The AI models are not part of the image. Your browser downloads a model
+        from a public model-hosting site the first time you choose to use it.
   website: https://tinybench.tools
   repo: https://github.com/techeretic/TinyBench.Tools
   support: https://github.com/techeretic/TinyBench.Tools/issues
