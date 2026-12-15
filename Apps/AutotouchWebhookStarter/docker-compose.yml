@@ -1,0 +1,75 @@
+name: autotouch-webhook-starter
+services:
+  autotouch-webhook-starter:
+    image: ghcr.io/autotouch-ai/autotouch-webhook-starter:0.1.0
+    container_name: autotouch-webhook-starter
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    ports:
+      - target: 8080
+        published: "8080"
+        protocol: tcp
+    environment:
+      - PORT=8080
+      - AUTOTOUCH_API_KEY=
+      - AUTOTOUCH_API_BASE_URL=https://app.autotouch.ai/api
+      - WEBHOOK_SIGNING_SECRET=
+      - SYNC_COMPANIES=true
+      - DRY_RUN=false
+    x-casaos:
+      ports:
+        - container: "8080"
+          description:
+            en_US: Web dashboard and inbound webhook HTTP port
+      envs:
+        - container: AUTOTOUCH_API_KEY
+          description:
+            en_US: Scoped Autotouch Developer API key (leave empty for Dry-Run Preview mode)
+        - container: AUTOTOUCH_API_BASE_URL
+          description:
+            en_US: Autotouch AI REST API base URL
+        - container: WEBHOOK_SIGNING_SECRET
+          description:
+            en_US: Optional HMAC-SHA256 secret to verify inbound webhook signatures
+        - container: SYNC_COMPANIES
+          description:
+            en_US: Automatically look up and create company records when a domain or name is present
+        - container: DRY_RUN
+          description:
+            en_US: Force dry-run preview mode even when AUTOTOUCH_API_KEY is configured
+x-casaos:
+  id: ai.autotouch.webhook-starter
+  architectures:
+    - amd64
+    - arm64
+  main: autotouch-webhook-starter
+  author: Autotouch AI
+  developer: Autotouch AI
+  category: Developer
+  index: /
+  scheme: http
+  port_map: "8080"
+  title:
+    en_US: Autotouch Webhook Starter
+  tagline:
+    en_US: Inbound webhook receiver and B2B lead/company sync for Autotouch AI
+  description:
+    en_US: Autotouch Webhook Starter is a lightweight, zero-runtime-dependency TypeScript service that receives inbound form and CRM webhooks, normalizes payloads, verifies optional HMAC-SHA256 signatures, and syncs B2B leads and companies to Autotouch AI. Leave AUTOTOUCH_API_KEY blank to boot in Dry-Run Preview mode and test webhooks from the built-in status dashboard at / or inspect health at /api/health.
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AutotouchWebhookStarter/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AutotouchWebhookStarter/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AutotouchWebhookStarter/screenshot-1.png
+  version: "0.1.0"
+  update_at: "2026-12-15"
+  release_notes:
+    en_US: |-
+      - Initial release (v0.1.0) with multi-arch amd64/arm64 container image.
+      - Interactive status dashboard and webhook tester at / and JSON health check at /api/health.
+      - Optional HMAC-SHA256 signature verification and dry-run preview mode.
+  website: "https://www.autotouch.ai"
+  repo: "https://github.com/Autotouch-AI/autotouch-webhook-starter"
+  support: "https://github.com/Autotouch-AI/autotouch-webhook-starter/issues"
+  docs: "https://www.autotouch.ai/docs/api/quickstart"
