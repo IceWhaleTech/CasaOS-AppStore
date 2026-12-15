@@ -1,0 +1,241 @@
+services:
+  initialize:
+    image: node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+    volumes:
+    - /DATA/AppData/$AppID/db-credentials:/run/bharatbox/db
+    - /DATA/AppData/$AppID/storage-credentials:/run/bharatbox/storage
+    - /DATA/AppData/$AppID/auth-credentials:/run/bharatbox/auth
+    - /DATA/AppData/$AppID/push-credentials:/run/bharatbox/push
+    - /DATA/AppData/$AppID/objects:/mnt/objects
+    command:
+    - node
+    - -e
+    - "const { createECDH, randomBytes } = require('node:crypto');\nconst { chownSync, existsSync, readFileSync,\
+      \ renameSync, writeFileSync } = require('node:fs');\nchownSync('/mnt/objects',1000,1000);\nconst paths = {\n\
+      \  DB_PASSWORD: '/run/bharatbox/db/password',\n  S3_PASSWORD: '/run/bharatbox/storage/password',\n  AUTH_ENCRYPTION_KEY:\
+      \ '/run/bharatbox/auth/key',\n};\nfor (const [name, path] of Object.entries(paths)) {\n  const configured\
+      \ = process.env[name];\n  const stored = existsSync(path) ? readFileSync(path, 'utf8') : undefined;\n  if\
+      \ (stored !== undefined && configured && configured !== stored) {\n    throw new Error(name + ' differs from\
+      \ the initialized value');\n  }\n  const value = stored ?? (configured || randomBytes(32).toString('hex'));\n\
+      \  if (/[\\r\\n\\0]/.test(value) ||\n      (name === 'AUTH_ENCRYPTION_KEY' ? !/^[a-fA-F0-9]{64}$$/.test(value)\
+      \ : value.length < 8)) {\n    throw new Error(name + ' has an invalid format');\n  }\n  if (stored === undefined)\
+      \ {\n    const temporary = path + '.new';\n    writeFileSync(temporary, value, { mode: 0o400 });\n    chownSync(temporary,\
+      \ 1000, 1000);\n    renameSync(temporary, path);\n  }\n}\nconst pushPath = '/run/bharatbox/push/keys.json';\n\
+      if (!existsSync(pushPath)) {\n  const pair = createECDH('prime256v1');\n  const publicKey = pair.generateKeys().toString('base64url');\n\
+      \  const scalar = pair.getPrivateKey();\n  const privateKey = Buffer.concat([Buffer.alloc(32 - scalar.length),\
+      \ scalar]).toString('base64url');\n  const temporary = pushPath + '.new';\n  writeFileSync(temporary, JSON.stringify({\
+      \ publicKey, privateKey }), { mode: 0o400 });\n  chownSync(temporary, 1000, 1000);\n  renameSync(temporary,\
+      \ pushPath);\n}\n"
+  db:
+    image: postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    environment:
+      POSTGRES_USER: bharatbox
+      POSTGRES_DB: bharatbox
+      POSTGRES_PASSWORD_FILE: /run/bharatbox/db/password
+    volumes:
+    - /DATA/AppData/$AppID/pgdata:/var/lib/postgresql/data
+    - /DATA/AppData/$AppID/db-credentials:/run/bharatbox/db:ro
+    depends_on:
+      initialize:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+      - CMD
+      - pg_isready
+      - -h
+      - 127.0.0.1
+      - -U
+      - bharatbox
+      - -d
+      - bharatbox
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  storage:
+    entrypoint:
+    - /bin/sh
+    - -ec
+    command:
+    - 'export MINIO_ROOT_PASSWORD="$$(cat /run/bharatbox/storage/password)"
+
+      exec minio server /data
+
+      '
+    environment:
+      MINIO_ROOT_USER: bharatbox
+    volumes:
+    - /DATA/AppData/$AppID/objects:/data
+    - /DATA/AppData/$AppID/storage-credentials:/run/bharatbox/storage:ro
+    depends_on:
+      initialize:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -fsS
+      - http://127.0.0.1:9000/minio/health/ready
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    image: ghcr.io/itspsr/bharatbox-storage:preview-78301f6@sha256:14decdf8772b883c679056629a71d0e8a1ebcb246889dd457f043d8df62ca94c
+    restart: unless-stopped
+  api:
+    entrypoint:
+    - bharatbox-api
+    command:
+    - node
+    - dist/server.js
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:18480}
+      DEFAULT_QUOTA_GIB: '1'
+      VAPID_SUBJECT: ''
+      VAPID_KEYS_FILE: /run/bharatbox/push/keys.json
+      S3_ENDPOINT: http://storage:9000
+      S3_PATH_STYLE: 'true'
+      S3_INIT_BUCKET: 'true'
+      AWS_ACCESS_KEY_ID: bharatbox
+    volumes:
+    - /DATA/AppData/$AppID/db-credentials:/run/bharatbox/db:ro
+    - /DATA/AppData/$AppID/storage-credentials:/run/bharatbox/storage:ro
+    - /DATA/AppData/$AppID/auth-credentials:/run/bharatbox/auth:ro
+    - /DATA/AppData/$AppID/push-credentials:/run/bharatbox/push:ro
+    depends_on:
+      storage:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - 'fetch(''http://127.0.0.1:4000/api/health'').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))'
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    image: ghcr.io/itspsr/bharatbox-app:preview-78301f6@sha256:c34a0ab0599b1cba275462ffafa56a2e2516ac23c06ce87b48a589f6f25f0f4c
+    restart: unless-stopped
+    x-casaos:
+      envs:
+      - container: PUBLIC_ORIGIN
+        description:
+          en_US: Exact browser origin, including scheme and port. Example http://192.168.1.20:18480
+  redis:
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    command:
+    - redis-server
+    - --appendonly
+    - 'yes'
+    - --maxmemory-policy
+    - noeviction
+    volumes:
+    - /DATA/AppData/$AppID/redisdata:/data
+    networks:
+    - jobs
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  worker:
+    entrypoint:
+    - bharatbox-api
+    command:
+    - node
+    - dist/worker.js
+    environment:
+      REDIS_URL: redis://redis:6379
+      REMINDER_INTERVAL_MS: '15000'
+      VAPID_SUBJECT: ''
+      VAPID_KEYS_FILE: /run/bharatbox/push/keys.json
+      S3_ENDPOINT: http://storage:9000
+      S3_PATH_STYLE: 'true'
+      AWS_ACCESS_KEY_ID: bharatbox
+      UPLOAD_CLEANUP_INTERVAL_MS: '60000'
+    volumes:
+    - /DATA/AppData/$AppID/db-credentials:/run/bharatbox/db:ro
+    - /DATA/AppData/$AppID/storage-credentials:/run/bharatbox/storage:ro
+    - /DATA/AppData/$AppID/push-credentials:/run/bharatbox/push:ro
+    networks:
+    - default
+    - jobs
+    depends_on:
+      api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    stop_grace_period: 2m
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - 'fetch(''http://127.0.0.1:8081/health'').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))'
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    image: ghcr.io/itspsr/bharatbox-app:preview-78301f6@sha256:c34a0ab0599b1cba275462ffafa56a2e2516ac23c06ce87b48a589f6f25f0f4c
+  web:
+    command: npm run web -- --hostname 0.0.0.0 --port 8080
+    ports:
+    - target: 8080
+      published: '18480'
+      protocol: tcp
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - 'fetch(''http://127.0.0.1:8080/api/health'').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))'
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    image: ghcr.io/itspsr/bharatbox-app:preview-78301f6@sha256:c34a0ab0599b1cba275462ffafa56a2e2516ac23c06ce87b48a589f6f25f0f4c
+    restart: unless-stopped
+networks:
+  jobs:
+    internal: true
+name: bharatbox
+x-casaos:
+  id: io.github.itspsr.bharatbox
+  main: web
+  index: /
+  port_map: '18480'
+  scheme: http
+  title:
+    en_US: BharatBox
+  author: itspsr
+  developer: Pratik Kumar
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: 78301f6
+  update_at: '2026-12-15'
+  icon: https://itspsr.github.io/bharatbox/icon.svg
+  screenshot_link:
+  - https://itspsr.github.io/bharatbox/tour/collections.jpg
+  - https://itspsr.github.io/bharatbox/tour/drive-grid.jpg
+  - https://itspsr.github.io/bharatbox/tour/photo-viewer.jpg
+  website: https://itspsr.github.io/bharatbox/
+  repo: https://github.com/itspsr/bharatbox
+  support: https://github.com/itspsr/bharatbox/issues
+  tagline:
+    en_US: Organize family photos and files on your server
+  description:
+    en_US: Development preview with albums, files, notes, reminders and spreadsheets. Set PUBLIC_ORIGIN to your
+      exact browser URL before signup. Keep registration on a trusted private network and use sample files.
+  tips:
+    before_install:
+      en_US: Use a trusted network only. Set API PUBLIC_ORIGIN to the exact browser address including port 18480.
+        Back up all app data.
