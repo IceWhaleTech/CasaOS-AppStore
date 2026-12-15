@@ -20,6 +20,14 @@ Community store sources for ZimaOS. Copy a source link, then import it in ZimaOS
   repo-url="https://github.com/bigbeartechworld/big-bear-casaos/"
 />
 
+<StoreSourceCard
+  title="HomeAutomation AppStore"
+  summary="Additional apps to make your home smart: MQTT, Zigbee, NVR, time series databases, reverse proxies and more."
+  url="https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/store.json"
+  maintainer="mr-manuel"
+  repo-url="https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore"
+/>
+
 ## About this list
 
 - This is a community discovery page, not a formal endorsement list.
