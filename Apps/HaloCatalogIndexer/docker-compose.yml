@@ -1,0 +1,77 @@
+name: halo-catalog-indexer
+services:
+  halo-catalog-indexer:
+    image: ghcr.io/warden-protocol/halo-catalog-indexer:0.0.29
+    container_name: halo-catalog-indexer
+    restart: unless-stopped
+    network_mode: bridge
+    environment:
+      HALO_MODELS_RPC: "https://base-rpc.publicnode.com"
+      PUID: $PUID
+      PGID: $PGID
+    ports:
+      - target: 8790
+        published: "8790"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+    x-casaos:
+      envs:
+        - container: HALO_MODELS_RPC
+          description:
+            en_US: Base JSON-RPC endpoint that serves old logs
+        - container: PUID
+          description:
+            en_US: User the indexer runs as
+        - container: PGID
+          description:
+            en_US: Group the indexer runs as
+      ports:
+        - container: "8790"
+          description:
+            en_US: Catalog page and API
+      volumes:
+        - container: /data
+          description:
+            en_US: Catalog database (rebuilt from Base if deleted)
+x-casaos:
+  id: xyz.runhalo.halo-catalog-indexer
+  main: halo-catalog-indexer
+  index: /
+  port_map: "8790"
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+  author: Halo
+  developer: Halo
+  category: AI
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HaloCatalogIndexer/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HaloCatalogIndexer/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HaloCatalogIndexer/screenshot-1.png
+  title:
+    en_US: Halo Catalog Indexer
+  tagline:
+    en_US: Run your own copy of the Halo Catalog
+  description:
+    en_US: |
+      An indexer reads the Halo Catalog registry on Base, checks every signature, and serves the catalog: a page anyone can browse and the API the Halo Catalog apps use.
+
+      Every indexer rebuilds the same catalog from the chain, so yours doesn't depend on anyone else's. The first sync takes a few minutes.
+
+      Early software.
+  tips:
+    before_install:
+      en_US: |
+        To use it from Halo Catalog, add `http://<this server>:8790` as an indexer in its Settings.
+  version: "0.0.29"
+  update_at: "2026-12-15"
+  release_notes:
+    en_US: First release.
+  website: https://github.com/warden-protocol/halo-catalog
+  repo: https://github.com/warden-protocol/halo-catalog
+  support: https://github.com/warden-protocol/halo-catalog/issues
+  docs: https://github.com/warden-protocol/halo-catalog#run-your-own-indexer
