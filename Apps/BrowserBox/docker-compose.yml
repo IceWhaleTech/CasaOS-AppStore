@@ -11,12 +11,12 @@ services:
       - |
         set -e
         if [ -s /certs/fullchain.pem ] && [ -s /certs/privkey.pem ]; then echo "certificate exists, keeping it"; exit 0; fi
-        case "$$$$BBX_HOSTNAME" in
-          *[!0-9.]*) SAN="DNS:$$$$BBX_HOSTNAME" ;;
-          *) SAN="IP:$$$$BBX_HOSTNAME" ;;
+        case `printenv BBX_HOSTNAME` in
+          *[!0-9.]*) printf 'DNS:%s' `printenv BBX_HOSTNAME` > /tmp/san ;;
+          *) printf 'IP:%s' `printenv BBX_HOSTNAME` > /tmp/san ;;
         esac
         umask 077
-        openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=$$$$BBX_HOSTNAME" -addext "subjectAltName=$$$$SAN" -keyout /certs/privkey.pem -out /certs/fullchain.pem
+        openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=`printenv BBX_HOSTNAME`" -addext "subjectAltName=`cat /tmp/san`" -keyout /certs/privkey.pem -out /certs/fullchain.pem
         chmod 600 /certs/privkey.pem
         chmod 644 /certs/fullchain.pem
     environment:
@@ -72,7 +72,7 @@ services:
             en_US: Your BrowserBox license key (required)
         - container: BBX_HOSTNAME
           description:
-            en_US: Host name or IP address you open in your browser (also set it in the certs service)
+            en_US: Host name or IP address you open in your browser (used in the login link)
         - container: BBX_TLS_MODE
           description:
             en_US: provided = self-signed certificate made on first start (browser warns once); external = your own reverse proxy terminates HTTPS on 8886-8889
@@ -119,4 +119,4 @@ x-casaos:
     before_install:
       en_US: |-
         Commercial software, bring your own license key: https://browserbox.io/go/cat-casaos?to=truenas
-        Set LICENSE_KEY and BBX_HOSTNAME (the address you open in your browser) before starting; BBX_HOSTNAME appears twice, set both the same. Needs 4 GB RAM or more.
+        Set LICENSE_KEY and BBX_HOSTNAME (the address you open in your browser) before starting. The certs service also has a BBX_HOSTNAME; it only names the self-signed certificate, so you can leave it. Needs 4 GB RAM or more.
