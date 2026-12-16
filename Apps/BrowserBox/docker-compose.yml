@@ -1,6 +1,34 @@
 name: browserbox
 services:
+  certs:
+    image: ghcr.io/browserbox/browserbox:21.1.2@sha256:b115f1dee7a9b3339f097deddafa562f801c8fc336df0c467aab0db7bab0f337
+    container_name: browserbox-certs
+    restart: "no"
+    network_mode: none
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        if [ -s /certs/fullchain.pem ] && [ -s /certs/privkey.pem ]; then echo "certificate exists, keeping it"; exit 0; fi
+        case "$$$$BBX_HOSTNAME" in
+          *[!0-9.]*) SAN="DNS:$$$$BBX_HOSTNAME" ;;
+          *) SAN="IP:$$$$BBX_HOSTNAME" ;;
+        esac
+        umask 077
+        openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=$$$$BBX_HOSTNAME" -addext "subjectAltName=$$$$SAN" -keyout /certs/privkey.pem -out /certs/fullchain.pem
+        chmod 600 /certs/privkey.pem
+        chmod 644 /certs/fullchain.pem
+    environment:
+      BBX_HOSTNAME: browser.example.com
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/certs
+        target: /certs
   browserbox:
+    depends_on:
+      certs:
+        condition: service_completed_successfully
     image: ghcr.io/browserbox/browserbox:21.1.2@sha256:b115f1dee7a9b3339f097deddafa562f801c8fc336df0c467aab0db7bab0f337
     container_name: browserbox
     restart: unless-stopped
@@ -28,11 +56,15 @@ services:
       LICENSE_KEY: ""
       BBX_TEST_AGREEMENT: "true"
       BBX_HOSTNAME: browser.example.com
-      BBX_TLS_MODE: external
+      BBX_TLS_MODE: provided
     volumes:
       - type: bind
         source: /DATA/AppData/$AppID/home
         target: /home/bbuser
+      - type: bind
+        source: /DATA/AppData/$AppID/certs
+        target: /run/browserbox-certs
+        read_only: true
     x-casaos:
       envs:
         - container: LICENSE_KEY
@@ -40,10 +72,10 @@ services:
             en_US: Your BrowserBox license key (required)
         - container: BBX_HOSTNAME
           description:
-            en_US: HTTPS hostname you control that reaches this server
+            en_US: Host name or IP address you open in your browser (also set it in the certs service)
         - container: BBX_TLS_MODE
           description:
-            en_US: external = your reverse proxy terminates HTTPS on 8886-8889
+            en_US: provided = self-signed certificate made on first start (browser warns once); external = your own reverse proxy terminates HTTPS on 8886-8889
       ports:
         - container: "8888"
           description:
@@ -82,9 +114,9 @@ x-casaos:
   description:
     en_US: |-
       BrowserBox is commercial remote browser isolation software. This app runs the official image and will not start without your own license key (set LICENSE_KEY). Get a license or a 7-day evaluation at https://browserbox.io/go/cat-casaos?to=truenas
-      BrowserBox needs HTTPS on a hostname you control (BBX_HOSTNAME). Put a reverse proxy in front for ports 8886-8889, or use BBX_TLS_MODE=provided with certificates.
+      BrowserBox opens a page only over HTTPS. This listing creates a self-signed certificate for the host name or IP address you set, on first start only, and uses it (BBX_TLS_MODE=provided). Your browser will warn about the certificate once; accept it to open the page. If you already have an HTTPS reverse proxy for ports 8886-8889 or your own certificate, set BBX_TLS_MODE=external (proxy) instead, or replace fullchain.pem and privkey.pem in the certs folder.
   tips:
     before_install:
       en_US: |-
         Commercial software, bring your own license key: https://browserbox.io/go/cat-casaos?to=truenas
-        Set LICENSE_KEY and BBX_HOSTNAME before starting. Needs 4 GB RAM or more.
+        Set LICENSE_KEY and BBX_HOSTNAME (the address you open in your browser) before starting; BBX_HOSTNAME appears twice, set both the same. Needs 4 GB RAM or more.
