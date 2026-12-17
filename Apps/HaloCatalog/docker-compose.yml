@@ -1,0 +1,99 @@
+name: halo-catalog
+services:
+  halo-catalog:
+    image: ghcr.io/warden-protocol/halo-catalog:0.0.34
+    container_name: halo-catalog
+    restart: unless-stopped
+    network_mode: bridge
+    environment:
+      HALO_CATALOG_PASSWORD: "change-this-password"
+      PUID: $PUID
+      PGID: $PGID
+      # Models live inside the data folder, which the image makes its own on every start
+      # (a separate /models bind would be created by Docker as root and stay unwritable).
+      HALO_CATALOG_MODELS: /data/models
+      HF_HOME: /data/models/.cache/huggingface
+      OLLAMA_MODELS: /data/models/ollama
+    ports:
+      - target: 8780
+        published: "8780"
+        protocol: tcp
+      - target: 16881
+        published: "16881"
+        protocol: tcp
+      - target: 16881
+        published: "16881"
+        protocol: udp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID
+        target: /data
+    x-casaos:
+      envs:
+        - container: HALO_CATALOG_PASSWORD
+          description:
+            en_US: Sign-in password (8+ characters). It also seals the wallet, so keep it.
+        - container: PUID
+          description:
+            en_US: User the server runs as
+        - container: PGID
+          description:
+            en_US: Group the server runs as
+      ports:
+        - container: "8780"
+          description:
+            en_US: Web interface
+        - container: "16881"
+          description:
+            en_US: Sharing (TCP). Must stay 16881; forward it on your router
+        - container: "16881"
+          protocol: udp
+          description:
+            en_US: Sharing (UDP). Must stay 16881; forward it on your router
+      volumes:
+        - container: /data
+          description:
+            en_US: Wallet, settings and state; models in its models folder
+x-casaos:
+  id: xyz.runhalo.halo-catalog
+  main: halo-catalog
+  index: /
+  port_map: "8780"
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+  author: Halo
+  developer: Halo
+  category: AI
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HaloCatalog/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HaloCatalog/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HaloCatalog/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HaloCatalog/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HaloCatalog/screenshot-3.png
+  title:
+    en_US: Halo Catalog
+  tagline:
+    en_US: Download open-weight AI models from people who have them
+  description:
+    en_US: |
+      Halo Catalog finds open-weight models in a public catalog on Base, downloads them over BitTorrent from people who already have them, checks every file against its published hash, and keeps sharing them from your server.
+
+      Models from Hugging Face, Ollama, ModelScope, LM Studio and plain folders are all welcome. Anyone can publish a listing, and anyone can run an indexer.
+
+      Early software.
+  tips:
+    before_install:
+      en_US: |
+        Set your own `HALO_CATALOG_PASSWORD` before installing. It signs you in and seals the app's wallet: keep it the same for as long as you keep the data folder.
+
+        Forward port `16881` (TCP and UDP) on your router so people outside your network can download from you.
+  version: "0.0.34"
+  update_at: "2026-12-16"
+  release_notes:
+    en_US: First release.
+  website: https://github.com/warden-protocol/halo-catalog
+  repo: https://github.com/warden-protocol/halo-catalog
+  support: https://github.com/warden-protocol/halo-catalog/issues
+  docs: https://github.com/warden-protocol/halo-catalog#run-it-on-a-server-docker
