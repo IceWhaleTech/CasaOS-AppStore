@@ -1,7 +1,7 @@
 name: ai-relay
 services:
   ai-relay-init:
-    image: ghcr.io/moyufamily/ai-relay:3.3.2
+    image: ghcr.io/moyufamily/ai-relay:3.4.1
     user: "0:0"
     volumes:
       - type: bind
@@ -16,7 +16,7 @@ services:
       - chown -R 1001:1001 /app/data
     restart: "no"
   ai-relay:
-    image: ghcr.io/moyufamily/ai-relay:3.3.2
+    image: ghcr.io/moyufamily/ai-relay:3.4.1
     container_name: ai-relay
     depends_on:
       ai-relay-init:
@@ -44,8 +44,8 @@ x-casaos:
   index: /admin
   port_map: "8742"
   scheme: http
-  version: "3.3.2"
-  update_at: "2026-12-09"
+  version: "3.4.1"
+  update_at: "2026-12-17"
   release_notes:
     en_US: First version in the CasaOS / ZimaOS App Store.
   architectures:
@@ -70,7 +70,8 @@ x-casaos:
       unifying OpenAI (/v1/chat/completions, /v1/responses), Claude (/v1/messages),
       and Gemini Native (/v1beta) for Claude Code, Codex, Antigravity, Cursor, and
       Cherry Studio. Aggregate official API keys and third-party NewAPI/OneAPI relays
-      with Tier 1-2-3 cost routing, 429 cooldown, 402/401 quarantine, unified balance
+      with Tier 1-2-3 cost routing, weighted or fill-first key pools (for prompt-cache
+      reuse), 429 cooldown, 402/401 quarantine, unified balance
       probing, and a visual Admin Console with zero external database required.
   tips:
     before_install:
