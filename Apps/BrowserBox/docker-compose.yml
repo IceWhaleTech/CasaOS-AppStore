@@ -1,7 +1,7 @@
 name: browserbox
 services:
   certs:
-    image: ghcr.io/browserbox/browserbox:21.1.2@sha256:b115f1dee7a9b3339f097deddafa562f801c8fc336df0c467aab0db7bab0f337
+    image: ghcr.io/browserbox/browserbox:21.1.4@sha256:b29fd2990dd98d9eb6bb10071953bf01079f518f1a208efa0749f84f9f4c1078
     container_name: browserbox-certs
     restart: "no"
     network_mode: none
@@ -29,7 +29,7 @@ services:
     depends_on:
       certs:
         condition: service_completed_successfully
-    image: ghcr.io/browserbox/browserbox:21.1.2@sha256:b115f1dee7a9b3339f097deddafa562f801c8fc336df0c467aab0db7bab0f337
+    image: ghcr.io/browserbox/browserbox:21.1.4@sha256:b29fd2990dd98d9eb6bb10071953bf01079f518f1a208efa0749f84f9f4c1078
     container_name: browserbox
     restart: unless-stopped
     shm_size: 1gb
@@ -119,4 +119,4 @@ x-casaos:
     before_install:
       en_US: |-
         Commercial software, bring your own license key: https://browserbox.io/go/cat-casaos?to=truenas
-        Set LICENSE_KEY and BBX_HOSTNAME (the address you open in your browser) before starting. The certs service also has a BBX_HOSTNAME; it only names the self-signed certificate, so you can leave it. Needs 4 GB RAM or more.
+        Set LICENSE_KEY and BBX_HOSTNAME (the address you open in your browser) before starting. The certs service also has a BBX_HOSTNAME; it only names the self-signed certificate, so you can leave it (the certs service stops if that name is longer than 64 characters). Needs 4 GB RAM or more.
