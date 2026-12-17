@@ -1,0 +1,66 @@
+name: tinybench
+services:
+  tinybench:
+    image: ghcr.io/techeretic/tinybench:1.6.0@sha256:aa516f6c9855c3943ad6160b9ff536b0226f842631ebc1e6f136502d32bd5387
+    container_name: tinybench
+    restart: unless-stopped
+    network_mode: bridge
+    # A static web server with no state: nothing to write, no volumes, no added capabilities.
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - target: 80
+        published: "8287"
+        protocol: tcp
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "http://127.0.0.1:80/"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+x-casaos:
+  id: tools.tinybench.tinybench
+  main: tinybench
+  index: /
+  port_map: "8287"
+  scheme: http
+  version: "1.6.0"
+  update_at: "2026-12-17"
+  release_notes:
+    en_US: First version in the ZimaOS App Store.
+  architectures:
+    - amd64
+    - arm64
+  category: Productivity
+  author: techeretic
+  developer: techeretic
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TinyBench/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TinyBench/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TinyBench/screenshot-1.png
+  title:
+    en_US: TinyBench.Tools
+  tagline:
+    en_US: 100+ small tools that run on your own device
+  description:
+    en_US: |
+      TinyBench.Tools is a toolbox of 100+ small tools that run in your browser:
+      PDF, image, media, text, developer, security and on-device AI tools.
+      Your files stay on your device unless you choose to send them, there is
+      no account, and the container makes no requests to other sites on its own.
+  tips:
+    before_install:
+      en_US: |
+        The AI tools and offline use need HTTPS or localhost, because browsers
+        allow them only in a secure context. Open TinyBench.Tools through an
+        HTTPS reverse proxy to use them. Every other tool works over plain http.
+
+        The AI models are not part of the image. Your browser downloads a model
+        from a public model-hosting site the first time you choose to use it.
+  website: https://tinybench.tools
+  repo: https://github.com/techeretic/TinyBench.Tools
+  support: https://github.com/techeretic/TinyBench.Tools/issues
+  docs: https://github.com/techeretic/TinyBench.Tools#-self-host
