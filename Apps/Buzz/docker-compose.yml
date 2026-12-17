@@ -41,9 +41,11 @@ services:
       BUZZ_REQUIRE_AUTH_TOKEN: "false"
       BUZZ_REQUIRE_RELAY_MEMBERSHIP: "false"
       BUZZ_ALLOW_NIP_OA_AUTH: "true"
-      # Stable secrets (generate once, keep, back up). Replace before exposing publicly.
-      BUZZ_RELAY_PRIVATE_KEY: "f92a16ed1e7578b47505f89371fa3b493015af74d68fdeb845a65e2555416f7f"
-      BUZZ_GIT_HOOK_HMAC_SECRET: "fe1d243b921c514974c8a5ea82af6621c84bd6656b14092d1ffb811e5e1f9c54"
+      # Stable secrets: the two optional keys below are left unset so nothing is
+      # hard-coded; the relay generates them when unset. For production installs
+      # set both to stable 64-char hex values (e.g. `openssl rand -hex 32`):
+      # - BUZZ_RELAY_PRIVATE_KEY (required when BUZZ_REQUIRE_RELAY_MEMBERSHIP=true)
+      # - BUZZ_GIT_HOOK_HMAC_SECRET
       RUST_LOG: buzz_relay=info,buzz_db=info,buzz_auth=info,buzz_pubsub=info,tower_http=info
     depends_on:
       postgres:
@@ -210,7 +212,7 @@ x-casaos:
         - `BUZZ_REQUIRE_RELAY_MEMBERSHIP: "true"` (only members may connect)
         - optionally `BUZZ_REQUIRE_AUTH_TOKEN: "true"`
 
-        **Secrets:** change the postgres/redis/minio passwords and the `BUZZ_RELAY_PRIVATE_KEY` / `BUZZ_GIT_HOOK_HMAC_SECRET` values before exposing publicly, and keep them the same across upgrades. Keep a backup of `/DATA/AppData/buzz/`.
+        **Secrets:** change the postgres/redis/minio passwords before exposing publicly, and keep them the same across upgrades. For production (and required when locking the relay down) also set `BUZZ_RELAY_PRIVATE_KEY` and `BUZZ_GIT_HOOK_HMAC_SECRET` to stable 64-character hex keys (`openssl rand -hex 32`); left unset, the relay generates them at startup and they change on restart. Keep a backup of `/DATA/AppData/buzz/`.
 
         **Firewall:** port 3000 must be reachable by clients (or put a reverse proxy / tunnel in front).
       en_GB: |
@@ -229,7 +231,7 @@ x-casaos:
         - `BUZZ_REQUIRE_RELAY_MEMBERSHIP: "true"` (only members may connect)
         - optionally `BUZZ_REQUIRE_AUTH_TOKEN: "true"`
 
-        **Secrets:** change the postgres/redis/minio passwords and the `BUZZ_RELAY_PRIVATE_KEY` / `BUZZ_GIT_HOOK_HMAC_SECRET` values before exposing publicly, and keep them the same across upgrades. Keep a backup of `/DATA/AppData/buzz/`.
+        **Secrets:** change the postgres/redis/minio passwords before exposing publicly, and keep them the same across upgrades. For production (and required when locking the relay down) also set `BUZZ_RELAY_PRIVATE_KEY` and `BUZZ_GIT_HOOK_HMAC_SECRET` to stable 64-character hex keys (`openssl rand -hex 32`); left unset, the relay generates them at startup and they change on restart. Keep a backup of `/DATA/AppData/buzz/`.
 
         **Firewall:** port 3000 must be reachable by clients (or put a reverse proxy / tunnel in front).
   author: AnEntrypoint
