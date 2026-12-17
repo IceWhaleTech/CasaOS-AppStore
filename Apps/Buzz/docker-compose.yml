@@ -155,6 +155,24 @@ services:
     networks:
       - buzz-net
 
+
+  pair-relay:
+    # Ephemeral sidecar for NIP-AB mobile device pairing (QR handshake).
+    # Exposed on host port 5000; route the /pair path of your relay hostname
+    # to it with a reverse proxy / Cloudflare Tunnel rule.
+    image: ghcr.io/block/buzz:0.3.0
+    container_name: buzz-pair-relay
+    entrypoint: ["/usr/local/bin/buzz-pair-relay"]
+    restart: unless-stopped
+    environment:
+      BUZZ_PAIR_RELAY_BIND_ADDR: 0.0.0.0:5000
+    ports:
+      - target: 5000
+        published: "5000"
+        protocol: tcp
+    networks:
+      - buzz-net
+
 networks:
   buzz-net:
     driver: bridge
@@ -214,7 +232,9 @@ x-casaos:
 
         **Secrets:** change the postgres/redis/minio passwords before exposing publicly, and keep them the same across upgrades. For production (and required when locking the relay down) also set `BUZZ_RELAY_PRIVATE_KEY` and `BUZZ_GIT_HOOK_HMAC_SECRET` to stable 64-character hex keys (`openssl rand -hex 32`); left unset, the relay generates them at startup and they change on restart. Keep a backup of `/DATA/AppData/buzz/`.
 
-        **Firewall:** port 3000 must be reachable by clients (or put a reverse proxy / tunnel in front).
+        **Mobile app (optional):** phone pairing uses a QR handshake served by the `pair-relay` sidecar (host port 5000). To pair a phone, route `/pair` on your relay hostname to `http://localhost:5000` in your reverse proxy / Cloudflare Tunnel, set `BUZZ_PAIRING_RELAY_URL=wss://your-domain/pair` on the `relay` service, then in Buzz Desktop open Settings → Pair your mobile app and scan the QR code from Buzz Mobile (Add community). Without a proxy rule, desktop clients still work fine.
+
+        **Firewall:** port 3000 (and 5000 if you use mobile pairing behind a proxy) must be reachable by clients (or put a reverse proxy / tunnel in front).
       en_GB: |
         **First boot:** the relay takes 30–60 seconds (git storage probe, database migrations). Check `http://<server-ip>:3000/_liveness` returns `ok`.
 
@@ -233,7 +253,9 @@ x-casaos:
 
         **Secrets:** change the postgres/redis/minio passwords before exposing publicly, and keep them the same across upgrades. For production (and required when locking the relay down) also set `BUZZ_RELAY_PRIVATE_KEY` and `BUZZ_GIT_HOOK_HMAC_SECRET` to stable 64-character hex keys (`openssl rand -hex 32`); left unset, the relay generates them at startup and they change on restart. Keep a backup of `/DATA/AppData/buzz/`.
 
-        **Firewall:** port 3000 must be reachable by clients (or put a reverse proxy / tunnel in front).
+        **Mobile app (optional):** phone pairing uses a QR handshake served by the `pair-relay` sidecar (host port 5000). To pair a phone, route `/pair` on your relay hostname to `http://localhost:5000` in your reverse proxy / Cloudflare Tunnel, set `BUZZ_PAIRING_RELAY_URL=wss://your-domain/pair` on the `relay` service, then in Buzz Desktop open Settings → Pair your mobile app and scan the QR code from Buzz Mobile (Add community). Without a proxy rule, desktop clients still work fine.
+
+        **Firewall:** port 3000 (and 5000 if you use mobile pairing behind a proxy) must be reachable by clients (or put a reverse proxy / tunnel in front).
   author: AnEntrypoint
   developer: Block, Inc.
   category: Social
