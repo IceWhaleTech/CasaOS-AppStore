@@ -1,0 +1,273 @@
+name: buzz
+services:
+  relay:
+    image: ghcr.io/block/buzz:0.3.0
+    container_name: buzz-relay
+    restart: unless-stopped
+    ports:
+      - target: 3000
+        published: "3000"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/git
+        target: /data/git
+    environment:
+      BUZZ_BIND_ADDR: 0.0.0.0:3000
+      BUZZ_HEALTH_PORT: "8080"
+      BUZZ_METRICS_PORT: "9102"
+      DATABASE_URL: postgres://buzz:buzz-db-password-change-me@postgres:5432/buzz
+      REDIS_URL: redis://:buzz-redis-password-change-me@redis:6379
+      BUZZ_S3_ENDPOINT: http://minio:9000
+      BUZZ_S3_ADDRESSING_STYLE: path
+      BUZZ_S3_ACCESS_KEY: buzz-minio-access-key-change-me
+      BUZZ_S3_SECRET_KEY: buzz-minio-secret-key-change-me
+      BUZZ_S3_BUCKET: buzz-media
+      BUZZ_S3_REGION: us-east-1
+      BUZZ_GIT_REPO_PATH: /data/git
+      BUZZ_AUTO_MIGRATE: "true"
+      BUZZ_GIT_CONFORMANCE_PROBE: "true"
+      BUZZ_PUSH_ENABLED: "false"
+      # Public identity of this relay. Edit these to your server IP or domain
+      # if clients connect from other machines (see the install tips).
+      RELAY_URL: ws://localhost:3000
+      BUZZ_DOMAIN: localhost
+      BUZZ_MEDIA_BASE_URL: http://localhost:3000/media
+      BUZZ_MEDIA_SERVER_DOMAIN: localhost
+      BUZZ_CORS_ORIGINS: http://localhost:3000
+      # Access control. Open out of the box for LAN/first-run; to lock the relay
+      # set RELAY_OWNER_PUBKEY to your 64-char hex Nostr pubkey and flip the
+      # two BUZZ_REQUIRE_* flags to "true".
+      BUZZ_REQUIRE_AUTH_TOKEN: "false"
+      BUZZ_REQUIRE_RELAY_MEMBERSHIP: "false"
+      BUZZ_ALLOW_NIP_OA_AUTH: "true"
+      # Stable secrets: the two optional keys below are left unset so nothing is
+      # hard-coded; the relay generates them when unset. For production installs
+      # set both to stable 64-char hex values (e.g. `openssl rand -hex 32`):
+      # - BUZZ_RELAY_PRIVATE_KEY (required when BUZZ_REQUIRE_RELAY_MEMBERSHIP=true)
+      # - BUZZ_GIT_HOOK_HMAC_SECRET
+      RUST_LOG: buzz_relay=info,buzz_db=info,buzz_auth=info,buzz_pubsub=info,tower_http=info
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "bash -ec 'exec 3<>/dev/tcp/127.0.0.1/8080; printf \"GET /_readiness HTTP/1.1\\r\\nHost: 127.0.0.1\\r\\nConnection: close\\r\\n\\r\\n\" >&3; grep -q \"200 OK\" <&3'",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 30s
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    networks:
+      - buzz-net
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: buzz-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: buzz
+      POSTGRES_USER: buzz
+      POSTGRES_PASSWORD: buzz-db-password-change-me
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/postgres
+        target: /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U buzz -d buzz"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    networks:
+      - buzz-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: buzz-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "buzz-redis-password-change-me"]
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/redis
+        target: /data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"buzz-redis-password-change-me\" ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+    networks:
+      - buzz-net
+
+  minio:
+    # Silo preserves the MinIO configuration and health endpoints.
+    image: pgsty/silo:RELEASE.2026-09-16T00-00-00Z@sha256:635197cb9f36d01bee221d34d1c7d7960f6a95c48b0b6c01d99cd13bdae51a46
+    container_name: buzz-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: buzz-minio-access-key-change-me
+      MINIO_ROOT_PASSWORD: buzz-minio-secret-key-change-me
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/minio
+        target: /data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    networks:
+      - buzz-net
+
+  minio-init:
+    image: pgsty/mc:RELEASE.2026-09-16T00-00-00Z@sha256:cfc83108c3abb371f8fb84d99c1fdc88f8c237e022409b0081fb7c0a3be634dd
+    container_name: buzz-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      BUZZ_S3_ACCESS_KEY: buzz-minio-access-key-change-me
+      BUZZ_S3_SECRET_KEY: buzz-minio-secret-key-change-me
+      BUZZ_S3_BUCKET: buzz-media
+    entrypoint: >
+      /bin/sh -euc '
+        mc alias set local http://minio:9000 "$${BUZZ_S3_ACCESS_KEY}" "$${BUZZ_S3_SECRET_KEY}"
+        mc mb --ignore-existing "local/$${BUZZ_S3_BUCKET}"
+        mc anonymous set none "local/$${BUZZ_S3_BUCKET}"
+      '
+    restart: "no"
+    networks:
+      - buzz-net
+
+
+  pair-relay:
+    # Ephemeral sidecar for NIP-AB mobile device pairing (QR handshake).
+    # Exposed on host port 5000; route the /pair path of your relay hostname
+    # to it with a reverse proxy / Cloudflare Tunnel rule.
+    image: ghcr.io/block/buzz:0.3.0
+    container_name: buzz-pair-relay
+    entrypoint: ["/usr/local/bin/buzz-pair-relay"]
+    restart: unless-stopped
+    environment:
+      BUZZ_PAIR_RELAY_BIND_ADDR: 0.0.0.0:5000
+    ports:
+      - target: 5000
+        published: "5000"
+        protocol: tcp
+    networks:
+      - buzz-net
+
+networks:
+  buzz-net:
+    driver: bridge
+
+x-casaos:
+  id: org.block.buzz
+  main: relay
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Buzz/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Buzz/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Buzz/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Buzz/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Buzz/screenshot-3.png
+  title:
+    en_US: Buzz
+  tagline:
+    en_US: A self-hostable workspace where humans and AI agents share the same rooms.
+  description:
+    en_US: |
+      Buzz is a self-hostable team workspace built on a single Nostr relay: every message, reaction, workflow step, review approval and git event is a signed event in one searchable log, whether the author is a person or an agent.
+
+      **Main Features:**
+      - Channels, threads, DMs, canvases, media and search — with an audit trail
+      - AI agents join as first-class members with their own keys and memberships
+      - `buzz-cli` (JSON in / JSON out) for agent automation and scripting
+      - YAML workflows with message, reaction, schedule and webhook triggers
+      - Git events (NIP-34): patches, repo announcements and status in the same log
+      - Self-hosted relay with Postgres, Redis and S3-compatible (Silo/MinIO) storage included
+
+      **Getting Started:**
+      - Install the Buzz desktop app from [block/buzz-app](https://github.com/block/buzz-app) and point it at this relay: `ws://<your-server-ip>:3000`
+      - Check the relay is healthy: open `http://<your-server-ip>:3000/_liveness` (should return `ok`)
+
+      **Learn More:**
+      - [Buzz relay repository](https://github.com/block/buzz)
+      - [Architecture](https://github.com/block/buzz/blob/main/ARCHITECTURE.md)
+  tips:
+    before_install:
+      en_US: |
+        **First boot:** the relay takes 30–60 seconds (git storage probe, database migrations). Check `http://<server-ip>:3000/_liveness` returns `ok`.
+
+        **Connect the app:** install Buzz Desktop from https://github.com/block/buzz-app/releases and add the relay `ws://<server-ip>:3000`.
+
+        **Using it from other devices or the internet?** Edit these env vars on the `relay` service in the compose file (ZimaOS app settings → Edit) and restart:
+        - `RELAY_URL` → `ws://<server-ip>:3000` (or `wss://your-domain` behind a reverse proxy / Cloudflare Tunnel)
+        - `BUZZ_DOMAIN` and `BUZZ_MEDIA_SERVER_DOMAIN` → your host name or IP
+        - `BUZZ_MEDIA_BASE_URL` → `http://<server-ip>:3000/media` (or `https://your-domain/media`)
+        - `BUZZ_CORS_ORIGINS` → `http://<server-ip>:3000` (or `https://your-domain`)
+
+        **Lock it down:** the relay ships open (anyone with a key can join) for easy first-run on a LAN. Before exposing it publicly, set:
+        - `RELAY_OWNER_PUBKEY` = your 64-character hex Nostr pubkey
+        - `BUZZ_REQUIRE_RELAY_MEMBERSHIP: "true"` (only members may connect)
+        - optionally `BUZZ_REQUIRE_AUTH_TOKEN: "true"`
+
+        **Secrets:** change the postgres/redis/minio passwords before exposing publicly, and keep them the same across upgrades. For production (and required when locking the relay down) also set `BUZZ_RELAY_PRIVATE_KEY` and `BUZZ_GIT_HOOK_HMAC_SECRET` to stable 64-character hex keys (`openssl rand -hex 32`); left unset, the relay generates them at startup and they change on restart. Keep a backup of `/DATA/AppData/buzz/`.
+
+        **Mobile app (optional):** phone pairing uses a QR handshake served by the `pair-relay` sidecar (host port 5000). To pair a phone, route `/pair` on your relay hostname to `http://localhost:5000` in your reverse proxy / Cloudflare Tunnel, set `BUZZ_PAIRING_RELAY_URL=wss://your-domain/pair` on the `relay` service, then in Buzz Desktop open Settings → Pair your mobile app and scan the QR code from Buzz Mobile (Add community). Without a proxy rule, desktop clients still work fine.
+
+        **Firewall:** port 3000 (and 5000 if you use mobile pairing behind a proxy) must be reachable by clients (or put a reverse proxy / tunnel in front).
+      en_GB: |
+        **First boot:** the relay takes 30–60 seconds (git storage probe, database migrations). Check `http://<server-ip>:3000/_liveness` returns `ok`.
+
+        **Connect the app:** install Buzz Desktop from https://github.com/block/buzz-app/releases and add the relay `ws://<server-ip>:3000`.
+
+        **Using it from other devices or the internet?** Edit these env vars on the `relay` service in the compose file (ZimaOS app settings → Edit) and restart:
+        - `RELAY_URL` → `ws://<server-ip>:3000` (or `wss://your-domain` behind a reverse proxy / Cloudflare Tunnel)
+        - `BUZZ_DOMAIN` and `BUZZ_MEDIA_SERVER_DOMAIN` → your host name or IP
+        - `BUZZ_MEDIA_BASE_URL` → `http://<server-ip>:3000/media` (or `https://your-domain/media`)
+        - `BUZZ_CORS_ORIGINS` → `http://<server-ip>:3000` (or `https://your-domain`)
+
+        **Lock it down:** the relay ships open (anyone with a key can join) for easy first-run on a LAN. Before exposing it publicly, set:
+        - `RELAY_OWNER_PUBKEY` = your 64-character hex Nostr pubkey
+        - `BUZZ_REQUIRE_RELAY_MEMBERSHIP: "true"` (only members may connect)
+        - optionally `BUZZ_REQUIRE_AUTH_TOKEN: "true"`
+
+        **Secrets:** change the postgres/redis/minio passwords before exposing publicly, and keep them the same across upgrades. For production (and required when locking the relay down) also set `BUZZ_RELAY_PRIVATE_KEY` and `BUZZ_GIT_HOOK_HMAC_SECRET` to stable 64-character hex keys (`openssl rand -hex 32`); left unset, the relay generates them at startup and they change on restart. Keep a backup of `/DATA/AppData/buzz/`.
+
+        **Mobile app (optional):** phone pairing uses a QR handshake served by the `pair-relay` sidecar (host port 5000). To pair a phone, route `/pair` on your relay hostname to `http://localhost:5000` in your reverse proxy / Cloudflare Tunnel, set `BUZZ_PAIRING_RELAY_URL=wss://your-domain/pair` on the `relay` service, then in Buzz Desktop open Settings → Pair your mobile app and scan the QR code from Buzz Mobile (Add community). Without a proxy rule, desktop clients still work fine.
+
+        **Firewall:** port 3000 (and 5000 if you use mobile pairing behind a proxy) must be reachable by clients (or put a reverse proxy / tunnel in front).
+  author: AnEntrypoint
+  developer: Block, Inc.
+  category: Social
+  architectures:
+    - amd64
+    - arm64
+  version: "0.3.0"
+  update_at: "2026-12-17"
+  release_notes:
+    en_US: |
+      Initial ZimaOS App Store packaging of the Buzz relay v0.3.0: relay + Postgres 17 + Redis 7 + Silo object storage.
+  website: "https://github.com/block/buzz"
+  repo: "https://github.com/block/buzz"
+  support: "https://github.com/block/buzz/issues"
+  docs: "https://github.com/block/buzz/blob/main/README.md"
