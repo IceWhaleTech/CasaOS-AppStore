@@ -1,7 +1,7 @@
 name: ai-relay
 services:
   ai-relay-init:
-    image: ghcr.io/moyufamily/ai-relay:3.5.0
+    image: ghcr.io/moyufamily/ai-relay:3.5.1
     user: "0:0"
     volumes:
       - type: bind
@@ -16,7 +16,7 @@ services:
       - chown -R 1001:1001 /app/data
     restart: "no"
   ai-relay:
-    image: ghcr.io/moyufamily/ai-relay:3.5.0
+    image: ghcr.io/moyufamily/ai-relay:3.5.1
     container_name: ai-relay
     depends_on:
       ai-relay-init:
@@ -44,7 +44,7 @@ x-casaos:
   index: /admin
   port_map: "8742"
   scheme: http
-  version: "3.5.0"
+  version: "3.5.1"
   update_at: "2026-12-18"
   release_notes:
     en_US: First version in the CasaOS / ZimaOS App Store.
