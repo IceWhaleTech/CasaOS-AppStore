@@ -1,7 +1,7 @@
 name: gitgenie
 services:
   gitgenie:
-    image: ghcr.io/njmike73/gitgenie:0.4.1
+    image: ghcr.io/nj-michael/gitgenie:0.4.1
     environment:
       GITGENIE_ALLOW_LAN_HTTP: "false"
     ports:
@@ -33,12 +33,12 @@ volumes:
   gitgenie_data:
   gitgenie_config:
 x-casaos:
-  id: io.github.njmike73.gitgenie
+  id: io.github.nj-michael.gitgenie
   main: gitgenie
   index: /
   port_map: "8789"
   scheme: http
-  icon: https://raw.githubusercontent.com/njmike73/GitGenie/v0.4.1/icon.svg
+  icon: https://raw.githubusercontent.com/NJ-MICHAEL/GitGenie/v0.4.1/icon.svg
   title:
     en_US: GitGenie
   tagline:
@@ -70,8 +70,8 @@ x-casaos:
         http://SERVER_LAN_IP:8789. HTTP sends credentials and session traffic
         without encryption. Use only on a trusted private network, restrict the
         port with your firewall, and never forward it from the Internet.
-  author: njmike73
-  developer: njmike73
+  author: NJ-MICHAEL
+  developer: NJ-MICHAEL
   category: Developer
   architectures:
     - amd64
@@ -80,7 +80,7 @@ x-casaos:
   update_at: "2026-12-19"
   release_notes:
     en_US: Optional direct LAN HTTP access with separate sessions; HTTPS remains recommended and localhost binding remains the default.
-  website: https://github.com/njmike73/GitGenie
-  repo: https://github.com/njmike73/GitGenie
-  support: https://github.com/njmike73/GitGenie/issues
-  docs: https://github.com/njmike73/GitGenie/blob/v0.4.1/README.md
+  website: https://github.com/NJ-MICHAEL/GitGenie
+  repo: https://github.com/NJ-MICHAEL/GitGenie
+  support: https://github.com/NJ-MICHAEL/GitGenie/issues
+  docs: https://github.com/NJ-MICHAEL/GitGenie/blob/main/README.md
