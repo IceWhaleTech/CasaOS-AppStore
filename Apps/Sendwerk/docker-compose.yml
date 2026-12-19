@@ -1,0 +1,66 @@
+name: sendwerk
+services:
+  sendwerk:
+    image: ghcr.io/sebastianhochreiter/sendwerk:v0.9.2
+    container_name: sendwerk
+    restart: unless-stopped
+    ports:
+    - target: 8080
+      published: '18080'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /data
+    environment:
+      SENDWERK_ADDR: 0.0.0.0:8080
+      SENDWERK_STORAGE: /data/chunks
+      SENDWERK_DB: /data/transfers.db
+      SENDWERK_AUTH_REQUIRED: '1'
+    x-casaos:
+      envs:
+      - container: SENDWERK_AUTH_REQUIRED
+        description:
+          en_US: Sign in is required. Set to 0 to open the instance.
+          de_DE: Anmelden ist Pflicht. Auf 0 setzen, um die Instanz zu oeffnen.
+      volumes:
+      - container: /data
+        description:
+          en_US: Chunks and the database of Sendwerk.
+          de_DE: Chunks und Datenbank von Sendwerk.
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web interface
+          de_DE: Weboberflaeche
+x-casaos:
+  id: org.icewhale.sendwerk
+  architectures:
+  - amd64
+  - arm64
+  main: sendwerk
+  author: Sebastian Hochreiter
+  developer: Sebastian Hochreiter
+  category: File
+  icon: https://raw.githubusercontent.com/sebastianhochreiter/sendwerk/main/deploy/easypanel/assets/logo.svg
+  title:
+    en_US: Sendwerk
+  description:
+    en_US: 'Sendwerk is a file transfer service for your own server. Uploads are chunked and resume after
+      a broken connection, downloads are streamed, and every link can carry an expiry date and a download
+      limit. It also works the other way round: a file request names what is wanted and until when, and
+      the other person uploads without an account. Chunks go to the disk or to an S3 bucket.'
+    de_DE: 'Sendwerk ist ein Dateitransfer fuer den eigenen Server. Uploads laufen in Stuecken und setzen
+      nach einem Abbruch fort, Downloads werden gestreamt, und jeder Link kann ein Ablaufdatum und ein
+      Download-Limit tragen. Es geht auch andersherum: eine Dateianfrage sagt, was gebraucht wird und
+      bis wann, und die andere Seite laedt ohne Konto hoch.'
+  tagline:
+    en_US: Send files as a link or a mail, or ask someone for files with a deadline.
+  index: /
+  scheme: http
+  port_map: '18080'
+  store_app_id: sendwerk
+  tips:
+    before_install:
+      en_US: After the start, open the app and register the first account.
+      de_DE: Nach dem Start die App oeffnen und das erste Konto anlegen.
