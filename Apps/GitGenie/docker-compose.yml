@@ -1,0 +1,86 @@
+name: gitgenie
+services:
+  gitgenie:
+    image: ghcr.io/nj-michael/gitgenie:0.4.1
+    environment:
+      GITGENIE_ALLOW_LAN_HTTP: "false"
+    ports:
+      - target: 8789
+        published: "8789"
+        host_ip: 127.0.0.1
+        protocol: tcp
+    volumes:
+      - gitgenie_data:/data
+      - gitgenie_config:/config
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8789/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "3"
+volumes:
+  gitgenie_data:
+  gitgenie_config:
+x-casaos:
+  id: io.github.nj-michael.gitgenie
+  main: gitgenie
+  index: /
+  port_map: "8789"
+  scheme: http
+  icon: https://raw.githubusercontent.com/NJ-MICHAEL/GitGenie/v0.4.1/icon.svg
+  title:
+    en_US: GitGenie
+  tagline:
+    en_US: Your self-hosted GitHub activity dashboard
+  description:
+    en_US: |
+      Track submitted and incoming GitHub issues, pull requests, unread replies,
+      issue status changes, repositories and releases in one read-only dashboard.
+      GitGenie includes browser-based setup, configurable monitoring, and persistent
+      local SQLite storage.
+
+      For security the default HTTP listener is published on localhost only.
+      Use an SSH tunnel or a trusted HTTPS reverse proxy to access it remotely.
+      Optional LAN HTTP mode supports direct access via a private IP address
+      when explicitly enabled by the administrator.
+  tips:
+    before_install:
+      en_US: |
+        A GitHub personal access token with read-only permissions is required.
+        After installation, open container logs to obtain the one-time setup code.
+        Access via SSH port forwarding (ssh -L 8789:127.0.0.1:8789 user@server)
+        and http://127.0.0.1:8789, or configure a trusted HTTPS reverse proxy.
+        On ReCasaOS, use Domains with local-network/VPN-only access and an HTTPS
+        certificate.
+
+        Optional LAN HTTP: edit the app Compose configuration, change the port's
+        host_ip from 127.0.0.1 to your server's private LAN IP, and set
+        GITGENIE_ALLOW_LAN_HTTP to "true". Recreate the container, then open
+        http://SERVER_LAN_IP:8789. HTTP sends credentials and session traffic
+        without encryption. Use only on a trusted private network, restrict the
+        port with your firewall, and never forward it from the Internet.
+  author: NJ-MICHAEL
+  developer: NJ-MICHAEL
+  category: Developer
+  architectures:
+    - amd64
+    - arm64
+  version: "0.4.1"
+  update_at: "2026-12-19"
+  release_notes:
+    en_US: Optional direct LAN HTTP access with separate sessions; HTTPS remains recommended and localhost binding remains the default.
+  website: https://github.com/NJ-MICHAEL/GitGenie
+  repo: https://github.com/NJ-MICHAEL/GitGenie
+  support: https://github.com/NJ-MICHAEL/GitGenie/issues
+  docs: https://github.com/NJ-MICHAEL/GitGenie/blob/main/README.md
