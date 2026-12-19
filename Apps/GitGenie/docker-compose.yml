@@ -1,7 +1,9 @@
 name: gitgenie
 services:
   gitgenie:
-    image: ghcr.io/njmike73/gitgenie:0.4.0
+    image: ghcr.io/njmike73/gitgenie:0.4.1
+    environment:
+      GITGENIE_ALLOW_LAN_HTTP: "false"
     ports:
       - target: 8789
         published: "8789"
@@ -36,7 +38,7 @@ x-casaos:
   index: /
   port_map: "8789"
   scheme: http
-  icon: https://raw.githubusercontent.com/njmike73/GitGenie/v0.4.0/icon.svg
+  icon: https://raw.githubusercontent.com/njmike73/GitGenie/v0.4.1/icon.svg
   title:
     en_US: GitGenie
   tagline:
@@ -50,7 +52,8 @@ x-casaos:
 
       For security the default HTTP listener is published on localhost only.
       Use an SSH tunnel or a trusted HTTPS reverse proxy to access it remotely.
-      The dashboard tile's plain HTTP link is not a remote sign-in endpoint.
+      Optional LAN HTTP mode supports direct access via a private IP address
+      when explicitly enabled by the administrator.
   tips:
     before_install:
       en_US: |
@@ -59,18 +62,25 @@ x-casaos:
         Access via SSH port forwarding (ssh -L 8789:127.0.0.1:8789 user@server)
         and http://127.0.0.1:8789, or configure a trusted HTTPS reverse proxy.
         On ReCasaOS, use Domains with local-network/VPN-only access and an HTTPS
-        certificate. Do not expose the plain HTTP port to the Internet.
+        certificate.
+
+        Optional LAN HTTP: edit the app Compose configuration, change the port's
+        host_ip from 127.0.0.1 to your server's private LAN IP, and set
+        GITGENIE_ALLOW_LAN_HTTP to "true". Recreate the container, then open
+        http://SERVER_LAN_IP:8789. HTTP sends credentials and session traffic
+        without encryption. Use only on a trusted private network, restrict the
+        port with your firewall, and never forward it from the Internet.
   author: njmike73
   developer: njmike73
   category: Developer
   architectures:
     - amd64
     - arm64
-  version: "0.4.0"
+  version: "0.4.1"
   update_at: "2026-12-19"
   release_notes:
-    en_US: First stable release with session-based login, settings, and repository monitoring.
+    en_US: Optional direct LAN HTTP access with separate sessions; HTTPS remains recommended and localhost binding remains the default.
   website: https://github.com/njmike73/GitGenie
   repo: https://github.com/njmike73/GitGenie
   support: https://github.com/njmike73/GitGenie/issues
-  docs: https://github.com/njmike73/GitGenie/blob/v0.4.0/README.md
+  docs: https://github.com/njmike73/GitGenie/blob/v0.4.1/README.md
