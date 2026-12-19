@@ -1,0 +1,121 @@
+name: silo
+services:
+  silo:
+    image: ghcr.io/silo-server/silo-server:build-3560
+    container_name: silo
+    restart: unless-stopped
+    stop_grace_period: 2m
+    cap_add:
+      - NET_ADMIN
+    environment:
+      PORT: "8080"
+      JF_PORT: "8096"
+      ABS_PORT: "13378"
+      ENABLE_REDIS: "true"
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "Etc/UTC"
+      # Replace this default with: openssl rand -base64 48
+      # Back it up separately; it is required to decrypt saved secrets.
+      SECRET_KEY: "change-this-secret-key-before-exposing-silo-to-the-internet"
+    ports:
+      - target: 8080
+        published: "8090"
+        protocol: tcp
+      - target: 8096
+        published: "8096"
+        protocol: tcp
+      - target: 13378
+        published: "13378"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /config
+      - type: bind
+        source: /DATA/Media
+        target: /mnt/media
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/transcode
+        target: /tmp/silo-transcode
+      - type: bind
+        source: /DATA/AppData/$AppID/download-artifacts
+        target: /tmp/silo-download-artifacts
+    x-casaos:
+      envs:
+        - container: SECRET_KEY
+          description:
+            en_US: Master key for encrypted secrets. Replace the default before use.
+        - container: TZ
+          description:
+            en_US: Time zone (for example, Etc/UTC or America/New_York).
+        - container: PUID
+          description:
+            en_US: User ID that owns Silo data.
+        - container: PGID
+          description:
+            en_US: Group ID that owns Silo data.
+      ports:
+        - container: "8080"
+          description:
+            en_US: Web UI port
+        - container: "8096"
+          description:
+            en_US: Jellyfin/Emby-compatible API port
+        - container: "13378"
+          description:
+            en_US: Audiobookshelf-compatible API port
+      volumes:
+        - container: /config
+          description:
+            en_US: Silo config and application data.
+        - container: /mnt/media
+          description:
+            en_US: Media library (read-only).
+        - container: /tmp/silo-transcode
+          description:
+            en_US: Transcode working directory.
+        - container: /tmp/silo-download-artifacts
+          description:
+            en_US: Prepared download artifacts.
+
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  main: silo
+  author: Snootjrtwk
+  category: Media
+  description:
+    en_US: |
+      Silo is a self-hosted media server for films, series, audiobooks, ebooks, podcasts, and manga.
+
+      It includes a web app, a Jellyfin/Emby-compatible API on port 8096, and an Audiobookshelf-compatible API on port 13378. The web UI is available on port 8090.
+
+      This package mounts /DATA/Media as read-only media at /mnt/media. Adjust the media mount in the app settings or compose file if your library is stored elsewhere.
+
+      Important: replace the default SECRET_KEY with a unique value generated with `openssl rand -base64 48` and back it up separately before exposing Silo to the internet or storing sensitive credentials in it.
+  developer: Silo-Server
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Silo/icon.png
+  tagline:
+    en_US: Self-hosted media server for films, series, audiobooks, and more
+  tips:
+    before_install:
+      en_US: |
+        Replace `SECRET_KEY` with a unique value from `openssl rand -base64 48` and back it up separately. If your media library is not in `/DATA/Media`, change the media mount before starting.
+  title:
+    en_US: Silo
+  index: /
+  port_map: "8090"
+  scheme: http
+  id: io.github.silo-server.silo
+  version: "build-3560"
+  update_at: "2026-12-19"
+  release_notes:
+    en_US: |
+      - Initial CasaOS/ZimaOS package based on Silo build-3560.
+  website: https://siloserver.org
+  repo: https://github.com/Silo-Server/silo-server
+  support: https://github.com/Silo-Server/silo-server/issues
+  docs: https://siloserver.org/docs
