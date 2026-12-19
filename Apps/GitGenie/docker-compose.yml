@@ -1,0 +1,76 @@
+name: gitgenie
+services:
+  gitgenie:
+    image: ghcr.io/njmike73/gitgenie:0.4.0
+    ports:
+      - target: 8789
+        published: "8789"
+        host_ip: 127.0.0.1
+        protocol: tcp
+    volumes:
+      - gitgenie_data:/data
+      - gitgenie_config:/config
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8789/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "3"
+volumes:
+  gitgenie_data:
+  gitgenie_config:
+x-casaos:
+  id: io.github.njmike73.gitgenie
+  main: gitgenie
+  index: /
+  port_map: "8789"
+  scheme: http
+  icon: https://raw.githubusercontent.com/njmike73/GitGenie/v0.4.0/icon.svg
+  title:
+    en_US: GitGenie
+  tagline:
+    en_US: Your self-hosted GitHub activity dashboard
+  description:
+    en_US: |
+      Track submitted and incoming GitHub issues, pull requests, unread replies,
+      issue status changes, repositories and releases in one read-only dashboard.
+      GitGenie includes browser-based setup, configurable monitoring, and persistent
+      local SQLite storage.
+
+      For security the default HTTP listener is published on localhost only.
+      Use an SSH tunnel or a trusted HTTPS reverse proxy to access it remotely.
+      The dashboard tile's plain HTTP link is not a remote sign-in endpoint.
+  tips:
+    before_install:
+      en_US: |
+        A GitHub personal access token with read-only permissions is required.
+        After installation, open container logs to obtain the one-time setup code.
+        Access via SSH port forwarding (ssh -L 8789:127.0.0.1:8789 user@server)
+        and http://127.0.0.1:8789, or configure a trusted HTTPS reverse proxy.
+        On ReCasaOS, use Domains with local-network/VPN-only access and an HTTPS
+        certificate. Do not expose the plain HTTP port to the Internet.
+  author: njmike73
+  developer: njmike73
+  category: Developer
+  architectures:
+    - amd64
+    - arm64
+  version: "0.4.0"
+  update_at: "2026-12-19"
+  release_notes:
+    en_US: First stable release with session-based login, settings, and repository monitoring.
+  website: https://github.com/njmike73/GitGenie
+  repo: https://github.com/njmike73/GitGenie
+  support: https://github.com/njmike73/GitGenie/issues
+  docs: https://github.com/njmike73/GitGenie/blob/v0.4.0/README.md
