@@ -1,0 +1,135 @@
+name: degoog
+services:
+  degoog:
+    image: ghcr.io/degoog-org/degoog:1.3.0
+    container_name: degoog
+    restart: unless-stopped
+    depends_on:
+      degoog-postgres:
+        condition: service_healthy
+      degoog-valkey:
+        condition: service_started
+    environment:
+      DEGOOG_POSTGRES: postgresql://degoog:changeme@degoog-postgres:5432/degoog
+      DEGOOG_PUBLIC_INSTANCE: "false"
+      DEGOOG_VALKEY_URL: redis://degoog-valkey:6379
+    ports:
+      - target: 4444
+        published: "4444"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /app/data
+    x-casaos:
+      envs:
+        - container: DEGOOG_POSTGRES
+          description:
+            en_US: PostgreSQL connection string used by Degoog.
+        - container: DEGOOG_PUBLIC_INSTANCE
+          description:
+            en_US: Set to true only when serving a public instance.
+        - container: DEGOOG_VALKEY_URL
+          description:
+            en_US: Valkey/Redis URL used for shared cache and sync.
+      ports:
+        - container: "4444"
+          description:
+            en_US: Web UI port
+      volumes:
+        - container: /app/data
+          description:
+            en_US: Degoog data directory
+
+  degoog-postgres:
+    image: postgres:17-alpine
+    container_name: degoog-postgres
+    restart: unless-stopped
+    user: "70:70"
+    environment:
+      POSTGRES_DB: degoog
+      POSTGRES_USER: degoog
+      POSTGRES_PASSWORD: changeme
+    volumes:
+      - type: volume
+        source: postgres-data
+        target: /var/lib/postgresql/data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U degoog -d degoog"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    x-casaos:
+      envs:
+        - container: POSTGRES_DB
+          description:
+            en_US: PostgreSQL database name.
+        - container: POSTGRES_USER
+          description:
+            en_US: PostgreSQL user name.
+        - container: POSTGRES_PASSWORD
+          description:
+            en_US: PostgreSQL password. Must match the password in DEGOOG_POSTGRES.
+      volumes:
+        - container: /var/lib/postgresql/data
+          description:
+            en_US: PostgreSQL data directory.
+
+  degoog-valkey:
+    image: valkey/valkey:8-alpine
+    container_name: degoog-valkey
+    command: ["valkey-server", "--save", "", "--appendonly", "no"]
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  postgres-data:
+    name: degoog-postgres-data
+
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  main: degoog
+  author: Snootjrtwk
+  category: Productivity
+  description:
+    en_US: |
+      Degoog is a self-hosted search engine aggregator that queries multiple engines and shows results in one place.
+
+      It supports custom search engines, bang-command plugins, slot plugins, and custom HTTP transports such as curl, FlareSolverr, or your own transport. This package runs Degoog with PostgreSQL for indexing and Valkey for shared caching.
+
+      After installation, open the web UI and start searching. If you expose this instance to the internet, set a strong settings password and review Degoog's environment-variable documentation before enabling public access.
+  developer: degoog-org
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Degoog/icon.png
+  tagline:
+    en_US: Self-hosted search engine aggregator with plugins and extensions
+  tips:
+    before_install:
+      en_US: |
+        Default credentials are for local use only. Before exposing Degoog outside a trusted network, change the PostgreSQL password in both the `degoog` and `degoog-postgres` services, and set `DEGOOG_SETTINGS_PASSWORDS` for the Degoog service.
+  title:
+    en_US: Degoog
+  index: /
+  port_map: "4444"
+  scheme: http
+  id: io.github.degoog-org.degoog
+  version: "1.3.0"
+  update_at: "2026-12-19"
+  release_notes:
+    en_US: |
+      - Initial CasaOS/ZimaOS package based on Degoog 1.3.0.
+  website: https://degoog-org.github.io/docs/
+  repo: https://github.com/degoog-org/degoog
+  support: https://github.com/degoog-org/degoog/issues
+  docs: https://github.com/degoog-org/degoog#readme
