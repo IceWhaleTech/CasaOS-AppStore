@@ -1,0 +1,86 @@
+name: dms
+
+services:
+  # dms-komplett (motom001/dms-appstore#5): Ablago und PostgreSQL in einem Container. PostgreSQL lauscht
+  # nur im Container, ohne Passwort – es gibt kein festes Datenbank-Passwort und keinen Datenbank-Port.
+  dms:
+    image: ghcr.io/motom001/dms-komplett:0.353.0@sha256:4cbf373f1df68a162af1f0f484b68730d3aa0e0044fdffa0b8baaffff378ab77
+    restart: unless-stopped
+    environment:
+      # Ohne Einrichtungscode: Er stünde nur im Protokoll des Containers.
+      ABLAGO_EINRICHTUNGSCODE: "aus"
+    ports:
+      - target: 3000
+        published: "8478"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/files
+        target: /data/files
+      - type: bind
+        source: /DATA/AppData/$AppID/geheim
+        target: /data/geheim
+      - type: bind
+        source: /DATA/AppData/$AppID/sicherung
+        target: /data/sicherung
+      - type: bind
+        source: /DATA/AppData/$AppID/postgres
+        target: /data/postgres
+
+x-casaos:
+  id: io.github.motom001.dms
+  main: dms
+  index: /
+  port_map: "8478"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/motom001/dms-appstore@main/Apps/DMS/icon.png
+  title:
+    en_US: Ablago
+    de_DE: Ablago
+  tagline:
+    en_US: Document filing for home and small businesses
+    de_DE: Dokumentenablage für zu Hause und kleine Betriebe
+  description:
+    en_US: |
+      Ablago is self-hosted document filing for home and small businesses. Contracts, insurance, tax, car, house, medical bills: every topic gets a folder with the fields you need, documents are searchable thanks to built-in text recognition, and reminders make sure no deadline is missed.
+
+      After installing, open the app: a setup assistant asks for the name of your household and creates the first administrator. The database is already connected. The user interface is available in German and English; further languages can be added as packages.
+
+      - Folders with your own fields, registers and views
+      - Full-text search, also in scanned PDFs (OCR)
+      - Tasks, reminders, notes and a daily summary by e-mail
+      - Several users with roles and permissions
+      - Encrypted backups with an emergency sheet, restore in the browser
+    de_DE: |
+      Ablago ist eine selbst gehostete Dokumentenablage für zu Hause und kleine Betriebe. Verträge, Versicherungen, Steuer, Auto, Haus, Arztrechnungen: Jedes Thema bekommt eine Mappe mit den Feldern, die du brauchst. Dank eingebauter Texterkennung findest du jedes Dokument wieder, und Erinnerungen sorgen dafür, dass keine Frist verstreicht.
+
+      Nach der Installation öffnest du die App: Ein Assistent fragt nach dem Namen deines Haushalts und legt den ersten Administrator an. Die Datenbank ist schon angebunden. Die Oberfläche gibt es auf Deutsch und Englisch, weitere Sprachen kommen als Pakete dazu.
+
+      - Mappen mit eigenen Feldern, Registern und Sichten
+      - Volltextsuche, auch in eingescannten PDFs (Texterkennung)
+      - Aufgaben, Erinnerungen, Notizen und eine tägliche Zusammenfassung per E-Mail
+      - Mehrere Benutzer mit Rollen und Rechten
+      - Verschlüsselte Sicherungen mit Notfallblatt, Wiederherstellen im Browser
+  tips:
+    before_install:
+      en_US: Open the app right after installing and finish the setup assistant – until then everyone in your home network could do it. Afterwards, create a backup schedule under Werkbank → Sicherung and copy the backups to another place from time to time.
+      de_DE: Öffne die App direkt nach der Installation und schließe den Einrichtungsassistenten ab – bis dahin könnte das jeder in deinem Heimnetz tun. Lege danach unter Werkbank → Sicherung einen Zeitplan an und kopiere die Sicherungen ab und zu an einen anderen Ort.
+  author: motom001
+  developer: motom001
+  category: Productivity
+  architectures:
+    - amd64
+    - arm64
+  version: "0.353.0"
+  update_at: "2026-12-13"
+  release_notes:
+    en_US: "What is new: https://github.com/motom001/dms/releases/tag/v0.353.0"
+    de_DE: "Was neu ist: https://github.com/motom001/dms/releases/tag/v0.353.0"
+  website: https://ablago.app
+  repo: https://github.com/motom001/dms
+  support: https://github.com/motom001/dms/issues
+  docs: https://help.ablago.app/admin/aktuell/
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/motom001/dms-appstore@main/Apps/DMS/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/motom001/dms-appstore@main/Apps/DMS/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/motom001/dms-appstore@main/Apps/DMS/screenshot-3.png
