@@ -1,0 +1,246 @@
+name: orderrestro
+
+services:
+  orderrestro-web:
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-web:1.55.2
+    container_name: orderrestro-web
+    hostname: orderrestro-web
+    restart: unless-stopped
+    ports:
+      - target: 3000
+        published: "1995"
+        protocol: tcp
+    environment:
+      BACKEND_URL: http://orderrestro-backend:4000
+    depends_on:
+      - orderrestro-backend
+    networks:
+      - orderrestro
+    x-casaos:
+      ports:
+        - container: "3000"
+          description:
+            en_US: OrderRestro web interface
+            es_ES: Interfaz web de OrderRestro
+
+  orderrestro-backend:
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.55.2
+    container_name: orderrestro-backend
+    hostname: orderrestro-backend
+    restart: unless-stopped
+    environment:
+      PORT: "4000"
+      JWT_EXPIRES_IN: "12h"
+      UPLOADS_DIR: /data/uploads
+      CORS_ORIGIN: http://localhost:1995
+      COOKIE_SECURE: "false"
+      SETUP_TOKEN: ""
+    # DATABASE_URL (with the generated password) comes from the file that
+    # orderrestro-init writes. JWT_SECRET is not set on purpose: the app creates
+    # a random one on first start and keeps it in /data/state.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        . /run/orderrestro/database.env
+        npx prisma migrate deploy
+        exec node dist/src/main.js
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /run/orderrestro
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/uploads
+        target: /data/uploads
+      - type: bind
+        source: /DATA/AppData/$AppID/state
+        target: /data/state
+    depends_on:
+      orderrestro-init:
+        condition: service_completed_successfully
+      orderrestro-db:
+        condition: service_healthy
+    networks:
+      - orderrestro
+    x-casaos:
+      envs:
+        - container: SETUP_TOKEN
+          description:
+            en_US: Optional. A passphrase of 16 or more characters that you will type on the first-run setup page. Leave empty and the app generates one and prints it in this container's logs.
+            es_ES: Opcional. Una frase de 16 o más caracteres que escribirás en la página de configuración inicial. Si la dejas vacía, la app genera una y la muestra en los registros de este contenedor.
+        - container: CORS_ORIGIN
+          description:
+            en_US: The address you open OrderRestro at. The default is fine on your home network; change it only if you put the app behind an HTTPS domain.
+            es_ES: La dirección con la que abres OrderRestro. El valor por defecto sirve en tu red local; cámbialo solo si usas un dominio HTTPS.
+        - container: COOKIE_SECURE
+          description:
+            en_US: Set to true only when you open the app over HTTPS. On plain http it must stay false, otherwise sign-in silently fails.
+            es_ES: Pon true solo si abres la app por HTTPS. Con http simple debe quedar en false; si no, el inicio de sesión falla sin aviso.
+      volumes:
+        - container: /data/uploads
+          description:
+            en_US: Uploaded images such as dish photos and staff avatars
+            es_ES: Imágenes subidas, como fotos de platos y avatares del personal
+        - container: /data/state
+          description:
+            en_US: Generated login key and first-run setup token. Created on first start; leave it alone.
+            es_ES: Clave de inicio de sesión generada y token de configuración inicial. Se crea en el primer arranque; no la modifiques.
+
+  orderrestro-db:
+    image: postgres:16-alpine
+    container_name: orderrestro-db
+    hostname: orderrestro-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: orderrestro
+      POSTGRES_PASSWORD_FILE: /run/orderrestro/password
+      POSTGRES_DB: orderrestro
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/postgres
+        target: /var/lib/postgresql/data
+      - type: bind
+        source: /DATA/AppData/$AppID/db-secret
+        target: /run/orderrestro
+        read_only: true
+    depends_on:
+      orderrestro-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U orderrestro -d orderrestro"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - orderrestro
+    x-casaos:
+      volumes:
+        - container: /var/lib/postgresql/data
+          description:
+            en_US: PostgreSQL database with all restaurant data. Back this up.
+            es_ES: Base de datos PostgreSQL con todos los datos del restaurante. Haz copias de seguridad.
+
+  # Runs once per start: creates a random database password the first time and
+  # keeps it afterwards. Postgres runs as UID 70 and the app as root, but Docker
+  # creates the bind-mounted folders as root, so the files get their owner here.
+  # This script deliberately uses no shell variables (ZimaOS interpolates the
+  # file twice and would empty them).
+  orderrestro-init:
+    image: alpine:3.22
+    container_name: orderrestro-init
+    restart: "no"
+    command:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        if [ -s /pgdata/PG_VERSION ] && [ ! -s /secrets/database.env ]; then
+          echo "An OrderRestro database already exists but its saved password is missing from the secrets folder. Restore the secrets folder from a backup, or move the old postgres folder away to start fresh." >&2
+          exit 1
+        fi
+        if [ ! -s /secrets/database.env ]; then
+          umask 077
+          head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n' > /secrets/password.tmp
+          printf 'export DATABASE_URL="postgresql://orderrestro:' > /secrets/database.env.tmp
+          cat /secrets/password.tmp >> /secrets/database.env.tmp
+          printf '@orderrestro-db:5432/orderrestro"\n' >> /secrets/database.env.tmp
+          mv /secrets/password.tmp /secrets/password
+          mv /secrets/database.env.tmp /secrets/database.env
+        fi
+        mkdir -p /db-secret
+        cp /secrets/password /db-secret/password
+        chown 70:70 /db-secret/password
+        chmod 400 /db-secret/password
+        chmod 755 /db-secret
+        chmod 700 /secrets
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+      - type: bind
+        source: /DATA/AppData/$AppID/db-secret
+        target: /db-secret
+      - type: bind
+        source: /DATA/AppData/$AppID/postgres
+        target: /pgdata
+        read_only: true
+    networks:
+      - orderrestro
+
+networks:
+  orderrestro:
+    name: orderrestro
+
+x-casaos:
+  id: com.nodedr.orderrestro
+  main: orderrestro-web
+  index: /
+  port_map: "1995"
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+  author: Raktim Ranjit
+  developer: Raktim Ranjit
+  category: Finance
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OrderRestro/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OrderRestro/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OrderRestro/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OrderRestro/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OrderRestro/screenshot-3.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OrderRestro/screenshot-4.png
+  title:
+    en_US: OrderRestro
+  tagline:
+    en_US: Run your whole restaurant from your own server
+    es_ES: Gestiona todo tu restaurante desde tu propio servidor
+  description:
+    en_US: |
+      OrderRestro is a free, open-source restaurant system that runs on your own hardware, with no subscription and no data leaving your network.
+
+      - Point of sale for dine-in, takeaway and delivery, with split bills, tips, discounts and refunds
+      - Kitchen display split by station, with course pacing
+      - Floor plan with table timers, QR-code ordering at the table, reservations and a waitlist
+      - Stock with automatic ingredient deduction, suppliers, purchase returns and cost reports
+      - Customer records with loyalty points, gift cards and referral rewards
+      - Reports, tax by country, and optional online payment gateways
+      - Works from any phone, tablet or PC browser on your network, and there is an Android app
+
+      Open it at http://YOUR-SERVER-IP:1995 from the till, a waiter's tablet or the kitchen screen.
+    es_ES: |
+      OrderRestro es un sistema gratuito y de código abierto para restaurantes que funciona en tu propio equipo, sin suscripción y sin que tus datos salgan de tu red.
+
+      - Punto de venta para mesa, para llevar y a domicilio, con cuentas divididas, propinas, descuentos y reembolsos
+      - Pantalla de cocina por estaciones, con control de tiempos por curso
+      - Plano de mesas con temporizadores, pedidos por código QR en la mesa, reservas y lista de espera
+      - Inventario con descuento automático de ingredientes, proveedores, devoluciones de compra e informes de costes
+      - Fichas de clientes con puntos de fidelidad, tarjetas regalo y recompensas por recomendación
+      - Informes, impuestos por país y pasarelas de pago en línea opcionales
+      - Funciona desde el navegador de cualquier móvil, tableta u ordenador de tu red, y hay una app para Android
+
+      Ábrelo en http://IP-DE-TU-SERVIDOR:1995 desde la caja, la tableta del camarero o la pantalla de cocina.
+  tips:
+    before_install:
+      en_US: |
+        After installing, open the app and create your restaurant account. For safety, the first-run page asks for a setup token so that nobody else on your network can claim the server. Find the token in the logs of the orderrestro-backend container (look for the box titled FIRST-RUN SETUP TOKEN), or type your own if you filled in SETUP_TOKEN. Sign-up closes for good once the owner exists.
+
+        A random database password is created on first install and kept in the app's secrets folder. Keep that folder in your backups together with the database. All data lives under /DATA/AppData/orderrestro/.
+
+        The app is served over plain http on your local network, which is what the defaults expect. If you publish it on an HTTPS domain, also set COOKIE_SECURE to true and CORS_ORIGIN to that address.
+      es_ES: |
+        Después de instalar, abre la app y crea la cuenta de tu restaurante. Por seguridad, la página inicial pide un token de configuración para que nadie más en tu red pueda reclamar el servidor. Encuentra el token en los registros del contenedor orderrestro-backend (busca el recuadro FIRST-RUN SETUP TOKEN), o escribe el tuyo si rellenaste SETUP_TOKEN. El registro se cierra definitivamente cuando existe el propietario.
+
+        En la primera instalación se crea una contraseña aleatoria de base de datos que se guarda en la carpeta secrets de la app. Incluye esa carpeta en tus copias de seguridad junto con la base de datos. Todos los datos están en /DATA/AppData/orderrestro/.
+
+        La app se sirve por http simple en tu red local, que es lo que esperan los valores por defecto. Si la publicas en un dominio HTTPS, pon también COOKIE_SECURE en true y CORS_ORIGIN con esa dirección.
+  website: https://orderrestro.nodedr.com/
+  repo: https://github.com/Raktim94/orderrestro
+  docs: https://github.com/Raktim94/orderrestro#readme
+  support: https://raktimranjit.com/contact
+  version: "1.55.2"
+  update_at: "2026-12-20"
+  release_notes:
+    en_US: First version in the ZimaOS App Store.
+    es_ES: Primera versión en la tienda de aplicaciones de ZimaOS.
