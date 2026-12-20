@@ -1,7 +1,7 @@
 name: browserbox
 services:
   certs:
-    image: ghcr.io/browserbox/browserbox:21.1.4@sha256:b29fd2990dd98d9eb6bb10071953bf01079f518f1a208efa0749f84f9f4c1078
+    image: ghcr.io/browserbox/browserbox:21.1.9@sha256:8289b0fd747e4108b55c324d6d6c0d35a1743a83926688e4f2040ad7a11dac92
     container_name: browserbox-certs
     restart: "no"
     network_mode: none
@@ -29,7 +29,7 @@ services:
     depends_on:
       certs:
         condition: service_completed_successfully
-    image: ghcr.io/browserbox/browserbox:21.1.4@sha256:b29fd2990dd98d9eb6bb10071953bf01079f518f1a208efa0749f84f9f4c1078
+    image: ghcr.io/browserbox/browserbox:21.1.9@sha256:8289b0fd747e4108b55c324d6d6c0d35a1743a83926688e4f2040ad7a11dac92
     container_name: browserbox
     restart: unless-stopped
     shm_size: 1gb
