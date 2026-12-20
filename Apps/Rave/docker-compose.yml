@@ -1,5 +1,6 @@
 # Rave for CasaOS and ZimaOS: the webmail, Dovecot as its mailbox store, and
-# Apache Tika for attachment search, as one app. See docs/casaos.md.
+# the rave-office converter for previews of Office files, as one app. See
+# docs/casaos.md.
 #
 # The same file is the source for the ZimaOS/CasaOS App Store
 # (Apps/Rave/docker-compose.yml there) and works as a custom install
@@ -25,13 +26,13 @@ name: rave
 
 services:
   rave:
-    image: ghcr.io/henrikekblad/rave:0.10.3
+    image: ghcr.io/henrikekblad/rave:0.22.1
     container_name: rave
     restart: unless-stopped
     depends_on:
       rave-dovecot:
         condition: service_healthy
-      rave-tika:
+      rave-office-convert:
         condition: service_started
     # Locks down the data folder (configs: rave-start.sh), then starts Rave.
     # The first administrator is made in the browser: Rave shows "Create the
@@ -71,8 +72,15 @@ services:
       DOVEADM_API_URL: http://rave-dovecot:8080/doveadm/v1
       DOVEADM_API_KEY_FILE: /etc/dovecot/auth/doveadm-api.key
       # --- Search -----------------------------------------------------------
-      TIKA_URL: http://rave-tika:9998
       SERVER_SEARCH: "off"
+      # --- Files ------------------------------------------------------------
+      # Your own files next to mail and chat (kept under /data). "false" hides it.
+      FILES_ENABLED: "true"
+      # --- Office previews (the rave-office-convert service) ----------------
+      # Word, PowerPoint, Excel, OpenDocument text and RTF files turn into
+      # PDF for the preview. Old Excel files (xls) and OpenDocument
+      # presentations (odp) are offered for download.
+      OFFICE_CLI_URL: http://rave-office-convert:3000
       # --- Connected accounts ----------------------------------------------
       FETCH_ACCOUNTS_ENABLED: "true"
       IDENTITY_SMTP_ENABLED: "true"
@@ -85,6 +93,9 @@ services:
       # claim any client address (and dodge the sign-in limits). Behind a
       # reverse proxy, set the proxy's own address.
       TRUSTED_PROXIES: ""
+      # Chat: users may connect their own Matrix account (Settings →
+      # Chat). "off": no one can.
+      MATRIX_EXTERNAL: "on"
       DATA_DIR: /data
       RUST_LOG: info,tantivy=warn,async_imap=warn
     volumes:
@@ -104,6 +115,7 @@ services:
         protocol: tcp
     networks:
       - rave-internal
+      - rave-office-cli
       - rave-edge
     x-casaos:
       ports:
@@ -133,6 +145,9 @@ services:
         - container: RAVE_ADMIN_REQUIRE_2FA
           description:
             en_US: true makes administrators set up an authenticator app before they can manage users.
+        - container: FILES_ENABLED
+          description:
+            en_US: true shows Files, each user's own files and folders next to their mail (5 GB each unless FILES_QUOTA_MB is set); false hides it.
 
   rave-dovecot:
     # The -root variant starts as root and runs mail as UID 1000.
@@ -175,30 +190,49 @@ services:
           description:
             en_US: The user list and the doveadm API key
 
-  rave-tika:
-    # Reads PDF and Office attachments for search. Uses up to about 1.5 GB
-    # while it parses; idle it needs a few hundred MB.
-    image: apache/tika:3.4.0.0
-    container_name: rave-tika
+  rave-office-convert:
+    # Turns the Office files Rave previews into PDF with ArtCraft's
+    # command-line tools (deploy/stack/compose.convert.yml): only the
+    # converter, not the document editors. The rave-office image of the
+    # same release as rave above.
+    image: ghcr.io/henrikekblad/rave-office:0.22.1
+    container_name: rave-office-convert
     restart: unless-stopped
-    entrypoint: ["/bin/sh", "/stack/tika-start.sh"]
-    configs:
-      - source: tika-start.sh
-        target: /stack/tika-start.sh
+    command: ["convert"]
     environment:
-      JAVA_TOOL_OPTIONS: -Xmx256m
-    deploy:
-      resources:
-        limits:
-          memory: 1536M
-    # No ports and no internet: it parses untrusted files.
+      # Above OFFICE_PREVIEW_MAX_MB (25; Rave sends nothing larger).
+      CONVERT_MAX_MB: "30"
+      CONVERT_TIMEOUT_SECS: "60"
+      CONVERT_CONCURRENCY: "2"
+    # It reads untrusted files: memory, CPU and processes capped, nothing
+    # in the image changed, the files being converted in memory only.
+    mem_limit: 1g
+    cpus: 1
+    pids_limit: 128
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "rave-office-convert", "--healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    # No ports and no internet; only Rave joins its network.
     networks:
-      - rave-internal
+      - rave-office-cli
 
 networks:
-  # Rave, Dovecot and Tika; no way out, no published ports.
+  # Rave and Dovecot; no way out, no published ports.
   rave-internal:
     name: rave-internal
+    internal: true
+  # Rave and the converter only (not Dovecot); no way out either.
+  rave-office-cli:
+    name: rave-office-cli
     internal: true
   # Rave's way out (fetching other accounts, sending, OAuth) and the web port.
   rave-edge:
@@ -377,34 +411,6 @@ configs:
       }
       !include /etc/dovecot/doveadm-api.conf
 
-  tika-start.sh:
-    content: |
-      # Tika for Rave on CasaOS: deploy/stack/tika/tika-config.xml,
-      # then the image's own start command. printf writes the XML with
-      # octal escapes for the angle brackets: ZimaOS takes anything in
-      # them for a placeholder and refuses the file. (No dollar signs,
-      # short lines: see rave-start.sh.)
-      #   taskTimeoutMillis: Rave gives up on an attachment after 30 s.
-      #   maxFiles: restart the parsing process now and then.
-      #   forkedJvmArgs: its heap, below the memory limit.
-      cd /tmp
-      {
-        printf '\074properties\076\074server\076\074params\076'
-        printf '\074taskTimeoutMillis\07660000'
-        printf '\074/taskTimeoutMillis\076'
-        printf '\074maxFiles\0762000\074/maxFiles\076'
-        printf '\074forkedJvmArgs\076'
-        printf '\074arg\076-Xmx1g\074/arg\076'
-        printf '\074arg\076-XX:+ExitOnOutOfMemoryError\074/arg\076'
-        printf '\074/forkedJvmArgs\076'
-        printf '\074/params\076\074/server\076\074/properties\076\n'
-      } > tika-config.xml
-      printenv TIKA_VERSION > tika-version
-      exec java \
-        -cp "/tika-server-standard-`cat tika-version`.jar:/tika-extras/*" \
-        org.apache.tika.server.core.TikaServerCli \
-        -h 0.0.0.0 -c /tmp/tika-config.xml
-
 x-casaos:
   id: se.sensnology.rave
   main: rave
@@ -417,23 +423,25 @@ x-casaos:
   author: Henrik Ekblad
   developer: Henrik Ekblad
   category: Productivity
-  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Rave/icon.svg
-  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Rave/thumbnail.png
+  icon: https://cdn.jsdelivr.net/gh/henrikekblad/rave@main/frontend/public/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/henrikekblad/rave@main/deploy/casaos/thumbnail.png
   screenshot_link:
-    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Rave/screenshot-1.png
-    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Rave/screenshot-2.png
-    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Rave/screenshot-3.png
+    - https://cdn.jsdelivr.net/gh/henrikekblad/rave@main/deploy/casaos/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/henrikekblad/rave@main/deploy/casaos/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/henrikekblad/rave@main/deploy/casaos/screenshot-3.png
   title:
     en_US: Rave
   tagline:
     en_US: All your mail in one self-hosted mailbox
   description:
     en_US: |
-      Rave is a fast webmail that collects the mail of your Gmail, Outlook.com, work and other accounts into a mailbox of your own. It runs your filters on everything, sends each reply through the account it belongs to, and searches all of it, including the text inside PDF and Office attachments.
+      Rave is a fast webmail that collects the mail of your Gmail, Outlook.com, work and other accounts into a mailbox of your own. It runs your filters on everything, sends each reply through the account it belongs to, and searches all of it, including the text inside PDF, Office and OpenDocument attachments and scans (Rave reads them itself, with OCR).
 
       Threads, quick filters, tags, snooze, scheduled send, templates, a calendar with CalDAV and Google sync, keyboard shortcuts, and an installable app for phones and desktops. Several people can each have their own mailbox.
 
-      This app includes Dovecot (the mailbox store) and Apache Tika (attachment search). There is no mail server facing the internet: Rave fetches from your existing accounts and sends through their SMTP servers.
+      Word, PowerPoint, Excel, OpenDocument text and RTF attachments and files open as previews.
+
+      This app includes Dovecot (the mailbox store) and the rave-office converter for those previews, which has no network access. There is no mail server facing the internet: Rave fetches from your existing accounts and sends through their SMTP servers.
   tips:
     before_install:
       en_US: |
@@ -441,12 +449,12 @@ x-casaos:
 
         Then sign in and add your mail accounts under Settings -> My account -> Accounts. More people: Settings -> Administration -> Users (the administrator needs an authenticator app first).
 
-        Rave runs over plain http on the LAN. For use outside your home, put it behind an HTTPS reverse proxy: the sign-in cookies then become Secure by themselves (COOKIE_SECURE=auto). Needs about 2 GB of free memory with attachment search.
+        Rave runs over plain http on the LAN. For use outside your home, put it behind an HTTPS reverse proxy: the sign-in cookies then become Secure by themselves (COOKIE_SECURE=auto). Needs about 1.5 GB of free memory.
   website: https://rave.sensnology.se
   repo: https://github.com/henrikekblad/rave
   docs: https://rave.sensnology.se/docs/casaos
   support: https://github.com/henrikekblad/rave/issues
-  version: "0.10.3"
-  update_at: "2026-12-09"
+  version: "0.22.1"
+  update_at: "2026-12-20"
   release_notes:
-    en_US: First version in the App Store (Rave 0.10.3). The first administrator is created in the browser with a setup code from the app's log; there is no default password.
+    en_US: First version in the App Store.
