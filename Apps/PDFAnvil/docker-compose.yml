@@ -1,0 +1,64 @@
+name: pdf-anvil
+services:
+  pdf-anvil:
+    image: ghcr.io/ahmad-alkaf/pdf-anvil:0.1.4
+    container_name: pdf-anvil
+    restart: unless-stopped
+    network_mode: bridge
+    ports:
+      - target: 80
+        published: "8085"
+        protocol: tcp
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    x-casaos:
+      ports:
+        - container: "80"
+          description:
+            en_US: Web UI HTTP port
+x-casaos:
+  id: com.kaflabs.pdf-anvil
+  main: pdf-anvil
+  index: /
+  port_map: "8085"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/PDFAnvil/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/PDFAnvil/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/PDFAnvil/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/PDFAnvil/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/PDFAnvil/screenshot-3.png
+  title:
+    en_US: PDF Anvil
+  tagline:
+    en_US: PDF tools that run in your browser
+  description:
+    en_US: |
+      PDF Anvil is a set of PDF tools that run in your browser. Your files never leave your device: there is no upload, no account, and no watermark.
+
+      Tools: merge, split, organize, rotate, compress, edit (text, whiteout, highlight, images, drawing), sign, password-protect (AES-256), unlock, images to PDF, scan to PDF with a phone camera, PDF to JPG or PNG, and a PDF viewer. pdf-lib, pdf.js, and qpdf compiled to WebAssembly do the work on your device. The interface is available in 11 languages.
+
+      The container holds only nginx and the static files of the site. It has no processing server and no database, and it needs no volume and no environment variable.
+  tips:
+    before_install:
+      en_US: |
+        Open the Web UI on port 8085. There is no account and nothing to set up.
+
+        After each tool run, the page requests a small static file from this app, for example `/c/run/merge-pdf`, so that the app's access log shows which tools are used. The request has no file data and no cookie, and it goes only to your own device.
+  author: KafLabs
+  developer: KafLabs
+  category: Productivity
+  architectures:
+    - amd64
+    - arm64
+  version: "0.1.4"
+  update_at: "2026-12-22"
+  release_notes:
+    en_US: First version in the ZimaOS App Store.
+  website: https://pdf-anvil.com
+  repo: https://github.com/Ahmad-Alkaf/pdf-anvil
+  support: https://github.com/Ahmad-Alkaf/pdf-anvil/issues
+  docs: https://github.com/Ahmad-Alkaf/pdf-anvil#self-host
