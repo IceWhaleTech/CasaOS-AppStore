@@ -1,7 +1,7 @@
 name: pigallery2
 services:
   pigallery2:
-    image: bpatrik/pigallery2:3.8.0
+    image: bpatrik/pigallery2:4.0.0
     container_name: pigallery2
     restart: unless-stopped
     network_mode: bridge
@@ -49,8 +49,8 @@ x-casaos:
   index: /
   port_map: "8480"
   scheme: http
-  version: "3.8.0"
-  update_at: "2026-11-18"
+  version: "4.0.0"
+  update_at: "2026-12-21"
   release_notes:
     en_US: First version in the ZimaOS App Store.
   architectures:
@@ -87,7 +87,6 @@ x-casaos:
     before_install:
       en_US: |
         PiGallery2 shows the photos in /DATA/Gallery. To use another folder, change the /app/data/images volume before installing.
-        Put some photos into the folder before opening PiGallery2: in version 3.8.0 an empty folder shows an error instead of an empty gallery.
 
         Log in with user admin and password admin, then change the password in Settings → Users.
   website: https://bpatrik.github.io/pigallery2/
