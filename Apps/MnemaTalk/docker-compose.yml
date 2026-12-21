@@ -1,0 +1,225 @@
+name: mnema-talk
+services:
+  app:
+    image: ghcr.io/mnema-xyz/mnema-talk:3.3.31
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_healthy
+    ports:
+      - target: 8080
+        published: "8080"
+        protocol: tcp
+      - target: 50000
+        published: "50000"
+        protocol: udp
+      - target: 3479
+        published: "3479"
+        protocol: udp
+      - target: 3479
+        published: "3479"
+        protocol: tcp
+    environment:
+      PORT: "8080"
+      APP_ENV: "production"
+      PUBLIC_URL: "https://chat.example.com"
+      JWT_SECRET: "change-me-to-at-least-32-random-characters"
+      DATABASE_URL: "postgres://mnema:change-me-db-password@postgres:5432/mnema_talk?sslmode=disable"
+      S3_ENDPOINT: "http://seaweedfs:8333"
+      S3_REGION: "us-east-1"
+      S3_BUCKET: "mnema-media"
+      S3_ACCESS_KEY: "mnema_admin"
+      S3_SECRET_KEY: "change-me-s3-secret"
+      S3_FORCE_PATH_STYLE: "true"
+      ADMIN_USERNAME: "admin"
+      ADMIN_INITIAL_PASSWORD: "change-me-14-chars-min"
+      INITIAL_LANGUAGE: "en"
+      WEBRTC_UDP_PORT_MIN: "50000"
+      WEBRTC_UDP_PORT_MAX: "50050"
+      WEBRTC_BUILTIN_TURN: "auto"
+      WEBRTC_BUILTIN_TURN_PORT: "3479"
+      BACKUP_STATUS_FILE: ""
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/health >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    x-casaos:
+      envs:
+        - container: PUBLIC_URL
+          description:
+            en_US: Public HTTPS URL of your Mnema Talk community (e.g. https://chat.example.com)
+            de_DE: Öffentliche HTTPS-Adresse deiner Mnema-Talk-Community (z. B. https://chat.example.com)
+        - container: JWT_SECRET
+          description:
+            en_US: Random session signing secret (at least 32 characters; generate with openssl rand -hex 32)
+            de_DE: Zufälliges Session-Secret (mind. 32 Zeichen; z. B. openssl rand -hex 32)
+        - container: DATABASE_URL
+          description:
+            en_US: PostgreSQL 18 connection URL (password must match POSTGRES_PASSWORD)
+            de_DE: PostgreSQL-18-Verbindungs-URL (Passwort muss zu POSTGRES_PASSWORD passen)
+        - container: S3_SECRET_KEY
+          description:
+            en_US: S3 secret key for SeaweedFS media storage (at least 8 characters, matches seaweedfs)
+            de_DE: S3-Secret-Key für SeaweedFS-Medienspeicher (mind. 8 Zeichen, identisch mit seaweedfs)
+        - container: ADMIN_INITIAL_PASSWORD
+          description:
+            en_US: First-start Owner password (at least 14 characters; clear after first sign-in)
+            de_DE: Erststart-Owner-Passwort (mind. 14 Zeichen; nach der ersten Anmeldung entfernen)
+      ports:
+        - container: "8080"
+          description:
+            en_US: Web UI, REST API and WebSocket port (serve behind an HTTPS reverse proxy)
+            de_DE: Web-UI-, REST-API- und WebSocket-Port (hinter einem HTTPS-Reverse-Proxy betreiben)
+        - container: "50000"
+          description:
+            en_US: Primary WebRTC UDP mux port for Talks (forward 50000-50050/udp on your router)
+            de_DE: Primärer WebRTC-UDP-Port für Talks (50000-50050/udp im Router weiterleiten)
+        - container: "3479"
+          description:
+            en_US: Built-in TURN relay port (UDP and TCP)
+            de_DE: Eingebauter TURN-Relay-Port (UDP und TCP)
+
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mnema_talk
+      POSTGRES_USER: mnema
+      POSTGRES_PASSWORD: change-me-db-password
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/postgres
+        target: /var/lib/postgresql
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+      - /run/postgresql:size=8m
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    security_opt:
+      - "no-new-privileges:true"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mnema -d mnema_talk"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.57
+    restart: unless-stopped
+    environment:
+      S3_ACCESS_KEY: mnema_admin
+      S3_SECRET_KEY: change-me-s3-secret
+    entrypoint:
+      - sh
+      - -c
+      - |
+        case "$$S3_SECRET_KEY" in
+          *[!A-Za-z0-9._~+/=-]*)
+            echo "S3_SECRET_KEY may only contain letters, digits and . _ ~ + / = -" >&2
+            exit 1 ;;
+        esac
+        if [ "$${#S3_SECRET_KEY}" -lt 8 ]; then
+          echo "S3_SECRET_KEY must be at least 8 characters" >&2
+          exit 1
+        fi
+        umask 077
+        cat > /tmp/s3.json <<EOF
+        {
+          "identities": [
+            {
+              "name": "mnema",
+              "credentials": [{"accessKey": "$$S3_ACCESS_KEY", "secretKey": "$$S3_SECRET_KEY"}],
+              "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+            }
+          ]
+        }
+        EOF
+        exec weed server -ip=127.0.0.1 -ip.bind=127.0.0.1 -s3 -s3.port=8333 -s3.ip.bind=0.0.0.0 -s3.config=/tmp/s3.json -dir=/data
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/seaweedfs
+        target: /data
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m
+    cap_drop:
+      - ALL
+    cap_add:
+      - DAC_OVERRIDE
+    security_opt:
+      - "no-new-privileges:true"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9333/cluster/status >/dev/null && wget -qO- http://127.0.0.1:8333/healthz >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+x-casaos:
+  id: xyz.mnema.talk
+  main: app
+  index: /
+  port_map: "8080"
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+  category: Social
+  author: Mnema
+  developer: Mnema
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/MnemaTalk/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/MnemaTalk/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/MnemaTalk/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/MnemaTalk/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/MnemaTalk/screenshot-3.png
+  title:
+    en_US: Mnema Talk
+    de_DE: Mnema Talk
+  tagline:
+    en_US: Self-hosted community chat with MLS-sealed voice, video and 4K screen sharing
+    de_DE: Selbst gehosteter Community-Chat mit MLS-verschlüsselten Talks und 4K-Bildschirmübertragung
+  description:
+    en_US: |
+      Mnema Talk is a lightweight, self-hosted home for one community: text channels, threads, forums, a wiki, events, roles, webhooks, bots, 2FA, Web Push, and one-click voice and video Talks with screen sharing up to 4K where your hardware supports it.
+
+      Voice, video and screen sharing are end-to-end encrypted with MLS (30-minute key rotation and safety codes). Text stays readable by your self-hosted server so search, moderation, webhooks and bots work cleanly. There is no telemetry and no external account required.
+    de_DE: |
+      Mnema Talk ist ein leichtgewichtiges, selbst gehostetes Zuhause für eine Community: Textkanäle, Threads, Foren, Wiki, Events, Rollen, Webhooks, Bots, 2FA, Web Push sowie Sprach- und Video-Talks mit Bildschirmübertragung bis 4K.
+
+      Sprache, Video und Bildschirmübertragung sind per MLS Ende-zu-Ende-verschlüsselt (30-Minuten-Key-Rotation und Sicherheitscodes). Text bleibt für deinen eigenen Server lesbar, damit Suche, Moderation und Bots funktionieren. Keine Telemetrie, kein externes Konto.
+  tips:
+    before_install:
+      en_US: |
+        Replace PUBLIC_URL, JWT_SECRET (at least 32 characters), POSTGRES_PASSWORD, S3_SECRET_KEY (at least 8 characters, matching both app and seaweedfs), and ADMIN_INITIAL_PASSWORD (at least 14 characters) before starting. Place port 8080 behind an HTTPS reverse proxy and forward UDP 50000-50050 plus UDP+TCP 3479 on your router for Talks.
+      de_DE: |
+        Ersetze vor dem Start PUBLIC_URL, JWT_SECRET (mind. 32 Zeichen), POSTGRES_PASSWORD, S3_SECRET_KEY (mind. 8 Zeichen, in app und seaweedfs identisch) sowie ADMIN_INITIAL_PASSWORD (mind. 14 Zeichen). Betreibe Port 8080 hinter einem HTTPS-Reverse-Proxy und leite UDP 50000-50050 sowie UDP+TCP 3479 im Router weiter.
+  version: "3.3.31"
+  update_at: "2026-12-21"
+  release_notes:
+    en_US: |
+      Initial ZimaOS / CasaOS AppStore release for Mnema Talk v3.3.31 (multi-arch linux/amd64 and linux/arm64, PostgreSQL 18, SeaweedFS S3 storage).
+    de_DE: |
+      Erste ZimaOS-/CasaOS-AppStore-Veröffentlichung für Mnema Talk v3.3.31 (Multi-Arch linux/amd64 und linux/arm64, PostgreSQL 18, SeaweedFS-S3-Speicher).
+  website: "https://mnema.xyz"
+  repo: "https://github.com/mnema-xyz/talk"
+  support: "https://github.com/mnema-xyz/talk/issues"
+  docs: "https://mnema.xyz/host-your-own/"
