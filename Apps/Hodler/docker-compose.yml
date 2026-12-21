@@ -1,0 +1,135 @@
+name: hodler
+
+services:
+  hodler:
+    image: ghcr.io/upliftedrockband/hodler:1.2.0
+    container_name: hodler
+    restart: unless-stopped
+    ports:
+      - target: 8080
+        published: "8487"
+        protocol: tcp
+    environment:
+      POSTGRES_HOST: hodler-postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: hodler
+      # PostgreSQL is only reachable inside this app's network; CasaOS cannot
+      # generate a password, so this one is fixed.
+      POSTGRES_PASSWORD: hodler-casaos
+      POSTGRES_DB: hodler
+      # CasaOS cannot generate secrets either: Hodler creates its signing and
+      # encryption keys once in the hodler-data volume and reuses them.
+      HODLER_SECRETS_DIR: /data/secrets
+      REGISTRATION_MODE: FirstUserOnly
+      BITCOIN_BLOCKSTREAM_URL: https://blockstream.info/api
+      MARKET_FEEDS_ENABLED: "true"
+      TZ: $TZ
+    volumes:
+      # A named volume inherits the image's /data ownership (the app runs as a
+      # non-root user), which a root-created bind mount would not.
+      - type: volume
+        source: hodler-data
+        target: /data
+    healthcheck:
+      test: ["CMD", "dotnet", "/app/Hodler.ApiService.dll", "--healthcheck"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+    depends_on:
+      hodler-postgres:
+        condition: service_healthy
+    x-casaos:
+      ports:
+        - container: "8080"
+          description:
+            en_US: Web UI and API
+      volumes:
+        - container: /data
+          description:
+            en_US: Generated signing and encryption keys. Back up together with the database.
+      envs:
+        - container: BITCOIN_BLOCKSTREAM_URL
+          description:
+            en_US: Esplora API for wallet history. Use your own Esplora server for privacy.
+        - container: MARKET_FEEDS_ENABLED
+          description:
+            en_US: Set to false to disable the optional news and fear and greed feeds.
+        - container: REGISTRATION_MODE
+          description:
+            en_US: FirstUserOnly makes the first account the owner and closes sign-up. Closed blocks sign-up.
+
+  hodler-postgres:
+    image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+    container_name: hodler-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hodler
+      POSTGRES_PASSWORD: hodler-casaos
+      POSTGRES_DB: hodler
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/postgres
+        target: /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hodler -d hodler"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    x-casaos:
+      volumes:
+        - container: /var/lib/postgresql/data
+          description:
+            en_US: Hodler's database (portfolio, wallets, price history).
+
+volumes:
+  hodler-data:
+
+x-casaos:
+  id: io.github.upliftedrockband.hodler
+  architectures:
+    - amd64
+    - arm64
+  main: hodler
+  category: Finance
+  author: upliftedrockband
+  developer: upliftedrockband
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Hodler/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Hodler/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Hodler/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Hodler/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Hodler/screenshot-3.png
+  title:
+    en_US: Hodler
+  tagline:
+    en_US: Self-hosted, watch-only Bitcoin portfolio tracker
+    de_DE: Selbst gehosteter Bitcoin-Portfolio-Tracker (nur lesend)
+  description:
+    en_US: |
+      Hodler builds one ledger from watch-only Bitcoin wallets (xpub, zpub, descriptors or
+      addresses), exchange history and manual trades, and calculates value, profit and loss, net
+      invested, average cost, yearly performance and the amount you could sell tax-free after your
+      holding period, on your own server. It never asks for a seed phrase or a private key.
+
+      An Android app (F-Droid, GitHub) and an installable web app connect to the same server.
+    de_DE: |
+      Hodler führt nur lesend eingebundene Bitcoin-Wallets (xpub, zpub, Deskriptoren oder Adressen),
+      Börsenhistorie und manuelle Käufe in einem Ledger zusammen und berechnet auf deinem eigenen
+      Server Wert, Gewinn und Verlust, investiertes Kapital, Durchschnittskosten, die Entwicklung pro
+      Jahr und den Betrag, den du nach der Haltefrist steuerfrei verkaufen könntest. Hodler fragt nie
+      nach einer Seed-Phrase oder einem privaten Schlüssel.
+  tips:
+    before_install:
+      en_US: |
+        The first account you create becomes the owner of this Hodler; sign-up closes afterwards.
+        Back up the hodler-data volume together with /DATA/AppData/hodler/postgres: the keys in it
+        decrypt stored exchange credentials.
+  port_map: "8487"
+  scheme: http
+  index: /
+  version: "1.2.0"
+  website: https://github.com/upliftedrockband/Hodler
+  repo: https://github.com/upliftedrockband/Hodler
+  support: https://github.com/upliftedrockband/Hodler/issues
+  docs: https://github.com/upliftedrockband/Hodler#readme
