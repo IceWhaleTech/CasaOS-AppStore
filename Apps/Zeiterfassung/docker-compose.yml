@@ -1,0 +1,187 @@
+name: zeiterfassung
+services:
+  zeiterfassung:
+    image: ghcr.io/veridonnetzwerk/zeiterfassung:2.0.0
+    container_name: zeiterfassung
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    ports:
+      - target: 15648
+        published: "15648"
+        protocol: tcp
+    environment:
+      TZ: ${TZ:-Europe/Berlin}
+      PUID: "1000"
+      PGID: "1000"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+    x-casaos:
+      ports:
+        - container: "15648"
+          description:
+            en_US: Web interface and app sync
+            de_DE: Webinterface und App-Sync
+            es_ES: Interfaz web y sincronización de la app
+            fr_FR: Interface web et synchronisation de l'application
+            it_IT: Interfaccia web e sincronizzazione dell'app
+            ja_JP: Webインターフェースとアプリ同期
+            ko_KR: 웹 인터페이스 및 앱 동기화
+            nl_NL: Webinterface en app-synchronisatie
+            pl_PL: Interfejs webowy i synchronizacja aplikacji
+            pt_BR: Interface web e sincronização do app
+            ru_RU: Веб-интерфейс и синхронизация приложения
+            tr_TR: Web arayüzü ve uygulama senkronizasyonu
+            zh_CN: 网页界面和应用同步
+            zh_TW: 網頁介面與應用程式同步
+      volumes:
+        - container: /data
+          description:
+            en_US: Database and daily backups
+            de_DE: Datenbank und tägliche Backups
+            es_ES: Base de datos y copias diarias
+            fr_FR: Base de données et sauvegardes quotidiennes
+            it_IT: Database e backup giornalieri
+            ja_JP: データベースと毎日のバックアップ
+            ko_KR: 데이터베이스 및 일일 백업
+            nl_NL: Database en dagelijkse back-ups
+            pl_PL: Baza danych i codzienne kopie
+            pt_BR: Banco de dados e backups diários
+            ru_RU: База данных и ежедневные резервные копии
+            tr_TR: Veritabanı ve günlük yedekler
+            zh_CN: 数据库和每日备份
+            zh_TW: 資料庫與每日備份
+x-casaos:
+  id: io.github.veridonnetzwerk.zeiterfassung
+  main: zeiterfassung
+  index: /
+  port_map: "15648"
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+  author: VeridonNetzwerk
+  developer: VeridonNetzwerk
+  category: Productivity
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Zeiterfassung/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Zeiterfassung/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Zeiterfassung/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Zeiterfassung/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Zeiterfassung/screenshot-3.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Zeiterfassung/screenshot-4.png
+  title:
+    en_US: Zeiterfassung
+  tagline:
+    en_US: Track your working hours, overtime and pay
+    de_DE: Erfasse deine Arbeitsstunden, Überstunden und deinen Lohn
+    es_ES: Registra tus horas de trabajo, horas extra y nómina
+    fr_FR: Suivez vos heures de travail, vos heures supplémentaires et votre salaire
+    it_IT: Tieni traccia del tuo orario di lavoro, degli straordinari e dello stipendio
+    ja_JP: 勤務時間、残業、給与を記録できます
+    ko_KR: 근무 시간, 초과 근무 시간, 임금을 기록하세요
+    nl_NL: Houd je werkuren, overuren en salaris bij
+    pl_PL: Śledź swoje godziny pracy, nadgodziny i wypłatę
+    pt_BR: Registre suas horas de trabalho, horas extras e salário
+    ru_RU: Отслеживайте рабочие часы, сверхурочные и зарплату
+    tr_TR: Çalışma saatlerini, fazla mesaini ve ücretini takip et
+    zh_CN: 记录你的工时、加班和工资
+    zh_TW: 記錄你的工作時數、加班與薪資
+  description:
+    en_US: Zeiterfassung is a time clock for employees who want their own record of their hours. Clock in and out in the browser or with the Android app, which also works offline and syncs with your server later. See your hours, breaks and overtime for each month, and compare the pay you expect with the pay you received. Add sick days and vacation, see the public holidays of your country, and export your hours as PDF or CSV. A backup is made every day. One installation is for one person.
+    de_DE: Zeiterfassung ist eine Stempeluhr für Beschäftigte, die ihre eigenen Arbeitszeiten festhalten wollen. Stemple dich im Browser oder mit der Android-App ein und aus. Die App funktioniert auch offline und synchronisiert sich später mit deinem Server. Du siehst deine Stunden, Pausen und Überstunden für jeden Monat und kannst den erwarteten Lohn mit dem ausgezahlten vergleichen. Trage Krankheitstage und Urlaub ein, sieh dir die Feiertage deines Landes an und exportiere deine Stunden als PDF oder CSV. Jeden Tag wird ein Backup erstellt. Eine Installation ist für eine Person.
+    es_ES: Zeiterfassung es un reloj de fichaje para empleados que quieren llevar su propio registro de horas. Fichas la entrada y la salida desde el navegador o con la app de Android, que también funciona sin conexión y sincroniza después con tu servidor. Consulta tus horas, descansos y horas extra de cada mes, y compara la nómina que esperas con la que recibes. Añade días de baja y vacaciones, consulta los festivos de tu país y exporta tus horas en PDF o CSV. Se hace una copia de seguridad cada día. Una instalación es para una sola persona.
+    fr_FR: Zeiterfassung est une pointeuse destinée aux employés qui veulent leur propre relevé d'heures. Pointez vos entrées et sorties dans le navigateur ou avec l'application Android, qui fonctionne aussi hors ligne et se synchronise ensuite avec votre serveur. Consultez vos heures, vos pauses et vos heures supplémentaires pour chaque mois, et comparez le salaire attendu au salaire reçu. Ajoutez vos arrêts maladie et vos congés, voyez les jours fériés de votre pays, et exportez vos heures en PDF ou CSV. Une sauvegarde est faite chaque jour. Une installation correspond à une seule personne.
+    it_IT: Zeiterfassung è un registro presenze per dipendenti che vogliono tenere le loro ore da soli. Segna l'ingresso e l'uscita dal browser o con l'app Android, che funziona anche offline e si sincronizza dopo con il tuo server. Vedi le ore, le pause e gli straordinari di ogni mese, e confronta lo stipendio che ti aspetti con quello che hai ricevuto. Aggiungi giorni di malattia e ferie, vedi i giorni festivi del tuo paese ed esporta le tue ore in PDF o CSV. Viene fatto un backup ogni giorno. Una installazione è per una sola persona.
+    ja_JP: Zeiterfassungは、自分の勤務時間を自分で記録したい従業員向けの出退勤記録ツールです。ブラウザやAndroidアプリから出退勤を記録できます。Androidアプリはオフラインでも動作し、あとでサーバーと同期します。月ごとの勤務時間、休憩、残業を確認でき、受け取るはずの給与と実際に受け取った給与を比較できます。病欠や休暇も記録でき、自国の祝日も確認できます。勤務時間はPDFやCSVで出力できます。バックアップは毎日作成されます。1つのインストールにつき1人で使います。
+    ko_KR: Zeiterfassung은 자신의 근무 시간을 스스로 기록하고 싶은 직원을 위한 시간 기록 앱입니다. 브라우저 또는 Android 앱에서 출근·퇴근 시간을 기록할 수 있으며, Android 앱은 오프라인에서도 동작하고 나중에 서버와 동기화됩니다. 월별 근무 시간, 휴식 시간, 초과 근무 시간을 확인할 수 있고, 예상 임금과 실제 수령 임금을 비교할 수 있습니다. 병가일과 휴가를 추가할 수 있고, 해당 국가의 공휴일도 확인할 수 있으며, 근무 시간을 PDF 또는 CSV로 내보낼 수 있습니다. 매일 백업이 이루어집니다. 설치 하나는 한 사람용입니다.
+    nl_NL: Zeiterfassung is een prikklok voor werknemers die hun eigen registratie van hun uren willen. Klok in en uit in de browser of met de Android-app, die ook offline werkt en later syncroniseert met je server. Bekijk je uren, pauzes en overuren per maand, en vergelijk het salaris dat je verwacht met het salaris dat je hebt gekregen. Voeg ziektedagen en vakantie toe, zie de feestdagen van je land, en exporteer je uren als PDF of CSV. Er wordt elke dag een back-up gemaakt. Eén installatie is voor één persoon.
+    pl_PL: Zeiterfassung to zegar pracy dla pracowników, którzy chcą mieć własne zapisy godzin. Rejestruj wejścia i wyjścia w przeglądarce albo w aplikacji na Androida, która działa też bez internetu i później synchronizuje się z twoim serwerem. Zobacz godziny, przerwy i nadgodziny za każdy miesiąc i porównaj wypłatę, której oczekujesz, z tą, którą dostałeś. Dodawaj dni chorobowe i urlop, sprawdzaj święta publiczne w twoim kraju i eksportuj godziny jako PDF lub CSV. Kopia powstaje codziennie. Jedna instalacja jest dla jednej osoby.
+    pt_BR: Zeiterfassung é um registro de ponto para funcionários que querem guardar suas próprias horas. Marque entrada e saída no navegador ou com o app Android, que também funciona offline e sincroniza com seu servidor depois. Veja suas horas, pausas e horas extras de cada mês e compare o salário que você espera com o que você recebeu. Adicione afastamentos por doença e férias, veja os feriados do seu país e exporte suas horas em PDF ou CSV. Um backup é feito todos os dias. Uma instalação é para uma pessoa.
+    ru_RU: Zeiterfassung — это табель учёта рабочего времени для сотрудников, которые хотят вести собственный учёт своих часов. Отмечайте приход и уход через браузер или приложение Android, которое работает и без интернета, а позже синхронизируется с вашим сервером. Смотрите свои часы, перерывы и сверхурочные за каждый месяц и сверяйте ожидаемую зарплату с той, что вы получили. Добавляйте больничные и отпуск, смотрите праздничные дни вашей страны и выгружайте часы в PDF или CSV. Резервная копия создаётся каждый день. Одна установка — для одного человека.
+    tr_TR: Zeiterfassung, kendi saat kaydı tutmak isteyen çalışanlar için bir mesai takip uygulamasıdır. Tarayıcıdan ya da Android uygulamasıyla giriş ve çıkış yapabilirsin. Uygulama çevrimdışı da çalışır ve sonradan sunucunla senkronize olur. Her ayın saatlerini, molalarını ve fazla mesaini görür, beklediğin ücretle aldığın ücreti karşılaştırabilirsin. Hastalık günlerini ve tatili ekleyebilirsin, ülkenin resmî tatillerini görür, saatlerini PDF veya CSV olarak dışa aktarabilirsin. Her gün yedek alınır. Tek kurulum tek kişi içindir.
+    zh_CN: Zeiterfassung 是一款给员工用的考勤工具，用来保存自己的工时记录。可以在浏览器里打卡，也可以用 Android 应用打卡。应用离线也能用，之后会自动同步到你的服务器。你可以查看每个月的工时、休息时间和加班，并对比你预期的工资和实际拿到的工资。还能添加病假和休假，查看所在国家的公共假日，并把工时导出为 PDF 或 CSV。系统每天自动备份一次。一次安装只供一个人使用。
+    zh_TW: Zeiterfassung 是一款給員工使用的考勤工具，方便你保存自己的工時紀錄。可以在瀏覽器或 Android 應用程式中進行上下班簽到與簽退，Android 應用程式也能離線運作，之後再與你的伺服器同步。你可以查看每個月的工時、休息時間與加班，並比對預期的薪資與實際領到的薪資。也能新增病假與休假，查看你所在國家的國定假日，並將工時匯出成 PDF 或 CSV。系統每天都會進行備份。一次安裝只供一人使用。
+  tips:
+    before_install:
+      en_US: |-
+        Open Zeiterfassung right after the installation and create your account. Whoever opens it first creates the only account.
+
+        To install the Android app, open the same address on your phone. The page offers the app for download.
+      de_DE: |-
+        Öffne Zeiterfassung direkt nach der Installation und lege dein Konto an. Wer die Seite zuerst öffnet, legt das einzige Konto an.
+
+        Um die Android-App zu installieren, öffne dieselbe Adresse auf deinem Handy. Die Seite bietet den Download der App an.
+      es_ES: |-
+        Abre Zeiterfassung justo después de la instalación y crea tu cuenta. Quien la abre primero crea la única cuenta.
+
+        Para instalar la app de Android, abre la misma dirección en tu móvil. La página ofrece la app para descargar.
+      fr_FR: |-
+        Ouvrez Zeiterfassung juste après l'installation et créez votre compte. La première personne qui l'ouvre crée le seul compte.
+
+        Pour installer l'application Android, ouvrez la même adresse sur votre téléphone. La page propose l'application au téléchargement.
+      it_IT: |-
+        Apri Zeiterfassung subito dopo l'installazione e crea il tuo account. Chi lo apre per primo crea l'unico account.
+
+        Per installare l'app Android, apri lo stesso indirizzo dal telefono. La pagina offre l'app da scaricare.
+      ja_JP: |-
+        Zeiterfassungをインストール後すぐに開き、アカウントを作成してください。最初に開いた人が唯一のアカウントを作成します。
+
+        Androidアプリをインストールするには、スマートフォンで同じアドレスを開きます。ページからアプリをダウンロードできます。
+      ko_KR: |-
+        설치가 끝나면 Zeiterfassung을 바로 열고 계정을 만드세요. 가장 먼저 연 사람이 유일한 계정을 만듭니다.
+
+        Android 앱을 설치하려면 휴대폰에서 같은 주소를 여세요. 페이지에서 앱을 다운로드할 수 있습니다.
+      nl_NL: |-
+        Open Zeiterfassung direct na de installatie en maak je account aan. Wie het eerst opent, maakt het enige account.
+
+        Om de Android-app te installeren, open hetzelfde adres op je telefoon. De pagina biedt de app aan om te downloaden.
+      pl_PL: |-
+        Otwórz Zeiterfassung od razu po instalacji i załóż konto. Kto otworzy pierwszy, tworzy jedyne konto.
+
+        Żeby zainstalować aplikację na Androidzie, otwórz ten sam adres na telefonie. Strona oferuje pobranie aplikacji.
+      pt_BR: |-
+        Abra o Zeiterfassung logo após a instalação e crie sua conta. Quem abrir primeiro cria a única conta.
+
+        Para instalar o app Android, abra o mesmo endereço no seu celular. A página oferece o app para download.
+      ru_RU: |-
+        Откройте Zeiterfassung сразу после установки и создайте свою учётную запись. Тот, кто открывает приложение первым, создаёт единственную учётную запись.
+
+        Чтобы установить приложение Android, откройте тот же адрес на телефоне. Страница предлагает скачать приложение.
+      tr_TR: |-
+        Zeiterfassung'u kurar kurmaz aç ve hesabını oluştur. İlk açan kişi tek hesabı oluşturur.
+
+        Android uygulamasını kurmak için aynı adresi telefonda aç. Sayfada uygulamayı indirebilirsin.
+      zh_CN: |-
+        安装完成后马上打开 Zeiterfassung 创建你的账户。第一个打开它的人会创建唯一的账户。
+
+        要安装 Android 应用，请在手机上打开同一个地址。页面上会提供应用下载。
+      zh_TW: |-
+        安裝完成後請立即開啟 Zeiterfassung 並建立你的帳號。最先開啟的人會建立唯一的帳號。
+
+        若要安裝 Android 應用程式，請在手機上開啟相同網址。該頁面會提供應用程式的下載。
+  website: https://github.com/VeridonNetzwerk/zeiterfassung
+  repo: https://github.com/VeridonNetzwerk/zeiterfassung
+  docs: https://github.com/VeridonNetzwerk/zeiterfassung#readme
+  support: https://github.com/VeridonNetzwerk/zeiterfassung/issues
+  version: "2.0.0"
+  update_at: "2026-12-22"
+  release_notes:
+    en_US: First version in the ZimaOS App Store.
+    de_DE: Erste Version im ZimaOS App Store.
+    es_ES: Primera versión en el ZimaOS App Store.
+    fr_FR: Première version dans le ZimaOS App Store.
+    it_IT: Prima versione nello ZimaOS App Store.
+    ja_JP: ZimaOS App Storeでの最初のバージョンです。
+    ko_KR: ZimaOS App Store의 첫 버전입니다.
+    nl_NL: Eerste versie in de ZimaOS App Store.
+    pl_PL: Pierwsza wersja w ZimaOS App Store.
+    pt_BR: Primeira versão na ZimaOS App Store.
+    ru_RU: Первая версия в ZimaOS App Store.
+    tr_TR: ZimaOS App Store'daki ilk sürüm.
+    zh_CN: ZimaOS App Store 中的第一个版本。
+    zh_TW: ZimaOS App Store 的首個版本。
