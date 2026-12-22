@@ -2,7 +2,7 @@ name: kryspal-media
 services:
   # One-shot helper: the server runs as a non-root user, so make its data folder writable once.
   kryspal-media-init:
-    image: ghcr.io/kryspal/kryspal-media:0.9.19
+    image: ghcr.io/kryspal/kryspal-media:1.0.0
     container_name: kryspal-media-init
     user: "0:0"
     entrypoint:
@@ -20,7 +20,7 @@ services:
     restart: "no"
 
   kryspal-media:
-    image: ghcr.io/kryspal/kryspal-media:0.9.19
+    image: ghcr.io/kryspal/kryspal-media:1.0.0
     container_name: kryspal-media
     user: "${PUID:-1000}:${PGID:-1000}"
     restart: unless-stopped
@@ -64,7 +64,7 @@ services:
 
   # The service must be named "postgres": the server connects to postgres:5432.
   postgres:
-    image: ghcr.io/kryspal/kryspal-media-postgres:16-0.9.19
+    image: ghcr.io/kryspal/kryspal-media-postgres:16-1.0.0
     container_name: kryspal-media-postgres
     restart: unless-stopped
     stop_grace_period: 60s
@@ -134,22 +134,22 @@ x-casaos:
         - In Infuse, SenPlayer or VidHub, add an Emby (or Jellyfin) server at `http://<your-device>:5797`.
         - The database password is generated on first start and kept in `/DATA/AppData/kryspal-media/db`. Keep that folder together with `pgdata` when you back up or move the app.
         - Port 5798 is for access from the internet: forward only this port on your router. Automatic discovery on the local network (UDP 7359) is off; add the server by address.
-        - This is a beta release. Before upgrading, back up the database (see https://media.kryspal.net/docs/).
+        - Before upgrading, back up the database (see https://media.kryspal.net/docs/).
       zh_CN: |
         - 默认读取 `/DATA/Media` 里的媒体（挂载到容器的 `/media`）。要换文件夹，请在应用设置里修改这个卷；更多文件夹请挂到单独的容器路径，例如 `/movies`（不要放在 `/media` 里面），并在 `MEDIA_ROOT` 设置里列出，例如 `/media:/movies`。
         - 安装后打开应用，按设置向导创建第一位管理员，再从 `/media` 下的文件夹添加片库。
         - 在 Infuse、SenPlayer 或 VidHub 里添加 Emby（或 Jellyfin）服务器，地址填 `http://<设备地址>:5797`。
         - 数据库密码在第一次启动时自动生成，保存在 `/DATA/AppData/kryspal-media/db`。备份或迁移时请与 `pgdata` 一起保留。
         - 5798 端口供外网访问：路由器只转发这一个端口。局域网自动发现（UDP 7359）未开启，请手动输入地址。
-        - 当前是测试版，升级前请先备份数据库（见 https://media.kryspal.net/zh/docs/）。
+        - 升级前请先备份数据库（见 https://media.kryspal.net/zh/docs/）。
   author: Kryspal
   developer: Kryspal
   category: Media
   architectures:
     - amd64
     - arm64
-  version: "0.9.19"
-  update_at: "2026-10-24"
+  version: "1.0.0"
+  update_at: "2026-12-22"
   release_notes:
     en_US: First release in the ZimaOS App Store.
     zh_CN: 首次上架 ZimaOS 应用商店。
