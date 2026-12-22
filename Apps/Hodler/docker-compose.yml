@@ -1,10 +1,31 @@
 name: hodler
 
 services:
+  hodler-init:
+    image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+    container_name: hodler-init
+    restart: "no"
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        if [ ! -s /secrets/db-password ]; then
+          tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 40 > /secrets/db-password
+          chmod 644 /secrets/db-password
+        fi
+    volumes:
+      - type: volume
+        source: hodler-secrets
+        target: /secrets
+
   hodler:
-    image: ghcr.io/upliftedrockband/hodler:1.2.0
+    image: ghcr.io/upliftedrockband/hodler:1.2.0@sha256:e01424c46fa5d6b5fd9db8222aa48e350140041833bed28de0afaf87c99300d6
     container_name: hodler
     restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - export POSTGRES_PASSWORD="$(cat /secrets/db-password)"; exec dotnet Hodler.ApiService.dll
     ports:
       - target: 8080
         published: "8487"
@@ -13,9 +34,7 @@ services:
       POSTGRES_HOST: hodler-postgres
       POSTGRES_PORT: "5432"
       POSTGRES_USER: hodler
-      # PostgreSQL is only reachable inside this app's network; CasaOS cannot
-      # generate a password, so this one is fixed.
-      POSTGRES_PASSWORD: hodler-casaos
+      # Read from the generated secret in /secrets by the command below.
       POSTGRES_DB: hodler
       # CasaOS cannot generate secrets either: Hodler creates its signing and
       # encryption keys once in the hodler-data volume and reuses them.
@@ -30,6 +49,10 @@ services:
       - type: volume
         source: hodler-data
         target: /data
+      - type: volume
+        source: hodler-secrets
+        target: /secrets
+        read_only: true
     healthcheck:
       test: ["CMD", "dotnet", "/app/Hodler.ApiService.dll", "--healthcheck"]
       interval: 30s
@@ -37,6 +60,8 @@ services:
       retries: 3
       start_period: 90s
     depends_on:
+      hodler-init:
+        condition: service_completed_successfully
       hodler-postgres:
         condition: service_healthy
     x-casaos:
@@ -65,12 +90,20 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: hodler
-      POSTGRES_PASSWORD: hodler-casaos
+      # Official postgres entrypoint reads the generated secret from this file.
+      POSTGRES_PASSWORD_FILE: /secrets/db-password
       POSTGRES_DB: hodler
     volumes:
       - type: bind
         source: /DATA/AppData/$AppID/postgres
         target: /var/lib/postgresql/data
+      - type: volume
+        source: hodler-secrets
+        target: /secrets
+        read_only: true
+    depends_on:
+      hodler-init:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U hodler -d hodler"]
       interval: 10s
@@ -84,6 +117,7 @@ services:
 
 volumes:
   hodler-data:
+  hodler-secrets:
 
 x-casaos:
   id: io.github.upliftedrockband.hodler
