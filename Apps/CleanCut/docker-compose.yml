@@ -1,7 +1,7 @@
 name: clean-media
 services:
   clean-media:
-    image: ghcr.io/lumblehamb/clean-media-stack:1.3.3@sha256:a23dcbfd1b05c02480047818a44984467a2f15b9aa1c41efe0f201a48794b3a6
+    image: ghcr.io/lumblehamb/clean-media-stack:1.3.4@sha256:3870d0cca85d3f8f404bf2312bd2eadd9901a4fc9e4d2700c7fff2b8f96bc0c0
     container_name: clean-media
     restart: unless-stopped
     stop_grace_period: 60s
@@ -100,10 +100,12 @@ x-casaos:
   index: /
   scheme: http
   port_map: "8585"
-  version: "1.3.3"
-  update_at: "2026-12-20"
+  version: "1.3.4"
+  update_at: "2026-12-22"
   release_notes:
     en_US: |-
+      - 1.3.4: new movies and shows can go straight into the folders your Plex libraries already use. CleanCut asks once, and can move the titles it already downloaded.
+      - 1.3.4: in folders that also hold your own movies and shows, only what CleanCut downloads is cleaned, plus any titles you pick.
       - 1.3.3: new movies and shows go into your Movies and TV folders on Umbrel, and the Kids library sits next to Movies.
       - 1.3.2: Umbrel: downloads now work on a new install (the download folder is prepared with the right owner).
       - 1.3.2: subtitles that run past the end of a video no longer make cleaning fail.
