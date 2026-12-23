@@ -1,0 +1,88 @@
+name: andivo-server
+services:
+  andivo-server:
+    image: ghcr.io/faraday1987/andivo-server:0.1.1791@sha256:777e78ddde6c0413a953c48a291998bf5099a2f77a9710184eff0e31afef4c79
+    user: 1000:1000
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
+    read_only: true
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    tmpfs:
+    - "/tmp:rw,noexec,nosuid,nodev,mode=1777,size=512m"
+    ports:
+    - 7070:7070/tcp
+    environment:
+      ANDIVO_LAN_IP: ''
+    volumes:
+    - type: bind
+      source: "/DATA/AppData/andivo-server"
+      target: "/config"
+      read_only: false
+      bind:
+        create_host_path: false
+    - type: bind
+      source: "/DATA/Media"
+      target: "/media"
+      read_only: true
+      bind:
+        create_host_path: false
+    x-casaos:
+      ports:
+      - container: '7070'
+        description:
+          en_US: Media API and health check on the local network
+          es_ES: API multimedia y estado en la red local
+      volumes:
+      - container: "/config"
+        description:
+          en_US: Private server data and account link. Keep this folder on updates.
+          es_ES: Datos privados y vínculo con la cuenta. Conserva esta carpeta al actualizar.
+      - container: "/media"
+        description:
+          en_US: Choose your existing movie and series library (read only).
+          es_ES: Elige la carpeta de películas y series que ya usas (solo lectura).
+      envs:
+      - container: ANDIVO_LAN_IP
+        description:
+          en_US: Optional LAN IPv4 of the server
+          es_ES: IPv4 local del servidor, opcional
+x-casaos:
+  main: andivo-server
+  index: "/health"
+  port_map: '7070'
+  scheme: http
+  icon: https://www.andivo.tv/favicon/web-app-manifest-512x512.png
+  title:
+    en_US: Andivo Server
+    es_ES: Andivo Server
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: 0.1.1791
+  tagline:
+    en_US: Watch your own movies and series from your home server.
+    es_ES: Ve tus películas y series desde tu servidor doméstico.
+  description:
+    en_US: Andivo Server connects an existing media folder to your Andivo account. Play compatible files directly on your network. Choose the host library for /media and keep /config on persistent storage. An Andivo account and a one-time terminal setup are required. Open shows the local JSON health check. Manage the server at https://www.andivo.tv/dashboard?s=servidor.
+    es_ES: Andivo Server conecta una carpeta de medios con tu cuenta de Andivo. Reproduce archivos compatibles directamente en tu red. Selecciona tu biblioteca para /media y conserva /config en almacenamiento persistente. Necesitas una cuenta de Andivo y una configuración inicial por terminal. Abrir muestra el estado local en JSON. Gestiona el servidor en https://www.andivo.tv/dashboard?s=servidor.
+  developer: Andivo
+  author: Andivo
+  website: https://www.andivo.tv
+  id: tv.andivo.server
+  release_notes:
+    en_US: 'Andivo Server 0.1.1791 for ARM64 and AMD64. Back up /config, keep both mounts and replace the container. Release details: https://dl.andivo.tv/downloads/andivo-server/releases/0.1.1791/RELEASE.md'
+    es_ES: Andivo Server 0.1.1791 para ARM64 y AMD64. Respalda /config, conserva ambos montajes y sustituye el contenedor. Detalles de la versión en https://dl.andivo.tv/downloads/andivo-server/releases/0.1.1791/RELEASE.md
+  tips:
+    before_install:
+      en_US: Before installing, follow the setup guide to link this server. Prepare /DATA/AppData/andivo-server (UID/GID 1000, mode 0700, marker .andivo-server mode 0600). Mount your existing library read only at /media. Check both host paths and keep port 7070 on a trusted LAN. Never publish port 7071. On updates reuse the entire config folder.
+      es_ES: Antes de instalar, vincula el servidor siguiendo la guía. Prepara /DATA/AppData/andivo-server (UID/GID 1000, modo 0700, marca .andivo-server 0600). Monta la biblioteca existente en /media en solo lectura. Comprueba ambas rutas y limita 7070 a una red de confianza. No publiques 7071. Al actualizar reutiliza la carpeta completa de configuración.
+  docs: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AndivoServer/README.md
+  support: https://www.andivo.tv/en/docs
+  screenshot_link:
+  - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AndivoServer/screenshot-1.png
+  - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AndivoServer/screenshot-2.png
