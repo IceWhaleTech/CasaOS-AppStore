@@ -1,7 +1,7 @@
 name: mashina
 services:
   mashina:
-    image: ghcr.io/kosavan/mashina:1.17.0
+    image: ghcr.io/kosavan/mashina:1.22.1
     container_name: mashina
     restart: unless-stopped
     init: true
@@ -33,8 +33,8 @@ x-casaos:
   architectures:
     - amd64
     - arm64
-  version: "1.17.0"
-  update_at: "2026-11-27"
+  version: "1.22.1"
+  update_at: "2026-12-24"
   author: kosavan
   developer: MASHINA
   title:
@@ -53,12 +53,12 @@ x-casaos:
       en_US: 'On first setup, create your administrator from the host terminal with: docker exec -it mashina /app/.venv/bin/python -m backend.cli create-admin. Use the web UI to export full backups before updating.'
       ru_RU: 'При первой настройке создайте администратора в терминале сервера: docker exec -it mashina /app/.venv/bin/python -m backend.cli create-admin. Перед обновлением выгрузите полный бэкап через веб-интерфейс.'
   release_notes:
-    en_US: Improved mobile navigation, earlier maintenance reminders, and faster entry of fuel volume, price and total.
-    ru_RU: Улучшена мобильная навигация. Ближайшее ТО видно раньше, а данные заправки вводятся быстрее.
-  icon: https://raw.githubusercontent.com/kosavan/mashina/v1.13.0/frontend/public/icon-512.png
+    en_US: Home Assistant setup and sensor names, PDF reports, CSV exports and reminders are now available in eight languages.
+    ru_RU: Настройка Home Assistant и названия датчиков, отчёты PDF, выгрузки CSV и напоминания теперь доступны на восьми языках.
+  icon: https://raw.githubusercontent.com/kosavan/mashina/v1.22.1/frontend/public/icon-512.png
   screenshot_link:
-    - https://raw.githubusercontent.com/kosavan/mashina/v1.13.0/docs/assets/en/mashina-overview.png
+    - https://raw.githubusercontent.com/kosavan/mashina/v1.22.1/docs/assets/en/mashina-overview.png
   website: https://kosavan.github.io/mashina/
   repo: https://github.com/kosavan/mashina
   support: https://github.com/kosavan/mashina/issues
-  docs: https://github.com/kosavan/mashina/blob/v1.17.0/docs/container-image.md
+  docs: https://github.com/kosavan/mashina/blob/v1.22.1/docs/container-image.md
