@@ -5,7 +5,7 @@ services:
     environment:
       TZ: ""
       CRON_MIN: "1,31"
-    image: freshrss/freshrss:1.29.1
+    image: freshrss/freshrss:1.31.0
     network_mode: bridge
     ports:
       - target: 80
@@ -83,69 +83,84 @@ x-casaos:
   store_app_id: freshrss
   title:
     en_US: FreshRSS
-  version: "1.29.1"
-  update_at: "2026-05-20"
+  version: "1.31.0"
+  update_at: "2026-11-23"
   release_notes:
     en_US: |-
-      - 1.29.1 is a bug-fix release following FreshRSS 1.29.0.
-      - Adds .txt feed URL imports in addition to OPML workflows.
-      - Adds a CLI for periodic SQLite export and includes fixes from the 1.29.x cycle.
+      - 1.31.0 is a security-oriented major release with several critical security patches.
+      - Requires PHP 8.2+ (PHP 8.1 dropped); PHP 8.4+ recommended. The Docker image already ships a supported PHP.
+      - Login now compares the password directly, relying on HTTPS instead of a custom client-side bcrypt challenge.
+      - Adds native HTML5 parsing (PHP 8.4+), native image lazyload, per-query sorting criteria, and many security fixes.
     en_GB: |-
-      - 1.29.1 is a bug-fix release following FreshRSS 1.29.0.
-      - Adds .txt feed URL imports in addition to OPML workflows.
-      - Adds a CLI for periodic SQLite export and includes fixes from the 1.29.x cycle.
+      - 1.31.0 is a security-oriented major release with several critical security patches.
+      - Requires PHP 8.2+ (PHP 8.1 dropped); PHP 8.4+ recommended. The Docker image already ships a supported PHP.
+      - Login now compares the password directly, relying on HTTPS instead of a custom client-side bcrypt challenge.
+      - Adds native HTML5 parsing (PHP 8.4+), native image lazyload, per-query sorting criteria, and many security fixes.
     it_IT: |-
-      - 1.29.1 is a bug-fix release following FreshRSS 1.29.0.
-      - Adds .txt feed URL imports in addition to OPML workflows.
-      - Adds a CLI for periodic SQLite export and includes fixes from the 1.29.x cycle.
+      - 1.31.0 è una release maggiore orientata alla sicurezza con diverse patch critiche.
+      - Richiede PHP 8.2+ (PHP 8.1 rimosso); PHP 8.4+ consigliato. L'immagine Docker include già una versione di PHP supportata.
+      - Il login ora confronta direttamente la password, affidandosi a HTTPS invece della sfida bcrypt lato client.
+      - Aggiunge il parsing HTML5 nativo (PHP 8.4+), il lazyload nativo delle immagini, criteri di ordinamento per le query e molte correzioni di sicurezza.
     nb_NO: |-
-      - 1.29.1 is a bug-fix release following FreshRSS 1.29.0.
-      - Adds .txt feed URL imports in addition to OPML workflows.
-      - Adds a CLI for periodic SQLite export and includes fixes from the 1.29.x cycle.
+      - 1.31.0 er en sikkerhetsrettet hovedutgivelse med flere kritiske sikkerhetsoppdateringer.
+      - Krever PHP 8.2+ (PHP 8.1 fjernet); PHP 8.4+ anbefales. Docker-imaget leveres allerede med en støttet PHP-versjon.
+      - Innlogging sammenligner nå passordet direkte og bruker HTTPS i stedet for en egen bcrypt-utfordring i nettleseren.
+      - Legger til innebygd HTML5-parsing (PHP 8.4+), innebygd lazyload for bilder, egne sorteringskriterier for søk og mange sikkerhetsrettelser.
     zh_CN: |-
-      - 1.29.1 is a bug-fix release following FreshRSS 1.29.0.
-      - Adds .txt feed URL imports in addition to OPML workflows.
-      - Adds a CLI for periodic SQLite export and includes fixes from the 1.29.x cycle.
+      - 1.31.0 是以安全为主的重要版本，包含多项关键安全修复。
+      - 要求 PHP 8.2+（不再支持 PHP 8.1），推荐 PHP 8.4+。Docker 镜像已内置受支持的 PHP 版本。
+      - 登录改为直接比对密码，依赖 HTTPS 而非此前客户端自定义的 bcrypt 挑战。
+      - 新增原生 HTML5 解析（PHP 8.4+）、原生图片懒加载、用户查询自定义排序规则，以及大量安全修复。
     ja_JP: |-
-      - 1.29.1 is a bug-fix release following FreshRSS 1.29.0.
-      - Adds .txt feed URL imports in addition to OPML workflows.
-      - Adds a CLI for periodic SQLite export and includes fixes from the 1.29.x cycle.
+      - 1.31.0 は多数の重要なセキュリティ修正を含むセキュリティ重視のメジャーリリースです。
+      - PHP 8.2+ が必要です（PHP 8.1 は非対応）。PHP 8.4+ を推奨します。Docker イメージには対応済みの PHP が含まれています。
+      - ログインはクライアント側の bcrypt チャレンジを廃止し、HTTPS を前提にパスワードを直接比較する方式になりました。
+      - ネイティブ HTML5 パース（PHP 8.4+）、画像のネイティブ遅延読み込み、ユーザークエリのソート条件指定、その他多数のセキュリティ修正を追加しました。
     ko_KR: |-
-      - 1.29.1 is a bug-fix release following FreshRSS 1.29.0.
-      - Adds .txt feed URL imports in addition to OPML workflows.
-      - Adds a CLI for periodic SQLite export and includes fixes from the 1.29.x cycle.
+      - 1.31.0은 여러 중요한 보안 패치가 포함된 보안 중심의 주요 릴리스입니다.
+      - PHP 8.2 이상이 필요합니다(PHP 8.1 지원 종료). PHP 8.4 이상을 권장합니다. Docker 이미지에는 지원되는 PHP가 이미 포함되어 있습니다.
+      - 로그인은 클라이언트 측 bcrypt 챌린지를 대신해 HTTPS를 전제로 비밀번호를 직접 비교합니다.
+      - 네이티브 HTML5 파싱(PHP 8.4 이상), 이미지 지연 로딩, 사용자 쿼리별 정렬 기준 및 다수의 보안 수정이 추가되었습니다.
     fr_FR: |-
-      - 1.29.1 is a bug-fix release following FreshRSS 1.29.0.
-      - Adds .txt feed URL imports in addition to OPML workflows.
-      - Adds a CLI for periodic SQLite export and includes fixes from the 1.29.x cycle.
+      - 1.31.0 est une version majeure axée sur la sécurité avec plusieurs correctifs critiques.
+      - Nécessite PHP 8.2+ (PHP 8.1 abandonné) ; PHP 8.4+ recommandé. L'image Docker embarque déjà une version de PHP prise en charge.
+      - La connexion compare désormais directement le mot de passe, en s'appuyant sur HTTPS au lieu du défi bcrypt côté client.
+      - Ajoute l'analyse HTML5 native (PHP 8.4+), le lazyload natif des images, des critères de tri par requête utilisateur et de nombreux correctifs de sécurité.
     de_DE: |-
-      - 1.29.1 is a bug-fix release following FreshRSS 1.29.0.
-      - Adds .txt feed URL imports in addition to OPML workflows.
-      - Adds a CLI for periodic SQLite export and includes fixes from the 1.29.x cycle.
+      - 1.31.0 ist ein sicherheitsorientiertes Hauptrelease mit mehreren kritischen Sicherheitskorrekturen.
+      - Erfordert PHP 8.2+ (PHP 8.1 entfällt); PHP 8.4+ empfohlen. Das Docker-Image enthält bereits eine unterstützte PHP-Version.
+      - Die Anmeldung vergleicht das Passwort nun direkt und setzt auf HTTPS statt einer eigenen bcrypt-Challenge im Browser.
+      - Neu: natives HTML5-Parsing (PHP 8.4+), natives Lazy-Loading für Bilder, eigene Sortierkriterien für Benutzerabfragen sowie zahlreiche Sicherheitskorrekturen.
     sv_SE: |-
-      - 1.29.1 is a bug-fix release following FreshRSS 1.29.0.
-      - Adds .txt feed URL imports in addition to OPML workflows.
-      - Adds a CLI for periodic SQLite export and includes fixes from the 1.29.x cycle.
+      - 1.31.0 är en säkerhetsinriktad huvudutgåva med flera kritiska säkerhetsrättelser.
+      - Kräver PHP 8.2+ (PHP 8.1 borttaget); PHP 8.4+ rekommenderas. Docker-imagen innehåller redan en PHP-version som stöds.
+      - Inloggningen jämför nu lösenordet direkt och förlitar sig på HTTPS istället för en egen bcrypt-utmaning i klienten.
+      - Lägger till inbyggd HTML5-tolkning (PHP 8.4+), inbyggd lazyload för bilder, egna sorteringskriterier för sökfrågor och många säkerhetsrättelser.
     el_GR: |-
-      - 1.29.1 is a bug-fix release following FreshRSS 1.29.0.
-      - Adds .txt feed URL imports in addition to OPML workflows.
-      - Adds a CLI for periodic SQLite export and includes fixes from the 1.29.x cycle.
+      - Το 1.31.0 είναι μια κύρια έκδοση με έμφαση στην ασφάλεια και πολλές κρίσιμες διορθώσεις ασφαλείας.
+      - Απαιτεί PHP 8.2+ (κατάργηση PHP 8.1), με σύσταση PHP 8.4+. Η εικόνα Docker περιλαμβάνει ήδη υποστηριζόμενη έκδοση PHP.
+      - Η σύνδεση συγκρίνει πλέον απευθείας τον κωδικό πρόσβασης, βασιζόμενη σε HTTPS αντί για τη δική μας πρόκληση bcrypt στον client.
+      - Προσθέτει εγγενή ανάλυση HTML5 (PHP 8.4+), εγγενή lazyload εικόνων, κριτήρια ταξινόμησης ανά αναζήτηση χρήστη και πολλές διορθώσεις ασφαλείας.
     hr_HR: |-
-      - 1.29.1 is a bug-fix release following FreshRSS 1.29.0.
-      - Adds .txt feed URL imports in addition to OPML workflows.
-      - Adds a CLI for periodic SQLite export and includes fixes from the 1.29.x cycle.
+      - 1.31.0 je sigurnosno usmjereno glavno izdanje s nekoliko kritičnih sigurnosnih ispravaka.
+      - Zahtijeva PHP 8.2+ (PHP 8.1 uklonjen); preporučuje se PHP 8.4+. Docker slika već sadrži podržanu verziju PHP-a.
+      - Prijava sada izravno uspoređuje lozinku, oslanjajući se na HTTPS umjesto vlastitog bcrypt izazova na klijentu.
+      - Dodaje izvorno HTML5 parsiranje (PHP 8.4+), izvorni lazyload slika, vlastite kriterije sortiranja za korisničke upite i mnoge sigurnosne ispravke.
     pt_PT: |-
-      - 1.29.1 is a bug-fix release following FreshRSS 1.29.0.
-      - Adds .txt feed URL imports in addition to OPML workflows.
-      - Adds a CLI for periodic SQLite export and includes fixes from the 1.29.x cycle.
+      - O 1.31.0 é uma versão principal orientada para a segurança, com várias correções críticas.
+      - Requer PHP 8.2+ (PHP 8.1 removido); recomenda-se PHP 8.4+. A imagem Docker já inclui uma versão de PHP suportada.
+      - O início de sessão compara agora diretamente a palavra-passe, recorrendo a HTTPS em vez do desafio bcrypt no cliente.
+      - Adiciona análise HTML5 nativa (PHP 8.4+), lazyload nativo de imagens, critérios de ordenação por consulta de utilizador e muitas correções de segurança.
     ru_RU: |-
-      - 1.29.1 is a bug-fix release following FreshRSS 1.29.0.
-      - Adds .txt feed URL imports in addition to OPML workflows.
-      - Adds a CLI for periodic SQLite export and includes fixes from the 1.29.x cycle.
+      - 1.31.0 — крупный релиз, ориентированный на безопасность, с несколькими критическими исправлениями.
+      - Требуется PHP 8.2+ (поддержка PHP 8.1 прекращена); рекомендуется PHP 8.4+. В образе Docker уже используется поддерживаемая версия PHP.
+      - Вход теперь сравнивает пароль напрямую и полагается на HTTPS вместо собственного bcrypt-вызова на стороне клиента.
+      - Добавлены нативный разбор HTML5 (PHP 8.4+), нативная ленивая загрузка изображений, собственные критерии сортировки для пользовательских запросов и множество исправлений безопасности.
     tr_TR: |-
-      - 1.29.1 is a bug-fix release following FreshRSS 1.29.0.
-      - Adds .txt feed URL imports in addition to OPML workflows.
-      - Adds a CLI for periodic SQLite export and includes fixes from the 1.29.x cycle.
+      - 1.31.0, birkaç kritik güvenlik düzeltmesi içeren güvenlik odaklı bir ana sürümdür.
+      - PHP 8.2+ gerektirir (PHP 8.1 desteği kaldırıldı); PHP 8.4+ önerilir. Docker imajı zaten desteklenen bir PHP sürümü içerir.
+      - Oturum açma artık istemci tarafındaki bcrypt sorgusu yerine HTTPS'e güvenerek parolayı doğrudan karşılaştırır.
+      - Yerel HTML5 ayrıştırma (PHP 8.4+), yerel görsel lazy-load, kullanıcı sorguları için sıralama ölçütleri ve birçok güvenlik düzeltmesi eklendi.
   website: "https://freshrss.org/"
   repo: "https://github.com/FreshRSS/FreshRSS"
   support: "https://github.com/FreshRSS/FreshRSS/issues"
