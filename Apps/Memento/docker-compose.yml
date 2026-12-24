@@ -1,7 +1,7 @@
 name: memento
 
 services:
-  # Creates the passwords the first time, then starts the database.
+  # Creates the passwords the first time, then starts the database. Only Memento can read them.
   postgres:
     image: pgvector/pgvector:pg16
     restart: unless-stopped
@@ -11,12 +11,14 @@ services:
     command:
       - |
         cd /secrets
-        umask 022
+        umask 077
         [ -s database ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > database
         [ -s session ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > session
         [ -s encryption ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > encryption
         [ -s tasks ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > tasks
-        chown 1001:1001 /data/uploads /data/backups
+        chown 1001:1001 database session encryption tasks /data/uploads /data/backups
+        chmod 400 database session encryption tasks
+        umask 022
         exec docker-entrypoint.sh postgres
     environment:
       POSTGRES_USER: memento
