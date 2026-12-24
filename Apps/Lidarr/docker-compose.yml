@@ -5,7 +5,7 @@ services:
       PGID: "1000"
       PUID: "1000"
       TZ: Europe/London
-    image: linuxserver/lidarr:3.1.0
+    image: linuxserver/lidarr:version-3.1.6.5079
     deploy:
       resources:
         reservations:
@@ -68,7 +68,7 @@ x-casaos:
     de_DE: Lidarr ist ein Musiksammlungsmanager für Usenet- und BitTorrent-Nutzer. Es kann mehrere RSS-Feeds überwachen, um neue Alben von Ihren Lieblingskünstlern zu finden und mit Clients und Indexern zu kommunizieren, um sie zu holen, zu sortieren und umzubenennen. Es kann auch so konfiguriert werden, dass die Qualität vorhandener Dateien in der Bibliothek automatisch aktualisiert wird, wenn eine bessere Qualität verfügbar ist.
     es_ES: Lidarr es un administrador de colecciones de música para usuarios de Usenet y BitTorrent. Puede monitorear múltiples fuentes RSS para nuevos álbumes de sus artistas favoritos y se comunicará con clientes e indexadores para obtenerlos, ordenarlos y renombrarlos. También se puede configurar para actualizar automáticamente la calidad de los archivos existentes en la biblioteca cuando una calidad mejor está disponible.
     fr_FR: Lidarr est un gestionnaire de collection de musique pour les utilisateurs de Usenet et de BitTorrent. Il peut surveiller plusieurs flux RSS pour de nouveaux albums de vos artistes préférés et communiquera avec des clients et des indexeurs pour les récupérer, les trier et les renommer. Il peut également être configuré pour mettre automatiquement à niveau la qualité des fichiers existants dans la bibliothèque lorsque une meilleure qualité est disponible.
-    hu_HU: A Lidarr egy zenei gyűjteménykezelő Usenet és BitTorrent felhasználók számára. Követni tudja a kedvenc előadói új albumainak megjelenését több RSS csatornán keresztül, és kommunikálhat a kliensekkel és indexelőkkel, hogy letöltsék, rendezzék és átnevezzék őket. Beállítható arra is, hogy automatikusan frissítse a könyvtárban lévő fájlok minőségét, ha egy jobb minőségű formátum érhető el.
+    hu_HU: A Lidarr egy zenei gyűjteménykezelő Usenet és BitTorrent felhasználók számára. Követni tudja a kedvenc előadói új albumainak megjelenését több RSS csatornán keresztül, és kommunikálhat a kliensekkel és indexelőkkel, hogy letöltsék, rendezzék és átnevezzék őket. Beállítható arra is, hogy automatikusan frissítse a könyvtárban lévő fájlok minőségét, ha egy jobb minőségű formátum elérhető.
     it_IT: Lidarr è un gestore di collezioni musicali per utenti di Usenet e BitTorrent. Può monitorare più feed RSS per nuovi album dei tuoi artisti preferiti e interfacciarsi con client e indexer per recuperarli, ordinarli e rinominarli. Può anche essere configurato per aggiornare automaticamente la qualità dei file esistenti nella libreria quando una qualità migliore è disponibile.
     ru_RU: Lidarr - это менеджер музыкальных коллекций для пользователей Usenet и BitTorrent. Он может отслеживать несколько RSS-каналов для новых альбомов ваших любимых исполнителей и будет взаимодействовать с клиентами и индексаторами для получения, сортировки и переименования их. Он также может быть настроен для автоматического обновления качества существующих файлов в библиотеке, когда лучшее качество становится доступным.
     pl_PL: Lidarr to menedżer kolekcji muzyki dla użytkowników Usenet i BitTorrent. Może monitorować wiele kanałów RSS dla nowych albumów ulubionych artystów i będzie komunikować się z klientami i indeksatorami, aby je pobierać, sortować i zmieniać nazwy. Może być również skonfigurowany do automatycznego uaktualnienia jakości istniejących plików w bibliotece, gdy lepsza jakość stanie się dostępna.
@@ -100,69 +100,69 @@ x-casaos:
   title:
     en_US: Lidarr
   port_map: "8686"
-  version: "3.1.0"
-  update_at: "2026-05-13"
+  version: "3.1.6.5079"
+  update_at: "2026-10-26"
   release_notes:
     en_US: |-
-      - v3.1.0 adds private IPv6 networks and sets known startup networks to RFC 1918 ranges.
-      - Fixes include qBittorrent /login API success checking.
-      - Docker users are advised to update the container image rather than update inside the container.
+      - v3.1.6 adds plugin support and the new Trusted Networks setting, plus hostname validation and improved qBittorrent API/credential handling.
+      - Includes .NET 8.0.27 and SQLite 3.53.4 updates.
+      - Docker users must update the container image rather than updating inside the container.
     en_GB: |-
-      - v3.1.0 adds private IPv6 networks and sets known startup networks to RFC 1918 ranges.
-      - Fixes include qBittorrent /login API success checking.
-      - Docker users are advised to update the container image rather than update inside the container.
+      - v3.1.6 adds plugin support and the new Trusted Networks setting, plus hostname validation and improved qBittorrent API/credential handling.
+      - Includes .NET 8.0.27 and SQLite 3.53.4 updates.
+      - Docker users must update the container image rather than updating inside the container.
     it_IT: |-
-      - v3.1.0 aggiunge reti private IPv6 e imposta le reti di avvio note sugli intervalli RFC 1918.
-      - Le correzioni includono il controllo di successo di qBittorrent /login API.
-      - Si consiglia agli utenti di Docker di aggiornare l'immagine del contenitore anziché aggiornarla all'interno del contenitore.
+      - v3.1.6 aggiunge il supporto ai plugin e la nuova impostazione Trusted Networks, oltre alla convalida del nome host e al miglioramento della gestione API/credenziali di qBittorrent.
+      - Include aggiornamenti a .NET 8.0.27 e SQLite 3.53.4.
+      - Gli utenti Docker devono aggiornare l'immagine del contenitore invece di aggiornare all'interno del contenitore.
     nb_NO: |-
-      - v3.1.0 legger til private IPv6-nettverk og setter kjente oppstartsnettverk til RFC 1918-områder.
-      - Rettelser inkluderer qBittorrent /login API suksesskontroll.
-      - Docker-brukere anbefales å oppdatere beholderbildet i stedet for å oppdatere inne i beholderen.
+      - v3.1.6 legger til plugin-støtte og den nye Trusted Networks-innstillingen, samt vertsnavnvalidering og forbedret qBittorrent API-/påloggingbehandling.
+      - Inkluderer oppdateringer til .NET 8.0.27 og SQLite 3.53.4.
+      - Docker-brukere må oppdatere beholderbildet i stedet for å oppdatere inne i beholderen.
     zh_CN: |-
-      - v3.1.0 增加了私有 IPv6 网络，并将已知启动网络设为 RFC 1918 范围。
-      - 修复内容包括 qBittorrent /login API 成功状态检查。
-      - Docker 用户建议更新容器镜像，而不是在容器内部更新。
+      - v3.1.6 新增插件支持与 Trusted Networks 设置，并改进主机名验证和 qBittorrent API/凭据处理。
+      - 包含 .NET 8.0.27 与 SQLite 3.53.4 更新。
+      - Docker 用户应更新容器镜像，不要在容器内更新。
     ja_JP: |-
-      - v3.1.0 はプライベート IPv6 ネットワークを追加し、既知の起動ネットワークを RFC 1918 範囲に設定します。
-      - qBittorrent /login API の成功チェックなどが修正されています。
-      - Docker ユーザーは、コンテナ内で更新するのではなくコンテナイメージを更新することが推奨されています。
+      - v3.1.6 はプラグインサポートと新しい Trusted Networks 設定を追加し、ホスト名検証と qBittorrent API/認証情報処理を改善しました。
+      - .NET 8.0.27 と SQLite 3.53.4 への更新が含まれます。
+      - Docker ユーザーは、コンテナ内で更新するのではなくコンテナイメージを更新する必要があります。
     ko_KR: |-
-      - v3.1.0은 개인 IPv6 네트워크를 추가하고 알려진 시작 네트워크를 RFC 1918 범위로 설정합니다.
-      - qBittorrent /login API 성공 여부 확인 등이 수정되었습니다.
-      - Docker 사용자는 컨테이너 내부에서 업데이트하지 말고 컨테이너 이미지를 업데이트하는 것이 권장됩니다.
+      - v3.1.6은 플러그인 지원과 새로운 Trusted Networks 설정을 추가하고 호스트 이름 검증 및 qBittorrent API/자격 증명 처리를 개선합니다.
+      - .NET 8.0.27 및 SQLite 3.53.4 업데이트가 포함됩니다.
+      - Docker 사용자는 컨테이너 내부에서 업데이트하지 말고 컨테이너 이미지를 업데이트해야 합니다.
     fr_FR: |-
-      - v3.1.0 ajoute les reseaux IPv6 prives et definit les reseaux de demarrage connus sur les plages RFC 1918.
-      - Les correctifs incluent la verification du succes de l'API qBittorrent /login.
-      - Il est conseille aux utilisateurs Docker de mettre a jour l'image du conteneur plutot que de mettre a jour dans le conteneur.
+      - v3.1.6 ajoute la prise en charge des plugins et le nouveau paramètre Trusted Networks, ainsi que la validation des noms d'hôtes et des améliorations de l'API/des identifiants qBittorrent.
+      - Inclut les mises à jour .NET 8.0.27 et SQLite 3.53.4.
+      - Les utilisateurs Docker doivent mettre à jour l'image du conteneur plutôt que mettre à jour dans le conteneur.
     de_DE: |-
-      - v3.1.0 ergaenzt private IPv6-Netzwerke und setzt bekannte Startnetzwerke auf RFC-1918-Bereiche.
-      - Zu den Korrekturen gehoert die Erfolgspruefung der qBittorrent-/login-API.
-      - Docker-Nutzer sollten das Container-Image aktualisieren, statt innerhalb des Containers zu aktualisieren.
+      - v3.1.6 ergaenzt Plugin-Unterstuetzung und die neue Einstellung Trusted Networks sowie Hostnamen-Validierung und verbesserte qBittorrent-API-/Anmeldedatenverarbeitung.
+      - Enthaelt Aktualisierungen auf .NET 8.0.27 und SQLite 3.53.4.
+      - Docker-Nutzer muessen das Container-Image aktualisieren, statt innerhalb des Containers zu aktualisieren.
     sv_SE: |-
-      - v3.1.0 lägger till privata IPv6-nätverk och ställer in kända startnätverk till RFC 1918-intervall.
-      - Fixningar inkluderar qBittorrent /login API framgångskontroll.
-      - Docker-användare rekommenderas att uppdatera behållarbilden istället för att uppdatera inuti behållaren.
+      - v3.1.6 lägger till plugin-stöd och den nya inställningen Trusted Networks, samt värdnamnsvalidering och förbättrad qBittorrent API-/inloggningshantering.
+      - Innehåller uppdateringar till .NET 8.0.27 och SQLite 3.53.4.
+      - Docker-användare måste uppdatera behållarimagen istället för att uppdatera inuti behållaren.
     el_GR: |-
-      - Το v3.1.0 προσθέτει ιδιωτικά δίκτυα IPv6 και ορίζει γνωστά δίκτυα εκκίνησης σε περιοχές RFC 1918.
-      - Οι διορθώσεις περιλαμβάνουν έλεγχο επιτυχίας qBittorrent /login API.
-      - Συνιστάται στους χρήστες Docker να ενημερώνουν την εικόνα του κοντέινερ αντί να ενημερώνουν μέσα στο κοντέινερ.
+      - Το v3.1.6 προσθέτει υποστήριξη προσθηκών και τη νέα ρύθμιση Trusted Networks, καθώς και έλεγχο ονόματος κεντρικού υπολογιστή και βελτιωμένο χειρισμό API/διαπιστευτηρίων qBittorrent.
+      - Περιλαμβάνει ενημερώσεις σε .NET 8.0.27 και SQLite 3.53.4.
+      - Οι χρήστες Docker πρέπει να ενημερώνουν την εικόνα του κοντέινερ αντί να ενημερώνουν μέσα στο κοντέινερ.
     hr_HR: |-
-      - v3.1.0 dodaje privatne IPv6 mreže i postavlja poznate početne mreže na RFC 1918 raspona.
-      - Popravci uključuju provjeru uspjeha qBittorrent /login API.
-      - Korisnicima Docker se savjetuje da ažuriraju sliku spremnika umjesto ažuriranja unutar spremnika.
+      - v3.1.6 dodaje podršku za dodatke i novu postavku Trusted Networks, uz provjeru naziva hosta i poboljšano rukovanje qBittorrent API-jem/vjerodajnicama.
+      - Uključuje ažuriranja na .NET 8.0.27 i SQLite 3.53.4.
+      - Korisnici Dockera moraju ažurirati sliku spremnika umjesto ažuriranja unutar spremnika.
     pt_PT: |-
-      - v3.1.0 adiciona redes IPv6 privadas e define redes de arranque conhecidas para intervalos RFC 1918.
-      - As correções incluem a verificação de sucesso de qBittorrent /login API.
-      - Os utilizadores do Docker são aconselhados a atualizar a imagem do contentor em vez de atualizar dentro do contentor.
+      - v3.1.6 adiciona suporte a plugins e a nova definição Trusted Networks, além de validação de nome de host e melhorias no tratamento de API/credenciais do qBittorrent.
+      - Inclui atualizações para .NET 8.0.27 e SQLite 3.53.4.
+      - Os utilizadores do Docker devem atualizar a imagem do contentor em vez de atualizar dentro do contentor.
     ru_RU: |-
-      - v3.1.0 добавляет частные сети IPv6 и устанавливает известные запускаемые сети в диапазоны RFC 1918.
-      - Исправления включают проверку успешности qBittorrent /login API.
-      - Пользователям Docker рекомендуется обновлять образ контейнера, а не обновлять его внутри.
+      - v3.1.6 добавляет поддержку плагинов и новую настройку Trusted Networks, а также проверку имени узла и улучшенную обработку API/учетных данных qBittorrent.
+      - Включает обновления .NET 8.0.27 и SQLite 3.53.4.
+      - Пользователям Docker следует обновлять образ контейнера, а не обновляться внутри контейнера.
     tr_TR: |-
-      - v3.1.0 özel IPv6 ağlarını ekler ve bilinen başlangıç ​​ağlarını RFC 1918 aralıklarına ayarlar.
-      - Düzeltmeler arasında qBittorrent /login API başarı kontrolü yer alıyor.
-      - Docker kullanıcılarına konteynerin içini güncellemek yerine konteyner görüntüsünü güncellemeleri önerilir.
+      - v3.1.6 eklenti desteği ve yeni Trusted Networks ayarını ekler, ayrıca ana bilgisayar adı doğrulaması ve iyileştirilmiş qBittorrent API/kimlik bilgisi işlemeyi getirir.
+      - .NET 8.0.27 ve SQLite 3.53.4 güncellemelerini içerir.
+      - Docker kullanıcıları konteyner içinde güncellemek yerine konteyner görüntüsünü güncellemelidir.
   website: "https://lidarr.audio/"
   repo: "https://github.com/Lidarr/Lidarr"
   support: "https://github.com/Lidarr/Lidarr/issues"
