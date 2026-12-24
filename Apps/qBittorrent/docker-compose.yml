@@ -6,7 +6,7 @@ services:
       PUID: $PUID
       TZ: $TZ
       UMASK: "002"
-    image: ghcr.io/hotio/qbittorrent:release-5.0.4
+    image: ghcr.io/hotio/qbittorrent:release-5.3.1
     deploy:
       resources:
         reservations:
@@ -108,7 +108,7 @@ x-casaos:
     ru_RU: Бесплатный загрузчик BitTorrent
     pl_PL: Darmowy downloader BitTorrent
     pt_BR: Downloader BitTorrent gratuito
-    sv_SE: Gratis BitTorrent-downladdare
+    sv_SE: Gratis BitTorrent-nedladdare
     uk_UA: Безкоштовний завантажувач BitTorrent
   thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/qBittorrent/thumbnail.png
   tips:
@@ -166,69 +166,69 @@ x-casaos:
     en_US: qBittorrent
   index: /
   port_map: "8181"
-  version: "5.0.4"
-  update_at: "2025-04-09"
+  version: "5.3.1"
+  update_at: "2026-11-24"
   release_notes:
     en_US: |-
-      - release-5.0.4 fixes removing trackers via WebAPI and torrent content checkbox state handling.
-      - Peer-list zero/infinity values are hidden only when that setting is Always.
-      - Fixes include stopped torrents in the error tracker filter, WebUI context-menu memory leaks, WebAPI string trimming, Windows Qt style handling, and a macOS memory leak.
+      - release-5.3.1 is a bugfix release on top of the 5.3 feature branch: WebUI/WebAPI fixes, plus fixes for lockfile handling, search session saving, magnet link trackers over WebTorrent, and shutdown queue handling.
+      - 5.3.0/5.2.x highlights: filter torrent list by infohash, "Copy path" in the Content tab, show free disk space in the status bar, and support for common image types in the WebUI HTTP server.
+      - No configuration, volume, or port changes are required for this upgrade; existing /config data is migrated automatically.
     en_GB: |-
-      - release-5.0.4 fixes removing trackers via WebAPI and torrent content checkbox state handling.
-      - Peer-list zero/infinity values are hidden only when that setting is Always.
-      - Fixes include stopped torrents in the error tracker filter, WebUI context-menu memory leaks, WebAPI string trimming, Windows Qt style handling, and a macOS memory leak.
-    it_IT: |-
-      - release-5.0.4 risolve il problema relativo alla rimozione dei tracker tramite WebAPI e alla gestione dello stato delle caselle di controllo dei contenuti torrent.
-      - I valori Peer-list zero/infinito vengono nascosti solo quando l'impostazione è Sempre.
-      - Le correzioni includono torrent interrotti nel filtro di rilevamento errori, perdite di memoria WebUI context-menu, taglio delle stringhe WebAPI, gestione dello stile Qt di Windows e perdita di memoria di macOS.
-    nb_NO: |-
-      - release-5.0.4 fikser fjerning av sporere via WebAPI og tilstandshåndtering for torrentinnhold.
-      - Peer-list null/uendelig verdier er skjult bare når den innstillingen er Alltid.
-      - Rettelser inkluderer stoppede torrenter i feilsporingsfilteret, WebUI context-menu minnelekkasjer, WebAPI strengtrimming, Windows Qt-stilhåndtering og en macOS-minnelekkasje.
+      - release-5.3.1 is a bugfix release on top of the 5.3 feature branch: WebUI/WebAPI fixes, plus fixes for lockfile handling, search session saving, magnet link trackers over WebTorrent, and shutdown queue handling.
+      - 5.3.0/5.2.x highlights: filter torrent list by infohash, "Copy path" in the Content tab, show free disk space in the status bar, and support for common image types in the WebUI HTTP server.
+      - No configuration, volume, or port changes are required for this upgrade; existing /config data is migrated automatically.
     zh_CN: |-
-      - release-5.0.4 修复了通过 WebAPI 删除 trackers，以及 torrent content checkbox state 处理。
-      - peer list 中的 zero/infinity 值只会在该设置为 Always 时隐藏。
-      - 修复还包括 error tracker filter 中的 stopped torrents、WebUI context-menu 内存泄漏、WebAPI 字符串 trim、Windows Qt style 处理，以及一个 macOS 内存泄漏。
+      - release-5.3.1 是 5.3 分支上的错误修复版本：包含 WebUI/WebAPI 修复，以及 lockfile 处理、搜索会话保存、WebTorrent 磁力链接 tracker 和关机队列处理的修复。
+      - 5.3.0/5.2.x 主要新特性：按 infohash 过滤种子列表、内容标签页中的“复制路径”、状态栏显示剩余磁盘空间，以及 WebUI HTTP 服务器支持常见图片类型。
+      - 本次升级无需修改配置、卷或端口；现有 /config 数据会自动迁移。
+    it_IT: |-
+      - release-5.3.1 è una versione di correzione di bug del ramo 5.3: correzioni WebUI/WebAPI, gestione del lockfile, salvataggio della sessione di ricerca, tracker dei magnet link via WebTorrent e gestione della coda di arresto.
+      - Novità 5.3.0/5.2.x: filtro dei torrent per infohash, "Copia percorso" nella scheda Contenuto, spazio libero su disco nella barra di stato e supporto per i tipi di immagine comuni nel server HTTP della WebUI.
+      - Nessuna modifica a configurazione, volumi o porte; i dati esistenti in /config vengono migrati automaticamente.
+    nb_NO: |-
+      - release-5.3.1 er en feilrettingsutgivelse på 5.3-grenen: WebUI/WebAPI-rettelser, håndtering av lockfile, lagring av søkeøkt, magnet-link-sporere via WebTorrent og nedstengingskø.
+      - Høydepunkter i 5.3.0/5.2.x: filtrer torrenter på infohash, "Kopier sti" i innholdsfanen, vis ledig diskplass i statuslinjen og støtte for vanlige bildetyper i WebUI HTTP-serveren.
+      - Ingen endringer i konfigurasjon, volumer eller porter kreves; eksisterende /config-data migreres automatisk.
     ja_JP: |-
-      - release-5.0.4 は WebAPI 経由の trackers 削除と torrent content checkbox state の処理を修正します。
-      - peer list の zero/infinity 値は、設定が Always の場合のみ非表示になります。
-      - 修正には error tracker filter 内の stopped torrents、WebUI context-menu のメモリリーク、WebAPI 文字列 trim、Windows Qt style 処理、macOS メモリリークが含まれます。
+      - release-5.3.1 は 5.3 系のバグ修正リリースです。WebUI/WebAPI の修正に加え、ロックファイル処理、検索セッションの保存、WebTorrent 経由のマグネットリンクのトラッカー、シャットダウン時のキュー処理が修正されました。
+      - 5.3.0/5.2.x の主な新機能：infohash によるトレント一覧のフィルタ、コンテンツタブの「パスのコピー」、ステータスバーへの空きディスク容量表示、WebUI HTTP サーバーでの一般的な画像形式のサポート。
+      - このアップグレードで設定・ボリューム・ポートの変更は不要です。既存の /config データは自動的に移行されます。
     ko_KR: |-
-      - release-5.0.4는 WebAPI를 통한 trackers 제거와 torrent content checkbox state 처리를 수정합니다.
-      - peer list의 zero/infinity 값은 해당 설정이 Always일 때만 숨겨집니다.
-      - 수정 사항에는 error tracker filter의 stopped torrents, WebUI context-menu 메모리 누수, WebAPI 문자열 trim, Windows Qt style 처리, macOS 메모리 누수가 포함됩니다.
+      - release-5.3.1은 5.3 브랜치의 버그 수정 릴리스입니다. WebUI/WebAPI 수정과 함께 lockfile 처리, 검색 세션 저장, WebTorrent를 통한 마그넷 링크 트래커, 종료 큐 처리 문제가 해결되었습니다.
+      - 5.3.0/5.2.x 주요 기능: infohash로 토렌트 목록 필터링, 콘텐츠 탭의 "경로 복사", 상태 표시줄의 남은 디스크 공간 표시, WebUI HTTP 서버의 일반 이미지 형식 지원.
+      - 이번 업그레이드에는 설정, 볼륨, 포트 변경이 필요 없으며 기존 /config 데이터는 자동으로 마이그레이션됩니다.
     fr_FR: |-
-      - release-5.0.4 corrige la suppression de trackers via WebAPI et la gestion du torrent content checkbox state.
-      - Les valeurs zero/infinity de la liste des pairs ne sont masquées que lorsque ce réglage est sur Always.
-      - Les correctifs incluent les stopped torrents dans le error tracker filter, des fuites mémoire du WebUI context-menu, le trim des chaînes WebAPI, la gestion du style Qt Windows et une fuite mémoire macOS.
+      - release-5.3.1 est une version de correction de bugs de la branche 5.3 : correctifs WebUI/WebAPI, gestion du fichier de verrouillage, sauvegarde de la session de recherche, trackers des liens magnet via WebTorrent et gestion de la file d'arrêt.
+      - Nouveautés 5.3.0/5.2.x : filtrage des torrents par infohash, « Copier le chemin » dans l'onglet Contenu, affichage de l'espace disque libre dans la barre d'état et prise en charge des formats d'image courants dans le serveur HTTP de la WebUI.
+      - Aucune modification de configuration, de volume ou de port n'est nécessaire ; les données /config existantes sont migrées automatiquement.
     de_DE: |-
-      - release-5.0.4 behebt das Entfernen von Trackern über WebAPI und die Behandlung des torrent content checkbox state.
-      - Zero-/Infinity-Werte in der Peer-Liste werden nur ausgeblendet, wenn diese Einstellung auf Always steht.
-      - Weitere Korrekturen betreffen stopped torrents im error tracker filter, Speicherlecks im WebUI context-menu, WebAPI-String-Trimming, Windows-Qt-Style-Verarbeitung und ein macOS-Speicherleck.
+      - release-5.3.1 ist ein Fehlerbehebungs-Release des 5.3-Zweigs: WebUI/WebAPI-Korrekturen sowie Korrekturen für Lockfile-Handling, Speichern der Suchsitzung, Magnet-Link-Tracker über WebTorrent und die Shutdown-Warteschlange.
+      - Highlights 5.3.0/5.2.x: Torrent-Liste nach Infohash filtern, „Pfad kopieren“ im Inhalte-Tab, freien Speicherplatz in der Statusleiste anzeigen und Unterstützung gängiger Bildformate im WebUI-HTTP-Server.
+      - Keine Änderungen an Konfiguration, Volumes oder Ports erforderlich; vorhandene /config-Daten werden automatisch migriert.
     sv_SE: |-
-      - release-5.0.4 fixar borttagning av spårare via WebAPI och hantering av tillståndskontroll för torrentinnehåll.
-      - Peer-list noll/oändlighetsvärden är dolda endast när den inställningen är Alltid.
-      - Fixningar inkluderar stoppade torrents i felspårningsfiltret, WebUI context-menu minnesläckor, WebAPI strängtrimning, Windows Qt-stilhantering och en macOS-minnesläcka.
+      - release-5.3.1 är en felrättningsutgåva på 5.3-grenen: WebUI/WebAPI-rättelser samt rättelser för lockfilshantering, sparning av sökession, magnetlänkars trackers via WebTorrent och nedstängningskön.
+      - Höjdpunkter i 5.3.0/5.2.x: filtrera torrentlista efter infohash, "Kopiera sökväg" i Innehåll-fliken, visa ledigt diskutrymme i statusfältet och stöd för vanliga bildtyper i WebUI:s HTTP-server.
+      - Inga ändringar av konfiguration, volymer eller portar krävs; befintliga /config-data migreras automatiskt.
     el_GR: |-
-      - Το release-5.0.4 διορθώνει την κατάργηση των ιχνηλατών μέσω WebAPI και χειρισμού κατάστασης του πλαισίου ελέγχου περιεχομένου torrent.
-      - Οι τιμές Peer-list μηδέν/άπειρο κρύβονται μόνο όταν αυτή η ρύθμιση είναι Πάντα.
-      - Οι διορθώσεις περιλαμβάνουν διακοπή torrent στο φίλτρο παρακολούθησης σφαλμάτων, διαρροές μνήμης WebUI context-menu, περικοπή συμβολοσειρών WebAPI, διαχείριση στυλ Windows Qt και διαρροή μνήμης macOS.
+      - Το release-5.3.1 είναι έκδοση διόρθωσης σφαλμάτων του κλάδου 5.3: διορθώσεις WebUI/WebAPI, διαχείριση lockfile, αποθήκευση συνεδρίας αναζήτησης, trackers magnet links μέσω WebTorrent και ουρά τερματισμού.
+      - Σημεία 5.3.0/5.2.x: φιλτράρισμα torrents κατά infohash, «Αντιγραφή διαδρομής» στην καρτέλα Περιεχόμενο, εμφάνιση ελεύθερου χώρου δίσκου στη γραμμή κατάστασης και υποστήριξη κοινών τύπων εικόνας στον HTTP server του WebUI.
+      - Δεν απαιτούνται αλλαγές σε ρυθμίσεις, τόμους ή θύρες· τα υπάρχοντα δεδομένα /config μεταφέρονται αυτόματα.
     hr_HR: |-
-      - release-5.0.4 popravlja uklanjanje trackera putem WebAPI i rukovanje statusom potvrdnog okvira sadržaja torrenta.
-      - Peer-list nula/beskonačne vrijednosti skrivene su samo kada je ta postavka Uvijek.
-      - Popravci uključuju zaustavljene torrente u filtru za praćenje pogrešaka, curenje memorije WebUI context-menu, skraćivanje niza WebAPI, rukovanje stilom Windows Qt i curenje memorije macOS-a.
+      - release-5.3.1 je izdanje s ispravcima pogrešaka na grani 5.3: ispravci WebUI/WebAPI, rukovanje lockfile datotekom, spremanje sesije pretraživanja, trackeri magnet poveznica putem WebTorrenta i obrada reda za gašenje.
+      - Istaknuto u 5.3.0/5.2.x: filtriranje popisa torrenata po infohashu, „Kopiraj putanju“ u kartici Sadržaj, prikaz slobodnog prostora na disku u statusnoj traci i podrška za uobičajene vrste slika u WebUI HTTP poslužitelju.
+      - Nisu potrebne promjene konfiguracije, volumena ili portova; postojeći /config podaci migriraju se automatski.
     pt_PT: |-
-      - release-5.0.4 corrige a remoção de rastreadores através de WebAPI e tratamento de estado da caixa de seleção de conteúdo torrent.
-      - Peer-list os valores zero/infinito estão ocultos apenas quando esta definição é Sempre.
-      - As correções incluem torrents interrompidos no filtro do rastreador de erros, fugas de memória WebUI context-menu, corte de string WebAPI, manipulação ao estilo Windows Qt e fuga de memória do macOS.
+      - release-5.3.1 é uma versão de correção de erros do ramo 5.3: correções WebUI/WebAPI, gestão do ficheiro de bloqueio, gravação da sessão de pesquisa, trackers de links magnet via WebTorrent e fila de encerramento.
+      - Destaques 5.3.0/5.2.x: filtrar a lista de torrents por infohash, «Copiar caminho» no separador Conteúdo, mostrar espaço livre em disco na barra de estado e suporte a tipos de imagem comuns no servidor HTTP da WebUI.
+      - Não são necessárias alterações de configuração, volumes ou portas; os dados existentes em /config são migrados automaticamente.
     ru_RU: |-
-      - release-5.0.4 исправляет удаление трекеров через WebAPI и обработку состояния флажка торрент-контента.
-      - Значения нуля/бесконечности Peer-list скрыты только в том случае, если для этого параметра установлено значение «Всегда».
-      - Исправления включают остановку торрентов в фильтре отслеживания ошибок, утечки памяти WebUI context-menu, обрезку строк WebAPI, обработку в стиле Windows Qt и утечку памяти macOS.
+      - release-5.3.1 — выпуск с исправлениями ошибок ветки 5.3: исправления WebUI/WebAPI, обработка lock-файла, сохранение сеанса поиска, трекеры magnet-ссылок через WebTorrent и очередь завершения работы.
+      - Основное в 5.3.0/5.2.x: фильтрация списка торрентов по infohash, «Копировать путь» на вкладке «Содержимое», отображение свободного места на диске в строке состояния и поддержка распространённых форматов изображений в HTTP-сервере WebUI.
+      - Изменения конфигурации, томов или портов не требуются; существующие данные /config переносятся автоматически.
     tr_TR: |-
-      - release-5.0.4, izleyicileri WebAPI aracılığıyla kaldırmayı ve torrent içeriği onay kutusu durum işlemeyi düzeltir.
-      - Peer-list sıfır/sonsuz değerleri yalnızca bu ayar Her Zaman olduğunda gizlenir.
-      - Düzeltmeler arasında hata izleyici filtresinde durdurulan torrentler, WebUI context-menu bellek sızıntıları, WebAPI dize kırpma, Windows Qt tarzı işleme ve macOS bellek sızıntısı yer alıyor.
+      - release-5.3.1, 5.3 dalı için hata düzeltme sürümüdür: WebUI/WebAPI düzeltmeleri ile lockfile işleme, arama oturumunun kaydedilmesi, WebTorrent üzerinden magnet bağlantı izleyicileri ve kapanış kuyruğu düzeltmeleri.
+      - 5.3.0/5.2.x öne çıkanlar: torrent listesini infohash'e göre filtreleme, İçerik sekmesinde "Yolu kopyala", durum çubuğunda boş disk alanı gösterimi ve WebUI HTTP sunucusunda yaygın görsel türleri desteği.
+      - Bu yükseltme için yapılandırma, birim veya bağlantı noktası değişikliği gerekmez; mevcut /config verileri otomatik olarak taşınır.
   website: "https://www.qbittorrent.org"
   repo: "https://github.com/qbittorrent/qBittorrent"
   support: "https://github.com/qbittorrent/qBittorrent/issues"
