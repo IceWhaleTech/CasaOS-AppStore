@@ -1,7 +1,7 @@
 name: wallabag
 services:
   wallabag:
-    image: wallabag/wallabag:2.6.14
+    image: wallabag/wallabag:2.6.19
     container_name: wallabag
     deploy:
       resources:
@@ -261,7 +261,7 @@ x-casaos:
       Pocket, Readability, Instapaper, Pinboard와 같은 서비스에서 데이터를 가져올 수 있어 콘텐츠 라이브러리 마이그레이션을 간소화합니다. RSS 생성을 통해 사용자는 RSS 리더에서 저장된 기사에 접근할 수 있습니다. 커뮤니티 문서가 사용성을 향상시키며, 앱의 높은 유연성과 직관적인 운영이 현대적인 웹 콘텐츠 관리 솔루션을 제공합니다.
 
       **주요 기능:**
-      - 오프라인 읽기를 위한 웹페이지 저장
+      - 오프라인 읽기를 위해 웹페이지 저장
       - 산만함 없는 읽기 뷰를 위한 순수 콘텐츠 추출
       - 개인화된 콘텐츠 라이브러리를 위한 자동 태그 규칙을 통한 기사 분류
       - 빠른 웹페이지 저장을 위한 브라우저 확장 프로그램
@@ -584,69 +584,84 @@ x-casaos:
   index: /
   title:
     en_US: Wallabag
-  version: "2.6.14"
-  update_at: "2025-10-07"
+  version: "2.6.19"
+  update_at: "2026-11-24"
   release_notes:
     en_US: |-
-      - 2.6.14 adds an annotations filter to the entries API endpoint.
-      - Fixes include deprecations, the Docker base image, reading-time computation for short entries, storing many URLs through the API, and dependency updates.
-      - The wallabag/wallabag:2.6.14 Docker image tag was published on 2025-10-07.
+      - 2.6.19 (security + bugfix roll-up since 2.6.14) fixes several vulnerabilities: tagging-rule validation, public share page link filtering, EPUB export local file/URL access, SVG sanitization, escaped entry author, blocking requests to private/reserved addresses when downloading images, annotation ownership checks, and import uploads moved out of the web root.
+      - PHP 8.4 support was added while keeping compatibility with PHP 7.4.
+      - Fixes include EPUB export crashes, Pocket HTML import without dates, slow API entries pagination (N+1 queries), and EPUB cover download.
+      - After upgrading, existing container data needs no manual change; if you kept a custom cache, clear `var/cache` and review users' tagging rules. The wallabag/wallabag:2.6.19 Docker image tag was published on 2026-11-24.
     en_GB: |-
-      - 2.6.14 adds an annotations filter to the entries API endpoint.
-      - Fixes include deprecations, the Docker base image, reading-time computation for short entries, storing many URLs through the API, and dependency updates.
-      - The wallabag/wallabag:2.6.14 Docker image tag was published on 2025-10-07.
+      - 2.6.19 (security + bugfix roll-up since 2.6.14) fixes several vulnerabilities: tagging-rule validation, public share page link filtering, EPUB export local file/URL access, SVG sanitisation, escaped entry author, blocking requests to private/reserved addresses when downloading images, annotation ownership checks, and import uploads moved out of the web root.
+      - PHP 8.4 support was added while keeping compatibility with PHP 7.4.
+      - Fixes include EPUB export crashes, Pocket HTML import without dates, slow API entries pagination (N+1 queries), and EPUB cover download.
+      - After upgrading, existing container data needs no manual change; if you kept a custom cache, clear `var/cache` and review users' tagging rules. The wallabag/wallabag:2.6.19 Docker image tag was published on 2026-11-24.
     it_IT: |-
-      - 2.6.14 adds an annotations filter to the entries API endpoint.
-      - Fixes include deprecations, the Docker base image, reading-time computation for short entries, storing many URLs through the API, and dependency updates.
-      - The wallabag/wallabag:2.6.14 Docker image tag was published on 2025-10-07.
+      - 2.6.19 (security + bugfix roll-up since 2.6.14) fixes several vulnerabilities: tagging-rule validation, public share page link filtering, EPUB export local file/URL access, SVG sanitization, escaped entry author, blocking requests to private/reserved addresses when downloading images, annotation ownership checks, and import uploads moved out of the web root.
+      - PHP 8.4 support was added while keeping compatibility with PHP 7.4.
+      - Fixes include EPUB export crashes, Pocket HTML import without dates, slow API entries pagination (N+1 queries), and EPUB cover download.
+      - After upgrading, existing container data needs no manual change; if you kept a custom cache, clear `var/cache` and review users' tagging rules. The wallabag/wallabag:2.6.19 Docker image tag was published on 2026-11-24.
     nb_NO: |-
-      - 2.6.14 adds an annotations filter to the entries API endpoint.
-      - Fixes include deprecations, the Docker base image, reading-time computation for short entries, storing many URLs through the API, and dependency updates.
-      - The wallabag/wallabag:2.6.14 Docker image tag was published on 2025-10-07.
+      - 2.6.19 (security + bugfix roll-up since 2.6.14) fixes several vulnerabilities: tagging-rule validation, public share page link filtering, EPUB export local file/URL access, SVG sanitization, escaped entry author, blocking requests to private/reserved addresses when downloading images, annotation ownership checks, and import uploads moved out of the web root.
+      - PHP 8.4 support was added while keeping compatibility with PHP 7.4.
+      - Fixes include EPUB export crashes, Pocket HTML import without dates, slow API entries pagination (N+1 queries), and EPUB cover download.
+      - After upgrading, existing container data needs no manual change; if you kept a custom cache, clear `var/cache` and review users' tagging rules. The wallabag/wallabag:2.6.19 Docker image tag was published on 2026-11-24.
     zh_CN: |-
-      - 2.6.14 adds an annotations filter to the entries API endpoint.
-      - Fixes include deprecations, the Docker base image, reading-time computation for short entries, storing many URLs through the API, and dependency updates.
-      - The wallabag/wallabag:2.6.14 Docker image tag was published on 2025-10-07.
+      - 2.6.19 (security + bugfix roll-up since 2.6.14) fixes several vulnerabilities: tagging-rule validation, public share page link filtering, EPUB export local file/URL access, SVG sanitization, escaped entry author, blocking requests to private/reserved addresses when downloading images, annotation ownership checks, and import uploads moved out of the web root.
+      - PHP 8.4 support was added while keeping compatibility with PHP 7.4.
+      - Fixes include EPUB export crashes, Pocket HTML import without dates, slow API entries pagination (N+1 queries), and EPUB cover download.
+      - After upgrading, existing container data needs no manual change; if you kept a custom cache, clear `var/cache` and review users' tagging rules. The wallabag/wallabag:2.6.19 Docker image tag was published on 2026-11-24.
     ja_JP: |-
-      - 2.6.14 adds an annotations filter to the entries API endpoint.
-      - Fixes include deprecations, the Docker base image, reading-time computation for short entries, storing many URLs through the API, and dependency updates.
-      - The wallabag/wallabag:2.6.14 Docker image tag was published on 2025-10-07.
+      - 2.6.19 (security + bugfix roll-up since 2.6.14) fixes several vulnerabilities: tagging-rule validation, public share page link filtering, EPUB export local file/URL access, SVG sanitization, escaped entry author, blocking requests to private/reserved addresses when downloading images, annotation ownership checks, and import uploads moved out of the web root.
+      - PHP 8.4 support was added while keeping compatibility with PHP 7.4.
+      - Fixes include EPUB export crashes, Pocket HTML import without dates, slow API entries pagination (N+1 queries), and EPUB cover download.
+      - After upgrading, existing container data needs no manual change; if you kept a custom cache, clear `var/cache` and review users' tagging rules. The wallabag/wallabag:2.6.19 Docker image tag was published on 2026-11-24.
     ko_KR: |-
-      - 2.6.14 adds an annotations filter to the entries API endpoint.
-      - Fixes include deprecations, the Docker base image, reading-time computation for short entries, storing many URLs through the API, and dependency updates.
-      - The wallabag/wallabag:2.6.14 Docker image tag was published on 2025-10-07.
+      - 2.6.19 (security + bugfix roll-up since 2.6.14) fixes several vulnerabilities: tagging-rule validation, public share page link filtering, EPUB export local file/URL access, SVG sanitization, escaped entry author, blocking requests to private/reserved addresses when downloading images, annotation ownership checks, and import uploads moved out of the web root.
+      - PHP 8.4 support was added while keeping compatibility with PHP 7.4.
+      - Fixes include EPUB export crashes, Pocket HTML import without dates, slow API entries pagination (N+1 queries), and EPUB cover download.
+      - After upgrading, existing container data needs no manual change; if you kept a custom cache, clear `var/cache` and review users' tagging rules. The wallabag/wallabag:2.6.19 Docker image tag was published on 2026-11-24.
     fr_FR: |-
-      - 2.6.14 adds an annotations filter to the entries API endpoint.
-      - Fixes include deprecations, the Docker base image, reading-time computation for short entries, storing many URLs through the API, and dependency updates.
-      - The wallabag/wallabag:2.6.14 Docker image tag was published on 2025-10-07.
+      - 2.6.19 (security + bugfix roll-up since 2.6.14) fixes several vulnerabilities: tagging-rule validation, public share page link filtering, EPUB export local file/URL access, SVG sanitization, escaped entry author, blocking requests to private/reserved addresses when downloading images, annotation ownership checks, and import uploads moved out of the web root.
+      - PHP 8.4 support was added while keeping compatibility with PHP 7.4.
+      - Fixes include EPUB export crashes, Pocket HTML import without dates, slow API entries pagination (N+1 queries), and EPUB cover download.
+      - After upgrading, existing container data needs no manual change; if you kept a custom cache, clear `var/cache` and review users' tagging rules. The wallabag/wallabag:2.6.19 Docker image tag was published on 2026-11-24.
     de_DE: |-
-      - 2.6.14 adds an annotations filter to the entries API endpoint.
-      - Fixes include deprecations, the Docker base image, reading-time computation for short entries, storing many URLs through the API, and dependency updates.
-      - The wallabag/wallabag:2.6.14 Docker image tag was published on 2025-10-07.
+      - 2.6.19 (security + bugfix roll-up since 2.6.14) fixes several vulnerabilities: tagging-rule validation, public share page link filtering, EPUB export local file/URL access, SVG sanitization, escaped entry author, blocking requests to private/reserved addresses when downloading images, annotation ownership checks, and import uploads moved out of the web root.
+      - PHP 8.4 support was added while keeping compatibility with PHP 7.4.
+      - Fixes include EPUB export crashes, Pocket HTML import without dates, slow API entries pagination (N+1 queries), and EPUB cover download.
+      - After upgrading, existing container data needs no manual change; if you kept a custom cache, clear `var/cache` and review users' tagging rules. The wallabag/wallabag:2.6.19 Docker image tag was published on 2026-11-24.
     sv_SE: |-
-      - 2.6.14 adds an annotations filter to the entries API endpoint.
-      - Fixes include deprecations, the Docker base image, reading-time computation for short entries, storing many URLs through the API, and dependency updates.
-      - The wallabag/wallabag:2.6.14 Docker image tag was published on 2025-10-07.
+      - 2.6.19 (security + bugfix roll-up since 2.6.14) fixes several vulnerabilities: tagging-rule validation, public share page link filtering, EPUB export local file/URL access, SVG sanitization, escaped entry author, blocking requests to private/reserved addresses when downloading images, annotation ownership checks, and import uploads moved out of the web root.
+      - PHP 8.4 support was added while keeping compatibility with PHP 7.4.
+      - Fixes include EPUB export crashes, Pocket HTML import without dates, slow API entries pagination (N+1 queries), and EPUB cover download.
+      - After upgrading, existing container data needs no manual change; if you kept a custom cache, clear `var/cache` and review users' tagging rules. The wallabag/wallabag:2.6.19 Docker image tag was published on 2026-11-24.
     el_GR: |-
-      - 2.6.14 adds an annotations filter to the entries API endpoint.
-      - Fixes include deprecations, the Docker base image, reading-time computation for short entries, storing many URLs through the API, and dependency updates.
-      - The wallabag/wallabag:2.6.14 Docker image tag was published on 2025-10-07.
+      - 2.6.19 (security + bugfix roll-up since 2.6.14) fixes several vulnerabilities: tagging-rule validation, public share page link filtering, EPUB export local file/URL access, SVG sanitization, escaped entry author, blocking requests to private/reserved addresses when downloading images, annotation ownership checks, and import uploads moved out of the web root.
+      - PHP 8.4 support was added while keeping compatibility with PHP 7.4.
+      - Fixes include EPUB export crashes, Pocket HTML import without dates, slow API entries pagination (N+1 queries), and EPUB cover download.
+      - After upgrading, existing container data needs no manual change; if you kept a custom cache, clear `var/cache` and review users' tagging rules. The wallabag/wallabag:2.6.19 Docker image tag was published on 2026-11-24.
     hr_HR: |-
-      - 2.6.14 adds an annotations filter to the entries API endpoint.
-      - Fixes include deprecations, the Docker base image, reading-time computation for short entries, storing many URLs through the API, and dependency updates.
-      - The wallabag/wallabag:2.6.14 Docker image tag was published on 2025-10-07.
+      - 2.6.19 (security + bugfix roll-up since 2.6.14) fixes several vulnerabilities: tagging-rule validation, public share page link filtering, EPUB export local file/URL access, SVG sanitization, escaped entry author, blocking requests to private/reserved addresses when downloading images, annotation ownership checks, and import uploads moved out of the web root.
+      - PHP 8.4 support was added while keeping compatibility with PHP 7.4.
+      - Fixes include EPUB export crashes, Pocket HTML import without dates, slow API entries pagination (N+1 queries), and EPUB cover download.
+      - After upgrading, existing container data needs no manual change; if you kept a custom cache, clear `var/cache` and review users' tagging rules. The wallabag/wallabag:2.6.19 Docker image tag was published on 2026-11-24.
     pt_PT: |-
-      - 2.6.14 adds an annotations filter to the entries API endpoint.
-      - Fixes include deprecations, the Docker base image, reading-time computation for short entries, storing many URLs through the API, and dependency updates.
-      - The wallabag/wallabag:2.6.14 Docker image tag was published on 2025-10-07.
+      - 2.6.19 (security + bugfix roll-up since 2.6.14) fixes several vulnerabilities: tagging-rule validation, public share page link filtering, EPUB export local file/URL access, SVG sanitization, escaped entry author, blocking requests to private/reserved addresses when downloading images, annotation ownership checks, and import uploads moved out of the web root.
+      - PHP 8.4 support was added while keeping compatibility with PHP 7.4.
+      - Fixes include EPUB export crashes, Pocket HTML import without dates, slow API entries pagination (N+1 queries), and EPUB cover download.
+      - After upgrading, existing container data needs no manual change; if you kept a custom cache, clear `var/cache` and review users' tagging rules. The wallabag/wallabag:2.6.19 Docker image tag was published on 2026-11-24.
     ru_RU: |-
-      - 2.6.14 adds an annotations filter to the entries API endpoint.
-      - Fixes include deprecations, the Docker base image, reading-time computation for short entries, storing many URLs through the API, and dependency updates.
-      - The wallabag/wallabag:2.6.14 Docker image tag was published on 2025-10-07.
+      - 2.6.19 (security + bugfix roll-up since 2.6.14) fixes several vulnerabilities: tagging-rule validation, public share page link filtering, EPUB export local file/URL access, SVG sanitization, escaped entry author, blocking requests to private/reserved addresses when downloading images, annotation ownership checks, and import uploads moved out of the web root.
+      - PHP 8.4 support was added while keeping compatibility with PHP 7.4.
+      - Fixes include EPUB export crashes, Pocket HTML import without dates, slow API entries pagination (N+1 queries), and EPUB cover download.
+      - After upgrading, existing container data needs no manual change; if you kept a custom cache, clear `var/cache` and review users' tagging rules. The wallabag/wallabag:2.6.19 Docker image tag was published on 2026-11-24.
     tr_TR: |-
-      - 2.6.14 adds an annotations filter to the entries API endpoint.
-      - Fixes include deprecations, the Docker base image, reading-time computation for short entries, storing many URLs through the API, and dependency updates.
-      - The wallabag/wallabag:2.6.14 Docker image tag was published on 2025-10-07.
+      - 2.6.19 (security + bugfix roll-up since 2.6.14) fixes several vulnerabilities: tagging-rule validation, public share page link filtering, EPUB export local file/URL access, SVG sanitization, escaped entry author, blocking requests to private/reserved addresses when downloading images, annotation ownership checks, and import uploads moved out of the web root.
+      - PHP 8.4 support was added while keeping compatibility with PHP 7.4.
+      - Fixes include EPUB export crashes, Pocket HTML import without dates, slow API entries pagination (N+1 queries), and EPUB cover download.
+      - After upgrading, existing container data needs no manual change; if you kept a custom cache, clear `var/cache` and review users' tagging rules. The wallabag/wallabag:2.6.19 Docker image tag was published on 2026-11-24.
   website: "https://wallabag.org"
   repo: "https://github.com/wallabag/wallabag"
   support: "https://github.com/wallabag/wallabag/issues"
