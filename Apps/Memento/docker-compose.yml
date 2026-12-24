@@ -43,7 +43,7 @@ services:
       - /DATA/AppData/memento/redis:/data
 
   app:
-    image: ghcr.io/serameza/memento:1.0.2
+    image: ghcr.io/serameza/memento:1.2.2
     restart: unless-stopped
     networks:
       - memento
@@ -78,7 +78,7 @@ services:
 
   # Lets Claude, Cursor and other assistants work with your notes, at <your address>/mcp.
   mcp:
-    image: ghcr.io/serameza/memento-mcp:1.0.2
+    image: ghcr.io/serameza/memento-mcp:1.2.2
     restart: unless-stopped
     networks:
       - memento
@@ -110,7 +110,7 @@ x-casaos:
   category: Productivity
   author: serameza
   developer: serameza
-  version: '1.0.2'
+  version: '1.2.2'
   architectures:
     - amd64
     - arm64
