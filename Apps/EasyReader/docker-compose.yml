@@ -1,7 +1,7 @@
 name: easy-reader
 services:
   easy-reader:
-    image: dls7788/easy-reader:1.11.6
+    image: dls7788/easy-reader:1.11.7
     container_name: easy-reader
     restart: unless-stopped
     environment:
@@ -43,8 +43,8 @@ x-casaos:
   category: Media
   author: zmfy
   developer: zmfy
-  version: "1.11.6"
-  update_at: "2026-12-11"
+  version: "1.11.7"
+  update_at: "2026-12-25"
   icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/EasyReader/icon.png
   thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/EasyReader/thumbnail.png
   screenshot_link:
@@ -90,9 +90,13 @@ x-casaos:
         默认账号 `admin` / `admin123`，首次登录必须先修改密码，然后在书库页点「扫描导入」。
   release_notes:
     en_US: |-
-      - New OpenAI-compatible API plugin for OpenAI, SiliconFlow, Qwen, OpenRouter and similar services (untested, feedback welcome)
+      - Updated AI models: OpenAI is retiring the gpt-4o and gpt-4.1 series, so the default is now gpt-6-luna; you are prompted to switch if an old model is still set, and saved API keys keep working
+      - New Test Connection button in AI settings to check the key and model before saving
+      - Pick models from suggestions, including MiniMax-M4; MiniMax-M4-Highspeed needs a pay-as-you-go key and does not work with subscription keys
     zh_CN: |-
-      - AI 插件新增「OpenAI 兼容接口」，可接 OpenAI、硅基流动、通义千问、OpenRouter 等服务（未实测，欢迎反馈）
+      - 更新 AI 模型：OpenAI 即将停用 gpt-4o、gpt-4.1 系列，默认改用 gpt-6-luna；仍填着旧模型时会提示更换，已保存的 Key 不用换
+      - AI 设置新增「测试连接」，保存前就能确认 Key 和模型是否可用
+      - 模型可从下拉建议选择，MiniMax 新增 M4；M4-Highspeed 只能用按量付费的 Key，订阅 Key 不能使用
   website: https://easyreader.ucool.uk/
   repo: https://github.com/zmfy/easy-Reader
   support: https://github.com/zmfy/easy-Reader/issues
