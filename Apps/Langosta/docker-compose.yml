@@ -1,0 +1,93 @@
+name: langosta
+services:
+  langosta:
+    image: ghcr.io/juan-de-costa-rica/langosta:v1.4.1
+    container_name: langosta
+    init: true
+    restart: unless-stopped
+    ports:
+      - target: 8080
+        published: "8080"
+        protocol: tcp
+    environment:
+      TZ: $TZ
+      REDDIT_SESSION_FILE: /reddit/session.txt
+    volumes:
+      - data:/data
+      - reddit:/reddit
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    x-casaos:
+      ports:
+        - container: "8080"
+          description:
+            en_US: Web page
+      volumes:
+        - container: /data
+          description:
+            en_US: Your list, settings and saved posts
+        - container: /reddit
+          description:
+            en_US: Reddit login, if you add one
+
+  redlib:
+    image: ghcr.io/nachtalb/redlib:2026.1210.1
+    container_name: langosta-redlib
+    restart: unless-stopped
+    environment:
+      REDLIB_REDDIT_COOKIE_FILE: /reddit/session.txt
+      REDLIB_ROBOTS_DISABLE_INDEXING: "on"
+    volumes:
+      - reddit:/reddit:ro
+    depends_on:
+      - langosta
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  data:
+  reddit:
+
+x-casaos:
+  id: online.langosta.langosta
+  architectures:
+    - amd64
+    - arm64
+  main: langosta
+  author: Juan-de-Costa-Rica
+  developer: Juan-de-Costa-Rica
+  category: Social
+  title:
+    en_US: Langosta
+  tagline:
+    en_US: Read Reddit like a morning paper.
+  description:
+    en_US: |-
+      I was spending too much time on Reddit. I still wanted the good stuff, but there was always one more post. A newspaper has a last page, so I made a Reddit reader that has one too. Langosta looks at the subs you follow, picks the posts that stand out, and puts them on one list. You read it, and then you're done.
+
+      When several subs talk about the same story, you get one page with the comments from all of them, next to the article.
+
+      No Reddit account needed. It only reads, so you can't vote or comment.
+
+      There's no password, so keep it on your own network. Free for noncommercial use (PolyForm Strict license). You can read the code, but it isn't open source.
+  tips:
+    before_install:
+      en_US: "Run it at home: Reddit blocks most data centers. Give it about a minute to make the first list, then put your own subs in Settings (the cog at the top right)."
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Langosta/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Langosta/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Langosta/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Langosta/screenshot-2.png
+  index: /
+  port_map: "8080"
+  scheme: http
+  version: "1.4.1"
+  update_at: "2026-12-25"
+  release_notes:
+    en_US: First release in this store.
+  website: https://langosta.online
+  repo: https://github.com/Juan-de-Costa-Rica/langosta
+  support: https://github.com/Juan-de-Costa-Rica/langosta/issues
+  docs: https://github.com/Juan-de-Costa-Rica/langosta#readme
