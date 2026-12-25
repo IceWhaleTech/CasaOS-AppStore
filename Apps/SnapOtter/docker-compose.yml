@@ -1,7 +1,7 @@
 name: snapotter
 services:
   snapotter:
-    image: snapotter/snapotter:2.2.0
+    image: snapotter/snapotter:2.4.0
     deploy:
       resources:
         reservations:
@@ -104,19 +104,21 @@ x-casaos:
   architectures:
     - amd64
     - arm64
-  version: "2.2.0"
-  update_at: "2026-09-02"
+  version: "2.4.0"
+  update_at: "2026-12-03"
   release_notes:
     en_US: |
-      - Security: fixes delegated `users:manage` privilege escalation, gates every tool endpoint, and hardens proxy trust so login rate limiting cannot be bypassed with forged headers.
-      - New features: adds Rounded Crop and Remove GIF Background, plus Object Eraser lasso and high-quality modes, resize aspect-ratio presets, and two-tier OCR.
-      - Reliability: fixes iPhone HEIC imports, multi-file PDF conversion presets, stuck downloads, and PostgreSQL/Redis startup and recovery failures.
-      - Localization and accessibility: translates the docs, website, and API reference into 21 languages and brings interface contrast to WCAG AA.
+      - Security: closes a high-severity advisory where batch, pipeline and PDF-to-image results could be downloaded by anyone holding the job id, stores session tokens as a SHA-256 hash, authenticates requests before reading bodies, and patches Node 22.23.4 and OpenTelemetry 1.45.2.
+      - New features: adds Optimize SVG, PDF to Markdown, Convert Font, Convert Subtitles, Resize PDF Pages, Crop PDF to a region, Merge Text Files, Base64, Convert Case, aspect-ratio and proportion calculators, animated AVIF and video-to-AVIF, and a converter for every audio format pairing.
+      - Performance: ONNX tools now use the GPU on native and LXC installs, NVIDIA GPUs under WSL2 are detected, and the AI sidecar starts on first use and exits after 10 minutes idle, freeing about 2 GB of RAM.
+      - Reliability: fixes Stabilize Video corruption, audio transcription decoder errors, multi-page TIFF handling, SVG rendering and PDF OCR timeouts, and adds a job status API (GET /api/v1/jobs/:jobId).
+      - Upgrade notes: migrations run automatically at startup, so the embedded single-container install needs no manual SQL. Your existing setup keeps working with `DATABASE_MIGRATION_URL` unset; new optional variables include AI_SIDECAR_IDLE_TIMEOUT, BASE_PATH and EMBEDDED_POSTGRES_TIMEOUT_S.
     en_GB: |
-      - Security: fixes delegated `users:manage` privilege escalation, gates every tool endpoint, and hardens proxy trust so login rate limiting cannot be bypassed with forged headers.
-      - New features: adds Rounded Crop and Remove GIF Background, plus Object Eraser lasso and high-quality modes, resize aspect-ratio presets, and two-tier OCR.
-      - Reliability: fixes iPhone HEIC imports, multi-file PDF conversion presets, stuck downloads, and PostgreSQL/Redis startup and recovery failures.
-      - Localisation and accessibility: translates the docs, website, and API reference into 21 languages and brings interface contrast to WCAG AA.
+      - Security: closes a high-severity advisory where batch, pipeline and PDF-to-image results could be downloaded by anyone holding the job id, stores session tokens as a SHA-256 hash, authenticates requests before reading bodies, and patches Node 22.23.4 and OpenTelemetry 1.45.2.
+      - New features: adds Optimize SVG, PDF to Markdown, Convert Font, Convert Subtitles, Resize PDF Pages, Crop PDF to a region, Merge Text Files, Base64, Convert Case, aspect-ratio and proportion calculators, animated AVIF and video-to-AVIF, and a converter for every audio format pairing.
+      - Performance: ONNX tools now use the GPU on native and LXC installs, NVIDIA GPUs under WSL2 are detected, and the AI sidecar starts on first use and exits after 10 minutes idle, freeing about 2 GB of RAM.
+      - Reliability: fixes Stabilize Video corruption, audio transcription decoder errors, multi-page TIFF handling, SVG rendering and PDF OCR timeouts, and adds a job status API (GET /api/v1/jobs/:jobId).
+      - Upgrade notes: migrations run automatically at startup, so the embedded single-container install needs no manual SQL. Your existing setup keeps working with `DATABASE_MIGRATION_URL` unset; new optional variables include AI_SIDECAR_IDLE_TIMEOUT, BASE_PATH and EMBEDDED_POSTGRES_TIMEOUT_S.
     it_IT: |
       - Sicurezza: corregge l'escalation dei privilegi per i ruoli `users:manage` delegati, protegge tutti gli endpoint degli strumenti e limita la fiducia nei proxy per impedire di aggirare il limite dei tentativi di accesso con intestazioni falsificate.
       - Novita: aggiunge Rounded Crop e Remove GIF Background, oltre al lazo e alla modalita di alta qualita di Object Eraser, ai formati predefiniti per il ridimensionamento e all'OCR a due livelli.
