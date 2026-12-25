@@ -1,0 +1,129 @@
+name: thingport
+
+services:
+  # Thingport in one container: the web app, the backend and a Postgres database of its own.
+  # With no DATABASE_URL set, the container starts its own database in /app/data and makes the
+  # database password and the secret that signs sign-ins there on first start: nothing to set.
+  thingport:
+    image: ghcr.io/thingport/thingport:1.10.1
+    container_name: thingport
+    restart: unless-stopped
+    # Time for saves under way to finish, and for the database to shut down cleanly.
+    stop_grace_period: 30s
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      PUBLIC_URL: ""
+      UPLOAD_MAX_MB: "512"
+      SMTP_HOST: ""
+      SMTP_PORT: "587"
+      SMTP_SECURE: "false"
+      SMTP_USER: ""
+      SMTP_PASS: ""
+      SMTP_FROM: "Thingport <no-reply@localhost>"
+      # First-run default only; afterwards change it in Administration -> Connections -> FlareSolverr
+      FLARESOLVERR_URL: http://flaresolverr:8191/v1
+    depends_on:
+      flaresolverr:
+        condition: service_started
+    ports:
+      - target: 8080
+        published: "8290"
+        protocol: tcp
+    volumes:
+      # Database, its password and the sign-in secret.
+      - type: bind
+        source: /DATA/AppData/thingport/data
+        target: /app/data
+        bind:
+          create_host_path: true
+      # Imported and archived model files.
+      - type: bind
+        source: /DATA/AppData/thingport/storage
+        target: /app/storage
+        bind:
+          create_host_path: true
+      # Consume folder: files, folders and ZIPs dropped in it are imported automatically and
+      # moved out of it (Administration -> Storage -> Consume Folder).
+      - type: bind
+        source: /DATA/AppData/thingport/consume
+        target: /app/consume
+        bind:
+          create_host_path: true
+    networks:
+      - thingport-net
+
+  # Helper for imports from model sites behind a browser check.
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:v3.4.6
+    container_name: thingport-flaresolverr
+    restart: unless-stopped
+    environment:
+      LOG_LEVEL: info
+      TZ: UTC
+    networks:
+      - thingport-net
+
+networks:
+  thingport-net:
+    driver: bridge
+
+x-casaos:
+  id: net.thingport.thingport
+  architectures:
+    - amd64
+    - arm64
+  main: thingport
+  author: Tautvydas Derzinskas
+  developer: Thingport
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Thingport/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Thingport/screenshot-1.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Thingport/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Thingport/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Thingport/screenshot-3.png
+  category: Others
+  title:
+    en_US: Thingport
+  tagline:
+    en_US: Your personal, self-hosted 3D model library
+  description:
+    en_US: |
+      Thingport is a self-hosted personal library for 3D printing models. If you discover
+      models across MakerWorld, Printables, Thingiverse, and other platforms, Thingport
+      brings them together in one organized, searchable place instead of scattered
+      bookmarks, downloads, and random folders.
+
+      Key features:
+      - Import models from MakerWorld, Printables, Thingiverse, MyMiniFactory and more
+      - Keep imported collections in sync: new bookmarks land in your library
+      - Keep your own copies, so models removed or changed at the source are not lost
+      - Organize with collections, tags and search, and preview models in 3D in the browser
+      - Print-quality checks, and a built-in CAD studio with OpenSCAD support
+      - Share models with your household, and connect Thingport instances to each other
+      - Bulk-import an existing library by dropping it into the consume folder
+      - Multi-language interface
+
+      Thingport runs in one container with its own database, plus a FlareSolverr helper
+      used for some model-site imports. Data is stored under `/DATA/AppData/thingport`
+      (database, imported model files and the consume folder).
+
+      There is nothing to set before the first start: the database password and the
+      secret that signs sign-ins are made on first start. The first account you register
+      becomes the admin account.
+  tips:
+    before_install:
+      en_US: |
+        Nothing to set before installing. The first account you register after installing
+        becomes the admin account.
+  port_map: "8290"
+  scheme: http
+  index: /
+  version: "1.10.1"
+  update_at: "2026-12-21"
+  release_notes:
+    en_US: First version in the ZimaOS App Store.
+  website: "https://thingport.net"
+  repo: "https://github.com/Thingport/Thingport"
+  support: "https://github.com/Thingport/Thingport/issues"
+  docs: "https://thingport.net/docs/"
