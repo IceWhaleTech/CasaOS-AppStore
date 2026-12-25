@@ -1,7 +1,7 @@
 name: nzbfast
 services:
   nzbfast:
-    image: nzbfast/nzbfast:1.3.1
+    image: nzbfast/nzbfast:1.11.0
     container_name: nzbfast
     network_mode: bridge
     restart: unless-stopped
@@ -77,13 +77,16 @@ x-casaos:
   architectures:
     - amd64
     - arm64
-  version: "1.3.1"
-  update_at: "2026-09-01"
+  version: "1.11.0"
+  update_at: "2026-12-01"
   release_notes:
     en_US: |-
-      - Posts that hide their real names now land under them, with folder structure intact.
-      - Three ways a download could stall for hours are closed.
-      - SABnzbd-compatible API answers corrected for nzb360, Sonarr, Radarr and other remotes.
+      - A failed disk write can no longer end as a finished download; the job fails instead.
+      - RAR sets with copied or linked files extract in full, and repair reads the whole recovery record.
+      - Providers that need only a username now log in.
+      - The dashboard can now be protected with a username and password (off by default).
+      - Size settings entered with a lowercase b (e.g. 100gb) are now read as bytes, not bits.
+      - QNAP package install fix, contributed repair and indexing speedups, and fixes from three review passes.
   website: https://nzbfast.github.io/nzbfast/
   repo: https://github.com/nzbfast/nzbfast
   support: https://github.com/nzbfast/nzbfast/issues
