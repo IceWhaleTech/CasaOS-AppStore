@@ -20,6 +20,14 @@ Community store sources for ZimaOS. Copy a source link, then import it in ZimaOS
   repo-url="https://github.com/bigbeartechworld/big-bear-casaos/"
 />
 
+<StoreSourceCard
+  title="Memento"
+  summary="One app: Memento, a note-taking app with optional AI, published by its developer."
+  url="https://raw.githubusercontent.com/serameza/memento/casaos/v2/store.json"
+  maintainer="serameza"
+  repo-url="https://github.com/serameza/memento/tree/casaos"
+/>
+
 ## About this list
 
 - This is a community discovery page, not a formal endorsement list.
