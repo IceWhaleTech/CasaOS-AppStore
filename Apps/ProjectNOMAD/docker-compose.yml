@@ -1,7 +1,7 @@
 name: project-nomad
 services:
   admin:
-    image: ghcr.io/crosstalk-solutions/project-nomad:1.35.1
+    image: ghcr.io/crosstalk-solutions/project-nomad:1.35.3
     container_name: nomad_admin
     restart: unless-stopped
     networks:
@@ -341,171 +341,171 @@ x-casaos:
   scheme: http
   index: /
   port_map: "8080"
-  version: "1.35.1"
-  update_at: "2026-10-10"
+  version: "1.35.3"
+  update_at: "2026-12-08"
   release_notes:
     en_US: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - Restores image attachments for `gemma3` by checking model capabilities when the model list reports no vision support.
-      - Preserves upstream redirects in translated content so book styles and article links work.
-      - Fixes translation model downloads when prerelease models appear, downloads released language models, and documents supported languages.
-      - Updates 11 curated ZIM download links whose upstream files are unavailable.
+      - Updates internal dependencies to their latest versions for improved security and stability.
+      - Refreshes curated ZIM catalog entries whose upstream builds were removed or renamed, and repairs tracking for renamed ZIMs so installs and updates keep working.
+      - Keeps container logs capped so they cannot fill the root disk, and fixes download, RAG, offline map and GPU detection issues carried over from 1.35.2.
+      - Replaces the retired Discord invite with projectnomad.us/discord.
 
-      [Official release notes](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [Official release notes](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
     en_GB: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - Restores image attachments for `gemma3` by checking model capabilities when the model list reports no vision support.
-      - Preserves upstream redirects in translated content so book styles and article links work.
-      - Fixes translation model downloads when prerelease models appear, downloads released language models, and documents supported languages.
-      - Updates 11 curated ZIM download links whose upstream files are unavailable.
+      - Updates internal dependencies to their latest versions for improved security and stability.
+      - Refreshes curated ZIM catalog entries whose upstream builds were removed or renamed, and repairs tracking for renamed ZIMs so installs and updates keep working.
+      - Keeps container logs capped so they cannot fill the root disk, and fixes download, RAG, offline map and GPU detection issues carried over from 1.35.2.
+      - Replaces the retired Discord invite with projectnomad.us/discord.
 
-      [Official release notes](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [Official release notes](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
     it_IT: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - Verifica le capacità del modello quando l’elenco non indica supporto visivo e ripristina gli allegati immagine per `gemma3`.
-      - Mantiene i reindirizzamenti della fonte nei contenuti tradotti, così funzionano gli stili dei libri e i collegamenti agli articoli.
-      - Corregge gli arresti durante il download dei modelli di traduzione causati da versioni preliminari, scarica i modelli linguistici pubblicati e documenta le lingue supportate.
-      - Aggiorna 11 collegamenti di download di file ZIM selezionati i cui file originali non sono più disponibili.
+      - Aggiorna le dipendenze interne alle ultime versioni per migliorare sicurezza e stabilità.
+      - Aggiorna le voci curate del catalogo ZIM i cui file di origine sono stati rimossi o rinominati e ripara il monitoraggio dei ZIM rinominati, così installazioni e aggiornamenti continuano a funzionare.
+      - Mantiene i log dei container limitati per non riempire il disco di sistema e corregge problemi di download, RAG, mappe offline e rilevamento GPU ereditati dalla 1.35.2.
+      - Sostituisce il link di invito Discord non più valido con projectnomad.us/discord.
 
-      [Note di rilascio ufficiali](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [Note di rilascio ufficiali](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
     nb_NO: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - Kontrollerer modellens egenskaper når modellisten ikke oppgir bildestøtte, og gjenoppretter bildevedlegg for `gemma3`.
-      - Bevarer omdirigeringer fra innholdskilden i oversatt innhold, slik at bokformatering og artikkellenker fungerer.
-      - Retter krasj ved nedlasting av oversettelsesmodeller når forhåndsversjoner dukker opp, laster ned publiserte språkmodeller og dokumenterer støttede språk.
-      - Oppdaterer 11 nedlastingslenker for utvalgte ZIM-filer der kildefilene ikke lenger er tilgjengelige.
+      - Oppdaterer interne avhengigheter til nyeste versjoner for bedre sikkerhet og stabilitet.
+      - Oppdaterer kuraterte ZIM-katalogelementer der kildefilene er fjernet eller omdøpt, og reparerer sporingen for omdøpte ZIM-er slik at installasjon og oppdatering fortsatt fungerer.
+      - Holder containerlogger begrenset slik at de ikke fyller systemdisken, og retter feil med nedlasting, RAG, offline kart og GPU-deteksjon fra 1.35.2.
+      - Erstatter den utgåtte Discord-invitasjonen med projectnomad.us/discord.
 
-      [Offisielle versjonsnotater](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [Offisielle versjonsnotater](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
     zh_CN: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - 当模型列表未声明视觉能力时，检测模型的实际能力，恢复 `gemma3` 的图片附件功能。
-      - 保留翻译内容的上游重定向，使电子书样式和文章链接正常显示与跳转。
-      - 修复遇到预发布翻译模型时下载崩溃的问题，下载已发布的语言模型，并补充支持语言的文档。
-      - 更新 11 个精选 ZIM 资源的下载链接，替换上游已失效的文件地址。
+      - 将内部依赖更新至最新版本，提升安全性与稳定性。
+      - 刷新上游文件已被删除或重命名的精选 ZIM 资源条目，并修复重命名 ZIM 的跟踪记录，使安装与更新继续正常工作。
+      - 保持容器日志上限，避免写满系统盘，并修复 1.35.2 中的下载、RAG、离线地图与 GPU 检测问题。
+      - 将已失效的 Discord 邀请链接替换为 projectnomad.us/discord。
 
-      [官方发布说明](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [官方发布说明](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
     zh_TW: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - 當模型清單未宣告視覺能力時，檢測模型的實際能力，恢復 `gemma3` 的圖片附件功能。
-      - 保留翻譯內容的上游重新導向，讓電子書樣式和文章連結正常顯示與跳轉。
-      - 修正遇到預發佈翻譯模型時下載崩潰的問題，下載已發佈的語言模型，並補充支援語言的文件。
-      - 更新 11 個精選 ZIM 資源的下載連結，替換上游已失效的檔案位址。
+      - 將內部相依套件更新至最新版本，提升安全性與穩定性。
+      - 更新上游檔案已被刪除或重新命名的精選 ZIM 資源項目，並修正重新命名 ZIM 的追蹤記錄，讓安裝與更新持續正常運作。
+      - 維持容器日誌上限以避免寫滿系統磁碟，並修正 1.35.2 的下載、RAG、離線地圖與 GPU 偵測問題。
+      - 將已失效的 Discord 邀請連結替換為 projectnomad.us/discord。
 
-      [官方發佈說明](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [官方發佈說明](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
     ja_JP: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - モデル一覧に画像対応が表示されない場合に実際の能力を確認し、`gemma3` の画像添付を復旧します。
-      - 翻訳コンテンツで配信元のリダイレクトを保持し、電子書籍のスタイルと記事リンクを正しく処理します。
-      - プレリリースの翻訳モデルによるダウンロードのクラッシュを修正し、公開済み言語モデルをダウンロードして、対応言語を文書化します。
-      - 配信元のファイルがなくなった 11 件の厳選 ZIM コンテンツのダウンロードリンクを更新します。
+      - 内部依存関係を最新版に更新し、セキュリティと安定性を向上させます。
+      - 配信元のファイルが削除または改名された厳選 ZIM カタログ項目を更新し、改名された ZIM の追跡を修復してインストールと更新を継続して利用できるようにします。
+      - コンテナログの上限を維持してシステムディスクを圧迫しないようにし、1.35.2 のダウンロード、RAG、オフライン地図、GPU 検出の問題を修正します。
+      - 失効した Discord 招待リンクを projectnomad.us/discord に置き換えます。
 
-      [公式リリースノート](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [公式リリースノート](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
     ko_KR: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - 모델 목록에 이미지 지원이 표시되지 않을 때 실제 기능을 확인하여 `gemma3`의 이미지 첨부 기능을 복원합니다.
-      - 번역된 콘텐츠에서 원본 서버의 리디렉션을 유지하여 전자책 스타일과 문서 링크가 정상적으로 작동하게 합니다.
-      - 정식 출시 전 번역 모델을 처리할 때 발생하던 비정상 종료를 수정하고, 출시된 언어 모델을 다운로드하며 지원 언어를 문서에 추가합니다.
-      - 원본 파일을 사용할 수 없게 된 추천 ZIM 콘텐츠 11개의 다운로드 링크를 업데이트합니다.
+      - 내부 종속성을 최신 버전으로 업데이트하여 보안과 안정성을 개선합니다.
+      - 원본 파일이 삭제되거나 이름이 변경된 선별 ZIM 카탈로그 항목을 갱신하고, 이름이 변경된 ZIM의 추적을 복구하여 설치와 업데이트가 계속 작동하도록 합니다.
+      - 컨테이너 로그를 제한하여 시스템 디스크를 가득 채우지 않도록 유지하고, 1.35.2의 다운로드, RAG, 오프라인 지도, GPU 감지 문제를 수정합니다.
+      - 만료된 Discord 초대 링크를 projectnomad.us/discord로 교체합니다.
 
-      [공식 릴리스 노트](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [공식 릴리스 노트](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
     fr_FR: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - Vérifie les capacités du modèle lorsque la liste n’indique pas de prise en charge des images et rétablit les pièces jointes pour `gemma3`.
-      - Conserve les redirections de la source des contenus traduits pour préserver les styles des livres et le fonctionnement des liens vers les articles.
-      - Corrige les plantages du téléchargement des modèles de traduction liés aux préversions, télécharge les modèles de langue publiés et documente les langues prises en charge.
-      - Actualise 11 liens de téléchargement de fichiers ZIM sélectionnés dont les fichiers sources ne sont plus disponibles.
+      - Met à jour les dépendances internes vers leurs dernières versions pour améliorer la sécurité et la stabilité.
+      - Actualise les entrées sélectionnées du catalogue ZIM dont les fichiers sources ont été supprimés ou renommés, et répare le suivi des ZIM renommés afin que les installations et mises à jour continuent de fonctionner.
+      - Maintient la limite de taille des journaux des conteneurs pour qu’ils ne remplissent pas le disque système, et corrige les problèmes de téléchargement, de RAG, de cartes hors ligne et de détection GPU hérités de la 1.35.2.
+      - Remplace l’invitation Discord obsolète par projectnomad.us/discord.
 
-      [Notes de version officielles](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [Notes de version officielles](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
     de_DE: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - Prüft die Modellfähigkeiten, wenn die Modellliste keine Bildunterstützung meldet, und stellt Bildanhänge für `gemma3` wieder her.
-      - Erhält Weiterleitungen der Inhaltsquelle bei Übersetzungen, damit Buchformatierung und Artikellinks funktionieren.
-      - Behebt Abstürze beim Download von Übersetzungsmodellen durch Vorabversionen, lädt veröffentlichte Sprachmodelle herunter und dokumentiert die unterstützten Sprachen.
-      - Aktualisiert 11 Downloadlinks kuratierter ZIM-Dateien, deren Quelldateien nicht mehr verfügbar sind.
+      - Aktualisiert interne Abhängigkeiten auf die neuesten Versionen für mehr Sicherheit und Stabilität.
+      - Aktualisiert kuratierte ZIM-Katalogeinträge, deren Quelldateien entfernt oder umbenannt wurden, und repariert die Nachverfolgung umbenannter ZIMs, damit Installationen und Updates weiter funktionieren.
+      - Begrenzt weiterhin die Containerprotokolle, damit sie das Systemlaufwerk nicht füllen, und behebt Fehler bei Downloads, RAG, Offline-Karten und GPU-Erkennung aus 1.35.2.
+      - Ersetzt die abgelaufene Discord-Einladung durch projectnomad.us/discord.
 
-      [Offizielle Versionshinweise](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [Offizielle Versionshinweise](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
     sv_SE: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - Kontrollerar modellens förmågor när modellistan saknar bildstöd och återställer bildbilagor för `gemma3`.
-      - Bevarar omdirigeringar från innehållskällan i översatt innehåll så att bokstilar och artikellänkar fungerar.
-      - Åtgärdar krascher vid hämtning av översättningsmodeller när förhandsversioner förekommer, hämtar publicerade språkmodeller och dokumenterar språkstödet.
-      - Uppdaterar 11 hämtningslänkar för utvalda ZIM-filer vars källfiler inte längre är tillgängliga.
+      - Uppdaterar interna beroenden till senaste versioner för bättre säkerhet och stabilitet.
+      - Uppdaterar kuraterade ZIM-katalogposter vars källfiler har tagits bort eller döpts om, och reparerar spårningen för omdöpta ZIM-filer så att installationer och uppdateringar fortsätter att fungera.
+      - Behåller loggränsen för containrar så att de inte fyller systemdisken, och åtgärdar fel i nedladdning, RAG, offlinekartor och GPU-detektering från 1.35.2.
+      - Ersätter den utgångna Discord-inbjudan med projectnomad.us/discord.
 
-      [Officiella versionsanteckningar](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [Officiella versionsanteckningar](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
     el_GR: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - Ελέγχει τις δυνατότητες του μοντέλου όταν η λίστα δεν δηλώνει υποστήριξη εικόνων και επαναφέρει τα συνημμένα εικόνας για το `gemma3`.
-      - Διατηρεί τις ανακατευθύνσεις της πηγής στο μεταφρασμένο περιεχόμενο, ώστε να λειτουργούν η μορφοποίηση των βιβλίων και οι σύνδεσμοι άρθρων.
-      - Διορθώνει καταρρεύσεις κατά τη λήψη μοντέλων μετάφρασης που προκαλούσαν οι προεκδόσεις, κατεβάζει τα δημοσιευμένα γλωσσικά μοντέλα και τεκμηριώνει τις υποστηριζόμενες γλώσσες.
-      - Ενημερώνει 11 συνδέσμους λήψης επιλεγμένων αρχείων ZIM των οποίων τα αρχικά αρχεία δεν είναι πλέον διαθέσιμα.
+      - Ενημερώνει τις εσωτερικές εξαρτήσεις στις τελευταίες εκδόσεις για καλύτερη ασφάλεια και σταθερότητα.
+      - Ανανεώνει επιλεγμένες καταχωρίσεις του καταλόγου ZIM των οποίων τα αρχεία προέλευσης διαγράφηκαν ή μετονομάστηκαν και διορθώνει την παρακολούθηση των μετονομασμένων ZIM, ώστε οι εγκαταστάσεις και οι ενημερώσεις να συνεχίσουν να λειτουργούν.
+      - Διατηρεί το όριο στα αρχεία καταγραφής των container ώστε να μην γεμίζουν τον δίσκο συστήματος και διορθώνει προβλήματα λήψης, RAG, χαρτών εκτός σύνδεσης και ανίχνευσης GPU από την 1.35.2.
+      - Αντικαθιστά την ανενεργή πρόσκληση Discord με το projectnomad.us/discord.
 
-      [Επίσημες σημειώσεις έκδοσης](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [Επίσημες σημειώσεις έκδοσης](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
     hr_HR: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - Provjerava mogućnosti modela kada popis ne navodi podršku za slike i vraća slikovne privitke za `gemma3`.
-      - Zadržava preusmjeravanja izvora u prevedenom sadržaju kako bi stilovi knjiga i poveznice na članke radili.
-      - Ispravlja rušenja pri preuzimanju modela za prijevod uzrokovana predizdanjima, preuzima objavljene jezične modele i dokumentira podržane jezike.
-      - Ažurira 11 poveznica za preuzimanje odabranih ZIM datoteka čije izvorne datoteke više nisu dostupne.
+      - Ažurira interne ovisnosti na najnovije verzije radi bolje sigurnosti i stabilnosti.
+      - Osvježava odabrane stavke ZIM kataloga čije su izvorne datoteke uklonjene ili preimenovane i popravlja praćenje preimenovanih ZIM-ova kako bi instalacije i ažuriranja nastavili raditi.
+      - Zadržava ograničenje zapisnika kontejnera kako ne bi ispunili sistemski disk i ispravlja probleme s preuzimanjem, RAG-om, kartama izvan mreže i otkrivanjem GPU-a iz 1.35.2.
+      - Zamjenjuje istekli Discord poziv s projectnomad.us/discord.
 
-      [Službene bilješke o izdanju](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [Službene bilješke o izdanju](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
     pt_PT: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - Verifica as capacidades do modelo quando a lista não indica suporte visual e restaura os anexos de imagem para `gemma3`.
-      - Preserva os redirecionamentos da origem nos conteúdos traduzidos para que funcionem os estilos dos livros e as ligações aos artigos.
-      - Corrige falhas no descarregamento de modelos de tradução causadas por versões preliminares, descarrega os modelos linguísticos publicados e documenta os idiomas suportados.
-      - Atualiza 11 ligações de descarregamento de ficheiros ZIM selecionados cujos ficheiros de origem já não estão disponíveis.
+      - Atualiza as dependências internas para as versões mais recentes, melhorando a segurança e a estabilidade.
+      - Atualiza as entradas selecionadas do catálogo ZIM cujos ficheiros de origem foram removidos ou renomeados e corrige o registo dos ZIM renomeados para que instalações e atualizações continuem a funcionar.
+      - Mantém o limite dos registos dos contentores para não encherem o disco do sistema e corrige falhas de descarregamento, RAG, mapas offline e deteção de GPU herdadas da 1.35.2.
+      - Substitui o convite Discord expirado por projectnomad.us/discord.
 
-      [Notas de lançamento oficiais](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [Notas de lançamento oficiais](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
     pt_BR: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - Verifica as capacidades do modelo quando a lista não informa suporte visual e restaura os anexos de imagem para `gemma3`.
-      - Preserva os redirecionamentos da origem nos conteúdos traduzidos para que funcionem os estilos dos livros e os links dos artigos.
-      - Corrige falhas no download de modelos de tradução causadas por versões preliminares, baixa os modelos de idiomas publicados e documenta os idiomas compatíveis.
-      - Atualiza 11 links de download de arquivos ZIM selecionados cujos arquivos de origem não estão mais disponíveis.
+      - Atualiza as dependências internas para as versões mais recentes, melhorando a segurança e a estabilidade.
+      - Atualiza as entradas selecionadas do catálogo ZIM cujos arquivos de origem foram removidos ou renomeados e corrige o rastreamento dos ZIM renomeados para que instalações e atualizações continuem funcionando.
+      - Mantém o limite dos logs dos contêineres para não encherem o disco do sistema e corrige falhas de download, RAG, mapas offline e detecção de GPU herdadas da 1.35.2.
+      - Substitui o convite Discord expirado por projectnomad.us/discord.
 
-      [Notas oficiais da versão](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [Notas oficiais da versão](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
     es_ES: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - Comprueba las capacidades del modelo cuando la lista no indica soporte visual y recupera los archivos adjuntos de imagen para `gemma3`.
-      - Conserva las redirecciones de la fuente en el contenido traducido para que funcionen los estilos de los libros y los enlaces a los artículos.
-      - Corrige los fallos de descarga de modelos de traducción provocados por versiones preliminares, descarga los modelos de idiomas publicados y documenta los idiomas compatibles.
-      - Actualiza 11 enlaces de descarga de archivos ZIM seleccionados cuyos archivos de origen ya no están disponibles.
+      - Actualiza las dependencias internas a sus últimas versiones para mejorar la seguridad y la estabilidad.
+      - Actualiza las entradas seleccionadas del catálogo ZIM cuyos archivos de origen se eliminaron o renombraron y corrige el seguimiento de los ZIM renombrados para que instalaciones y actualizaciones sigan funcionando.
+      - Mantiene el límite de los registros de los contenedores para que no llenen el disco del sistema y corrige fallos de descarga, RAG, mapas sin conexión y detección de GPU heredados de la 1.35.2.
+      - Sustituye la invitación de Discord caducada por projectnomad.us/discord.
 
-      [Notas oficiales de la versión](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [Notas oficiales de la versión](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
     ru_RU: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - Проверяет возможности модели, если список не сообщает о поддержке изображений, и восстанавливает вложения изображений для `gemma3`.
-      - Сохраняет перенаправления источника в переведённом контенте, чтобы работали стили книг и ссылки на статьи.
-      - Исправляет сбои загрузки моделей перевода из-за предварительных версий, загружает опубликованные языковые модели и документирует поддерживаемые языки.
-      - Обновляет 11 ссылок на отобранные файлы ZIM, исходные файлы которых больше недоступны.
+      - Обновляет внутренние зависимости до последних версий для повышения безопасности и стабильности.
+      - Обновляет избранные записи каталога ZIM, исходные файлы которых были удалены или переименованы, и исправляет отслеживание переименованных ZIM, чтобы установка и обновления продолжали работать.
+      - Сохраняет ограничение размера журналов контейнеров, чтобы они не заполняли системный диск, и исправляет проблемы с загрузкой, RAG, офлайн-картами и определением GPU из версии 1.35.2.
+      - Заменяет устаревшую ссылку-приглашение в Discord на projectnomad.us/discord.
 
-      [Официальные примечания к выпуску](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [Официальные примечания к выпуску](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
     tr_TR: |-
-      1.35.1 (2026-10-05)
+      1.35.3 (2026-12-08)
 
-      - Model listesi görsel desteği bildirmediğinde modelin yeteneklerini kontrol eder ve `gemma3` için resim eklerini yeniden etkinleştirir.
-      - Çevrilen içerikte kaynak yönlendirmelerini koruyarak kitap biçimlerinin ve makale bağlantılarının çalışmasını sağlar.
-      - Ön sürümlerden kaynaklanan çeviri modeli indirme çökmelerini düzeltir, yayımlanmış dil modellerini indirir ve desteklenen dilleri belgeler.
-      - Kaynak dosyaları artık bulunmayan seçilmiş ZIM dosyalarının 11 indirme bağlantısını günceller.
+      - Dahili bağımlılıkları en son sürümlere güncelleyerek güvenlik ve kararlılığı iyileştirir.
+      - Kaynak dosyaları silinen veya yeniden adlandırılan seçili ZIM katalog girdilerini yeniler ve yeniden adlandırılan ZIM'lerin izlenmesini onararak kurulum ve güncellemelerin çalışmaya devam etmesini sağlar.
+      - Konteyner günlüklerinin sistem diskini doldurmaması için boyut sınırını korur ve 1.35.2'den kalan indirme, RAG, çevrimdışı harita ve GPU algılama sorunlarını düzeltir.
+      - Süresi dolmuş Discord davet bağlantısını projectnomad.us/discord ile değiştirir.
 
-      [Resmî sürüm notları](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.1)
+      [Resmî sürüm notları](https://github.com/Crosstalk-Solutions/project-nomad/releases/tag/v1.35.3)
   website: https://www.projectnomad.us
   repo: https://github.com/Crosstalk-Solutions/project-nomad
   support: https://github.com/Crosstalk-Solutions/project-nomad/issues
