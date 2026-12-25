@@ -1,0 +1,181 @@
+name: oarchat
+services:
+  oarchat:
+    image: ghcr.io/oarchat/oarchat:1.0.5
+    container_name: oarchat
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    ports:
+      - target: 8091
+        published: "8091"
+        protocol: tcp
+    environment:
+      APP_ENV: production
+      OARCHAT_SELF_HOSTED: "true"
+      DB_MANAGED_CONFIG: "true"
+      PORT: "8091"
+      OARCHAT_ADMIN_BIND: 127.0.0.1:9091
+      STORAGE_BACKEND: local
+      FILES_DIR: /data/files
+      TRUST_PROXY_HEADERS: "true"
+      TRUSTED_PROXY_CIDRS: 172.16.0.0/12,10.0.0.0/8,192.168.0.0/16,127.0.0.1/32
+      APP_BASE_URL: ""
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/files
+        target: /data/files
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /run/oarchat
+        read_only: true
+    # JWT_SECRET and DATABASE_URL are generated per installation by oarchat-init
+    # so every deployment gets unique cryptographic secrets.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -a
+        . /run/oarchat/secrets.env
+        set +a
+        exec /usr/local/bin/oarchat-server
+    depends_on:
+      oarchat-init:
+        condition: service_completed_successfully
+      oarchat-db:
+        condition: service_healthy
+    networks:
+      - oarchat
+    x-casaos:
+      ports:
+        - container: "8091"
+          description:
+            en_US: WebUI HTTP Port
+      volumes:
+        - container: /data/files
+          description:
+            en_US: Uploaded files and attachments
+      envs:
+        - container: APP_BASE_URL
+          description:
+            en_US: Optional public HTTPS URL when running behind a reverse proxy (for example https://chat.example.com)
+
+  # Generates unique per-install secrets on first start and sets bind-mount
+  # ownership for oarchat (UID 10001) and postgres:16-alpine (UID 70).
+  oarchat-init:
+    image: alpine:3.20
+    container_name: oarchat-init
+    restart: "no"
+    command:
+      - /bin/sh
+      - -c
+      # ZimaOS interpolates compose files twice, so this script avoids shell variables.
+      - |
+        set -e
+        if [ ! -f /secrets/secrets.env ]; then
+          umask 077
+          if [ ! -s /db-secret/password ]; then
+            head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n' > /db-secret/password.tmp
+            mv /db-secret/password.tmp /db-secret/password
+          fi
+          {
+            printf 'JWT_SECRET='
+            head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n'
+            printf '\nDATABASE_URL=postgres://omachat:'
+            tr -d '\n' < /db-secret/password
+            printf '@oarchat-db:5432/omachat\n'
+          } > /secrets/secrets.env.tmp
+          mv /secrets/secrets.env.tmp /secrets/secrets.env
+        fi
+        chmod 600 /db-secret/password /secrets/secrets.env
+        chown 70:70 /db-secret/password
+        chown 10001:10001 /secrets/secrets.env
+        chown -R 10001:10001 /files
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/files
+        target: /files
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+      - type: bind
+        source: /DATA/AppData/$AppID/db-secret
+        target: /db-secret
+
+  oarchat-db:
+    image: postgres:16-alpine
+    container_name: oarchat-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: omachat
+      POSTGRES_PASSWORD_FILE: /run/oarchat/password
+      POSTGRES_DB: omachat
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/postgres
+        target: /var/lib/postgresql/data
+      - type: bind
+        source: /DATA/AppData/$AppID/db-secret
+        target: /run/oarchat
+        read_only: true
+    depends_on:
+      oarchat-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U omachat -d omachat"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - oarchat
+    x-casaos:
+      volumes:
+        - container: /var/lib/postgresql/data
+          description:
+            en_US: PostgreSQL database
+
+networks:
+  oarchat:
+    name: oarchat
+
+x-casaos:
+  id: com.oarchat.oarchat
+  main: oarchat
+  index: /
+  port_map: "8091"
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+  author: OarChat
+  developer: OarChat
+  category: Social
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OarChat/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OarChat/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OarChat/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OarChat/screenshot-2.png
+  title:
+    en_US: OarChat
+  tagline:
+    en_US: Open-source Slack alternative with unlimited seats and lightweight Rust backend
+  description:
+    en_US: |
+      OarChat is an open-source, self-hosted Slack alternative built with a single-binary Rust server (~30 MB idle RAM) and PostgreSQL 16.
+
+      It includes channels, threads, direct messages, full-text search, file sharing, unlimited seats, SSO, and 1-click Slack and Mattermost export import. Native desktop (macOS, Windows, Linux) and mobile (iOS, Android) apps connect directly to your self-hosted OarChat server URL.
+  tips:
+    before_install:
+      en_US: |
+        OarChat automatically generates unique database and JWT secrets on first boot. No manual secret setup is required.
+
+        If you publish OarChat behind a reverse proxy on a public HTTPS domain, set APP_BASE_URL to your HTTPS URL (for example https://chat.example.com).
+  website: https://oarchat.com
+  repo: https://github.com/OarChat/OarChat
+  docs: https://oarchat.com/docs/
+  support: https://github.com/OarChat/OarChat/issues
+  version: "1.0.5"
+  update_at: "2026-12-25"
+  release_notes:
+    en_US: Initial OarChat 1.0.5 release for ZimaOS and CasaOS with multi-arch amd64/arm64 support and automatic per-install secret generation.
