@@ -1,0 +1,64 @@
+name: herald-webos-installer
+services:
+  herald-webos-installer:
+    image: ghcr.io/iwinties/herald-webos-installer:0.1.10
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      HERALD_WEBOS_DATA_DIR: /data
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+
+x-casaos:
+  id: co.tbrkr.herald.webos-installer
+  architectures:
+    - amd64
+    - arm64
+  main: herald-webos-installer
+  category: Home
+  developer: Tiebreaker Labs
+  author: iwinties
+  title:
+    en_US: Herald LG webOS Installer
+  tagline:
+    en_US: Install and auto-update Herald on LG webOS 22+ TVs with automatic 24-hour Dev Mode renewal.
+  description:
+    en_US: |
+      Herald LG webOS Installer deploys and updates the open-source (Apache-2.0) Herald TV notification, live camera overlay, and Quick Controls receiver on LG webOS TV 22+ sets over SSH (Developer Mode or rooted Homebrew Channel).
+
+      When kept running, it automatically renews LG Developer Mode's 999-hour countdown every 24 hours so sideloaded apps stay installed, and checks for daily TV receiver updates.
+
+      **Security & Web Wizard Access:**
+      Uses host networking for SSDP/mDNS LAN discovery of LG TVs. Standalone mode strictly binds to loopback (`127.0.0.1:8798`) and refuses non-loopback peers so stored TV SSH keys and Developer Mode session tokens are never exposed unauthenticated on your LAN. Open the setup wizard over an SSH tunnel:
+
+      `ssh -L 8798:127.0.0.1:8798 <user>@<host>` -> `http://127.0.0.1:8798`
+  tips:
+    before_install:
+      en_US: |
+        Standalone mode binds strictly to loopback (127.0.0.1:8798) for local security so stored LG TV SSH keys and DevMode tokens are never exposed unauthenticated on your LAN.
+
+        To open the setup wizard from another computer, run:
+        ssh -L 8798:127.0.0.1:8798 <user>@<host>
+        Then open http://127.0.0.1:8798 in your browser.
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HeraldWebOSInstaller/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HeraldWebOSInstaller/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HeraldWebOSInstaller/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HeraldWebOSInstaller/screenshot-2.png
+  index: /
+  version: "0.1.10"
+  update_at: "2026-12-25"
+  release_notes:
+    en_US: |-
+      - Initial CasaOS / ZimaOS AppStore release of Herald LG webOS Installer 0.1.10.
+      - Supports LG webOS TV 22+ Developer Mode and rooted Homebrew Channel installs, 24-hour Developer Mode timer auto-renewal, and automatic daily TV updates.
+  website: "https://herald.tbrkr.co/lg-webos-tv-notifications"
+  repo: "https://github.com/iwinties/herald"
+  support: "https://github.com/iwinties/herald/issues"
+  docs: "https://github.com/iwinties/herald/blob/main/webos/installer/README.md"
