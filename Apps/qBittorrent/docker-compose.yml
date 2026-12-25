@@ -6,7 +6,7 @@ services:
       PUID: $PUID
       TZ: $TZ
       UMASK: "002"
-    image: ghcr.io/hotio/qbittorrent:release-5.3.1
+    image: ghcr.io/hotio/qbittorrent:release-5.3.2
     deploy:
       resources:
         reservations:
@@ -166,68 +166,68 @@ x-casaos:
     en_US: qBittorrent
   index: /
   port_map: "8181"
-  version: "5.3.1"
-  update_at: "2026-11-24"
+  version: "5.3.2"
+  update_at: "2026-12-24"
   release_notes:
     en_US: |-
-      - release-5.3.1 is a bugfix release on top of the 5.3 feature branch: WebUI/WebAPI fixes, plus fixes for lockfile handling, search session saving, magnet link trackers over WebTorrent, and shutdown queue handling.
-      - 5.3.0/5.2.x highlights: filter torrent list by infohash, "Copy path" in the Content tab, show free disk space in the status bar, and support for common image types in the WebUI HTTP server.
+      - release-5.3.2 is a bugfix release on top of the 5.3.x branch: correct item-by-path mapping after a folder rename, ignore invalid port mapping handles, fix a crash when exiting after downloads complete, fix a crash when merging trackers to a removed torrent, and query torrent and file progress with the same granularity.
+      - Also includes WebUI fixes (open Transfers if the saved tab is hidden, don't expire connections mid-request) and Lua plugin API fixes (expose TorrentOperatingMode and Tag, make ShareLimitsMode fields writable, allow more argument types).
       - No configuration, volume, or port changes are required for this upgrade; existing /config data is migrated automatically.
     en_GB: |-
-      - release-5.3.1 is a bugfix release on top of the 5.3 feature branch: WebUI/WebAPI fixes, plus fixes for lockfile handling, search session saving, magnet link trackers over WebTorrent, and shutdown queue handling.
-      - 5.3.0/5.2.x highlights: filter torrent list by infohash, "Copy path" in the Content tab, show free disk space in the status bar, and support for common image types in the WebUI HTTP server.
+      - release-5.3.2 is a bugfix release on top of the 5.3.x branch: correct item-by-path mapping after a folder rename, ignore invalid port mapping handles, fix a crash when exiting after downloads complete, fix a crash when merging trackers to a removed torrent, and query torrent and file progress with the same granularity.
+      - Also includes WebUI fixes (open Transfers if the saved tab is hidden, don't expire connections mid-request) and Lua plugin API fixes (expose TorrentOperatingMode and Tag, make ShareLimitsMode fields writable, allow more argument types).
       - No configuration, volume, or port changes are required for this upgrade; existing /config data is migrated automatically.
     zh_CN: |-
-      - release-5.3.1 是 5.3 分支上的错误修复版本：包含 WebUI/WebAPI 修复，以及 lockfile 处理、搜索会话保存、WebTorrent 磁力链接 tracker 和关机队列处理的修复。
-      - 5.3.0/5.2.x 主要新特性：按 infohash 过滤种子列表、内容标签页中的“复制路径”、状态栏显示剩余磁盘空间，以及 WebUI HTTP 服务器支持常见图片类型。
+      - release-5.3.2 是 5.3.x 分支上的错误修复版本：修复重命名文件夹后的按路径条目映射、忽略无效的端口映射句柄、修复下载完成后退出时的崩溃、修复向已移除种子合并 tracker 时的崩溃，并以相同粒度查询种子与文件进度。
+      - 同时包含 WebUI 修复（保存的标签页隐藏时打开“传输”页、请求过程中不使连接过期）和 Lua 插件 API 修复（暴露 TorrentOperatingMode 与 Tag、ShareLimitsMode 字段可写、支持更多参数类型）。
       - 本次升级无需修改配置、卷或端口；现有 /config 数据会自动迁移。
     it_IT: |-
-      - release-5.3.1 è una versione di correzione di bug del ramo 5.3: correzioni WebUI/WebAPI, gestione del lockfile, salvataggio della sessione di ricerca, tracker dei magnet link via WebTorrent e gestione della coda di arresto.
-      - Novità 5.3.0/5.2.x: filtro dei torrent per infohash, "Copia percorso" nella scheda Contenuto, spazio libero su disco nella barra di stato e supporto per i tipi di immagine comuni nel server HTTP della WebUI.
+      - release-5.3.2 è una versione di correzione di bug del ramo 5.3.x: mappatura item-by-path corretta dopo la rinomina di una cartella, handle di port mapping non validi ignorati, corretti un crash all'uscita dopo il completamento dei download e un crash nel merge dei tracker su un torrent rimosso, e avanzamento di torrent e file interrogato con la stessa granularità.
+      - Include inoltre correzioni WebUI (apre Trasferimenti se la scheda salvata è nascosta, non fa scadere le connessioni a metà richiesta) e correzioni dell'API plugin Lua (espone TorrentOperatingMode e Tag, rende scrivibili i campi di ShareLimitsMode, accetta più tipi di argomento).
       - Nessuna modifica a configurazione, volumi o porte; i dati esistenti in /config vengono migrati automaticamente.
     nb_NO: |-
-      - release-5.3.1 er en feilrettingsutgivelse på 5.3-grenen: WebUI/WebAPI-rettelser, håndtering av lockfile, lagring av søkeøkt, magnet-link-sporere via WebTorrent og nedstengingskø.
-      - Høydepunkter i 5.3.0/5.2.x: filtrer torrenter på infohash, "Kopier sti" i innholdsfanen, vis ledig diskplass i statuslinjen og støtte for vanlige bildetyper i WebUI HTTP-serveren.
+      - release-5.3.2 er en feilrettingsutgivelse på 5.3.x-grenen: korrekt item-by-path-mapping etter at en mappe er omdøpt, ugyldige portmapping-håndtak ignoreres, rettet krasj ved avslutning etter fullførte nedlastinger og krasj ved sammenslåing av trackere til en fjernet torrent, og forløp for torrenter og filer spørres med samme detaljgrad.
+      - Inneholder også WebUI-rettelser (åpner Overføringer hvis lagret fane er skjult, lar ikke tilkoblinger utløpe midt i en forespørsel) og rettelser i Lua-plugin-API-et (eksponerer TorrentOperatingMode og Tag, gjør ShareLimitsMode-felt skrivbare, støtter flere argumenttyper).
       - Ingen endringer i konfigurasjon, volumer eller porter kreves; eksisterende /config-data migreres automatisk.
     ja_JP: |-
-      - release-5.3.1 は 5.3 系のバグ修正リリースです。WebUI/WebAPI の修正に加え、ロックファイル処理、検索セッションの保存、WebTorrent 経由のマグネットリンクのトラッカー、シャットダウン時のキュー処理が修正されました。
-      - 5.3.0/5.2.x の主な新機能：infohash によるトレント一覧のフィルタ、コンテンツタブの「パスのコピー」、ステータスバーへの空きディスク容量表示、WebUI HTTP サーバーでの一般的な画像形式のサポート。
+      - release-5.3.2 は 5.3.x 系のバグ修正リリースです。フォルダ名変更後の item-by-path マッピング修正、無効なポートマッピングハンドルの無視、ダウンロード完了後の終了時クラッシュの修正、削除済みトレントへのトラッカー統合時のクラッシュ修正、トレントとファイルの進捗を同じ粒度で取得する修正が含まれます。
+      - WebUI の修正（保存されたタブが非表示のときに「転送」を開く、リクエスト途中で接続を失効させない）と Lua プラグイン API の修正（TorrentOperatingMode と Tag の公開、ShareLimitsMode フィールドの書き込み可能化、より多くの引数型への対応）も含みます。
       - このアップグレードで設定・ボリューム・ポートの変更は不要です。既存の /config データは自動的に移行されます。
     ko_KR: |-
-      - release-5.3.1은 5.3 브랜치의 버그 수정 릴리스입니다. WebUI/WebAPI 수정과 함께 lockfile 처리, 검색 세션 저장, WebTorrent를 통한 마그넷 링크 트래커, 종료 큐 처리 문제가 해결되었습니다.
-      - 5.3.0/5.2.x 주요 기능: infohash로 토렌트 목록 필터링, 콘텐츠 탭의 "경로 복사", 상태 표시줄의 남은 디스크 공간 표시, WebUI HTTP 서버의 일반 이미지 형식 지원.
+      - release-5.3.2는 5.3.x 브랜치의 버그 수정 릴리스입니다. 폴더 이름 변경 후 item-by-path 매핑 수정, 잘못된 포트 매핑 핸들 무시, 다운로드 완료 후 종료 시 충돌 수정, 제거된 토렌트에 트래커 병합 시 충돌 수정, 토렌트와 파일 진행률을 동일한 세분성으로 조회하도록 수정했습니다.
+      - WebUI 수정(저장된 탭이 숨겨져 있으면 전송 탭 열기, 요청 도중 연결 만료 방지)과 Lua 플러그인 API 수정(TorrentOperatingMode 및 Tag 노출, ShareLimitsMode 필드 쓰기 가능, 더 많은 인자 유형 지원)도 포함됩니다.
       - 이번 업그레이드에는 설정, 볼륨, 포트 변경이 필요 없으며 기존 /config 데이터는 자동으로 마이그레이션됩니다.
     fr_FR: |-
-      - release-5.3.1 est une version de correction de bugs de la branche 5.3 : correctifs WebUI/WebAPI, gestion du fichier de verrouillage, sauvegarde de la session de recherche, trackers des liens magnet via WebTorrent et gestion de la file d'arrêt.
-      - Nouveautés 5.3.0/5.2.x : filtrage des torrents par infohash, « Copier le chemin » dans l'onglet Contenu, affichage de l'espace disque libre dans la barre d'état et prise en charge des formats d'image courants dans le serveur HTTP de la WebUI.
+      - release-5.3.2 est une version de correction de bugs de la branche 5.3.x : mappage item-by-path corrigé après le renommage d'un dossier, handles de mappage de ports invalides ignorés, correction d'un crash à la sortie après la fin des téléchargements et d'un crash lors de la fusion de trackers vers un torrent supprimé, progression des torrents et des fichiers interrogée avec la même granularité.
+      - Inclut aussi des correctifs WebUI (ouvrir l'onglet Transferts si l'onglet enregistré est masqué, ne pas expirer les connexions en cours de requête) et des correctifs de l'API des plugins Lua (exposition de TorrentOperatingMode et Tag, champs de ShareLimitsMode modifiables, prise en charge de plus de types d'arguments).
       - Aucune modification de configuration, de volume ou de port n'est nécessaire ; les données /config existantes sont migrées automatiquement.
     de_DE: |-
-      - release-5.3.1 ist ein Fehlerbehebungs-Release des 5.3-Zweigs: WebUI/WebAPI-Korrekturen sowie Korrekturen für Lockfile-Handling, Speichern der Suchsitzung, Magnet-Link-Tracker über WebTorrent und die Shutdown-Warteschlange.
-      - Highlights 5.3.0/5.2.x: Torrent-Liste nach Infohash filtern, „Pfad kopieren“ im Inhalte-Tab, freien Speicherplatz in der Statusleiste anzeigen und Unterstützung gängiger Bildformate im WebUI-HTTP-Server.
+      - release-5.3.2 ist ein Fehlerbehebungs-Release des 5.3.x-Zweigs: korrektes item-by-path-Mapping nach dem Umbenennen eines Ordners, ungültige Port-Mapping-Handles werden ignoriert, Absturz beim Beenden nach abgeschlossenen Downloads und Absturz beim Zusammenführen von Trackern zu einem entfernten Torrent behoben, Fortschritt von Torrents und Dateien mit gleicher Granularität abgefragt.
+      - Enthält außerdem WebUI-Korrekturen (Übertragungen öffnen, wenn der gespeicherte Tab ausgeblendet ist, Verbindungen nicht mitten in einer Anfrage ablaufen lassen) und Korrekturen der Lua-Plugin-API (TorrentOperatingMode und Tag freigegeben, ShareLimitsMode-Felder beschreibbar, Unterstützung weiterer Argumenttypen).
       - Keine Änderungen an Konfiguration, Volumes oder Ports erforderlich; vorhandene /config-Daten werden automatisch migriert.
     sv_SE: |-
-      - release-5.3.1 är en felrättningsutgåva på 5.3-grenen: WebUI/WebAPI-rättelser samt rättelser för lockfilshantering, sparning av sökession, magnetlänkars trackers via WebTorrent och nedstängningskön.
-      - Höjdpunkter i 5.3.0/5.2.x: filtrera torrentlista efter infohash, "Kopiera sökväg" i Innehåll-fliken, visa ledigt diskutrymme i statusfältet och stöd för vanliga bildtyper i WebUI:s HTTP-server.
+      - release-5.3.2 är en felrättningsutgåva på 5.3.x-grenen: korrekt item-by-path-mappning efter att en mapp har bytt namn, ogiltiga portmappningshandtag ignoreras, rättat krasch vid avslut efter slutförda nedladdningar och krasch vid sammanslagning av trackers till en borttagen torrent, förlopp för torrenter och filer hämtas med samma detaljnivå.
+      - Innehåller även WebUI-rättelser (öppnar Överföringar om den sparade fliken är dold, låter inte anslutningar gå ut mitt i en begäran) och rättelser i Lua-plugin-API:t (exponerar TorrentOperatingMode och Tag, gör ShareLimitsMode-fält skrivbara, stöder fler argumenttyper).
       - Inga ändringar av konfiguration, volymer eller portar krävs; befintliga /config-data migreras automatiskt.
     el_GR: |-
-      - Το release-5.3.1 είναι έκδοση διόρθωσης σφαλμάτων του κλάδου 5.3: διορθώσεις WebUI/WebAPI, διαχείριση lockfile, αποθήκευση συνεδρίας αναζήτησης, trackers magnet links μέσω WebTorrent και ουρά τερματισμού.
-      - Σημεία 5.3.0/5.2.x: φιλτράρισμα torrents κατά infohash, «Αντιγραφή διαδρομής» στην καρτέλα Περιεχόμενο, εμφάνιση ελεύθερου χώρου δίσκου στη γραμμή κατάστασης και υποστήριξη κοινών τύπων εικόνας στον HTTP server του WebUI.
+      - Το release-5.3.2 είναι έκδοση διόρθωσης σφαλμάτων του κλάδου 5.3.x: διόρθωση αντιστοίχισης item-by-path μετά τη μετονομασία φακέλου, αγνόηση μη έγκυρων handles χαρτογράφησης θυρών, διόρθωση κατάρρευσης κατά την έξοδο μετά την ολοκλήρωση λήψεων και κατάρρευσης κατά τη συγχώνευση trackers σε διαγραμμένο torrent, και πρόοδος torrents/αρχείων με την ίδια λεπτομέρεια.
+      - Περιλαμβάνει επίσης διορθώσεις WebUI (άνοιγμα Μεταφορών όταν η αποθηκευμένη καρτέλα είναι κρυμμένη, μη λήξη συνδέσεων στη μέση αιτήματος) και διορθώσεις στο API προσθηκών Lua (έκθεση TorrentOperatingMode και Tag, εγγράψιμα πεδία ShareLimitsMode, υποστήριξη περισσότερων τύπων ορισμάτων).
       - Δεν απαιτούνται αλλαγές σε ρυθμίσεις, τόμους ή θύρες· τα υπάρχοντα δεδομένα /config μεταφέρονται αυτόματα.
     hr_HR: |-
-      - release-5.3.1 je izdanje s ispravcima pogrešaka na grani 5.3: ispravci WebUI/WebAPI, rukovanje lockfile datotekom, spremanje sesije pretraživanja, trackeri magnet poveznica putem WebTorrenta i obrada reda za gašenje.
-      - Istaknuto u 5.3.0/5.2.x: filtriranje popisa torrenata po infohashu, „Kopiraj putanju“ u kartici Sadržaj, prikaz slobodnog prostora na disku u statusnoj traci i podrška za uobičajene vrste slika u WebUI HTTP poslužitelju.
+      - release-5.3.2 je izdanje s ispravcima pogrešaka na grani 5.3.x: ispravljeno item-by-path mapiranje nakon preimenovanja mape, zanemareni neispravni handles mapiranja portova, ispravljen pad pri izlasku nakon završetka preuzimanja i pad pri spajanju trackera u uklonjeni torrent, a napredak torrenata i datoteka upitovan je istom granularnošću.
+      - Uključuje i ispravke WebUI-ja (otvaranje Prijenosa ako je spremljena kartica skrivena, istek veza se ne događa usred zahtjeva) i ispravke Lua API-ja dodataka (izloženi TorrentOperatingMode i Tag, polja ShareLimitsMode postala zapisiva, podrška za više tipova argumenata).
       - Nisu potrebne promjene konfiguracije, volumena ili portova; postojeći /config podaci migriraju se automatski.
     pt_PT: |-
-      - release-5.3.1 é uma versão de correção de erros do ramo 5.3: correções WebUI/WebAPI, gestão do ficheiro de bloqueio, gravação da sessão de pesquisa, trackers de links magnet via WebTorrent e fila de encerramento.
-      - Destaques 5.3.0/5.2.x: filtrar a lista de torrents por infohash, «Copiar caminho» no separador Conteúdo, mostrar espaço livre em disco na barra de estado e suporte a tipos de imagem comuns no servidor HTTP da WebUI.
+      - release-5.3.2 é uma versão de correção de erros do ramo 5.3.x: mapeamento item-by-path corrigido após renomear uma pasta, handles de mapeamento de portas inválidos ignorados, corrigida falha ao sair depois de concluir downloads e falha ao fundir trackers num torrent removido, com progresso de torrents e ficheiros consultado com a mesma granularidade.
+      - Inclui ainda correções da WebUI (abrir Transferências se o separador guardado estiver oculto, não expirar ligações a meio de um pedido) e correções da API de plugins Lua (expor TorrentOperatingMode e Tag, campos de ShareLimitsMode editáveis, suporte a mais tipos de argumentos).
       - Não são necessárias alterações de configuração, volumes ou portas; os dados existentes em /config são migrados automaticamente.
     ru_RU: |-
-      - release-5.3.1 — выпуск с исправлениями ошибок ветки 5.3: исправления WebUI/WebAPI, обработка lock-файла, сохранение сеанса поиска, трекеры magnet-ссылок через WebTorrent и очередь завершения работы.
-      - Основное в 5.3.0/5.2.x: фильтрация списка торрентов по infohash, «Копировать путь» на вкладке «Содержимое», отображение свободного места на диске в строке состояния и поддержка распространённых форматов изображений в HTTP-сервере WebUI.
+      - release-5.3.2 — выпуск с исправлениями ошибок ветки 5.3.x: исправлено сопоставление item-by-path после переименования папки, игнорируются некорректные handles сопоставления портов, исправлены падение при выходе после завершения загрузок и падение при объединении трекеров с удалённым торрентом, прогресс торрентов и файлов запрашивается с одинаковой детализацией.
+      - Также включает исправления WebUI (открытие «Передачи», если сохранённая вкладка скрыта, соединения не истекают посреди запроса) и исправления Lua API плагинов (доступны TorrentOperatingMode и Tag, поля ShareLimitsMode стали записываемыми, поддержка большего числа типов аргументов).
       - Изменения конфигурации, томов или портов не требуются; существующие данные /config переносятся автоматически.
     tr_TR: |-
-      - release-5.3.1, 5.3 dalı için hata düzeltme sürümüdür: WebUI/WebAPI düzeltmeleri ile lockfile işleme, arama oturumunun kaydedilmesi, WebTorrent üzerinden magnet bağlantı izleyicileri ve kapanış kuyruğu düzeltmeleri.
-      - 5.3.0/5.2.x öne çıkanlar: torrent listesini infohash'e göre filtreleme, İçerik sekmesinde "Yolu kopyala", durum çubuğunda boş disk alanı gösterimi ve WebUI HTTP sunucusunda yaygın görsel türleri desteği.
+      - release-5.3.2, 5.3.x dalı için hata düzeltme sürümüdür: klasör yeniden adlandırıldıktan sonra item-by-path eşlemesi düzeltildi, geçersiz port eşleme tanıtıcıları yok sayıldı, indirmeler tamamlandıktan sonra çıkışta oluşan çökme ve kaldırılmış bir torrent'e izleyici birleştirmede oluşan çökme düzeltildi, torrent ve dosya ilerlemesi aynı ayrıntı düzeyinde sorgulanıyor.
+      - Ayrıca WebUI düzeltmeleri (kayıtlı sekme gizliyse Aktarımlar sekmesini açar, istek sırasında bağlantıların süresi dolmaz) ve Lua eklenti API düzeltmeleri (TorrentOperatingMode ve Tag dışa açıldı, ShareLimitsMode alanları yazılabilir hale getirildi, daha fazla argüman türü destekleniyor) içerir.
       - Bu yükseltme için yapılandırma, birim veya bağlantı noktası değişikliği gerekmez; mevcut /config verileri otomatik olarak taşınır.
   website: "https://www.qbittorrent.org"
   repo: "https://github.com/qbittorrent/qBittorrent"
