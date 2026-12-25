@@ -5,7 +5,7 @@ services:
     environment:
       TZ: ""
       CRON_MIN: "1,31"
-    image: freshrss/freshrss:1.31.0
+    image: freshrss/freshrss:1.31.1
     network_mode: bridge
     ports:
       - target: 80
@@ -83,19 +83,21 @@ x-casaos:
   store_app_id: freshrss
   title:
     en_US: FreshRSS
-  version: "1.31.0"
-  update_at: "2026-11-23"
+  version: "1.31.1"
+  update_at: "2026-12-24"
   release_notes:
     en_US: |-
-      - 1.31.0 is a security-oriented major release with several critical security patches.
-      - Requires PHP 8.2+ (PHP 8.1 dropped); PHP 8.4+ recommended. The Docker image already ships a supported PHP.
-      - Login now compares the password directly, relying on HTTPS instead of a custom client-side bcrypt challenge.
-      - Adds native HTML5 parsing (PHP 8.4+), native image lazyload, per-query sorting criteria, and many security fixes.
+      - 1.31.1 is a large security and bug-fix release complementing 1.31.0.
+      - Many fixes related to SSRF, feed ingestion and networking, plus updated PHP and Apache in the Docker image.
+      - Lower memory consumption during some API calls, feed refresh and JSON import.
+      - New features: plain-text file change feed kind, better <img srcset> support, sharing to PieFed, CLI passwords from file.
+      - No breaking changes and no compose changes: existing data and extensions directories are reused as-is.
     en_GB: |-
-      - 1.31.0 is a security-oriented major release with several critical security patches.
-      - Requires PHP 8.2+ (PHP 8.1 dropped); PHP 8.4+ recommended. The Docker image already ships a supported PHP.
-      - Login now compares the password directly, relying on HTTPS instead of a custom client-side bcrypt challenge.
-      - Adds native HTML5 parsing (PHP 8.4+), native image lazyload, per-query sorting criteria, and many security fixes.
+      - 1.31.1 is a large security and bug-fix release complementing 1.31.0.
+      - Many fixes related to SSRF, feed ingestion and networking, plus updated PHP and Apache in the Docker image.
+      - Lower memory consumption during some API calls, feed refresh and JSON import.
+      - New features: plain-text file change feed kind, better <img srcset> support, sharing to PieFed, CLI passwords from file.
+      - No breaking changes and no compose changes: existing data and extensions directories are reused as-is.
     it_IT: |-
       - 1.31.0 è una release maggiore orientata alla sicurezza con diverse patch critiche.
       - Richiede PHP 8.2+ (PHP 8.1 rimosso); PHP 8.4+ consigliato. L'immagine Docker include già una versione di PHP supportata.
