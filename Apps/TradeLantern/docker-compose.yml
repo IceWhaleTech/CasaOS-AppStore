@@ -1,0 +1,88 @@
+name: tradelantern
+services:
+  tradelantern:
+    image: itsmebhavin/tradelantern:1.0.0
+    container_name: tradelantern
+    restart: unless-stopped
+    ports:
+      - target: 8080
+        published: "8094"
+        protocol: tcp
+    environment:
+      TZ: $TZ
+      ALLOW_SIGNUP: "false"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    x-casaos:
+      envs:
+        - container: TZ
+          description:
+            en_US: Server time zone, used in backup names. Each person's own time zone is in the app's Settings.
+        - container: ALLOW_SIGNUP
+          description:
+            en_US: The first person to open the app creates the admin account. Set this to "true" to let more people sign up after that.
+      ports:
+        - container: "8080"
+          description:
+            en_US: WebUI HTTP Port
+      volumes:
+        - container: /data
+          description:
+            en_US: Database, encryption key and backups.
+
+x-casaos:
+  id: io.github.itsmebhavin.tradelantern
+  main: tradelantern
+  index: /
+  port_map: "8094"
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+  category: Finance
+  author: itsmebhavin
+  developer: itsmebhavin
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TradeLantern/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TradeLantern/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TradeLantern/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TradeLantern/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TradeLantern/screenshot-3.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TradeLantern/screenshot-4.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/TradeLantern/screenshot-5.png
+  title:
+    en_US: TradeLantern
+  tagline:
+    en_US: Track your whole portfolio, with every tax lot accounted for
+  description:
+    en_US: |
+      TradeLantern brings your brokerage, retirement and crypto accounts together and shows how each gain was worked out.
+
+      - Follows every tax lot, with a cost-basis method for each account, automatic stock splits, reinvested dividends and wash-sale adjustments.
+      - Compares your returns with a benchmark, and shows your allocation, dividend income and realized gains by tax year.
+      - Imports from Ghostfolio, Robinhood and most CSV files, and exports back to Ghostfolio's format and CSV.
+      - Finds missing dividends, duplicates, oversold positions and price problems.
+
+      Your records stay on your device, in one data folder with scheduled backups. Prices come from Yahoo Finance, with optional Finnhub and CNBC data.
+
+      TradeLantern is a record-keeping tool, not financial or tax advice.
+  tips:
+    before_install:
+      en_US: |
+        Open the app as soon as it is installed and create your login. There is no default password, and the first person to sign up becomes the admin.
+
+        The app holds private financial data. Don't open its port to the internet; use a VPN to reach it from outside your home.
+  website: https://itsmebhavin.github.io/TradeLantern/
+  repo: https://github.com/itsmebhavin/TradeLantern
+  docs: https://github.com/itsmebhavin/TradeLantern/blob/main/docs/README.md
+  support: https://github.com/itsmebhavin/TradeLantern/issues
+  version: "1.0.0"
+  update_at: "2026-12-16"
+  release_notes:
+    en_US: First version in the ZimaOS App Store.
