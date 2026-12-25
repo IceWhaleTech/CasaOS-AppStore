@@ -22,18 +22,18 @@
   "repo": "https://github.com/mattogodoy/nametag",
   "docs": "https://docs.nametag.one",
   "support": "https://github.com/mattogodoy/nametag/issues",
-  "update_at": "2026-10-15",
+  "update_at": "2026-12-21",
   "title": "Nametag",
-  "release_note": "First version in the ZimaOS App Store.",
+  "release_note": "Updates Nametag from 0.64.0 to 0.70.0.\n\nHighlights:\n- Support for Photon as an alternative geocoding provider (optional GEOCODER_PROVIDER=photon setting). Default Nominatim geocoding keeps working unchanged.\n- New Calendar view for important dates and contact reminders, with bookmarkable month URLs.\n- CardDAV contacts can be ignored and later restored, and contacts can be created faster with a \"Create and add another\" button.\n- Contact and profile photo caching using HTTP ETags.\n- New delta sync endpoint (/api/sync) for native apps, signed-in device management, full Brazilian Portuguese localization.\n\nUpgrade notes:\n- This update includes database migrations. Nothing to do manually on ZimaOS/Docker: the container applies them automatically on start, and on large instances the first start may take a moment.\n- The image now runs on Node.js 24; no action is needed for Docker installs.\n- API error responses now use more specific HTTP status codes (for example 409 Conflict for duplicate names, 413 Payload Too Large for oversized photos). Update any custom API scripts that check for 400.\n- Existing data, photos and secrets in the app data folder are preserved.\n",
   "base_url": "https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@gh-pages",
   "id": "one.nametag.nametag",
-  "version": "0.64.0",
+  "version": "0.70.0",
   "categories": [
     "productivity"
   ],
   "min_memory": 268435456,
   "min_image_size": {
-    "amd64": 458595317,
-    "arm64": 451695905
+    "amd64": 474371314,
+    "arm64": 466414533
   }
 }

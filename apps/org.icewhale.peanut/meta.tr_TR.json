@@ -1,9 +1,9 @@
 {
   "id": "org.icewhale.peanut",
   "title": "PeaNUT",
-  "release_note": "- v6.2.0 keeps UPS metrics available during partial NUT outages and preserves configured server order on the dashboard.\n- Fixes device detail pages for server names containing spaces or special characters, and fixes root BASE_PATH navigation.\n- Includes fixes from v6.1.x: auth.yaml is now written to the correct location in /config, and unsupported NUT discovery commands degrade the dashboard gracefully instead of failing the page.\n- No configuration, volume, or environment changes are required when upgrading from 6.0.0.",
-  "tagline": "UPS izleme ve güç kesintisi bildirim sistemi",
   "description": "PeaNUT, Kesintisiz Güç Kaynakları (UPS) izleme için özel olarak tasarlanmış web tabanlı bir UPS izleme sistemidir. Sistemlerinizin her zaman korunduğundan emin olmak için UPS durumunu, pil ömrünü ve güç kesintisi bildirimlerini izlemek için kullanıcı dostu bir arayüz sağlar.\n\n**Temel Özellikler:**\n- Gerçek zamanlı UPS durumu izleme ve kontrol\n- Pil ömrü ve şarj seviyesi izleme\n- E-posta/webhook yoluyla otomatik güç kesintisi bildirimleri\n- Geçmiş veri kaydı ve raporlama\n- Çeşitli UPS üreticileri ve modelleri için destek\n- Uzaktan erişim için mobil dostu duyarlı web arayüzü\n- Yapılandırılabilir uyarı eşiği ve alarmlar\n- Kolay kurulum için Docker tabanlı dağıtım\n\n**Daha Fazla Bilgi:**\n- [PeaNUT GitHub Deposu](https://github.com/brandawg93/peanut)\n",
+  "release_note": "- v6.3.0 adds Outlet Management, so individual UPS outlets can be viewed and controlled from the PeaNUT interface.\n- Chart history can now optionally be loaded from an InfluxDB database, and chart data is reset when the composite device id changes.\n- Adds a Russian (ru) translation, stops logging the AUTH_SECRET value at startup, and hardens the codebase with new security lint rules.\n- No configuration, volume, or environment changes are required when upgrading from 6.2.0.",
+  "tagline": "UPS izleme ve güç kesintisi bildirim sistemi",
   "tips": {
     "before_install": "ZimaOS için UPS hizmeti parametreleri aşağıdaki gibidir:\n| Sunucu adresi | Port | Kullanıcı adı | Parola |\n|---------------|------|---------------|--------|\n| ZimaOS IP     | `3493` | `monuser` | `secret` |\n"
   }
