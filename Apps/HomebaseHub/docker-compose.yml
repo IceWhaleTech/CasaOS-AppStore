@@ -1,0 +1,53 @@
+name: homebase-hub
+services:
+  hub:
+    image: ghcr.io/jackpison/homebase-hub:1.89.13
+    restart: unless-stopped
+    ports:
+      - target: 80
+        published: "8080"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/site
+        target: /var/www/html
+    x-casaos:
+      ports:
+        - container: "80"
+          description:
+            en_US: The web page
+      volumes:
+        - container: /var/www/html
+          description:
+            en_US: The site and your data (site-data). Back this folder up.
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  id: io.github.jackpison.homebase-hub
+  version: "1.89.13"
+  main: hub
+  author: Jackpison
+  developer: Jackpison
+  category: Productivity
+  website: https://jackpison.github.io/Homebase-Hub/
+  repo: https://github.com/Jackpison/Homebase-Hub
+  support: https://github.com/Jackpison/Homebase-Hub/issues
+  title:
+    en_US: Homebase Hub
+  tagline:
+    en_US: Your everyday apps, on your own server
+  description:
+    en_US: Links, notes, cards, tasks, encrypted files and 47 tools that run in your browser. One password, and your data stays on your own server.
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HomebaseHub/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HomebaseHub/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HomebaseHub/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HomebaseHub/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HomebaseHub/screenshot-3.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HomebaseHub/screenshot-4.png
+  tips:
+    before_install:
+      en_US: Open the app right after the install and choose your password. Until then, anyone on your network who opens it can.
+  index: /
+  port_map: "8080"
