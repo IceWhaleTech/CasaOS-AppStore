@@ -1,0 +1,459 @@
+name: dcrpulse
+
+# ZimaOS reads this file twice and expands variables both times, so the only
+# variable here is $AppID; scripts and checks below use no shell variables.
+services:
+  init:
+    image: alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+    user: "0:0"
+    restart: on-failure
+    # Creates the app folders, hands them to the service user and writes the
+    # RPC credentials once per install.
+    command:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        cd /host
+        mkdir -p dcrd dcrwallet dcrlnd brclientd dcrdex dashboard tor control secrets
+        if [ ! -s secrets/rpc.env ]; then
+          umask 077
+          head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n' > secrets/user.tmp
+          head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n' > secrets/pass.tmp
+          {
+            printf 'DCRD_RPC_USER='; cat secrets/user.tmp; printf '\n'
+            printf 'DCRD_RPC_PASS='; cat secrets/pass.tmp; printf '\n'
+            printf 'DCRWALLET_RPC_USER='; cat secrets/user.tmp; printf '\n'
+            printf 'DCRWALLET_RPC_PASS='; cat secrets/pass.tmp; printf '\n'
+            printf 'DCRDEX_RPC_USER='; cat secrets/user.tmp; printf '\n'
+            printf 'DCRDEX_RPC_PASS='; cat secrets/pass.tmp; printf '\n'
+            printf 'DCRD_EXTRA_ARGS="--txindex --rpcuser='; cat secrets/user.tmp
+            printf ' --rpcpass='; cat secrets/pass.tmp; printf '"\n'
+          } > secrets/rpc.env.tmp
+          rm -f secrets/user.tmp secrets/pass.tmp
+          mv secrets/rpc.env.tmp secrets/rpc.env
+        fi
+        chown 1000:1000 dcrd dcrwallet
+        chown -R 1000:1000 dcrlnd brclientd dcrdex dashboard tor control secrets
+        chmod 700 secrets
+        chmod 600 secrets/rpc.env
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID
+        target: /host
+        bind:
+          create_host_path: true
+
+  dcrd:
+    image: ghcr.io/karamble/dcrpulse-dcrd:2.1.7@sha256:6e214f85157fa777f14d624ca34ccf1b91136893eefe8bb521a4c4f91e758ce9
+    user: "1000:1000"
+    restart: unless-stopped
+    networks:
+      - dcrpulse
+    stop_grace_period: 5m
+    entrypoint:
+      - /bin/sh
+      - -c
+      - set -a && . /secrets/rpc.env && set +a && exec /usr/local/bin/docker-entrypoint.sh --rpclisten=0.0.0.0:9109 --rpccert=/app-data/dcrd/rpc.cert --rpckey=/app-data/dcrd/rpc.key
+    environment:
+      TOR_PROXY_IP: tor
+      TOR_PROXY_PORT: "9050"
+    ports:
+      - target: 9108
+        published: "9108"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/dcrd
+        target: /app-data/dcrd
+      - type: bind
+        source: /DATA/AppData/$AppID/control
+        target: /app-data/control
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/tor
+        target: /app-data/tor
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+        read_only: true
+    healthcheck:
+      test: ["CMD", "healthcheck"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    depends_on:
+      init:
+        condition: service_completed_successfully
+
+  dcrwallet:
+    image: ghcr.io/karamble/dcrpulse-dcrwallet:2.1.7@sha256:5d2e6abaf492a54858fbc8427151eebcfcc1ff6196650ddc0f79476e86e36b84
+    user: "1000:1000"
+    restart: unless-stopped
+    networks:
+      - dcrpulse
+    stop_grace_period: 1m
+    entrypoint:
+      - /bin/sh
+      - -c
+      - set -a && . /secrets/rpc.env && set +a && exec /usr/local/bin/docker-entrypoint.sh
+    environment:
+      DCRD_RPC_HOST: dcrd
+      DCRWALLET_GAP_LIMIT: "20"
+      TOR_PROXY_IP: tor
+      TOR_PROXY_PORT: "9050"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/dcrwallet
+        target: /app-data/dcrwallet
+      - type: bind
+        source: /DATA/AppData/$AppID/dcrd
+        target: /app-data/dcrd
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/control
+        target: /app-data/control
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+        read_only: true
+    healthcheck:
+      test: ["CMD", "healthcheck"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    depends_on:
+      dcrd:
+        condition: service_healthy
+
+  dcrlnd:
+    image: ghcr.io/karamble/dcrpulse-dcrlnd:0.8.1@sha256:f314f0fd655792f0ba874658be1e7b6f6582b920fbc8cc4a64cf70da27fbd660
+    user: "1000:1000"
+    restart: unless-stopped
+    networks:
+      - dcrpulse
+    stop_grace_period: 1m
+    environment:
+      DCRWALLET_HOST: dcrwallet
+      DCRWALLET_GRPC_PORT: "9111"
+      LN_TESTNET: "false"
+      TOR_PROXY_IP: tor
+      TOR_PROXY_PORT: "9050"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/dcrlnd
+        target: /app-data/dcrlnd
+      - type: bind
+        source: /DATA/AppData/$AppID/dcrd
+        target: /app-data/dcrd
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/control
+        target: /app-data/control
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/tor
+        target: /app-data/tor
+        read_only: true
+    healthcheck:
+      test: ["CMD", "healthcheck"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      dcrwallet:
+        condition: service_healthy
+
+  brclientd:
+    image: ghcr.io/karamble/dcrpulse-brclientd:0.3.0@sha256:9d398fabdc0caafe84d010611598cb516f3cbebb0a43f8f9e1b19a3b4d3500c8
+    user: "1000:1000"
+    restart: unless-stopped
+    networks:
+      - dcrpulse
+    stop_grace_period: 1m
+    environment:
+      MCP_BRIDGE_PORT: "8751"
+      TOR_PROXY_IP: tor
+      TOR_PROXY_PORT: "9050"
+    ports:
+      # The Bison Relay MCP bridge. It binds only while the bridge is enabled
+      # in Bison Relay > Settings > MCP.
+      - target: 8751
+        published: "8751"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/brclientd
+        target: /app-data/brclientd
+      - type: bind
+        source: /DATA/AppData/$AppID/dcrlnd
+        target: /app-data/dcrlnd
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/control
+        target: /app-data/control
+        read_only: true
+    healthcheck:
+      test: ["CMD", "healthcheck"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      dcrlnd:
+        condition: service_started
+
+  dcrdex:
+    image: ghcr.io/karamble/dcrpulse-dcrdex:1.0.6@sha256:52956f3039c575d4e50815440264293a12780b4800a8b0b3f7bfc967496cf997
+    hostname: dcrdex
+    user: "1000:1000"
+    restart: unless-stopped
+    networks:
+      - dcrpulse
+    stop_grace_period: 1m
+    entrypoint:
+      - /bin/sh
+      - -c
+      - set -a && . /secrets/rpc.env && set +a && exec /bin/sh /supervisor.sh
+    environment:
+      TOR_PROXY_IP: tor
+      TOR_PROXY_PORT: "9050"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/dcrdex
+        target: /dex/.dexc
+      - type: bind
+        source: /DATA/AppData/$AppID/dcrd
+        target: /app-data/dcrd
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/control
+        target: /app-data/control
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+        read_only: true
+    healthcheck:
+      test: ["CMD", "healthcheck"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      dcrwallet:
+        condition: service_started
+
+  dashboard:
+    image: ghcr.io/karamble/dcrpulse-dashboard:2.0.1@sha256:72ee79a811bf2ce0403d850d05b5805d772bd377c750c88d3e05a45c831f5cf1
+    user: "1000:1000"
+    restart: unless-stopped
+    networks:
+      - dcrpulse
+    stop_grace_period: 90s
+    entrypoint:
+      - /bin/sh
+      - -c
+      - set -a && . /secrets/rpc.env && set +a && exec ./dcrpulse
+    environment:
+      PORT: "8735"
+      DASHBOARD_HOST_BIND: 0.0.0.0
+      # Extra host names the dashboard answers to, comma separated. IP
+      # addresses and .local names work without it.
+      DASHBOARD_ALLOWED_HOSTS: ""
+      # No MCP listener binds until it is switched on in Settings > MCP.
+      MCP_ENABLE: "false"
+      MCP_BIND: 0.0.0.0
+      MCP_PORT: "8750"
+      MCP_BRIDGE_PORT: "8751"
+      TOR_PROXY_IP: tor
+      TOR_PROXY_PORT: "9050"
+      TOR_CONTROL_PORT: "9051"
+      DCRD_RPC_HOST: dcrd
+      DCRD_RPC_PORT: "9109"
+      DCRD_RPC_CERT: /app-data/dcrd/rpc.cert
+      DCRWALLET_RPC_HOST: dcrwallet
+      DCRWALLET_RPC_PORT: "9110"
+      DCRWALLET_GRPC_PORT: "9111"
+      DCRWALLET_RPC_CERT: /app-data/dcrd/rpc.cert
+      DCRLND_HOST: dcrlnd
+      DCRLND_GRPC_PORT: "10009"
+      BRCLIENTD_HOST: brclientd
+      BRCLIENTD_PORT: "7676"
+      BRCLIENTD_STATUS_PORT: "7677"
+      BRCLIENTD_DATA_DIR: /app-data/brclientd
+      DCRDEX_RPC_HOST: dcrdex
+      DCRDEX_RPC_PORT: "5757"
+      DCRDEX_WS_PORT: "5758"
+    ports:
+      - target: 8735
+        published: "8735"
+        protocol: tcp
+      - target: 8750
+        published: "8750"
+        protocol: tcp
+    x-casaos:
+      envs:
+        - container: DASHBOARD_ALLOWED_HOSTS
+          description:
+            en_US: Extra host names the dashboard answers to, comma separated, for example zimaos.lan. IP addresses and .local names work without it.
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/control
+        target: /app-data/control
+      - type: bind
+        source: /DATA/AppData/$AppID/dcrwallet
+        target: /app-data/dcrwallet
+      - type: bind
+        source: /DATA/AppData/$AppID/dcrlnd
+        target: /app-data/dcrlnd
+      - type: bind
+        source: /DATA/AppData/$AppID/dcrd
+        target: /app-data/dcrd
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/brclientd
+        target: /app-data/brclientd
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/dcrdex
+        target: /app-data/dcrdex
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/tor
+        target: /app-data/tor
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/dashboard
+        target: /dashboard-data
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+        read_only: true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8735/"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      dcrd:
+        condition: service_healthy
+      dcrwallet:
+        condition: service_healthy
+      # Listed so compose stops the dashboard, and with it the wallet work it
+      # runs, before these daemons.
+      dcrlnd:
+        condition: service_started
+      brclientd:
+        condition: service_started
+      dcrdex:
+        condition: service_started
+
+  tor:
+    image: ghcr.io/karamble/dcrpulse-tor:0.4.9.11@sha256:7210ebbb8ce85db9dc2d2e0e489a66dc17760994148fa6fca8ec8ce161c3ce09
+    user: "1000:1000"
+    restart: unless-stopped
+    networks:
+      - dcrpulse
+    environment:
+      HOME: /tmp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/tor
+        target: /data
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/9050"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      dcrd:
+        condition: service_started
+      dcrlnd:
+        condition: service_started
+
+# Without a network of its own ZimaOS starts the containers on Docker's default
+# bridge, where they cannot find each other by service name.
+networks:
+  dcrpulse:
+    driver: bridge
+
+x-casaos:
+  id: org.decredcommunity.dcrpulse
+  main: dashboard
+  index: /
+  port_map: "8735"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/DecredPulse/icon.svg
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/DecredPulse/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/DecredPulse/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/DecredPulse/screenshot-3.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/DecredPulse/screenshot-4.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/DecredPulse/screenshot-5.png
+  title:
+    en_US: Decred Pulse
+  tagline:
+    en_US: Full Decred node and wallet with Lightning, DCRDEX, Bison Relay, and a block explorer
+  description:
+    en_US: |
+      Decred Pulse is your whole Decred node, in one place.
+
+      Run the chain, hold the coins, stake them, trade them, and talk to people, all from one dashboard on hardware you own. No custodians. No accounts. Your keys, your node.
+
+      The node syncs the full chain with transaction indexing. The wallet is a real wallet: multiple wallets, accounts, and a privacy mixer that shuffles your coins in with everyone else's. Buy tickets and stake through a VSP in a few clicks, or let the autobuyer handle it. Open Lightning channels and pay invoices. Trade peer to peer on DCRDEX without handing custody to anyone. Message, post, tip and call over Bison Relay. And watch blocks, mempool and the treasury in an explorer that is genuinely nice to read.
+
+      Everything beyond the node is optional. Start as a node and an explorer, and switch the rest on when you want it.
+
+      Features:
+
+      - Full dcrd node with transaction indexing
+      - Multi-wallet dcrwallet with accounts, xpub import and watch-only
+      - Shared wallets: m-of-n multisig, set up and signed over Bison Relay
+      - Staking with VSP support and an automatic ticket buyer
+      - CoinShuffle++ privacy mixer
+      - Lightning Network through dcrlnd
+      - DCRDEX for non-custodial trading and market making
+      - Bison Relay for encrypted messaging, posts, tips, and voice and video calls
+      - Block explorer with mempool and treasury monitoring
+      - Optional Tor routing for the whole stack
+      - Optional MCP interfaces for AI agents, off by default
+  tips:
+    before_install:
+      en_US: |
+        The first blockchain sync takes several hours and needs around 30 GB of disk space, growing over time. Plan for 4 GB of RAM or more.
+
+        On first open, set an app password. No wallet exists yet: create or restore one in the dashboard. Lightning, DCRDEX and Bison Relay stay idle until you set them up.
+
+        Ports: 8735 web UI, 9108 Decred peer-to-peer, 8750 and 8751 for the optional MCP interfaces, which stay silent until you switch them on.
+  author: karamble
+  developer: Decred
+  category: Finance
+  architectures:
+    - amd64
+    - arm64
+  version: "2.0.1"
+  update_at: "2026-12-24"
+  release_notes:
+    en_US: |-
+      Decred Pulse 2.0.1 runs the full Decred stack on dcrd and dcrwallet 2.1.7: multi-wallet management, shared m-of-n wallets, staking, the privacy mixer, Lightning, DCRDEX, Bison Relay with messaging and voice and video calls, and an optional Tor proxy that routes the whole stack through Tor. Everything beyond the node stays idle until you set it up from the dashboard. It also brings optional MCP interfaces for AI agents, off by default.
+  website: https://github.com/karamble/dcrpulse
+  repo: https://github.com/karamble/dcrpulse
+  support: https://github.com/karamble/dcrpulse/issues
