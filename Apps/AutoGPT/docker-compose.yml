@@ -1,0 +1,84 @@
+name: autogpt
+services:
+  autogpt:
+    image: significantgravitas/autogpt:v0.12.2
+    container_name: autogpt
+    restart: unless-stopped
+    network_mode: bridge
+    deploy:
+      resources:
+        reservations:
+          memory: 9G
+    shm_size: 2g
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    environment:
+      AUTOGPT_PUBLIC_URL: http://localhost:3300
+      AUTH_SIGNUP_ALLOWLIST: replace-with-your-email
+      AUTH_ALLOW_NEW_ACCOUNTS: "true"
+      OPEN_ROUTER_API_KEY: ""
+      OPENAI_API_KEY: ""
+    ports:
+      - target: 3000
+        published: "3300"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+    logging:
+      driver: json-file
+      options:
+        max-size: 50m
+        max-file: "5"
+x-casaos:
+  id: co.agpt.autogpt
+  main: autogpt
+  index: /
+  port_map: "3300"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AutoGPT/icon.png
+  title:
+    en_US: AutoGPT
+  tagline:
+    en_US: A team of AI experts for research, content, sales and operations
+  description:
+    en_US: |
+      AutoGPT gives you a team of AI experts for research, content, sales, and operations. Hire experts, delegate work, and review the results.
+
+      This app runs the single-container edition: the web app, APIs and workers, with PostgreSQL, RabbitMQ, Valkey and FalkorDB bundled.
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AutoGPT/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AutoGPT/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AutoGPT/screenshot-3.png
+  tips:
+    before_install:
+      en_US: |
+        AutoGPT needs about 9 GB of free memory, and its image takes 5.2 GB of disk. SSD storage is recommended.
+
+        Install it with Custom Install (the arrow next to Install) and set these under Environment Variables. You can change them later in the app's settings.
+        - AUTH_SIGNUP_ALLOWLIST: the email address you will sign up with. Only that address can create an account; until you set it, nobody can.
+        - AUTOGPT_PUBLIC_URL: exactly the address you open AutoGPT at, for example http://192.168.1.20:3300. Sign-in fails until it matches.
+        - OPEN_ROUTER_API_KEY for chat and OPENAI_API_KEY for memory, or another model provider from https://agpt.co/docs/platform/self-hosting/single-container
+
+        The first start runs database migrations for several minutes. Don't stop AutoGPT until it opens.
+
+        The address isn't verified, so sign up straight away. Then, in the app's settings, open Terminal and Logs and run `autogpt-admin promote <your email>` in the terminal. Sign out and back in to get the administrator role. To close signup, set AUTH_ALLOW_NEW_ACCOUNTS to false.
+
+        AutoGPT is served over plain HTTP. Put it behind HTTPS before you use it from outside your network.
+  author: Significant Gravitas
+  developer: Significant Gravitas
+  category: AI
+  architectures:
+    - amd64
+    - arm64
+  version: "0.12.2"
+  update_at: "2026-12-03"
+  release_notes:
+    en_US: First version in the ZimaOS App Store.
+  website: https://agpt.co
+  repo: https://github.com/Significant-Gravitas/AutoGPT
+  support: https://github.com/Significant-Gravitas/AutoGPT/issues
+  docs: https://agpt.co/docs/platform/self-hosting/single-container
