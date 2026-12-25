@@ -1,0 +1,144 @@
+name: memento
+
+services:
+  # Creates the passwords the first time, then starts the database. Only Memento can read them.
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    networks:
+      - memento
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - |
+        cd /secrets
+        umask 077
+        [ -s database ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > database
+        [ -s session ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > session
+        [ -s encryption ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > encryption
+        [ -s tasks ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > tasks
+        chown 1001:1001 database session encryption tasks /data/uploads /data/backups
+        chmod 400 database session encryption tasks
+        umask 022
+        exec docker-entrypoint.sh postgres
+    environment:
+      POSTGRES_USER: memento
+      POSTGRES_DB: memento
+      POSTGRES_PASSWORD_FILE: /secrets/database
+    volumes:
+      - /DATA/AppData/memento/secrets:/secrets
+      - /DATA/AppData/memento/database:/var/lib/postgresql/data
+      - /DATA/AppData/memento/uploads:/data/uploads
+      - /DATA/AppData/memento/backups:/data/backups
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U memento -h 127.0.0.1']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks:
+      - memento
+    command: ['redis-server', '--appendonly', 'yes']
+    volumes:
+      - /DATA/AppData/memento/redis:/data
+
+  app:
+    image: ghcr.io/serameza/memento:1.2.3
+    restart: unless-stopped
+    networks:
+      - memento
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - |
+        export DATABASE_URL=postgresql://memento:`cat /secrets/database`@postgres:5432/memento
+        export NEXTAUTH_SECRET=`cat /secrets/session`
+        export MASTER_ENCRYPTION_KEY=`cat /secrets/encryption`
+        export CRON_SECRET=`cat /secrets/tasks`
+        exec ./docker-entrypoint.sh
+    environment:
+      # Address people type in their browser, for the links in e-mails and published pages.
+      # Example: https://notes.example.com
+      NEXTAUTH_URL: ''
+      REDIS_URL: redis://redis:6379
+      MCP_INTERNAL_URL: http://mcp:3001
+      MCP_SERVER_MODE: sse
+    ports:
+      - target: 3000
+        published: '3080'
+        protocol: tcp
+    volumes:
+      - /DATA/AppData/memento/secrets:/secrets:ro
+      - /DATA/AppData/memento/uploads:/app/data/uploads
+      - /DATA/AppData/memento/backups:/app/data/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  # Lets Claude, Cursor and other assistants work with your notes, at <your address>/mcp.
+  mcp:
+    image: ghcr.io/serameza/memento-mcp:1.2.3
+    restart: unless-stopped
+    networks:
+      - memento
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - |
+        export DATABASE_URL=postgresql://memento:`cat /secrets/database`@postgres:5432/memento
+        exec /app/start.sh
+    environment:
+      APP_BASE_URL: http://app:3000
+      MCP_MODE: sse
+      MCP_REQUIRE_AUTH: 'true'
+    volumes:
+      - /DATA/AppData/memento/secrets:/secrets:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+networks:
+  memento:
+    name: memento
+
+x-casaos:
+  id: com.memento-note.memento
+  main: app
+  index: /
+  port_map: '3080'
+  scheme: http
+  category: Productivity
+  author: serameza
+  developer: serameza
+  version: '1.2.3'
+  architectures:
+    - amd64
+    - arm64
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Memento/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Memento/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Memento/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Memento/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Memento/screenshot-3.png
+  website: https://memento-note.com
+  repo: https://github.com/serameza/memento
+  title:
+    en_US: Memento
+  tagline:
+    en_US: Note-taking app that finds what you forgot
+    fr_FR: Logiciel de prise de notes qui retrouve ce que vous avez oublié
+  description:
+    en_US: |
+      Memento is a note-taking app. It finds a note by its meaning, suggests a title, labels and where to file it, shows older notes on the same subject while you write, and answers questions from your notes.
+
+      It also has tabs, a page with all your tasks, flashcards, web publishing, and imports from Evernote, Notion and Markdown. AI is optional and can run on your own machine with Ollama. The interface and the guide are in 15 languages.
+    fr_FR: |
+      Memento est un logiciel de prise de notes. Il retrouve une note par son sens, propose un titre, des étiquettes et un endroit où la ranger, montre les anciennes notes sur le même sujet pendant que vous écrivez, et répond à vos questions à partir de vos notes.
+
+      Il a aussi des onglets, une page avec toutes vos tâches, des cartes de révision, la publication sur le web, et l’import depuis Evernote, Notion et Markdown. L’IA est facultative et peut tourner sur votre machine avec Ollama. L’interface et le guide sont en 15 langues.
+  tips:
+    before_install:
+      en_US: The first account created is the administrator.
+      fr_FR: Le premier compte créé est l’administrateur.
