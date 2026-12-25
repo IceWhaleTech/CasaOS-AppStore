@@ -1,10 +1,10 @@
 name: psitransfer
 services:
   psitransfer:
-    image: psitrax/psitransfer:v2.4.1@sha256:8549618cad4ea18e412bbccacc3a0352706889ad80bf0fb57615d63c336c09cf
+    image: psitrax/psitransfer:v2.4.8@sha256:e847279dab548dacc4f2f1d91d1b5b5f8d71d7436c4c4d41cf690958e8a61a30
     container_name: psitransfer
     ports:
-      - target: "3000"
+      - target: 3000
         published: "13001"
         protocol: tcp
     environment:
@@ -41,4 +41,4 @@ x-casaos:
   main: psitransfer
   port_map: "13001"
   scheme: http
-  version: "2.4.1"
+  version: "2.4.8"

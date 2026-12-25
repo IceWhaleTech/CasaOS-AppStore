@@ -18,23 +18,23 @@
   "tagline": "A fancy monitoring tool",
   "thumbnail": "/apps/org.icewhale.uptimekuma/assets/thumbnail.webp",
   "tips": {},
-  "update_at": "2026-05-31",
+  "update_at": "2026-12-01",
   "website": "https://uptimekuma.org",
   "repo": "https://github.com/louislam/uptime-kuma",
   "support": "https://github.com/louislam/uptime-kuma/issues",
   "docs": "https://github.com/louislam/uptime-kuma/wiki",
   "title": "Uptime Kuma",
-  "release_note": "- 2.4.0 adds incidents to RSS plus EgoSMS and VKTeams notification providers.\n- Improves token handling for gamedig, bearer tokens, and WebSocket upgrade monitors.\n- Includes NTLM HTTP monitor, npm handling, translation, and authenticated admin security fixes.",
+  "release_note": "- Security release: fixes admin-only RCE issues (GHSA-437w-j82f-9vjh, GHSA-v2p3-6f5h-6hhf), RSS cache poisoning (GHSA-86ch-2247-gr56) and sandboxes a dangerous dependency.\n- Docker images now ship Node.js 22.23.5 and an updated Chromium certificate store that rejects the leaked eMudhra CA (mainly affects real browser monitors).\n- Bug fixes: SNMPv3 session/username persistence, embedded MariaDB password reset, recurring maintenance timezone display, push monitor retries and duplicated status page refresh timers.\n- Note: TLS/STARTTLS support for the TCP Port monitor was removed in 2.5.8; existing TLS TCP port monitors now behave as plain TCP monitors.",
   "base_url": "https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@gh-pages",
   "id": "org.icewhale.uptimekuma",
-  "version": "2.4.0",
+  "version": "2.5.13",
   "categories": [
     "networking"
   ],
   "min_memory": 134217728,
   "min_image_size": {
-    "amd64": 600497136,
-    "arm": 566445903,
-    "arm64": 601025831
+    "amd64": 618894870,
+    "arm": 574198235,
+    "arm64": 620103562
   }
 }

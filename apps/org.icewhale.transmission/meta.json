@@ -17,22 +17,22 @@
   "tips": {
     "before_install": "| username | password |\n| -------- | -------- |\n| `casaos` | `casaos` |\n"
   },
-  "update_at": "2026-09-14",
+  "update_at": "2026-12-20",
   "website": "https://transmissionbt.com/",
   "repo": "https://github.com/transmission/transmission",
   "support": "https://github.com/transmission/transmission/issues",
   "docs": "https://github.com/transmission/transmission/blob/main/docs/README.md",
   "title": "Transmission",
-  "release_note": "- Fixes a CORS bug that exposed the anti-CSRF nonce.\n- Fixes a use-after-free bug in peer code.\n- Restores builds with fmt 12.2.0 and fixes the 4.1.2 test build error.\n- Upstream recommends that all users upgrade.",
+  "release_note": "- Security release: fixes a memory corruption issue in 32-bit builds and several crashes / excessive memory use cases triggerable by a malicious peer (GHSA-g78f-m68j-jpcj, GHSA-qf4r-2hpj-q78p, GHSA-mg49-3ff7-v2jx, GHSA-mqww-q6jr-6r8w, GHSA-64w6-85q6-37g8, GHSA-87jf-vg7p-vwjc).\n- Bundled miniupnpc updated to 2.3.5 for an upstream security fix.\n- Fixed a disk write error causing other torrents to re-download data endlessly until restart.\n- Fixed torrent or saved-progress loss when upgrading from Transmission 3.00.\n- Web client, macOS/Qt/GTK client and transmission-show fixes; reduced memory use when receiving data from peers.\n- Upstream recommends that all users upgrade promptly.",
   "base_url": "https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@gh-pages",
   "id": "org.icewhale.transmission",
-  "version": "4.1.3",
+  "version": "4.1.5",
   "categories": [
     "media"
   ],
   "min_memory": 67108864,
   "min_image_size": {
-    "amd64": 34429008,
-    "arm64": 35472583
+    "amd64": 34254350,
+    "arm64": 35461358
   }
 }

@@ -17,22 +17,22 @@
   "tips": {
     "before_install": "You need to set the environment variable `SYMFONY__ENV__DOMAIN_NAME` to your domain name or IP address, which can be modified through the Wallabag settings page.\n\n**Default Account**\n\n| Username | Password |\n|----------|----------|\n| `wallabag`    | `wallabag` |\n"
   },
-  "update_at": "2025-10-07",
+  "update_at": "2026-11-24",
   "website": "https://wallabag.org",
   "repo": "https://github.com/wallabag/wallabag",
   "support": "https://github.com/wallabag/wallabag/issues",
   "docs": "https://doc.wallabag.org",
   "title": "Wallabag",
-  "release_note": "- 2.6.14 adds an annotations filter to the entries API endpoint.\n- Fixes include deprecations, the Docker base image, reading-time computation for short entries, storing many URLs through the API, and dependency updates.\n- The wallabag/wallabag:2.6.14 Docker image tag was published on 2025-10-07.",
+  "release_note": "- 2.6.19 (security + bugfix roll-up since 2.6.14) fixes several vulnerabilities: tagging-rule validation, public share page link filtering, EPUB export local file/URL access, SVG sanitization, escaped entry author, blocking requests to private/reserved addresses when downloading images, annotation ownership checks, and import uploads moved out of the web root.\n- PHP 8.4 support was added while keeping compatibility with PHP 7.4.\n- Fixes include EPUB export crashes, Pocket HTML import without dates, slow API entries pagination (N+1 queries), and EPUB cover download.\n- After upgrading, existing container data needs no manual change; if you kept a custom cache, clear `var/cache` and review users' tagging rules. The wallabag/wallabag:2.6.19 Docker image tag was published on 2026-11-24.",
   "base_url": "https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@gh-pages",
   "id": "org.icewhale.wallabag",
-  "version": "2.6.14",
+  "version": "2.6.19",
   "categories": [
     "productivity"
   ],
   "min_memory": 536870912,
   "min_image_size": {
-    "amd64": 112854284,
-    "arm64": 112972996
+    "amd64": 115138005,
+    "arm64": 114628086
   }
 }
