@@ -1,7 +1,7 @@
 name: metatana
 services:
   metatana:
-    image: ghcr.io/metatana/metatana-app:2.3.2
+    image: ghcr.io/metatana/metatana-app:3.0.1
     container_name: metatana
     ports:
       - target: 3000
@@ -21,7 +21,7 @@ services:
       - METATANA_INSTALL_CHANNEL=casaos
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/api/health >/dev/null || exit 1"]
+      test: ["CMD", "/app/bin/metatana", "healthcheck"]
       interval: 30s
       timeout: 10s
       retries: 5
@@ -97,10 +97,10 @@ x-casaos:
   architectures:
     - amd64
     - arm64
-  version: "2.3.2"
-  update_at: "2026-11-18"
+  version: "3.0.1"
+  update_at: "2026-12-25"
   release_notes:
-    en_US: Updates MetaTana to version 2.3.2.
+    en_US: Updates MetaTana to version 3.0.1.
   website: https://metatana.com
   docs: https://metatana.com/docs
   support: https://github.com/metatana/support/discussions
