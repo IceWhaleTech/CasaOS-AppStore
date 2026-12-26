@@ -17,22 +17,22 @@
   "tips": {
     "before_install": "⚠️ The project is under very active development.\n⚠️ Expect bugs and breaking changes.\n⚠️ Do not use the app as the only way to store your photos and videos.\n⚠️ Always follow 3-2-1 backup plan for your precious photos and videos!\n\n## Authorized Media Files and Data\n1. Click on the settings icon in the upper right corner of the App.\n2. In the immich-server tab, map your album storage location in the Volumes section (default is `/DATA/Gallery/immich`).\n\nFor complete project documentation and installation instructions, please [refer to](https://immich.app).\n"
   },
-  "update_at": "2026-04-07",
+  "update_at": "2026-12-22",
   "website": "https://immich.app/",
   "repo": "https://github.com/immich-app/immich",
   "support": "https://github.com/immich-app/immich/issues",
   "docs": "https://immich.app/docs",
   "title": "Immich",
-  "release_note": "- v2.7.2 fixes the default helmet.json file handling.\n- Machine-learning containers were fixed for some older CPUs by downgrading numpy.\n- External library import batch sizing was corrected.",
+  "release_note": "- Immich v4 requires PostgreSQL 19 with VectorChord v0.4 or newer; PostgreSQL 14 is no longer supported. Back up /DATA/AppData/immich/pgdata before upgrading.\n- The database image is now ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade, which upgrades an existing PostgreSQL 14 data directory to PostgreSQL 19 automatically on startup.\n- Breaking changes in v4: strict birthdate validation, nullable empty-string fields, shared links no longer allow uploads by default, and deprecated endpoints/items were removed.\n- immich-server now mounts /cache at /DATA/AppData/immich/cache.\n- v4.0.1 raises the VectorChord minimum version and fixes image processing bugs plus the plugin version upgrade.",
   "base_url": "https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@gh-pages",
   "id": "org.icewhale.immich",
-  "version": "2.7.2",
+  "version": "4.0.1",
   "categories": [
     "media"
   ],
   "min_memory": 1073741824,
   "min_image_size": {
-    "amd64": 1499976202,
-    "arm64": 1141043884
+    "amd64": 1263498190,
+    "arm64": 920708567
   }
 }

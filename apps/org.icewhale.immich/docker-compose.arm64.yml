@@ -8,9 +8,10 @@ services:
           memory: 1024M
     container_name: immich-server
     hostname: immich-server
-    image: ghcr.io/immich-app/immich-server:v2.7.2@sha256:60f637900488f931816a6ac3eb852cf7b9c97897ac5013a5d7f99a57c8bbd23c
+    image: ghcr.io/immich-app/immich-server:v4.0.1@sha256:83a62f374359ac474c24242bf402c2f77e186f1eef22674d1ffa8f6ed599c1ab
     volumes:
       - /DATA/Gallery/immich:/usr/src/app/upload
+      - /DATA/AppData/immich/cache:/cache
       - /etc/localtime:/etc/localtime:ro
     environment:
       DB_DATABASE_NAME: immich
@@ -30,7 +31,7 @@ services:
   immich-machine-learning:
     container_name: immich-machine-learning
     hostname: immich-machine-learning
-    image: ghcr.io/immich-app/immich-machine-learning:v2.7.2@sha256:d4d3f1f080c24b5f7fce85d8173c7cb4e18772f8622fd9c9a8794281215663c9
+    image: ghcr.io/immich-app/immich-machine-learning:v4.0.1@sha256:bd0e0f2238a3e684c0a89fdf15684bdb2b09ad9db1d44ac6d9e78c6647aeb03d
     environment:
       DB_DATABASE_NAME: immich
       DB_PASSWORD: postgres
@@ -46,7 +47,7 @@ services:
   redis:
     container_name: immich-redis
     hostname: immich-redis
-    image: docker.io/valkey/valkey:9@sha256:3eeb09785cd61ec8e3be35f8804c8892080f3ca21934d628abc24ee4ed1698f6
+    image: docker.io/valkey/valkey:9@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7
     healthcheck:
       test: redis-cli ping || exit 1
     restart: unless-stopped
@@ -56,7 +57,7 @@ services:
   database:
     container_name: immich-postgres
     hostname: immich-postgres
-    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade@sha256:badfafaefd8954a9d75be12e6632cb49e6c5bc38bd51e29a38c94c47ba3ee245
     environment:
       POSTGRES_PASSWORD: postgres
       POSTGRES_USER: postgres
@@ -64,6 +65,7 @@ services:
       POSTGRES_INITDB_ARGS: '--data-checksums'
     volumes:
       - /DATA/AppData/immich/pgdata:/var/lib/postgresql/data
+    shm_size: 128mb
     restart: unless-stopped
     networks:
       - immich
@@ -81,4 +83,4 @@ x-casaos:
   port_map: "2283"
   scheme: http
   index: /
-  version: "2.7.2"
+  version: "4.0.1"
