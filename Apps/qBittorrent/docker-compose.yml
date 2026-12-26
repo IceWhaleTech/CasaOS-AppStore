@@ -6,7 +6,7 @@ services:
       PUID: $PUID
       TZ: $TZ
       UMASK: "002"
-    image: ghcr.io/hotio/qbittorrent:release-5.0.4
+    image: ghcr.io/hotio/qbittorrent:release-5.3.2
     deploy:
       resources:
         reservations:
@@ -108,7 +108,7 @@ x-casaos:
     ru_RU: Бесплатный загрузчик BitTorrent
     pl_PL: Darmowy downloader BitTorrent
     pt_BR: Downloader BitTorrent gratuito
-    sv_SE: Gratis BitTorrent-downladdare
+    sv_SE: Gratis BitTorrent-nedladdare
     uk_UA: Безкоштовний завантажувач BitTorrent
   thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/qBittorrent/thumbnail.png
   tips:
@@ -166,69 +166,69 @@ x-casaos:
     en_US: qBittorrent
   index: /
   port_map: "8181"
-  version: "5.0.4"
-  update_at: "2025-04-09"
+  version: "5.3.2"
+  update_at: "2026-12-24"
   release_notes:
     en_US: |-
-      - release-5.0.4 fixes removing trackers via WebAPI and torrent content checkbox state handling.
-      - Peer-list zero/infinity values are hidden only when that setting is Always.
-      - Fixes include stopped torrents in the error tracker filter, WebUI context-menu memory leaks, WebAPI string trimming, Windows Qt style handling, and a macOS memory leak.
+      - release-5.3.2 is a bugfix release on top of the 5.3.x branch: correct item-by-path mapping after a folder rename, ignore invalid port mapping handles, fix a crash when exiting after downloads complete, fix a crash when merging trackers to a removed torrent, and query torrent and file progress with the same granularity.
+      - Also includes WebUI fixes (open Transfers if the saved tab is hidden, don't expire connections mid-request) and Lua plugin API fixes (expose TorrentOperatingMode and Tag, make ShareLimitsMode fields writable, allow more argument types).
+      - No configuration, volume, or port changes are required for this upgrade; existing /config data is migrated automatically.
     en_GB: |-
-      - release-5.0.4 fixes removing trackers via WebAPI and torrent content checkbox state handling.
-      - Peer-list zero/infinity values are hidden only when that setting is Always.
-      - Fixes include stopped torrents in the error tracker filter, WebUI context-menu memory leaks, WebAPI string trimming, Windows Qt style handling, and a macOS memory leak.
-    it_IT: |-
-      - release-5.0.4 risolve il problema relativo alla rimozione dei tracker tramite WebAPI e alla gestione dello stato delle caselle di controllo dei contenuti torrent.
-      - I valori Peer-list zero/infinito vengono nascosti solo quando l'impostazione è Sempre.
-      - Le correzioni includono torrent interrotti nel filtro di rilevamento errori, perdite di memoria WebUI context-menu, taglio delle stringhe WebAPI, gestione dello stile Qt di Windows e perdita di memoria di macOS.
-    nb_NO: |-
-      - release-5.0.4 fikser fjerning av sporere via WebAPI og tilstandshåndtering for torrentinnhold.
-      - Peer-list null/uendelig verdier er skjult bare når den innstillingen er Alltid.
-      - Rettelser inkluderer stoppede torrenter i feilsporingsfilteret, WebUI context-menu minnelekkasjer, WebAPI strengtrimming, Windows Qt-stilhåndtering og en macOS-minnelekkasje.
+      - release-5.3.2 is a bugfix release on top of the 5.3.x branch: correct item-by-path mapping after a folder rename, ignore invalid port mapping handles, fix a crash when exiting after downloads complete, fix a crash when merging trackers to a removed torrent, and query torrent and file progress with the same granularity.
+      - Also includes WebUI fixes (open Transfers if the saved tab is hidden, don't expire connections mid-request) and Lua plugin API fixes (expose TorrentOperatingMode and Tag, make ShareLimitsMode fields writable, allow more argument types).
+      - No configuration, volume, or port changes are required for this upgrade; existing /config data is migrated automatically.
     zh_CN: |-
-      - release-5.0.4 修复了通过 WebAPI 删除 trackers，以及 torrent content checkbox state 处理。
-      - peer list 中的 zero/infinity 值只会在该设置为 Always 时隐藏。
-      - 修复还包括 error tracker filter 中的 stopped torrents、WebUI context-menu 内存泄漏、WebAPI 字符串 trim、Windows Qt style 处理，以及一个 macOS 内存泄漏。
+      - release-5.3.2 是 5.3.x 分支上的错误修复版本：修复重命名文件夹后的按路径条目映射、忽略无效的端口映射句柄、修复下载完成后退出时的崩溃、修复向已移除种子合并 tracker 时的崩溃，并以相同粒度查询种子与文件进度。
+      - 同时包含 WebUI 修复（保存的标签页隐藏时打开“传输”页、请求过程中不使连接过期）和 Lua 插件 API 修复（暴露 TorrentOperatingMode 与 Tag、ShareLimitsMode 字段可写、支持更多参数类型）。
+      - 本次升级无需修改配置、卷或端口；现有 /config 数据会自动迁移。
+    it_IT: |-
+      - release-5.3.2 è una versione di correzione di bug del ramo 5.3.x: mappatura item-by-path corretta dopo la rinomina di una cartella, handle di port mapping non validi ignorati, corretti un crash all'uscita dopo il completamento dei download e un crash nel merge dei tracker su un torrent rimosso, e avanzamento di torrent e file interrogato con la stessa granularità.
+      - Include inoltre correzioni WebUI (apre Trasferimenti se la scheda salvata è nascosta, non fa scadere le connessioni a metà richiesta) e correzioni dell'API plugin Lua (espone TorrentOperatingMode e Tag, rende scrivibili i campi di ShareLimitsMode, accetta più tipi di argomento).
+      - Nessuna modifica a configurazione, volumi o porte; i dati esistenti in /config vengono migrati automaticamente.
+    nb_NO: |-
+      - release-5.3.2 er en feilrettingsutgivelse på 5.3.x-grenen: korrekt item-by-path-mapping etter at en mappe er omdøpt, ugyldige portmapping-håndtak ignoreres, rettet krasj ved avslutning etter fullførte nedlastinger og krasj ved sammenslåing av trackere til en fjernet torrent, og forløp for torrenter og filer spørres med samme detaljgrad.
+      - Inneholder også WebUI-rettelser (åpner Overføringer hvis lagret fane er skjult, lar ikke tilkoblinger utløpe midt i en forespørsel) og rettelser i Lua-plugin-API-et (eksponerer TorrentOperatingMode og Tag, gjør ShareLimitsMode-felt skrivbare, støtter flere argumenttyper).
+      - Ingen endringer i konfigurasjon, volumer eller porter kreves; eksisterende /config-data migreres automatisk.
     ja_JP: |-
-      - release-5.0.4 は WebAPI 経由の trackers 削除と torrent content checkbox state の処理を修正します。
-      - peer list の zero/infinity 値は、設定が Always の場合のみ非表示になります。
-      - 修正には error tracker filter 内の stopped torrents、WebUI context-menu のメモリリーク、WebAPI 文字列 trim、Windows Qt style 処理、macOS メモリリークが含まれます。
+      - release-5.3.2 は 5.3.x 系のバグ修正リリースです。フォルダ名変更後の item-by-path マッピング修正、無効なポートマッピングハンドルの無視、ダウンロード完了後の終了時クラッシュの修正、削除済みトレントへのトラッカー統合時のクラッシュ修正、トレントとファイルの進捗を同じ粒度で取得する修正が含まれます。
+      - WebUI の修正（保存されたタブが非表示のときに「転送」を開く、リクエスト途中で接続を失効させない）と Lua プラグイン API の修正（TorrentOperatingMode と Tag の公開、ShareLimitsMode フィールドの書き込み可能化、より多くの引数型への対応）も含みます。
+      - このアップグレードで設定・ボリューム・ポートの変更は不要です。既存の /config データは自動的に移行されます。
     ko_KR: |-
-      - release-5.0.4는 WebAPI를 통한 trackers 제거와 torrent content checkbox state 처리를 수정합니다.
-      - peer list의 zero/infinity 값은 해당 설정이 Always일 때만 숨겨집니다.
-      - 수정 사항에는 error tracker filter의 stopped torrents, WebUI context-menu 메모리 누수, WebAPI 문자열 trim, Windows Qt style 처리, macOS 메모리 누수가 포함됩니다.
+      - release-5.3.2는 5.3.x 브랜치의 버그 수정 릴리스입니다. 폴더 이름 변경 후 item-by-path 매핑 수정, 잘못된 포트 매핑 핸들 무시, 다운로드 완료 후 종료 시 충돌 수정, 제거된 토렌트에 트래커 병합 시 충돌 수정, 토렌트와 파일 진행률을 동일한 세분성으로 조회하도록 수정했습니다.
+      - WebUI 수정(저장된 탭이 숨겨져 있으면 전송 탭 열기, 요청 도중 연결 만료 방지)과 Lua 플러그인 API 수정(TorrentOperatingMode 및 Tag 노출, ShareLimitsMode 필드 쓰기 가능, 더 많은 인자 유형 지원)도 포함됩니다.
+      - 이번 업그레이드에는 설정, 볼륨, 포트 변경이 필요 없으며 기존 /config 데이터는 자동으로 마이그레이션됩니다.
     fr_FR: |-
-      - release-5.0.4 corrige la suppression de trackers via WebAPI et la gestion du torrent content checkbox state.
-      - Les valeurs zero/infinity de la liste des pairs ne sont masquées que lorsque ce réglage est sur Always.
-      - Les correctifs incluent les stopped torrents dans le error tracker filter, des fuites mémoire du WebUI context-menu, le trim des chaînes WebAPI, la gestion du style Qt Windows et une fuite mémoire macOS.
+      - release-5.3.2 est une version de correction de bugs de la branche 5.3.x : mappage item-by-path corrigé après le renommage d'un dossier, handles de mappage de ports invalides ignorés, correction d'un crash à la sortie après la fin des téléchargements et d'un crash lors de la fusion de trackers vers un torrent supprimé, progression des torrents et des fichiers interrogée avec la même granularité.
+      - Inclut aussi des correctifs WebUI (ouvrir l'onglet Transferts si l'onglet enregistré est masqué, ne pas expirer les connexions en cours de requête) et des correctifs de l'API des plugins Lua (exposition de TorrentOperatingMode et Tag, champs de ShareLimitsMode modifiables, prise en charge de plus de types d'arguments).
+      - Aucune modification de configuration, de volume ou de port n'est nécessaire ; les données /config existantes sont migrées automatiquement.
     de_DE: |-
-      - release-5.0.4 behebt das Entfernen von Trackern über WebAPI und die Behandlung des torrent content checkbox state.
-      - Zero-/Infinity-Werte in der Peer-Liste werden nur ausgeblendet, wenn diese Einstellung auf Always steht.
-      - Weitere Korrekturen betreffen stopped torrents im error tracker filter, Speicherlecks im WebUI context-menu, WebAPI-String-Trimming, Windows-Qt-Style-Verarbeitung und ein macOS-Speicherleck.
+      - release-5.3.2 ist ein Fehlerbehebungs-Release des 5.3.x-Zweigs: korrektes item-by-path-Mapping nach dem Umbenennen eines Ordners, ungültige Port-Mapping-Handles werden ignoriert, Absturz beim Beenden nach abgeschlossenen Downloads und Absturz beim Zusammenführen von Trackern zu einem entfernten Torrent behoben, Fortschritt von Torrents und Dateien mit gleicher Granularität abgefragt.
+      - Enthält außerdem WebUI-Korrekturen (Übertragungen öffnen, wenn der gespeicherte Tab ausgeblendet ist, Verbindungen nicht mitten in einer Anfrage ablaufen lassen) und Korrekturen der Lua-Plugin-API (TorrentOperatingMode und Tag freigegeben, ShareLimitsMode-Felder beschreibbar, Unterstützung weiterer Argumenttypen).
+      - Keine Änderungen an Konfiguration, Volumes oder Ports erforderlich; vorhandene /config-Daten werden automatisch migriert.
     sv_SE: |-
-      - release-5.0.4 fixar borttagning av spårare via WebAPI och hantering av tillståndskontroll för torrentinnehåll.
-      - Peer-list noll/oändlighetsvärden är dolda endast när den inställningen är Alltid.
-      - Fixningar inkluderar stoppade torrents i felspårningsfiltret, WebUI context-menu minnesläckor, WebAPI strängtrimning, Windows Qt-stilhantering och en macOS-minnesläcka.
+      - release-5.3.2 är en felrättningsutgåva på 5.3.x-grenen: korrekt item-by-path-mappning efter att en mapp har bytt namn, ogiltiga portmappningshandtag ignoreras, rättat krasch vid avslut efter slutförda nedladdningar och krasch vid sammanslagning av trackers till en borttagen torrent, förlopp för torrenter och filer hämtas med samma detaljnivå.
+      - Innehåller även WebUI-rättelser (öppnar Överföringar om den sparade fliken är dold, låter inte anslutningar gå ut mitt i en begäran) och rättelser i Lua-plugin-API:t (exponerar TorrentOperatingMode och Tag, gör ShareLimitsMode-fält skrivbara, stöder fler argumenttyper).
+      - Inga ändringar av konfiguration, volymer eller portar krävs; befintliga /config-data migreras automatiskt.
     el_GR: |-
-      - Το release-5.0.4 διορθώνει την κατάργηση των ιχνηλατών μέσω WebAPI και χειρισμού κατάστασης του πλαισίου ελέγχου περιεχομένου torrent.
-      - Οι τιμές Peer-list μηδέν/άπειρο κρύβονται μόνο όταν αυτή η ρύθμιση είναι Πάντα.
-      - Οι διορθώσεις περιλαμβάνουν διακοπή torrent στο φίλτρο παρακολούθησης σφαλμάτων, διαρροές μνήμης WebUI context-menu, περικοπή συμβολοσειρών WebAPI, διαχείριση στυλ Windows Qt και διαρροή μνήμης macOS.
+      - Το release-5.3.2 είναι έκδοση διόρθωσης σφαλμάτων του κλάδου 5.3.x: διόρθωση αντιστοίχισης item-by-path μετά τη μετονομασία φακέλου, αγνόηση μη έγκυρων handles χαρτογράφησης θυρών, διόρθωση κατάρρευσης κατά την έξοδο μετά την ολοκλήρωση λήψεων και κατάρρευσης κατά τη συγχώνευση trackers σε διαγραμμένο torrent, και πρόοδος torrents/αρχείων με την ίδια λεπτομέρεια.
+      - Περιλαμβάνει επίσης διορθώσεις WebUI (άνοιγμα Μεταφορών όταν η αποθηκευμένη καρτέλα είναι κρυμμένη, μη λήξη συνδέσεων στη μέση αιτήματος) και διορθώσεις στο API προσθηκών Lua (έκθεση TorrentOperatingMode και Tag, εγγράψιμα πεδία ShareLimitsMode, υποστήριξη περισσότερων τύπων ορισμάτων).
+      - Δεν απαιτούνται αλλαγές σε ρυθμίσεις, τόμους ή θύρες· τα υπάρχοντα δεδομένα /config μεταφέρονται αυτόματα.
     hr_HR: |-
-      - release-5.0.4 popravlja uklanjanje trackera putem WebAPI i rukovanje statusom potvrdnog okvira sadržaja torrenta.
-      - Peer-list nula/beskonačne vrijednosti skrivene su samo kada je ta postavka Uvijek.
-      - Popravci uključuju zaustavljene torrente u filtru za praćenje pogrešaka, curenje memorije WebUI context-menu, skraćivanje niza WebAPI, rukovanje stilom Windows Qt i curenje memorije macOS-a.
+      - release-5.3.2 je izdanje s ispravcima pogrešaka na grani 5.3.x: ispravljeno item-by-path mapiranje nakon preimenovanja mape, zanemareni neispravni handles mapiranja portova, ispravljen pad pri izlasku nakon završetka preuzimanja i pad pri spajanju trackera u uklonjeni torrent, a napredak torrenata i datoteka upitovan je istom granularnošću.
+      - Uključuje i ispravke WebUI-ja (otvaranje Prijenosa ako je spremljena kartica skrivena, istek veza se ne događa usred zahtjeva) i ispravke Lua API-ja dodataka (izloženi TorrentOperatingMode i Tag, polja ShareLimitsMode postala zapisiva, podrška za više tipova argumenata).
+      - Nisu potrebne promjene konfiguracije, volumena ili portova; postojeći /config podaci migriraju se automatski.
     pt_PT: |-
-      - release-5.0.4 corrige a remoção de rastreadores através de WebAPI e tratamento de estado da caixa de seleção de conteúdo torrent.
-      - Peer-list os valores zero/infinito estão ocultos apenas quando esta definição é Sempre.
-      - As correções incluem torrents interrompidos no filtro do rastreador de erros, fugas de memória WebUI context-menu, corte de string WebAPI, manipulação ao estilo Windows Qt e fuga de memória do macOS.
+      - release-5.3.2 é uma versão de correção de erros do ramo 5.3.x: mapeamento item-by-path corrigido após renomear uma pasta, handles de mapeamento de portas inválidos ignorados, corrigida falha ao sair depois de concluir downloads e falha ao fundir trackers num torrent removido, com progresso de torrents e ficheiros consultado com a mesma granularidade.
+      - Inclui ainda correções da WebUI (abrir Transferências se o separador guardado estiver oculto, não expirar ligações a meio de um pedido) e correções da API de plugins Lua (expor TorrentOperatingMode e Tag, campos de ShareLimitsMode editáveis, suporte a mais tipos de argumentos).
+      - Não são necessárias alterações de configuração, volumes ou portas; os dados existentes em /config são migrados automaticamente.
     ru_RU: |-
-      - release-5.0.4 исправляет удаление трекеров через WebAPI и обработку состояния флажка торрент-контента.
-      - Значения нуля/бесконечности Peer-list скрыты только в том случае, если для этого параметра установлено значение «Всегда».
-      - Исправления включают остановку торрентов в фильтре отслеживания ошибок, утечки памяти WebUI context-menu, обрезку строк WebAPI, обработку в стиле Windows Qt и утечку памяти macOS.
+      - release-5.3.2 — выпуск с исправлениями ошибок ветки 5.3.x: исправлено сопоставление item-by-path после переименования папки, игнорируются некорректные handles сопоставления портов, исправлены падение при выходе после завершения загрузок и падение при объединении трекеров с удалённым торрентом, прогресс торрентов и файлов запрашивается с одинаковой детализацией.
+      - Также включает исправления WebUI (открытие «Передачи», если сохранённая вкладка скрыта, соединения не истекают посреди запроса) и исправления Lua API плагинов (доступны TorrentOperatingMode и Tag, поля ShareLimitsMode стали записываемыми, поддержка большего числа типов аргументов).
+      - Изменения конфигурации, томов или портов не требуются; существующие данные /config переносятся автоматически.
     tr_TR: |-
-      - release-5.0.4, izleyicileri WebAPI aracılığıyla kaldırmayı ve torrent içeriği onay kutusu durum işlemeyi düzeltir.
-      - Peer-list sıfır/sonsuz değerleri yalnızca bu ayar Her Zaman olduğunda gizlenir.
-      - Düzeltmeler arasında hata izleyici filtresinde durdurulan torrentler, WebUI context-menu bellek sızıntıları, WebAPI dize kırpma, Windows Qt tarzı işleme ve macOS bellek sızıntısı yer alıyor.
+      - release-5.3.2, 5.3.x dalı için hata düzeltme sürümüdür: klasör yeniden adlandırıldıktan sonra item-by-path eşlemesi düzeltildi, geçersiz port eşleme tanıtıcıları yok sayıldı, indirmeler tamamlandıktan sonra çıkışta oluşan çökme ve kaldırılmış bir torrent'e izleyici birleştirmede oluşan çökme düzeltildi, torrent ve dosya ilerlemesi aynı ayrıntı düzeyinde sorgulanıyor.
+      - Ayrıca WebUI düzeltmeleri (kayıtlı sekme gizliyse Aktarımlar sekmesini açar, istek sırasında bağlantıların süresi dolmaz) ve Lua eklenti API düzeltmeleri (TorrentOperatingMode ve Tag dışa açıldı, ShareLimitsMode alanları yazılabilir hale getirildi, daha fazla argüman türü destekleniyor) içerir.
+      - Bu yükseltme için yapılandırma, birim veya bağlantı noktası değişikliği gerekmez; mevcut /config verileri otomatik olarak taşınır.
   website: "https://www.qbittorrent.org"
   repo: "https://github.com/qbittorrent/qBittorrent"
   support: "https://github.com/qbittorrent/qBittorrent/issues"

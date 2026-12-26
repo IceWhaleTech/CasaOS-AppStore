@@ -1,7 +1,7 @@
 name: etherpad
 services:
   etherpad:
-    image: etherpad/etherpad:3.1.0
+    image: etherpad/etherpad:3.3.31
     container_name: etherpad
     deploy:
       resources:
@@ -406,54 +406,54 @@ x-casaos:
   index: /
   title:
     en_US: Etherpad
-  version: "3.1.0"
-  update_at: "2026-05-17"
+  version: "3.3.31"
+  update_at: "2026-12-24"
   release_notes:
     en_US: |-
-      - Etherpad v3.1.0 adds Tier 4 autonomous self-updates with maintenance windows, preflight checks, and email notifications for failures and rollbacks.
-      - It also introduces real SMTP delivery for updater mail and includes API, export, and HTTP security hardening plus localisation updates.
+      - Etherpad v3.3.31 fixes three security issues: an invalid `client_rev` on pad reconnect could disconnect every writer and, combined with an HTTP API call, stop the server process; crafted .docx files could exhaust memory and CPU during native import; and pad access could survive a refusal by an authorization plugin.
+      - It also adds a public security.txt contact setting plus a batch of HTTP API fixes; upgrading is strongly recommended.
     en_GB: |-
-      - Etherpad v3.1.0 adds Tier 4 autonomous self-updates with maintenance windows, preflight checks, and email notifications for failures and rollbacks.
-      - It also introduces real SMTP delivery for updater mail and includes API, export, and HTTP security hardening plus localisation updates.
+      - Etherpad v3.3.31 fixes three security issues: an invalid `client_rev` on pad reconnect could disconnect every writer and, combined with an HTTP API call, stop the server process; crafted .docx files could exhaust memory and CPU during native import; and pad access could survive a refusal by an authorisation plugin.
+      - It also adds a public security.txt contact setting plus a batch of HTTP API fixes; upgrading is strongly recommended.
     it_IT: |-
-      - Etherpad v3.1.0 aggiunge auto-aggiornamenti autonomi di livello 4 con finestre di manutenzione, controlli preliminari e notifiche email per errori e rollback.
-      - Introduce anche l'invio SMTP reale per le email dell'updater e include miglioramenti di sicurezza per API, esportazione e HTTP oltre ad aggiornamenti di localizzazione.
+      - Etherpad v3.3.31 corregge tre problemi di sicurezza: un `client_rev` non valido alla riconnessione di un pad poteva disconnettere tutti coloro che stavano scrivendo e, insieme a una chiamata HTTP API, arrestare il processo del server; file .docx appositamente costruiti potevano esaurire memoria e CPU durante l'importazione nativa; e l'accesso a un pad poteva sopravvivere al rifiuto di un plugin di autorizzazione.
+      - Introduce inoltre un'impostazione pubblica per il contatto security.txt e una serie di correzioni alle HTTP API; l'aggiornamento è fortemente consigliato.
     nb_NO: |-
-      - Etherpad v3.1.0 legger til Tier 4 autonome selvoppdateringer med vedlikeholdsvinduer, preflight-kontroller og e-postvarsler ved feil og tilbakerullinger.
-      - Den introduserer også ekte SMTP-levering for oppdateringsmailer og inkluderer sikkerhetsforbedringer for API, eksport og HTTP samt lokaliseringsoppdateringer.
+      - Etherpad v3.3.31 fikser tre sikkerhetsproblemer: en ugyldig `client_rev` ved gjenoppkobling til en pad kunne koble fra alle som skrev og, sammen med et HTTP API-kall, stoppe serverprosessen; konstruerte .docx-filer kunne bruke opp minne og CPU under innebygd import; og pad-tilgang kunne overleve et avslag fra en autorisasjonsplugin.
+      - Den legger også til en offentlig security.txt-kontaktinnstilling og en serie rettelser for HTTP-API-et; oppgradering anbefales sterkt.
     zh_CN: |-
-      - Etherpad v3.1.0 新增第 4 级自治自更新，支持维护时间窗口、预检检查，以及在失败和回滚时发送邮件通知。
-      - 同时加入了更新器邮件的真实 SMTP 发送能力，并包含 API、导出与 HTTP 安全加固以及本地化更新。
+      - Etherpad v3.3.31 修复了三个安全问题：Pad 重连时无效的 `client_rev` 会断开所有正在编辑该 Pad 的用户，并与一次 HTTP API 调用配合导致服务进程停止；精心构造的 .docx 文件在使用原生导入时会耗尽内存和 CPU；以及授权插件拒绝访问后，Pad 访问权限仍可能保留。
+      - 同时新增了公开的 security.txt 联系信息设置，并包含一批 HTTP API 修复；强烈建议升级。
     ja_JP: |-
-      - Etherpad v3.1.0 では、メンテナンスウィンドウ、事前チェック、失敗やロールバック時のメール通知に対応した Tier 4 の自律セルフアップデートが追加されました。
-      - さらに、アップデーター用メールの実際の SMTP 配信、API・エクスポート・HTTP のセキュリティ強化、ローカライズ更新も含まれています。
+      - Etherpad v3.3.31 は 3 つのセキュリティ問題を修正しました。pad 再接続時の不正な `client_rev` が同じ pad の編集者全員を切断し、HTTP API 呼び出しと併用するとサーバープロセスを停止させることがありました。細工された .docx ファイルはネイティブインポート時にメモリと CPU を枯渇させることがありました。また、認可プラグインが拒否した後も pad へのアクセス権が残る場合がありました。
+      - 公開用の security.txt 連絡先設定と多数の HTTP API 修正も含まれています。アップグレードを強く推奨します。
     ko_KR: |-
-      - Etherpad v3.1.0은 유지보수 시간대, 사전 점검, 실패 및 롤백 시 이메일 알림을 포함한 Tier 4 자율 자체 업데이트를 추가했습니다.
-      - 또한 업데이트 메일의 실제 SMTP 전송을 도입했고 API, 내보내기, HTTP 보안 강화와 현지화 업데이트도 포함합니다.
+      - Etherpad v3.3.31은 세 가지 보안 문제를 수정했습니다. 패드 재연결 시 잘못된 `client_rev`가 해당 패드를 편집 중인 모든 사용자의 연결을 끊고 HTTP API 호출과 함께 사용되면 서버 프로세스를 중지시킬 수 있었습니다. 조작된 .docx 파일은 네이티브 가져오기 중 메모리와 CPU를 고갈시킬 수 있었습니다. 또한 권한 부여 플러그인이 거부한 뒤에도 패드 접근 권한이 유지될 수 있었습니다.
+      - 공개 security.txt 연락처 설정과 다수의 HTTP API 수정도 포함되어 있습니다. 업그레이드를 강력히 권장합니다.
     fr_FR: |-
-      - Etherpad v3.1.0 ajoute des auto-mises à jour autonomes de niveau 4 avec fenêtres de maintenance, vérifications préalables et notifications par e-mail en cas d'échec ou de rollback.
-      - Il introduit aussi l'envoi SMTP réel pour les e-mails de l'outil de mise à jour et inclut un renforcement de la sécurité des API, des exports et de HTTP ainsi que des mises à jour de localisation.
+      - Etherpad v3.3.31 corrige trois problèmes de sécurité : un `client_rev` invalide lors de la reconnexion à un pad pouvait déconnecter tous les auteurs en train d'écrire et, combiné à un appel HTTP API, arrêter le processus du serveur ; des fichiers .docx forgés pouvaient épuiser la mémoire et le processeur lors de l'import natif ; et l'accès à un pad pouvait survivre au refus d'un plugin d'autorisation.
+      - Il ajoute aussi un réglage public de contact security.txt et une série de corrections de l'HTTP API ; la mise à jour est fortement recommandée.
     de_DE: |-
-      - Etherpad v3.1.0 ergänzt autonome Selbstaktualisierungen der Stufe 4 mit Wartungsfenstern, Vorabprüfungen und E-Mail-Benachrichtigungen bei Fehlern und Rollbacks.
-      - Außerdem führt es echten SMTP-Versand für Updater-E-Mails ein und enthält Sicherheitsverbesserungen für API, Export und HTTP sowie Lokalisierungsupdates.
+      - Etherpad v3.3.31 behebt drei Sicherheitsprobleme: Ein ungültiger `client_rev` beim erneuten Verbinden mit einem Pad konnte alle schreibenden Personen trennen und zusammen mit einem HTTP-API-Aufruf den Serverprozess stoppen; präparierte .docx-Dateien konnten beim nativen Import Speicher und CPU erschöpfen; und der Zugriff auf ein Pad konnte eine Ablehnung durch ein Autorisierungs-Plugin überdauern.
+      - Außerdem führt es eine öffentliche security.txt-Kontakteinstellung und eine Reihe von HTTP-API-Korrekturen ein; das Update wird dringend empfohlen.
     sv_SE: |-
-      - Etherpad v3.1.0 lägger till autonoma självuppdateringar på nivå 4 med underhållsfönster, förhandskontroller och e-postaviseringar vid fel och återställningar.
-      - Det inför också riktig SMTP-leverans för uppdateringsmejl och innehåller säkerhetshärdning för API, export och HTTP samt lokaliseringsuppdateringar.
+      - Etherpad v3.3.31 åtgärdar tre säkerhetsproblem: en ogiltig `client_rev` vid återanslutning till en pad kunde koppla bort alla som skrev och, tillsammans med ett HTTP API-anrop, stoppa serverprocessen; manipulerade .docx-filer kunde uttömma minne och CPU vid inbyggd import; och åtkomst till en pad kunde överleva ett avslag från ett auktoriseringsplugin.
+      - Den lägger också till en offentlig security.txt-kontaktinställning och ett antal rättelser för HTTP-API:et; uppgradering rekommenderas starkt.
     el_GR: |-
-      - Το Etherpad v3.1.0 προσθέτει αυτόνομες αυτοενημερώσεις επιπέδου 4 με παράθυρα συντήρησης, προληπτικούς ελέγχους και ειδοποιήσεις email για αποτυχίες και επαναφορές.
-      - Εισάγει επίσης πραγματική αποστολή SMTP για τα email του updater και περιλαμβάνει ενίσχυση ασφάλειας για API, export και HTTP, μαζί με ενημερώσεις τοπικοποίησης.
+      - Το Etherpad v3.3.31 διορθώνει τρία ζητήματα ασφαλείας: ένα μη έγκυρο `client_rev` κατά την επανασύνδεση σε ένα pad μπορούσε να αποσυνδέσει όλους όσους έγραφαν και, μαζί με μια κλήση HTTP API, να σταματήσει τη διεργασία του διακομιστή· κατασκευασμένα αρχεία .docx μπορούσαν να εξαντλήσουν μνήμη και CPU κατά την εγγενή εισαγωγή· και η πρόσβαση σε ένα pad μπορούσε να παραμείνει μετά από άρνηση ενός πρόσθετου εξουσιοδότησης.
+      - Προσθέτει επίσης μια δημόσια ρύθμιση επαφής security.txt και μια σειρά διορθώσεων στο HTTP API· η αναβάθμιση συνιστάται ανεπιφύλακτα.
     hr_HR: |-
-      - Etherpad v3.1.0 dodaje autonomna samoažuriranja razine 4 s vremenskim prozorima održavanja, prethodnim provjerama i obavijestima e-poštom za pogreške i vraćanja.
-      - Također uvodi stvarnu SMTP isporuku za poruke ažuriranja te uključuje sigurnosna poboljšanja za API, izvoz i HTTP, kao i ažuriranja lokalizacije.
+      - Etherpad v3.3.31 rješava tri sigurnosna problema: nevaljani `client_rev` pri ponovnom spajanju na pad mogao je odspojiti sve koji uređuju i, uz poziv HTTP API-ja, zaustaviti proces poslužitelja; namjerno izrađene .docx datoteke mogle su iscrpiti memoriju i CPU tijekom izvornog uvoza; a pristup padu mogao je ostati nakon odbijanja dodatka za autorizaciju.
+      - Također uvodi javnu postavku kontakta security.txt i niz ispravaka HTTP API-ja; nadogradnja se toplo preporučuje.
     pt_PT: |-
-      - O Etherpad v3.1.0 adiciona autoatualizações autónomas de nível 4 com janelas de manutenção, verificações prévias e notificações por email para falhas e reversões.
-      - Introduz também envio SMTP real para os emails do atualizador e inclui reforços de segurança em API, exportação e HTTP, além de atualizações de localização.
+      - O Etherpad v3.3.31 corrige três problemas de segurança: um `client_rev` inválido ao reconectar a um pad podia desligar todos os que estavam a editar e, juntamente com uma chamada HTTP API, parar o processo do servidor; ficheiros .docx manipulados podiam esgotar memória e CPU na importação nativa; e o acesso a um pad podia sobreviver a uma recusa de um plugin de autorização.
+      - Introduz também uma definição pública de contacto security.txt e um conjunto de correções à HTTP API; a atualização é fortemente recomendada.
     ru_RU: |-
-      - Etherpad v3.1.0 добавляет автономные самообновления уровня 4 с окнами обслуживания, предварительными проверками и уведомлениями по email о сбоях и откатах.
-      - Также он вводит полноценную SMTP-доставку писем обновлятора и включает усиление безопасности API, экспорта и HTTP, а также обновления локализации.
+      - Etherpad v3.3.31 исправляет три проблемы безопасности: некорректный `client_rev` при переподключении к pad мог отключить всех, кто редактирует, а вместе с вызовом HTTP API — остановить процесс сервера; специально сформированные файлы .docx могли исчерпать память и ЦП при нативном импорте; а доступ к pad мог сохраняться после отказа плагина авторизации.
+      - Также добавлена публичная настройка контакта security.txt и ряд исправлений HTTP API; обновление настоятельно рекомендуется.
     tr_TR: |-
-      - Etherpad v3.1.0; bakım pencereleri, ön kontroller ve hata ya da geri alma durumları için e-posta bildirimleri içeren Tier 4 otonom öz güncellemeleri ekler.
-      - Ayrıca güncelleyici postaları için gerçek SMTP gönderimini sunar ve API, dışa aktarma ve HTTP tarafında güvenlik iyileştirmeleriyle birlikte yerelleştirme güncellemeleri içerir.
+      - Etherpad v3.3.31 üç güvenlik sorununu giderir: bir pad'e yeniden bağlanırken geçersiz bir `client_rev`, o pad'i düzenleyen herkesin bağlantısını kesebiliyor ve bir HTTP API çağrısıyla birlikte sunucu sürecini durdurabiliyordu; özel olarak hazırlanmış .docx dosyaları yerel içe aktarma sırasında bellek ve CPU'yu tüketebiliyordu; ve bir yetkilendirme eklentisinin reddinden sonra pad erişimi kalabiliyordu.
+      - Ayrıca herkese açık bir security.txt iletişim ayarı ve bir dizi HTTP API düzeltmesi ekler; yükseltme şiddetle önerilir.
   store_app_id: etherpad
   website: "https://etherpad.org/"
   repo: "https://github.com/ether/etherpad"
