@@ -8,7 +8,7 @@ services:
       PUID: "1000"
       TZ: Europe/London
       USER: casaos
-    image: linuxserver/transmission:4.1.3
+    image: linuxserver/transmission:4.1.5
     deploy:
       resources:
         reservations:
@@ -117,7 +117,7 @@ x-casaos:
 
       直感的なインターフェースにより、Transmissionは初心者から上級者まで対応しています。単一のダウンロードを管理する場合でも、複雑なトレントキューをやりくりする場合でも、Transmissionは最適化されたリソース使用と信頼性の高いパフォーマンスでシームレスな体験を保証します。カジュアルユーザーとテクノロジー愛好家の両方にとって、Transmissionは理想的なBitTorrentソリューションです。
     ko_KR: |
-      Transmission은 간결함과 강력한 성능을 위해 설계된 BitTorrent 클라이언트로, 효율적이고 사용자 친화적인 다운로드 경험을 제공합니다. 암호화, 웹 인터페이스, 피어 교환, 마그넷 링크, DHT, µTP, UPnP 및 NAT-PMP 포트 포워딩, 웹시드 지원, 감시 디렉토리, 트래커 편집, 전역 및 토렌트별 속도 제한 등 기대하는 모든 필수 기능이 탑재되어 있습니다.
+      Transmission은 간결함과 강력한 성능을 위해 설계된 BitTorrent 클라이언트로, 효율적이고 사용자 친화적인 다운로드 경험을 제공합니다. 암호화, 웹 인터페이스, 피어 교환, 마그넷 링크, DHT, µTP, UPnP 및 NAT-PMP 포트 포워딩, 웨시드 지원, 감시 디렉토리, 트래커 편집, 전역 및 토렌트별 속도 제한 등 기대하는 모든 필수 기능이 탑재되어 있습니다.
 
       직관적인 인터페이스를 갖춘 Transmission은 초보자와 고급 사용자 모두에게 적합합니다. 단일 다운로드를 관리하든 복잡한 토렌트 대기열을 처리하든, Transmission은 최적화된 리소스 사용과 안정적인 성능으로 원활한 경험을 보장합니다. 일반 사용자와 기술 애호가 모두에게 Transmission은 이상적인 BitTorrent 솔루션입니다。
     fr_FR: |
@@ -241,84 +241,114 @@ x-casaos:
     en_US: Transmission
   index: /
   port_map: "9091"
-  version: "4.1.3"
-  update_at: "2026-09-14"
+  version: "4.1.5"
+  update_at: "2026-12-20"
   release_notes:
     en_US: |-
-      - Fixes a CORS bug that exposed the anti-CSRF nonce.
-      - Fixes a use-after-free bug in peer code.
-      - Restores builds with fmt 12.2.0 and fixes the 4.1.2 test build error.
-      - Upstream recommends that all users upgrade.
+      - Security release: fixes a memory corruption issue in 32-bit builds and several crashes / excessive memory use cases triggerable by a malicious peer (GHSA-g78f-m68j-jpcj, GHSA-qf4r-2hpj-q78p, GHSA-mg49-3ff7-v2jx, GHSA-mqww-q6jr-6r8w, GHSA-64w6-85q6-37g8, GHSA-87jf-vg7p-vwjc).
+      - Bundled miniupnpc updated to 2.3.5 for an upstream security fix.
+      - Fixed a disk write error causing other torrents to re-download data endlessly until restart.
+      - Fixed torrent or saved-progress loss when upgrading from Transmission 3.00.
+      - Web client, macOS/Qt/GTK client and transmission-show fixes; reduced memory use when receiving data from peers.
+      - Upstream recommends that all users upgrade promptly.
     en_GB: |-
-      - Fixes a CORS bug that exposed the anti-CSRF nonce.
-      - Fixes a use-after-free bug in peer code.
-      - Restores builds with fmt 12.2.0 and fixes the 4.1.2 test build error.
-      - Upstream recommends that all users upgrade.
+      - Security release: fixes a memory corruption issue in 32-bit builds and several crashes / excessive memory use cases triggerable by a malicious peer (GHSA-g78f-m68j-jpcj, GHSA-qf4r-2hpj-q78p, GHSA-mg49-3ff7-v2jx, GHSA-mqww-q6jr-6r8w, GHSA-64w6-85q6-37g8, GHSA-87jf-vg7p-vwjc).
+      - Bundled miniupnpc updated to 2.3.5 for an upstream security fix.
+      - Fixed a disk write error causing other torrents to re-download data endlessly until restart.
+      - Fixed torrent or saved-progress loss when upgrading from Transmission 3.00.
+      - Web client, macOS/Qt/GTK client and transmission-show fixes; reduced memory use when receiving data from peers.
+      - Upstream recommends that all users upgrade promptly.
     it_IT: |-
-      - Fixes a CORS bug that exposed the anti-CSRF nonce.
-      - Fixes a use-after-free bug in peer code.
-      - Restores builds with fmt 12.2.0 and fixes the 4.1.2 test build error.
-      - Upstream recommends that all users upgrade.
+      - Security release: fixes a memory corruption issue in 32-bit builds and several crashes / excessive memory use cases triggerable by a malicious peer (GHSA-g78f-m68j-jpcj, GHSA-qf4r-2hpj-q78p, GHSA-mg49-3ff7-v2jx, GHSA-mqww-q6jr-6r8w, GHSA-64w6-85q6-37g8, GHSA-87jf-vg7p-vwjc).
+      - Bundled miniupnpc updated to 2.3.5 for an upstream security fix.
+      - Fixed a disk write error causing other torrents to re-download data endlessly until restart.
+      - Fixed torrent or saved-progress loss when upgrading from Transmission 3.00.
+      - Web client, macOS/Qt/GTK client and transmission-show fixes; reduced memory use when receiving data from peers.
+      - Upstream recommends that all users upgrade promptly.
     nb_NO: |-
-      - Fixes a CORS bug that exposed the anti-CSRF nonce.
-      - Fixes a use-after-free bug in peer code.
-      - Restores builds with fmt 12.2.0 and fixes the 4.1.2 test build error.
-      - Upstream recommends that all users upgrade.
+      - Security release: fixes a memory corruption issue in 32-bit builds and several crashes / excessive memory use cases triggerable by a malicious peer (GHSA-g78f-m68j-jpcj, GHSA-qf4r-2hpj-q78p, GHSA-mg49-3ff7-v2jx, GHSA-mqww-q6jr-6r8w, GHSA-64w6-85q6-37g8, GHSA-87jf-vg7p-vwjc).
+      - Bundled miniupnpc updated to 2.3.5 for an upstream security fix.
+      - Fixed a disk write error causing other torrents to re-download data endlessly until restart.
+      - Fixed torrent or saved-progress loss when upgrading from Transmission 3.00.
+      - Web client, macOS/Qt/GTK client and transmission-show fixes; reduced memory use when receiving data from peers.
+      - Upstream recommends that all users upgrade promptly.
     zh_CN: |-
-      - Fixes a CORS bug that exposed the anti-CSRF nonce.
-      - Fixes a use-after-free bug in peer code.
-      - Restores builds with fmt 12.2.0 and fixes the 4.1.2 test build error.
-      - Upstream recommends that all users upgrade.
+      - Security release: fixes a memory corruption issue in 32-bit builds and several crashes / excessive memory use cases triggerable by a malicious peer (GHSA-g78f-m68j-jpcj, GHSA-qf4r-2hpj-q78p, GHSA-mg49-3ff7-v2jx, GHSA-mqww-q6jr-6r8w, GHSA-64w6-85q6-37g8, GHSA-87jf-vg7p-vwjc).
+      - Bundled miniupnpc updated to 2.3.5 for an upstream security fix.
+      - Fixed a disk write error causing other torrents to re-download data endlessly until restart.
+      - Fixed torrent or saved-progress loss when upgrading from Transmission 3.00.
+      - Web client, macOS/Qt/GTK client and transmission-show fixes; reduced memory use when receiving data from peers.
+      - Upstream recommends that all users upgrade promptly.
     ja_JP: |-
-      - Fixes a CORS bug that exposed the anti-CSRF nonce.
-      - Fixes a use-after-free bug in peer code.
-      - Restores builds with fmt 12.2.0 and fixes the 4.1.2 test build error.
-      - Upstream recommends that all users upgrade.
+      - Security release: fixes a memory corruption issue in 32-bit builds and several crashes / excessive memory use cases triggerable by a malicious peer (GHSA-g78f-m68j-jpcj, GHSA-qf4r-2hpj-q78p, GHSA-mg49-3ff7-v2jx, GHSA-mqww-q6jr-6r8w, GHSA-64w6-85q6-37g8, GHSA-87jf-vg7p-vwjc).
+      - Bundled miniupnpc updated to 2.3.5 for an upstream security fix.
+      - Fixed a disk write error causing other torrents to re-download data endlessly until restart.
+      - Fixed torrent or saved-progress loss when upgrading from Transmission 3.00.
+      - Web client, macOS/Qt/GTK client and transmission-show fixes; reduced memory use when receiving data from peers.
+      - Upstream recommends that all users upgrade promptly.
     ko_KR: |-
-      - Fixes a CORS bug that exposed the anti-CSRF nonce.
-      - Fixes a use-after-free bug in peer code.
-      - Restores builds with fmt 12.2.0 and fixes the 4.1.2 test build error.
-      - Upstream recommends that all users upgrade.
+      - Security release: fixes a memory corruption issue in 32-bit builds and several crashes / excessive memory use cases triggerable by a malicious peer (GHSA-g78f-m68j-jpcj, GHSA-qf4r-2hpj-q78p, GHSA-mg49-3ff7-v2jx, GHSA-mqww-q6jr-6r8w, GHSA-64w6-85q6-37g8, GHSA-87jf-vg7p-vwjc).
+      - Bundled miniupnpc updated to 2.3.5 for an upstream security fix.
+      - Fixed a disk write error causing other torrents to re-download data endlessly until restart.
+      - Fixed torrent or saved-progress loss when upgrading from Transmission 3.00.
+      - Web client, macOS/Qt/GTK client and transmission-show fixes; reduced memory use when receiving data from peers.
+      - Upstream recommends that all users upgrade promptly.
     fr_FR: |-
-      - Fixes a CORS bug that exposed the anti-CSRF nonce.
-      - Fixes a use-after-free bug in peer code.
-      - Restores builds with fmt 12.2.0 and fixes the 4.1.2 test build error.
-      - Upstream recommends that all users upgrade.
+      - Security release: fixes a memory corruption issue in 32-bit builds and several crashes / excessive memory use cases triggerable by a malicious peer (GHSA-g78f-m68j-jpcj, GHSA-qf4r-2hpj-q78p, GHSA-mg49-3ff7-v2jx, GHSA-mqww-q6jr-6r8w, GHSA-64w6-85q6-37g8, GHSA-87jf-vg7p-vwjc).
+      - Bundled miniupnpc updated to 2.3.5 for an upstream security fix.
+      - Fixed a disk write error causing other torrents to re-download data endlessly until restart.
+      - Fixed torrent or saved-progress loss when upgrading from Transmission 3.00.
+      - Web client, macOS/Qt/GTK client and transmission-show fixes; reduced memory use when receiving data from peers.
+      - Upstream recommends that all users upgrade promptly.
     de_DE: |-
-      - Fixes a CORS bug that exposed the anti-CSRF nonce.
-      - Fixes a use-after-free bug in peer code.
-      - Restores builds with fmt 12.2.0 and fixes the 4.1.2 test build error.
-      - Upstream recommends that all users upgrade.
+      - Security release: fixes a memory corruption issue in 32-bit builds and several crashes / excessive memory use cases triggerable by a malicious peer (GHSA-g78f-m68j-jpcj, GHSA-qf4r-2hpj-q78p, GHSA-mg49-3ff7-v2jx, GHSA-mqww-q6jr-6r8w, GHSA-64w6-85q6-37g8, GHSA-87jf-vg7p-vwjc).
+      - Bundled miniupnpc updated to 2.3.5 for an upstream security fix.
+      - Fixed a disk write error causing other torrents to re-download data endlessly until restart.
+      - Fixed torrent or saved-progress loss when upgrading from Transmission 3.00.
+      - Web client, macOS/Qt/GTK client and transmission-show fixes; reduced memory use when receiving data from peers.
+      - Upstream recommends that all users upgrade promptly.
     sv_SE: |-
-      - Fixes a CORS bug that exposed the anti-CSRF nonce.
-      - Fixes a use-after-free bug in peer code.
-      - Restores builds with fmt 12.2.0 and fixes the 4.1.2 test build error.
-      - Upstream recommends that all users upgrade.
+      - Security release: fixes a memory corruption issue in 32-bit builds and several crashes / excessive memory use cases triggerable by a malicious peer (GHSA-g78f-m68j-jpcj, GHSA-qf4r-2hpj-q78p, GHSA-mg49-3ff7-v2jx, GHSA-mqww-q6jr-6r8w, GHSA-64w6-85q6-37g8, GHSA-87jf-vg7p-vwjc).
+      - Bundled miniupnpc updated to 2.3.5 for an upstream security fix.
+      - Fixed a disk write error causing other torrents to re-download data endlessly until restart.
+      - Fixed torrent or saved-progress loss when upgrading from Transmission 3.00.
+      - Web client, macOS/Qt/GTK client and transmission-show fixes; reduced memory use when receiving data from peers.
+      - Upstream recommends that all users upgrade promptly.
     el_GR: |-
-      - Fixes a CORS bug that exposed the anti-CSRF nonce.
-      - Fixes a use-after-free bug in peer code.
-      - Restores builds with fmt 12.2.0 and fixes the 4.1.2 test build error.
-      - Upstream recommends that all users upgrade.
+      - Security release: fixes a memory corruption issue in 32-bit builds and several crashes / excessive memory use cases triggerable by a malicious peer (GHSA-g78f-m68j-jpcj, GHSA-qf4r-2hpj-q78p, GHSA-mg49-3ff7-v2jx, GHSA-mqww-q6jr-6r8w, GHSA-64w6-85q6-37g8, GHSA-87jf-vg7p-vwjc).
+      - Bundled miniupnpc updated to 2.3.5 for an upstream security fix.
+      - Fixed a disk write error causing other torrents to re-download data endlessly until restart.
+      - Fixed torrent or saved-progress loss when upgrading from Transmission 3.00.
+      - Web client, macOS/Qt/GTK client and transmission-show fixes; reduced memory use when receiving data from peers.
+      - Upstream recommends that all users upgrade promptly.
     hr_HR: |-
-      - Fixes a CORS bug that exposed the anti-CSRF nonce.
-      - Fixes a use-after-free bug in peer code.
-      - Restores builds with fmt 12.2.0 and fixes the 4.1.2 test build error.
-      - Upstream recommends that all users upgrade.
+      - Security release: fixes a memory corruption issue in 32-bit builds and several crashes / excessive memory use cases triggerable by a malicious peer (GHSA-g78f-m68j-jpcj, GHSA-qf4r-2hpj-q78p, GHSA-mg49-3ff7-v2jx, GHSA-mqww-q6jr-6r8w, GHSA-64w6-85q6-37g8, GHSA-87jf-vg7p-vwjc).
+      - Bundled miniupnpc updated to 2.3.5 for an upstream security fix.
+      - Fixed a disk write error causing other torrents to re-download data endlessly until restart.
+      - Fixed torrent or saved-progress loss when upgrading from Transmission 3.00.
+      - Web client, macOS/Qt/GTK client and transmission-show fixes; reduced memory use when receiving data from peers.
+      - Upstream recommends that all users upgrade promptly.
     pt_PT: |-
-      - Fixes a CORS bug that exposed the anti-CSRF nonce.
-      - Fixes a use-after-free bug in peer code.
-      - Restores builds with fmt 12.2.0 and fixes the 4.1.2 test build error.
-      - Upstream recommends that all users upgrade.
+      - Security release: fixes a memory corruption issue in 32-bit builds and several crashes / excessive memory use cases triggerable by a malicious peer (GHSA-g78f-m68j-jpcj, GHSA-qf4r-2hpj-q78p, GHSA-mg49-3ff7-v2jx, GHSA-mqww-q6jr-6r8w, GHSA-64w6-85q6-37g8, GHSA-87jf-vg7p-vwjc).
+      - Bundled miniupnpc updated to 2.3.5 for an upstream security fix.
+      - Fixed a disk write error causing other torrents to re-download data endlessly until restart.
+      - Fixed torrent or saved-progress loss when upgrading from Transmission 3.00.
+      - Web client, macOS/Qt/GTK client and transmission-show fixes; reduced memory use when receiving data from peers.
+      - Upstream recommends that all users upgrade promptly.
     ru_RU: |-
-      - Fixes a CORS bug that exposed the anti-CSRF nonce.
-      - Fixes a use-after-free bug in peer code.
-      - Restores builds with fmt 12.2.0 and fixes the 4.1.2 test build error.
-      - Upstream recommends that all users upgrade.
+      - Security release: fixes a memory corruption issue in 32-bit builds and several crashes / excessive memory use cases triggerable by a malicious peer (GHSA-g78f-m68j-jpcj, GHSA-qf4r-2hpj-q78p, GHSA-mg49-3ff7-v2jx, GHSA-mqww-q6jr-6r8w, GHSA-64w6-85q6-37g8, GHSA-87jf-vg7p-vwjc).
+      - Bundled miniupnpc updated to 2.3.5 for an upstream security fix.
+      - Fixed a disk write error causing other torrents to re-download data endlessly until restart.
+      - Fixed torrent or saved-progress loss when upgrading from Transmission 3.00.
+      - Web client, macOS/Qt/GTK client and transmission-show fixes; reduced memory use when receiving data from peers.
+      - Upstream recommends that all users upgrade promptly.
     tr_TR: |-
-      - Fixes a CORS bug that exposed the anti-CSRF nonce.
-      - Fixes a use-after-free bug in peer code.
-      - Restores builds with fmt 12.2.0 and fixes the 4.1.2 test build error.
-      - Upstream recommends that all users upgrade.
+      - Security release: fixes a memory corruption issue in 32-bit builds and several crashes / excessive memory use cases triggerable by a malicious peer (GHSA-g78f-m68j-jpcj, GHSA-qf4r-2hpj-q78p, GHSA-mg49-3ff7-v2jx, GHSA-mqww-q6jr-6r8w, GHSA-64w6-85q6-37g8, GHSA-87jf-vg7p-vwjc).
+      - Bundled miniupnpc updated to 2.3.5 for an upstream security fix.
+      - Fixed a disk write error causing other torrents to re-download data endlessly until restart.
+      - Fixed torrent or saved-progress loss when upgrading from Transmission 3.00.
+      - Web client, macOS/Qt/GTK client and transmission-show fixes; reduced memory use when receiving data from peers.
+      - Upstream recommends that all users upgrade promptly.
   website: "https://transmissionbt.com/"
   repo: "https://github.com/transmission/transmission"
   support: "https://github.com/transmission/transmission/issues"

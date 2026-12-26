@@ -8,9 +8,10 @@ services:
           memory: 1024M
     container_name: immich-server
     hostname: immich-server
-    image: ghcr.io/immich-app/immich-server:v2.7.2
+    image: ghcr.io/immich-app/immich-server:v4.0.1
     volumes:
       - /DATA/Gallery/immich:/usr/src/app/upload
+      - /DATA/AppData/immich/cache:/cache
       - /etc/localtime:/etc/localtime:ro
     environment:
       DB_DATABASE_NAME: immich
@@ -30,7 +31,7 @@ services:
   immich-machine-learning:
     container_name: immich-machine-learning
     hostname: immich-machine-learning
-    image: ghcr.io/immich-app/immich-machine-learning:v2.7.2
+    image: ghcr.io/immich-app/immich-machine-learning:v4.0.1
     environment:
       DB_DATABASE_NAME: immich
       DB_PASSWORD: postgres
@@ -46,7 +47,7 @@ services:
   redis:
     container_name: immich-redis
     hostname: immich-redis
-    image: docker.io/valkey/valkey:9@sha256:3eeb09785cd61ec8e3be35f8804c8892080f3ca21934d628abc24ee4ed1698f6
+    image: docker.io/valkey/valkey:9@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7
     healthcheck:
       test: redis-cli ping || exit 1
     restart: unless-stopped
@@ -56,7 +57,7 @@ services:
   database:
     container_name: immich-postgres
     hostname: immich-postgres
-    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
     environment:
       POSTGRES_PASSWORD: postgres
       POSTGRES_USER: postgres
@@ -64,6 +65,7 @@ services:
       POSTGRES_INITDB_ARGS: '--data-checksums'
     volumes:
       - /DATA/AppData/immich/pgdata:/var/lib/postgresql/data
+    shm_size: 128mb
     restart: unless-stopped
     networks:
       - immich
@@ -225,7 +227,7 @@ x-casaos:
     hr_HR: Samostalna rješenja za upravljanje medijima
     pt_PT: Solução de gestão de multimédia auto-hospedada
     ru_RU: Самоуправляемое решение для управления медиа
-    tr_TR: Kendi kendine barındırılan medya yönetimi çözümü
+    tr_TR: Kendi kendine barındırılan medya yönetim çözümü
   title:
     en_US: Immich
   tips:
@@ -398,69 +400,99 @@ x-casaos:
   port_map: "2283"
   scheme: http
   index: /
-  version: "2.7.2"
-  update_at: "2026-04-07"
+  version: "4.0.1"
+  update_at: "2026-12-22"
   release_notes:
     en_US: |-
-      - v2.7.2 fixes the default helmet.json file handling.
-      - Machine-learning containers were fixed for some older CPUs by downgrading numpy.
-      - External library import batch sizing was corrected.
+      - Immich v4 requires PostgreSQL 19 with VectorChord v0.4 or newer; PostgreSQL 14 is no longer supported. Back up /DATA/AppData/immich/pgdata before upgrading.
+      - The database image is now ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade, which upgrades an existing PostgreSQL 14 data directory to PostgreSQL 19 automatically on startup.
+      - Breaking changes in v4: strict birthdate validation, nullable empty-string fields, shared links no longer allow uploads by default, and deprecated endpoints/items were removed.
+      - immich-server now mounts /cache at /DATA/AppData/immich/cache.
+      - v4.0.1 raises the VectorChord minimum version and fixes image processing bugs plus the plugin version upgrade.
     en_GB: |-
-      - v2.7.2 fixes the default helmet.json file handling.
-      - Machine-learning containers were fixed for some older CPUs by downgrading numpy.
-      - External library import batch sizing was corrected.
+      - Immich v4 requires PostgreSQL 19 with VectorChord v0.4 or newer; PostgreSQL 14 is no longer supported. Back up /DATA/AppData/immich/pgdata before upgrading.
+      - The database image is now ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade, which upgrades an existing PostgreSQL 14 data directory to PostgreSQL 19 automatically on startup.
+      - Breaking changes in v4: strict birthdate validation, nullable empty-string fields, shared links no longer allow uploads by default, and deprecated endpoints/items were removed.
+      - immich-server now mounts /cache at /DATA/AppData/immich/cache.
+      - v4.0.1 raises the VectorChord minimum version and fixes image processing bugs plus the plugin version upgrade.
     it_IT: |-
-      - v2.7.2 corregge la gestione predefinita dei file helmet.json.
-      - I contenitori Machine-learning sono stati corretti per alcuni CPUs meno recenti da downgrading numpy.
-      - Il dimensionamento del batch di importazione della libreria esterna è stato corretto.
+      - Immich v4 richiede PostgreSQL 19 con VectorChord v0.4 o superiore; PostgreSQL 14 non è più supportato. Eseguite un backup di /DATA/AppData/immich/pgdata prima di aggiornare.
+      - L'immagine del database è ora ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade, che aggiorna automaticamente all'avvio una directory dati PostgreSQL 14 esistente a PostgreSQL 19.
+      - Modifiche incompatibili in v4: validazione rigorosa della data di nascita, campi stringa vuoti impostabili a null, i link condivisi non consentono più l'upload per impostazione predefinita e sono stati rimossi endpoint/elementi deprecati.
+      - immich-server monta ora /cache in /DATA/AppData/immich/cache.
+      - v4.0.1 innalza la versione minima di VectorChord e corregge bug di elaborazione delle immagini e l'aggiornamento della versione dei plugin.
     nb_NO: |-
-      - v2.7.2 fikser standard helmet.json filhåndtering.
-      - Machine-learning containere ble fikset for noen eldre CPUs av downgrading numpy.
-      - Størrelsen på batchstørrelsen for eksternt bibliotekimport ble korrigert.
+      - Immich v4 krever PostgreSQL 19 med VectorChord v0.4 eller nyere; PostgreSQL 14 støttes ikke lenger. Ta sikkerhetskopi av /DATA/AppData/immich/pgdata før oppgradering.
+      - Databasebildet er nå ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade, som automatisk oppgraderer en eksisterende PostgreSQL 14-datamappe til PostgreSQL 19 ved oppstart.
+      - Brytende endringer i v4: streng fødselsdatovalidering, tomme strengfelter kan nå være null, delte lenker tillater ikke opplasting som standard, og utdaterte endepunkter/elementer er fjernet.
+      - immich-server monterer nå /cache på /DATA/AppData/immich/cache.
+      - v4.0.1 hever minsteversjonen for VectorChord og fikser feil i bildebehandling samt oppgradering av programtillegg.
     zh_CN: |-
-      - v2.7.2 修复了默认 helmet.json 文件处理。
-      - 通过降级 numpy 修复了部分旧 CPU 上的 machine-learning containers。
-      - 修正了 external library import batch sizing。
+      - Immich v4 需要 PostgreSQL 19 与 VectorChord v0.4 或更高版本，不再支持 PostgreSQL 14。升级前请备份 /DATA/AppData/immich/pgdata。
+      - 数据库镜像已更新为 ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade，启动时会自动将现有的 PostgreSQL 14 数据目录升级到 PostgreSQL 19。
+      - v4 的重大变更：严格的生日校验、空字符串字段可为 null、共享链接默认不允许上传，并移除了已弃用的接口/项目。
+      - immich-server 现在将 /cache 挂载到 /DATA/AppData/immich/cache。
+      - v4.0.1 提升了 VectorChord 的最低版本要求，并修复了图像处理问题以及插件版本升级。
     ja_JP: |-
-      - v2.7.2 はデフォルトの helmet.json ファイル処理を修正します。
-      - numpy をダウングレードすることで、一部の古い CPU 向け machine-learning containers が修正されました。
-      - external library import batch sizing が修正されました。
+      - Immich v4 は PostgreSQL 19 と VectorChord v0.4 以上が必要で、PostgreSQL 14 はサポートされなくなりました。アップグレード前に /DATA/AppData/immich/pgdata をバックアップしてください。
+      - データベースイメージは ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade になり、起動時に既存の PostgreSQL 14 データディレクトリを自動的に PostgreSQL 19 へアップグレードします。
+      - v4 の破壊的変更: 生年月日の厳格な検証、空文字列フィールドの null 許容、共有リンクでデフォルトでアップロード不可、非推奨のエンドポイント/項目の削除。
+      - immich-server は /cache を /DATA/AppData/immich/cache にマウントするようになりました。
+      - v4.0.1 は VectorChord の最低バージョンを引き上げ、画像処理の不具合とプラグインのバージョンアップグレードを修正しました。
     ko_KR: |-
-      - v2.7.2는 기본 helmet.json 파일 처리를 수정합니다.
-      - numpy를 다운그레이드하여 일부 오래된 CPU의 machine-learning containers 문제가 수정되었습니다.
-      - external library import batch sizing이 수정되었습니다.
+      - Immich v4는 PostgreSQL 19와 VectorChord v0.4 이상이 필요하며 PostgreSQL 14는 더 이상 지원되지 않습니다. 업그레이드 전에 /DATA/AppData/immich/pgdata를 백업하세요.
+      - 데이터베이스 이미지가 ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade로 변경되었으며, 시작 시 기존 PostgreSQL 14 데이터 디렉터리를 PostgreSQL 19로 자동 업그레이드합니다.
+      - v4의 주요 변경 사항: 엄격한 생년월일 검증, 빈 문자열 필드의 null 허용, 공유 링크 기본 업로드 불가, 사용 중단된 엔드포인트/항목 제거.
+      - immich-server가 이제 /cache를 /DATA/AppData/immich/cache에 마운트합니다.
+      - v4.0.1은 VectorChord 최소 버전을 상향하고 이미지 처리 버그와 플러그인 버전 업그레이드를 수정했습니다.
     fr_FR: |-
-      - v2.7.2 corrige la gestion du fichier helmet.json par defaut.
-      - Les machine-learning containers ont ete corriges pour certains anciens CPU en retrogradant numpy.
-      - External library import batch sizing a ete corrige.
+      - Immich v4 exige PostgreSQL 19 avec VectorChord v0.4 ou supérieur ; PostgreSQL 14 n'est plus pris en charge. Sauvegardez /DATA/AppData/immich/pgdata avant la mise à jour.
+      - L'image de base de données est désormais ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade, qui met automatiquement à niveau un répertoire de données PostgreSQL 14 existant vers PostgreSQL 19 au démarrage.
+      - Changements majeurs de la v4 : validation stricte de la date de naissance, champs chaîne vide désormais nullables, les liens partagés n'autorisent plus l'envoi par défaut, et suppression des points de terminaison/éléments obsolètes.
+      - immich-server monte désormais /cache sur /DATA/AppData/immich/cache.
+      - v4.0.1 relève la version minimale de VectorChord et corrige des bugs de traitement d'image ainsi que la mise à jour des plugins.
     de_DE: |-
-      - v2.7.2 behebt die Behandlung der Standarddatei helmet.json.
-      - Machine-learning containers wurden fuer einige aeltere CPUs durch Downgrade von numpy korrigiert.
-      - External library import batch sizing wurde korrigiert.
+      - Immich v4 erfordert PostgreSQL 19 mit VectorChord v0.4 oder neuer; PostgreSQL 14 wird nicht mehr unterstützt. Sichern Sie /DATA/AppData/immich/pgdata vor dem Update.
+      - Das Datenbank-Image ist jetzt ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade, das beim Start ein vorhandenes PostgreSQL-14-Datenverzeichnis automatisch auf PostgreSQL 19 aktualisiert.
+      - Breaking Changes in v4: strenge Geburtsdatumsprüfung, leere String-Felder sind nun nullable, geteilte Links erlauben standardmäßig keine Uploads mehr und veraltete Endpunkte/Elemente wurden entfernt.
+      - immich-server bindet /cache jetzt unter /DATA/AppData/immich/cache ein.
+      - v4.0.1 erhöht die Mindestversion von VectorChord und behebt Fehler in der Bildverarbeitung sowie beim Plugin-Versionsupgrade.
     sv_SE: |-
-      - v2.7.2 fixar standard helmet.json filhantering.
-      - Machine-learning-behållare fixades för några äldre CPUs av downgrading numpy.
-      - Storleken på batchstorleken för extern biblioteksimport har korrigerats.
+      - Immich v4 kräver PostgreSQL 19 med VectorChord v0.4 eller nyare; PostgreSQL 14 stöds inte längre. Säkerhetskopiera /DATA/AppData/immich/pgdata före uppgraderingen.
+      - Databasimagen är nu ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade, som automatiskt uppgraderar en befintlig PostgreSQL 14-datakatalog till PostgreSQL 19 vid start.
+      - Brytande ändringar i v4: strikt födelsedatumsvalidering, tomma strängfält kan nu vara null, delade länkar tillåter inte uppladdning som standard och föråldrade slutpunkter/objekt har tagits bort.
+      - immich-server monterar nu /cache på /DATA/AppData/immich/cache.
+      - v4.0.1 höjer minsta VectorChord-version och åtgärdar fel i bildbehandling samt uppgradering av plugin-versioner.
     el_GR: |-
-      - Το v2.7.2 διορθώνει τον προεπιλεγμένο χειρισμό αρχείων helmet.json.
-      - Τα δοχεία Machine-learning επισκευάστηκαν για μερικά παλαιότερα CPUs από downgrading numpy.
-      - Διορθώθηκε το μέγεθος παρτίδας εισαγωγής εξωτερικής βιβλιοθήκης.
+      - Το Immich v4 απαιτεί PostgreSQL 19 με VectorChord v0.4 ή νεότερο· το PostgreSQL 14 δεν υποστηρίζεται πλέον. Δημιουργήστε αντίγραφο ασφαλείας του /DATA/AppData/immich/pgdata πριν την αναβάθμιση.
+      - Η εικόνα της βάσης δεδομένων είναι πλέον ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade, η οποία αναβαθμίζει αυτόματα κατά την εκκίνηση έναν υπάρχοντα κατάλογο δεδομένων PostgreSQL 14 σε PostgreSQL 19.
+      - Ασύμβατες αλλαγές στο v4: αυστηρή επικύρωση ημερομηνίας γέννησης, πεδία κενού κειμένου με δυνατότητα null, οι κοινοποιημένοι σύνδεσμοι δεν επιτρέπουν πλέον μεταφορτώσεις εξ ορισμού και αφαιρέθηκαν παρωχημένα endpoints/στοιχεία.
+      - Το immich-server προσαρτά πλέον το /cache στο /DATA/AppData/immich/cache.
+      - Το v4.0.1 αυξάνει την ελάχιστη έκδοση του VectorChord και διορθώνει σφάλματα επεξεργασίας εικόνας και την αναβάθμιση έκδοσης plugin.
     hr_HR: |-
-      - v2.7.2 popravlja zadano rukovanje datotekama helmet.json.
-      - Machine-learning spremnike je popravio downgrading numpy za neke starije CPUs.
-      - Dimenzioniranje serije uvoza vanjske knjižnice je ispravljeno.
+      - Immich v4 zahtijeva PostgreSQL 19 s VectorChord v0.4 ili novijim; PostgreSQL 14 više nije podržan. Napravite sigurnosnu kopiju /DATA/AppData/immich/pgdata prije nadogradnje.
+      - Slika baze podataka je sada ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade, koja pri pokretanju automatski nadograđuje postojeći direktorij podataka PostgreSQL 14 na PostgreSQL 19.
+      - Neprijelomljive promjene u v4: stroga provjera datuma rođenja, prazna tekstualna polja mogu biti null, podijeljene poveznice prema zadanim postavkama ne dopuštaju prijenos i uklonjene su zastarjele krajnje točke/stavke.
+      - immich-server sada montira /cache na /DATA/AppData/immich/cache.
+      - v4.0.1 podiže minimalnu verziju VectorChorda i ispravlja pogreške u obradi slika i nadogradnji verzije dodataka.
     pt_PT: |-
-      - v2.7.2 corrige o tratamento padrão do ficheiro helmet.json.
-      - Os contentores Machine-learning foram corrigidos para alguns CPUs mais antigos por downgrading numpy.
-      - O tamanho do lote de importação de bibliotecas externas foi corrigido.
+      - O Immich v4 requer PostgreSQL 19 com VectorChord v0.4 ou superior; o PostgreSQL 14 deixou de ser suportado. Faça uma cópia de segurança de /DATA/AppData/immich/pgdata antes de atualizar.
+      - A imagem da base de dados é agora ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade, que atualiza automaticamente no arranque um diretório de dados PostgreSQL 14 existente para PostgreSQL 19.
+      - Alterações incompatíveis na v4: validação rigorosa da data de nascimento, campos de texto vazio agora podem ser null, as ligações partilhadas deixam de permitir carregamentos por predefinição e foram removidos endpoints/itens obsoletos.
+      - O immich-server monta agora /cache em /DATA/AppData/immich/cache.
+      - A v4.0.1 aumenta a versão mínima do VectorChord e corrige erros de processamento de imagem e a atualização da versão dos plugins.
     ru_RU: |-
-      - v2.7.2 исправляет обработку файла helmet.json по умолчанию.
-      - Контейнеры Machine-learning были исправлены для некоторых старых CPUs с помощью downgrading numpy.
-      - Исправлен размер пакета импорта внешней библиотеки.
+      - Immich v4 требует PostgreSQL 19 с VectorChord v0.4 или новее; PostgreSQL 14 больше не поддерживается. Сделайте резервную копию /DATA/AppData/immich/pgdata перед обновлением.
+      - Образ базы данных теперь ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade, который при запуске автоматически обновляет существующий каталог данных PostgreSQL 14 до PostgreSQL 19.
+      - Критические изменения в v4: строгая проверка даты рождения, пустые строковые поля теперь могут быть null, общие ссылки по умолчанию не разрешают загрузку, удалены устаревшие эндпоинты/элементы.
+      - immich-server теперь монтирует /cache в /DATA/AppData/immich/cache.
+      - v4.0.1 повышает минимальную версию VectorChord и исправляет ошибки обработки изображений и обновления версий плагинов.
     tr_TR: |-
-      - v2.7.2, varsayılan helmet.json dosya işlemeyi düzeltir.
-      - Machine-learning konteynerleri bazı eski CPUs için downgrading numpy tarafından düzeltildi.
-      - Harici kitaplık içe aktarma toplu boyutu düzeltildi.
+      - Immich v4, VectorChord v0.4 veya üzeri ile PostgreSQL 19 gerektirir; PostgreSQL 14 artık desteklenmiyor. Güncellemeden önce /DATA/AppData/immich/pgdata yedeğini alın.
+      - Veritabanı imajı artık ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade; başlangıçta mevcut bir PostgreSQL 14 veri dizinini otomatik olarak PostgreSQL 19'a yükseltir.
+      - v4'teki kırıcı değişiklikler: katı doğum tarihi doğrulaması, boş metin alanları artık null olabilir, paylaşılan bağlantılar varsayılan olarak yüklemeye izin vermez ve kullanımdan kaldırılmış uç noktalar/öğeler kaldırıldı.
+      - immich-server artık /cache dizinini /DATA/AppData/immich/cache konumuna bağlar.
+      - v4.0.1, VectorChord için minimum sürümü yükseltir ve görüntü işleme hataları ile eklenti sürüm yükseltmesini düzeltir.
   website: "https://immich.app/"
   repo: "https://github.com/immich-app/immich"
   support: "https://github.com/immich-app/immich/issues"
