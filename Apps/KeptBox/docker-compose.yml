@@ -1,0 +1,78 @@
+name: keptbox
+services:
+  keptbox:
+    image: ghcr.io/keptbox/keptbox:0.10.3
+    container_name: keptbox
+    restart: unless-stopped
+    stop_grace_period: 1m
+    ports:
+      - target: 8080
+        published: "8585"
+        protocol: tcp
+    volumes:
+      - /DATA/AppData/keptbox/data:/data
+    environment:
+      TZ: ${TZ:-UTC}
+      KEPT_UID: ${PUID:-1000}
+      KEPT_GID: ${PGID:-1000}
+      KEPT_ASK_DISK: "false"
+x-casaos:
+  id: io.github.keptbox.keptbox
+  main: keptbox
+  index: /
+  port_map: "8585"
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+  author: KeptBox
+  developer: KeptBox
+  category: Productivity
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/KeptBox/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/KeptBox/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/KeptBox/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/KeptBox/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/KeptBox/screenshot-3.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/KeptBox/screenshot-4.png
+  title:
+    en_US: KeptBox
+  tagline:
+    en_US: Your files and photos, at home
+    de_DE: "Deine Dateien, bei dir zu Hause"
+    es_ES: "Tus archivos, en casa"
+    fr_FR: "Vos fichiers, chez vous"
+    ja_JP: "あなたのファイルを、自宅で"
+    pt_BR: "Seus arquivos, em casa"
+    ru_RU: "Ваши файлы — дома"
+    tr_TR: "Dosyalarınız, evinizde"
+    zh_CN: "你的文件，安放家中"
+  description:
+    en_US: |
+      KeptBox keeps a family's files and photos on a server you own. It is one container, with the web app inside and no separate database.
+
+      Your files stay ordinary files in ordinary folders. The Android app backs up the camera and any folder you choose. Photos can be seen by date, on a map and in albums. There is a trash, old versions, sharing with links and between accounts, passkeys, and WebDAV for other programs. Sync programs for Linux, Windows and macOS are on the project's page.
+
+      No ads, no telemetry, no paid version.
+    de_DE: "Deine eigene private Cloud für Dateien, Fotos und Handy-Backups. Ein kleines Programm auf einem Computer, der dir gehört. Kostenlos und Open Source."
+    es_ES: "Tu propia nube privada para archivos, fotos y copias de seguridad del teléfono. Un pequeño programa en un equipo que te pertenece. Gratuito y de código abierto."
+    fr_FR: "Votre propre cloud privé pour vos fichiers, vos photos et la sauvegarde de votre téléphone. Un petit programme sur un ordinateur qui vous appartient. Gratuit et open source."
+    ja_JP: "ファイル、写真、スマートフォンのバックアップのための、あなた専用のプライベートクラウド。自分のコンピューターで動く小さなプログラムひとつ。無料・オープンソース。"
+    pt_BR: "Sua própria nuvem privada para arquivos, fotos e backup do celular. Um pequeno programa em um computador seu. Gratuito e de código aberto."
+    ru_RU: "Ваше собственное личное облако для файлов, фотографий и резервных копий с телефона. Одна небольшая программа на вашем компьютере. Бесплатно и с открытым исходным кодом."
+    tr_TR: "Dosyalarınız, fotoğraflarınız ve telefon yedekleriniz için kendi özel bulutunuz. Sahip olduğunuz bir bilgisayarda çalışan tek bir küçük program. Ücretsiz ve açık kaynak."
+    zh_CN: "专属于你的私有云，用于存放文件、照片和手机备份。一个轻量程序，运行在你自己的电脑上。免费且开源。"
+  tips:
+    before_install:
+      en_US: |
+        Open KeptBox after the install and create the first account. It is the administrator, so do this right away.
+
+        Your files are in /DATA/AppData/keptbox/data/files. To keep them on another disk, change the host side of the volume before you install. The disk must be mounted whenever KeptBox starts.
+  website: https://keptbox.github.io/keptbox/
+  repo: https://github.com/keptbox/keptbox
+  docs: https://keptbox.github.io/keptbox/start/home-server
+  support: https://github.com/keptbox/keptbox/issues
+  version: "0.10.3"
+  update_at: "2026-12-26"
+  release_notes:
+    en_US: First version in the app store.
