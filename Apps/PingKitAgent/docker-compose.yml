@@ -1,7 +1,7 @@
 name: pingkit-agent
 services:
   pingkit-agent:
-    image: ghcr.io/pingkit/agent:1.0.0
+    image: ghcr.io/pingkit/agent:1.1.0
     # Host networking is the one privilege: the agent reads the host's neighbour (ARP) table
     # and hears the mDNS and SSDP announcements of the devices on your network, which a
     # bridge network hides. With it there are no port mappings: the status page is on the
@@ -49,7 +49,7 @@ x-casaos:
   index: /
   port_map: "7474"
   scheme: http
-  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/PingKitAgent/icon.png
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/PingKitAgent/icon.svg
   title:
     en_US: PingKit Agent
   tagline:
@@ -77,10 +77,14 @@ x-casaos:
   architectures:
     - amd64
     - arm64
-  version: "1.0.0"
-  update_at: "2026-11-14"
+  version: "1.1.0"
+  update_at: "2026-12-26"
   release_notes:
-    en_US: First release.
+    en_US: |-
+      Your services: the agent can check that the services you run at home still answer (a NAS's web page, a printer, a server's port) and tell you before a certificate runs out. Add them under Services on the agent's page.
+      All changes: https://github.com/pingkit/agent/releases/tag/v1.1.0
+
+      This version updates the agent's data. An earlier version cannot read it afterwards: to go back, start that version with a new data volume and pair it again.
   website: https://pingkit.app/agent/docker/
   repo: https://github.com/pingkit/agent
   support: https://github.com/pingkit/agent/issues
