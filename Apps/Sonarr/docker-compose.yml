@@ -5,7 +5,7 @@ services:
       PGID: $PGID
       PUID: $PUID
       TZ: $TZ
-    image: linuxserver/sonarr:4.0.19
+    image: linuxserver/sonarr:version-4.0.20.3014
     deploy:
       resources:
         reservations:
@@ -78,7 +78,7 @@ x-casaos:
     hu_HU: A Sonarr egy PVR Usenet és BitTorrent felhasználók számára. Követni tudja több RSS hírcsatornát az Ön kedvenc műsorainak új részeire, és elkapja, rendezni és átnevezni őket. Beállítható arra is, hogy automatikusan frissítse a már letöltött fájlok minőségét, ha egy jobb minőség áll rendelkezésre.
     it_IT: Sonarr è un PVR per gli utenti di Usenet e BitTorrent. Può monitorare più feed RSS per nuovi episodi dei tuoi programmi preferiti e catturarli, ordinarli e rinominarli. Può anche essere configurato per aggiornare automaticamente la qualità dei file già scaricati quando una qualità migliore è disponibile.
     ru_RU: Sonarr - это PVR для пользователей Usenet и BitTorrent. Он может отслеживать несколько RSS-каналов для новых серий ваших любимых шоу и захватывать, сортировать и переименовывать их. Он также может быть настроен для автоматического обновления качества уже загруженных файлов, когда лучшее качество становится доступным.
-    pl_PL: Sonarr to PVR dla użytkowników Usenet i BitTorrent. Może monitorować wiele kanałów RSS dla nowych odcinków ulubionych programów telewizyjnych i łapać, sortować i zmieniać nazwy. Może być również skonfigurowany do automatycznego ulepszania jakości już pobranych plików, gdy lepsza jakość staje się dostępna.
+    pl_PL: Sonarr to PVR dla użytkowników Usenet i BitTorrent. Może monitorować wiele kanałów RSS dla nowych odcinków ulubionych programów i łapać, sortować i zmieniać nazwy. Może być również skonfigurowany do automatycznego ulepszania jakości już pobranych plików, gdy lepsza jakość staje się dostępna.
     pt_BR: O Sonarr é um PVR para usuários de Usenet e BitTorrent. Ele pode monitorar vários feeds RSS para novos episódios de seus programas favoritos e capturá-los, classificá-los e renomeá-los. Ele também pode ser configurado para atualizar automaticamente a qualidade dos arquivos já baixados quando uma qualidade melhor estiver disponível.
     sv_SE: Sonarr är en PVR för användare av Usenet och BitTorrent. Den kan övervaka flera RSS-flöden för nya avsnitt av dina favoritprogram och fånga dem, sortera dem och döpa om dem. Den kan också konfigureras för att automatiskt uppgradera kvaliteten på de redan nedladdade filerna när en bättre kvalitet blir tillgänglig.
     uk_UA: Sonarr - це PVR для користувачів Usenet і BitTorrent. Він може відстежувати кілька RSS-каналів для нових серій ваших улюблених шоу і захоплювати, сортувати і перейменовувати їх. Він також може бути налаштований для автоматичного оновлення якості вже завантажених файлів, коли краща якість стає доступною.
@@ -109,54 +109,54 @@ x-casaos:
     en_US: Sonarr
   index: /
   port_map: "8989"
-  version: "4.0.19"
-  update_at: "2026-08-20"
+  version: "4.0.20.3014"
+  update_at: "2026-09-16"
   release_notes:
     en_US: |-
-      - Sonarr 4.0.19.2979 fixes qBittorrent Basic Auth and reuses authentication cookies.
-      - Updates FFprobe to 5.1.10. Docker users should update the container image rather than use the in-app updater.
+      - Sonarr 4.0.20.3014 treats unexpected languages stored in the database as Unknown, adds a connection test and new auth header for Jellyfin/Emby, and skips free-space checks when other specifications fail first.
+      - Docker users should update the container image rather than use the in-app updater.
     en_GB: |-
-      - Sonarr 4.0.19.2979 fixes qBittorrent Basic Auth and reuses authentication cookies.
-      - Updates FFprobe to 5.1.10. Docker users should update the container image rather than use the in-app updater.
+      - Sonarr 4.0.20.3014 treats unexpected languages stored in the database as Unknown, adds a connection test and new auth header for Jellyfin/Emby, and skips free-space checks when other specifications fail first.
+      - Docker users should update the container image rather than use the in-app updater.
     it_IT: |-
-      - Sonarr 4.0.19.2979 corregge l'autenticazione di base di qBittorrent e riutilizza i cookie di autenticazione.
-      - Aggiorna FFprobe alla versione 5.1.10. Gli utenti Docker devono aggiornare l'immagine del contenitore anziché usare l'aggiornamento interno.
+      - Sonarr 4.0.20.3014 considera le lingue inattese salvate nel database come Unknown, aggiunge il test di connessione e il nuovo header di autenticazione per Jellyfin/Emby e salta il controllo dello spazio libero se altre specifiche falliscono prima.
+      - Gli utenti Docker devono aggiornare l'immagine del contenitore anziché usare l'aggiornamento interno.
     nb_NO: |-
-      - Sonarr 4.0.19.2979 retter grunnleggende autentisering for qBittorrent og gjenbruker autentiseringskapsler.
-      - Oppdaterer FFprobe til 5.1.10. Docker-brukere bør oppdatere beholderbildet i stedet for å bruke oppdateringen i appen.
+      - Sonarr 4.0.20.3014 behandler uventede språk lagret i databasen som Unknown, legger til tilkoblingstest og ny autentiseringsheader for Jellyfin/Emby, og hopper over ledig plass-kontroll når andre spesifikasjoner feiler først.
+      - Docker-brukere bør oppdatere beholderbildet i stedet for å bruke oppdateringen i appen.
     zh_CN: |-
-      - Sonarr 4.0.19.2979 修复了 qBittorrent 基本认证，并复用认证 Cookie。
-      - 将 FFprobe 更新至 5.1.10。Docker 用户应更新容器镜像，而不是使用应用内更新器。
+      - Sonarr 4.0.20.3014 将数据库中存储的未知语言视为 Unknown，为 Jellyfin/Emby 增加连接测试和新的认证请求头，并在其他规格先失败时跳过剩余空间检查。
+      - Docker 用户应更新容器镜像，而不是使用应用内更新器。
     ja_JP: |-
-      - Sonarr 4.0.19.2979 は qBittorrent の Basic 認証を修正し、認証 Cookie を再利用します。
-      - FFprobe を 5.1.10 に更新します。Docker ユーザーはアプリ内更新ではなくコンテナイメージを更新してください。
+      - Sonarr 4.0.20.3014 は、データベースに保存された予期しない言語を Unknown として扱い、Jellyfin/Emby の接続テストと新しい認証ヘッダーを追加し、他の仕様が先に失敗した場合は空き容量のチェックを省略します。
+      - Docker ユーザーはアプリ内更新ではなくコンテナイメージを更新してください。
     ko_KR: |-
-      - Sonarr 4.0.19.2979는 qBittorrent 기본 인증을 수정하고 인증 쿠키를 재사용합니다.
-      - FFprobe를 5.1.10으로 업데이트합니다. Docker 사용자는 앱 내 업데이트 대신 컨테이너 이미지를 업데이트해야 합니다.
+      - Sonarr 4.0.20.3014는 데이터베이스에 저장된 예상치 못한 언어를 Unknown으로 처리하고, Jellyfin/Emby 연결 테스트와 새로운 인증 헤더를 추가하며, 다른 사양이 먼저 실패하면 여유 공간 검사를 건너뜁니다.
+      - Docker 사용자는 앱 내 업데이트 대신 컨테이너 이미지를 업데이트해야 합니다.
     fr_FR: |-
-      - Sonarr 4.0.19.2979 corrige l'authentification Basic de qBittorrent et réutilise les cookies d'authentification.
-      - Met FFprobe à jour vers la version 5.1.10. Les utilisateurs Docker doivent mettre à jour l'image du conteneur plutôt que l'application elle-même.
+      - Sonarr 4.0.20.3014 traite les langues inattendues stockées dans la base de données comme Unknown, ajoute un test de connexion et un nouvel en-tête d'authentification pour Jellyfin/Emby, et ignore la vérification de l'espace libre si d'autres spécifications échouent d'abord.
+      - Les utilisateurs Docker doivent mettre à jour l'image du conteneur plutôt que l'application elle-même.
     de_DE: |-
-      - Sonarr 4.0.19.2979 behebt die Basic-Authentifizierung für qBittorrent und verwendet Authentifizierungs-Cookies erneut.
-      - Aktualisiert FFprobe auf 5.1.10. Docker-Nutzer sollten das Container-Image statt des In-App-Updaters aktualisieren.
+      - Sonarr 4.0.20.3014 behandelt unerwartete, in der Datenbank gespeicherte Sprachen als Unknown, ergänzt einen Verbindungstest und einen neuen Authentifizierungs-Header für Jellyfin/Emby und überspringt die Speicherplatzprüfung, wenn andere Spezifikationen zuerst fehlschlagen.
+      - Docker-Nutzer sollten das Container-Image statt des In-App-Updaters aktualisieren.
     sv_SE: |-
-      - Sonarr 4.0.19.2979 åtgärdar grundläggande autentisering för qBittorrent och återanvänder autentiseringscookies.
-      - Uppdaterar FFprobe till 5.1.10. Docker-användare bör uppdatera containeravbildningen i stället för att använda uppdateraren i appen.
+      - Sonarr 4.0.20.3014 behandlar oväntade språk som lagras i databasen som Unknown, lägger till anslutningstest och ny autentiseringsheader för Jellyfin/Emby och hoppar över kontroll av ledigt utrymme om andra specifikationer misslyckas först.
+      - Docker-användare bör uppdatera containeravbildningen i stället för att använda uppdateraren i appen.
     el_GR: |-
-      - Το Sonarr 4.0.19.2979 διορθώνει τον βασικό έλεγχο ταυτότητας του qBittorrent και επαναχρησιμοποιεί τα cookie ελέγχου ταυτότητας.
-      - Ενημερώνει το FFprobe στην έκδοση 5.1.10. Οι χρήστες Docker πρέπει να ενημερώσουν την εικόνα του κοντέινερ αντί να χρησιμοποιήσουν την ενημέρωση μέσα από την εφαρμογή.
+      - Το Sonarr 4.0.20.3014 αντιμετωπίζει τις μη αναμενόμενες γλώσσες που είναι αποθηκευμένες στη βάση δεδομένων ως Unknown, προσθέτει δοκιμή σύνδεσης και νέα κεφαλίδα ελέγχου ταυτότητας για Jellyfin/Emby και παραλείπει τον έλεγχο ελεύθερου χώρου όταν άλλες προδιαγραφές αποτύχουν πρώτες.
+      - Οι χρήστες Docker πρέπει να ενημερώσουν την εικόνα του κοντέινερ αντί να χρησιμοποιήσουν την ενημέρωση μέσα από την εφαρμογή.
     hr_HR: |-
-      - Sonarr 4.0.19.2979 ispravlja osnovnu autentifikaciju za qBittorrent i ponovno koristi kolačiće za autentifikaciju.
-      - Ažurira FFprobe na 5.1.10. Korisnici Dockera trebaju ažurirati sliku spremnika umjesto ažuriranja unutar aplikacije.
+      - Sonarr 4.0.20.3014 tretira neočekivane jezike pohranjene u bazi podataka kao Unknown, dodaje test veze i novo zaglavlje autentifikacije za Jellyfin/Emby te preskače provjeru slobodnog prostora ako druge specifikacije prvo ne uspiju.
+      - Korisnici Dockera trebaju ažurirati sliku spremnika umjesto ažuriranja unutar aplikacije.
     pt_PT: |-
-      - O Sonarr 4.0.19.2979 corrige a autenticação básica do qBittorrent e reutiliza cookies de autenticação.
-      - Atualiza o FFprobe para a versão 5.1.10. Os utilizadores de Docker devem atualizar a imagem do contentor em vez de usar o atualizador interno.
+      - O Sonarr 4.0.20.3014 trata idiomas inesperados guardados na base de dados como Unknown, adiciona um teste de ligação e novo cabeçalho de autenticação para Jellyfin/Emby e ignora a verificação de espaço livre se outras especificações falharem primeiro.
+      - Os utilizadores de Docker devem atualizar a imagem do contentor em vez de usar o atualizador interno.
     ru_RU: |-
-      - Sonarr 4.0.19.2979 исправляет базовую аутентификацию qBittorrent и повторно использует файлы cookie аутентификации.
-      - Обновляет FFprobe до версии 5.1.10. Пользователям Docker следует обновлять образ контейнера, а не использовать встроенное обновление.
+      - Sonarr 4.0.20.3014 рассматривает неожиданные языки, хранящиеся в базе данных, как Unknown, добавляет проверку соединения и новый заголовок аутентификации для Jellyfin/Emby, а также пропускает проверку свободного места, если другие спецификации не прошли раньше.
+      - Пользователям Docker следует обновлять образ контейнера, а не использовать встроенное обновление.
     tr_TR: |-
-      - Sonarr 4.0.19.2979, qBittorrent temel kimlik doğrulamasını düzeltir ve kimlik doğrulama çerezlerini yeniden kullanır.
-      - FFprobe'u 5.1.10 sürümüne günceller. Docker kullanıcıları uygulama içi güncelleyici yerine konteyner görüntüsünü güncellemelidir.
+      - Sonarr 4.0.20.3014, veritabanında saklanan beklenmeyen dilleri Unknown olarak işler, Jellyfin/Emby için bağlantı testi ve yeni kimlik doğrulama başlığı ekler ve diğer belirtimler önce başarısız olursa boş alan denetimini atlar.
+      - Docker kullanıcıları uygulama içi güncelleyici yerine konteyner görüntüsünü güncellemelidir.
   website: "https://sonarr.tv"
   repo: "https://github.com/Sonarr/Sonarr"
   support: "https://sonarr.tv/#support"

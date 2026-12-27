@@ -1,7 +1,7 @@
 name: uptimekuma
 services:
   uptimekuma:
-    image: louislam/uptime-kuma:2.4.0
+    image: louislam/uptime-kuma:2.5.13
     deploy:
       resources:
         reservations:
@@ -194,7 +194,7 @@ x-casaos:
 
       **주요 기능：**
       - HTTP/HTTPS, TCP, DNS, 데이터베이스 및 기타 서비스 모니터링
-      - Telegram, Discord, Slack 및 95개 이상의 기타 채널을 통한 알림
+      - Telegram, Discord, Slack 및 95개 이상의 다른 채널을 통한 알림
       - 응답 시간과 상태를 표시하는 대화형 Ping 차트
       - SSL 인증서 유효성 및 만료 모니터링
       - 빠른 다운타임 감지를 위한 20초 모니터링 간격
@@ -395,69 +395,84 @@ x-casaos:
     en_US: Uptime Kuma
   index: /
   port_map: "3001"
-  version: "2.4.0"
-  update_at: "2026-05-31"
+  version: "2.5.13"
+  update_at: "2026-12-01"
   release_notes:
     en_US: |-
-      - 2.4.0 adds incidents to RSS plus EgoSMS and VKTeams notification providers.
-      - Improves token handling for gamedig, bearer tokens, and WebSocket upgrade monitors.
-      - Includes NTLM HTTP monitor, npm handling, translation, and authenticated admin security fixes.
+      - Security release: fixes admin-only RCE issues (GHSA-437w-j82f-9vjh, GHSA-v2p3-6f5h-6hhf), RSS cache poisoning (GHSA-86ch-2247-gr56) and sandboxes a dangerous dependency.
+      - Docker images now ship Node.js 22.23.5 and an updated Chromium certificate store that rejects the leaked eMudhra CA (mainly affects real browser monitors).
+      - Bug fixes: SNMPv3 session/username persistence, embedded MariaDB password reset, recurring maintenance timezone display, push monitor retries and duplicated status page refresh timers.
+      - Note: TLS/STARTTLS support for the TCP Port monitor was removed in 2.5.8; existing TLS TCP port monitors now behave as plain TCP monitors.
     en_GB: |-
-      - 2.4.0 adds incidents to RSS plus EgoSMS and VKTeams notification providers.
-      - Improves token handling for gamedig, bearer tokens, and WebSocket upgrade monitors.
-      - Includes NTLM HTTP monitor, npm handling, translation, and authenticated admin security fixes.
+      - Security release: fixes admin-only RCE issues (GHSA-437w-j82f-9vjh, GHSA-v2p3-6f5h-6hhf), RSS cache poisoning (GHSA-86ch-2247-gr56) and sandboxes a dangerous dependency.
+      - Docker images now ship Node.js 22.23.5 and an updated Chromium certificate store that rejects the leaked eMudhra CA (mainly affects real browser monitors).
+      - Bug fixes: SNMPv3 session/username persistence, embedded MariaDB password reset, recurring maintenance timezone display, push monitor retries and duplicated status page refresh timers.
+      - Note: TLS/STARTTLS support for the TCP Port monitor was removed in 2.5.8; existing TLS TCP port monitors now behave as plain TCP monitors.
     it_IT: |-
-      - 2.4.0 adds incidents to RSS plus EgoSMS and VKTeams notification providers.
-      - Improves token handling for gamedig, bearer tokens, and WebSocket upgrade monitors.
-      - Includes NTLM HTTP monitor, npm handling, translation, and authenticated admin security fixes.
+      - Security release: fixes admin-only RCE issues (GHSA-437w-j82f-9vjh, GHSA-v2p3-6f5h-6hhf), RSS cache poisoning (GHSA-86ch-2247-gr56) and sandboxes a dangerous dependency.
+      - Docker images now ship Node.js 22.23.5 and an updated Chromium certificate store that rejects the leaked eMudhra CA (mainly affects real browser monitors).
+      - Bug fixes: SNMPv3 session/username persistence, embedded MariaDB password reset, recurring maintenance timezone display, push monitor retries and duplicated status page refresh timers.
+      - Note: TLS/STARTTLS support for the TCP Port monitor was removed in 2.5.8; existing TLS TCP port monitors now behave as plain TCP monitors.
     nb_NO: |-
-      - 2.4.0 adds incidents to RSS plus EgoSMS and VKTeams notification providers.
-      - Improves token handling for gamedig, bearer tokens, and WebSocket upgrade monitors.
-      - Includes NTLM HTTP monitor, npm handling, translation, and authenticated admin security fixes.
+      - Security release: fixes admin-only RCE issues (GHSA-437w-j82f-9vjh, GHSA-v2p3-6f5h-6hhf), RSS cache poisoning (GHSA-86ch-2247-gr56) and sandboxes a dangerous dependency.
+      - Docker images now ship Node.js 22.23.5 and an updated Chromium certificate store that rejects the leaked eMudhra CA (mainly affects real browser monitors).
+      - Bug fixes: SNMPv3 session/username persistence, embedded MariaDB password reset, recurring maintenance timezone display, push monitor retries and duplicated status page refresh timers.
+      - Note: TLS/STARTTLS support for the TCP Port monitor was removed in 2.5.8; existing TLS TCP port monitors now behave as plain TCP monitors.
     zh_CN: |-
-      - 2.4.0 adds incidents to RSS plus EgoSMS and VKTeams notification providers.
-      - Improves token handling for gamedig, bearer tokens, and WebSocket upgrade monitors.
-      - Includes NTLM HTTP monitor, npm handling, translation, and authenticated admin security fixes.
+      - Security release: fixes admin-only RCE issues (GHSA-437w-j82f-9vjh, GHSA-v2p3-6f5h-6hhf), RSS cache poisoning (GHSA-86ch-2247-gr56) and sandboxes a dangerous dependency.
+      - Docker images now ship Node.js 22.23.5 and an updated Chromium certificate store that rejects the leaked eMudhra CA (mainly affects real browser monitors).
+      - Bug fixes: SNMPv3 session/username persistence, embedded MariaDB password reset, recurring maintenance timezone display, push monitor retries and duplicated status page refresh timers.
+      - Note: TLS/STARTTLS support for the TCP Port monitor was removed in 2.5.8; existing TLS TCP port monitors now behave as plain TCP monitors.
     ja_JP: |-
-      - 2.4.0 adds incidents to RSS plus EgoSMS and VKTeams notification providers.
-      - Improves token handling for gamedig, bearer tokens, and WebSocket upgrade monitors.
-      - Includes NTLM HTTP monitor, npm handling, translation, and authenticated admin security fixes.
+      - Security release: fixes admin-only RCE issues (GHSA-437w-j82f-9vjh, GHSA-v2p3-6f5h-6hhf), RSS cache poisoning (GHSA-86ch-2247-gr56) and sandboxes a dangerous dependency.
+      - Docker images now ship Node.js 22.23.5 and an updated Chromium certificate store that rejects the leaked eMudhra CA (mainly affects real browser monitors).
+      - Bug fixes: SNMPv3 session/username persistence, embedded MariaDB password reset, recurring maintenance timezone display, push monitor retries and duplicated status page refresh timers.
+      - Note: TLS/STARTTLS support for the TCP Port monitor was removed in 2.5.8; existing TLS TCP port monitors now behave as plain TCP monitors.
     ko_KR: |-
-      - 2.4.0 adds incidents to RSS plus EgoSMS and VKTeams notification providers.
-      - Improves token handling for gamedig, bearer tokens, and WebSocket upgrade monitors.
-      - Includes NTLM HTTP monitor, npm handling, translation, and authenticated admin security fixes.
+      - Security release: fixes admin-only RCE issues (GHSA-437w-j82f-9vjh, GHSA-v2p3-6f5h-6hhf), RSS cache poisoning (GHSA-86ch-2247-gr56) and sandboxes a dangerous dependency.
+      - Docker images now ship Node.js 22.23.5 and an updated Chromium certificate store that rejects the leaked eMudhra CA (mainly affects real browser monitors).
+      - Bug fixes: SNMPv3 session/username persistence, embedded MariaDB password reset, recurring maintenance timezone display, push monitor retries and duplicated status page refresh timers.
+      - Note: TLS/STARTTLS support for the TCP Port monitor was removed in 2.5.8; existing TLS TCP port monitors now behave as plain TCP monitors.
     fr_FR: |-
-      - 2.4.0 adds incidents to RSS plus EgoSMS and VKTeams notification providers.
-      - Improves token handling for gamedig, bearer tokens, and WebSocket upgrade monitors.
-      - Includes NTLM HTTP monitor, npm handling, translation, and authenticated admin security fixes.
+      - Security release: fixes admin-only RCE issues (GHSA-437w-j82f-9vjh, GHSA-v2p3-6f5h-6hhf), RSS cache poisoning (GHSA-86ch-2247-gr56) and sandboxes a dangerous dependency.
+      - Docker images now ship Node.js 22.23.5 and an updated Chromium certificate store that rejects the leaked eMudhra CA (mainly affects real browser monitors).
+      - Bug fixes: SNMPv3 session/username persistence, embedded MariaDB password reset, recurring maintenance timezone display, push monitor retries and duplicated status page refresh timers.
+      - Note: TLS/STARTTLS support for the TCP Port monitor was removed in 2.5.8; existing TLS TCP port monitors now behave as plain TCP monitors.
     de_DE: |-
-      - 2.4.0 adds incidents to RSS plus EgoSMS and VKTeams notification providers.
-      - Improves token handling for gamedig, bearer tokens, and WebSocket upgrade monitors.
-      - Includes NTLM HTTP monitor, npm handling, translation, and authenticated admin security fixes.
+      - Security release: fixes admin-only RCE issues (GHSA-437w-j82f-9vjh, GHSA-v2p3-6f5h-6hhf), RSS cache poisoning (GHSA-86ch-2247-gr56) and sandboxes a dangerous dependency.
+      - Docker images now ship Node.js 22.23.5 and an updated Chromium certificate store that rejects the leaked eMudhra CA (mainly affects real browser monitors).
+      - Bug fixes: SNMPv3 session/username persistence, embedded MariaDB password reset, recurring maintenance timezone display, push monitor retries and duplicated status page refresh timers.
+      - Note: TLS/STARTTLS support for the TCP Port monitor was removed in 2.5.8; existing TLS TCP port monitors now behave as plain TCP monitors.
     sv_SE: |-
-      - 2.4.0 adds incidents to RSS plus EgoSMS and VKTeams notification providers.
-      - Improves token handling for gamedig, bearer tokens, and WebSocket upgrade monitors.
-      - Includes NTLM HTTP monitor, npm handling, translation, and authenticated admin security fixes.
+      - Security release: fixes admin-only RCE issues (GHSA-437w-j82f-9vjh, GHSA-v2p3-6f5h-6hhf), RSS cache poisoning (GHSA-86ch-2247-gr56) and sandboxes a dangerous dependency.
+      - Docker images now ship Node.js 22.23.5 and an updated Chromium certificate store that rejects the leaked eMudhra CA (mainly affects real browser monitors).
+      - Bug fixes: SNMPv3 session/username persistence, embedded MariaDB password reset, recurring maintenance timezone display, push monitor retries and duplicated status page refresh timers.
+      - Note: TLS/STARTTLS support for the TCP Port monitor was removed in 2.5.8; existing TLS TCP port monitors now behave as plain TCP monitors.
     el_GR: |-
-      - 2.4.0 adds incidents to RSS plus EgoSMS and VKTeams notification providers.
-      - Improves token handling for gamedig, bearer tokens, and WebSocket upgrade monitors.
-      - Includes NTLM HTTP monitor, npm handling, translation, and authenticated admin security fixes.
+      - Security release: fixes admin-only RCE issues (GHSA-437w-j82f-9vjh, GHSA-v2p3-6f5h-6hhf), RSS cache poisoning (GHSA-86ch-2247-gr56) and sandboxes a dangerous dependency.
+      - Docker images now ship Node.js 22.23.5 and an updated Chromium certificate store that rejects the leaked eMudhra CA (mainly affects real browser monitors).
+      - Bug fixes: SNMPv3 session/username persistence, embedded MariaDB password reset, recurring maintenance timezone display, push monitor retries and duplicated status page refresh timers.
+      - Note: TLS/STARTTLS support for the TCP Port monitor was removed in 2.5.8; existing TLS TCP port monitors now behave as plain TCP monitors.
     hr_HR: |-
-      - 2.4.0 adds incidents to RSS plus EgoSMS and VKTeams notification providers.
-      - Improves token handling for gamedig, bearer tokens, and WebSocket upgrade monitors.
-      - Includes NTLM HTTP monitor, npm handling, translation, and authenticated admin security fixes.
+      - Security release: fixes admin-only RCE issues (GHSA-437w-j82f-9vjh, GHSA-v2p3-6f5h-6hhf), RSS cache poisoning (GHSA-86ch-2247-gr56) and sandboxes a dangerous dependency.
+      - Docker images now ship Node.js 22.23.5 and an updated Chromium certificate store that rejects the leaked eMudhra CA (mainly affects real browser monitors).
+      - Bug fixes: SNMPv3 session/username persistence, embedded MariaDB password reset, recurring maintenance timezone display, push monitor retries and duplicated status page refresh timers.
+      - Note: TLS/STARTTLS support for the TCP Port monitor was removed in 2.5.8; existing TLS TCP port monitors now behave as plain TCP monitors.
     pt_PT: |-
-      - 2.4.0 adds incidents to RSS plus EgoSMS and VKTeams notification providers.
-      - Improves token handling for gamedig, bearer tokens, and WebSocket upgrade monitors.
-      - Includes NTLM HTTP monitor, npm handling, translation, and authenticated admin security fixes.
+      - Security release: fixes admin-only RCE issues (GHSA-437w-j82f-9vjh, GHSA-v2p3-6f5h-6hhf), RSS cache poisoning (GHSA-86ch-2247-gr56) and sandboxes a dangerous dependency.
+      - Docker images now ship Node.js 22.23.5 and an updated Chromium certificate store that rejects the leaked eMudhra CA (mainly affects real browser monitors).
+      - Bug fixes: SNMPv3 session/username persistence, embedded MariaDB password reset, recurring maintenance timezone display, push monitor retries and duplicated status page refresh timers.
+      - Note: TLS/STARTTLS support for the TCP Port monitor was removed in 2.5.8; existing TLS TCP port monitors now behave as plain TCP monitors.
     ru_RU: |-
-      - 2.4.0 adds incidents to RSS plus EgoSMS and VKTeams notification providers.
-      - Improves token handling for gamedig, bearer tokens, and WebSocket upgrade monitors.
-      - Includes NTLM HTTP monitor, npm handling, translation, and authenticated admin security fixes.
+      - Security release: fixes admin-only RCE issues (GHSA-437w-j82f-9vjh, GHSA-v2p3-6f5h-6hhf), RSS cache poisoning (GHSA-86ch-2247-gr56) and sandboxes a dangerous dependency.
+      - Docker images now ship Node.js 22.23.5 and an updated Chromium certificate store that rejects the leaked eMudhra CA (mainly affects real browser monitors).
+      - Bug fixes: SNMPv3 session/username persistence, embedded MariaDB password reset, recurring maintenance timezone display, push monitor retries and duplicated status page refresh timers.
+      - Note: TLS/STARTTLS support for the TCP Port monitor was removed in 2.5.8; existing TLS TCP port monitors now behave as plain TCP monitors.
     tr_TR: |-
-      - 2.4.0 adds incidents to RSS plus EgoSMS and VKTeams notification providers.
-      - Improves token handling for gamedig, bearer tokens, and WebSocket upgrade monitors.
-      - Includes NTLM HTTP monitor, npm handling, translation, and authenticated admin security fixes.
+      - Security release: fixes admin-only RCE issues (GHSA-437w-j82f-9vjh, GHSA-v2p3-6f5h-6hhf), RSS cache poisoning (GHSA-86ch-2247-gr56) and sandboxes a dangerous dependency.
+      - Docker images now ship Node.js 22.23.5 and an updated Chromium certificate store that rejects the leaked eMudhra CA (mainly affects real browser monitors).
+      - Bug fixes: SNMPv3 session/username persistence, embedded MariaDB password reset, recurring maintenance timezone display, push monitor retries and duplicated status page refresh timers.
+      - Note: TLS/STARTTLS support for the TCP Port monitor was removed in 2.5.8; existing TLS TCP port monitors now behave as plain TCP monitors.
   website: "https://uptimekuma.org"
   repo: "https://github.com/louislam/uptime-kuma"
   support: "https://github.com/louislam/uptime-kuma/issues"

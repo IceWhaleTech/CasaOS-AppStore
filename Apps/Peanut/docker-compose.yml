@@ -2,7 +2,7 @@ name: peanut
 
 services:
   peanut:
-    image: brandawg93/peanut:6.0.0
+    image: brandawg93/peanut:6.3.0
     container_name: PeaNUT
     restart: unless-stopped
     volumes:
@@ -180,8 +180,8 @@ x-casaos:
       sv_SE: |
         UPS-tjänsteparametrarna för ZimaOS är följande:
         | Serveradress | Port | Användarnamn | Lösenord |
-        |---------------|------|--------------|----------|
-        | ZimaOS IP     | `3493` | `monuser` | `secret` |
+        |--------------|------|--------------|----------|
+        | ZimaOS IP    | `3493` | `monuser` | `secret` |
   
       tr_TR: |
         ZimaOS için UPS hizmeti parametreleri aşağıdaki gibidir:
@@ -458,70 +458,85 @@ x-casaos:
   scheme: http
   developer: brandawg93
   thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Peanut/thumbnail.png
-  version: "6.0.0"
-  update_at: "2026-05-02"
+  version: "6.3.0"
+  update_at: "2026-12-24"
   release_notes:
     en_US: |-
-      - v6.0.0 enables authentication by default and redirects first boot to setup when no credentials are configured.
-      - WEB_USERNAME and WEB_PASSWORD are now bootstrap-only, and credentials persist in /config/auth.yaml.
-      - The brandawg93/peanut:6.0.0 Docker image tag was published on 2026-05-02.
+      - v6.3.0 adds Outlet Management, so individual UPS outlets can be viewed and controlled from the PeaNUT interface.
+      - Chart history can now optionally be loaded from an InfluxDB database, and chart data is reset when the composite device id changes.
+      - Adds a Russian (ru) translation, stops logging the AUTH_SECRET value at startup, and hardens the codebase with new security lint rules.
+      - No configuration, volume, or environment changes are required when upgrading from 6.2.0.
     en_GB: |-
-      - v6.0.0 enables authentication by default and redirects first boot to setup when no credentials are configured.
-      - WEB_USERNAME and WEB_PASSWORD are now bootstrap-only, and credentials persist in /config/auth.yaml.
-      - The brandawg93/peanut:6.0.0 Docker image tag was published on 2026-05-02.
+      - v6.3.0 adds Outlet Management, so individual UPS outlets can be viewed and controlled from the PeaNUT interface.
+      - Chart history can now optionally be loaded from an InfluxDB database, and chart data is reset when the composite device id changes.
+      - Adds a Russian (ru) translation, stops logging the AUTH_SECRET value at startup, and hardens the codebase with new security lint rules.
+      - No configuration, volume, or environment changes are required when upgrading from 6.2.0.
     it_IT: |-
-      - v6.0.0 enables authentication by default and redirects first boot to setup when no credentials are configured.
-      - WEB_USERNAME and WEB_PASSWORD are now bootstrap-only, and credentials persist in /config/auth.yaml.
-      - The brandawg93/peanut:6.0.0 Docker image tag was published on 2026-05-02.
+      - v6.3.0 adds Outlet Management, so individual UPS outlets can be viewed and controlled from the PeaNUT interface.
+      - Chart history can now optionally be loaded from an InfluxDB database, and chart data is reset when the composite device id changes.
+      - Adds a Russian (ru) translation, stops logging the AUTH_SECRET value at startup, and hardens the codebase with new security lint rules.
+      - No configuration, volume, or environment changes are required when upgrading from 6.2.0.
     nb_NO: |-
-      - v6.0.0 enables authentication by default and redirects first boot to setup when no credentials are configured.
-      - WEB_USERNAME and WEB_PASSWORD are now bootstrap-only, and credentials persist in /config/auth.yaml.
-      - The brandawg93/peanut:6.0.0 Docker image tag was published on 2026-05-02.
+      - v6.3.0 adds Outlet Management, so individual UPS outlets can be viewed and controlled from the PeaNUT interface.
+      - Chart history can now optionally be loaded from an InfluxDB database, and chart data is reset when the composite device id changes.
+      - Adds a Russian (ru) translation, stops logging the AUTH_SECRET value at startup, and hardens the codebase with new security lint rules.
+      - No configuration, volume, or environment changes are required when upgrading from 6.2.0.
     zh_CN: |-
-      - v6.0.0 enables authentication by default and redirects first boot to setup when no credentials are configured.
-      - WEB_USERNAME and WEB_PASSWORD are now bootstrap-only, and credentials persist in /config/auth.yaml.
-      - The brandawg93/peanut:6.0.0 Docker image tag was published on 2026-05-02.
+      - v6.3.0 adds Outlet Management, so individual UPS outlets can be viewed and controlled from the PeaNUT interface.
+      - Chart history can now optionally be loaded from an InfluxDB database, and chart data is reset when the composite device id changes.
+      - Adds a Russian (ru) translation, stops logging the AUTH_SECRET value at startup, and hardens the codebase with new security lint rules.
+      - No configuration, volume, or environment changes are required when upgrading from 6.2.0.
     ja_JP: |-
-      - v6.0.0 enables authentication by default and redirects first boot to setup when no credentials are configured.
-      - WEB_USERNAME and WEB_PASSWORD are now bootstrap-only, and credentials persist in /config/auth.yaml.
-      - The brandawg93/peanut:6.0.0 Docker image tag was published on 2026-05-02.
+      - v6.3.0 adds Outlet Management, so individual UPS outlets can be viewed and controlled from the PeaNUT interface.
+      - Chart history can now optionally be loaded from an InfluxDB database, and chart data is reset when the composite device id changes.
+      - Adds a Russian (ru) translation, stops logging the AUTH_SECRET value at startup, and hardens the codebase with new security lint rules.
+      - No configuration, volume, or environment changes are required when upgrading from 6.2.0.
     ko_KR: |-
-      - v6.0.0 enables authentication by default and redirects first boot to setup when no credentials are configured.
-      - WEB_USERNAME and WEB_PASSWORD are now bootstrap-only, and credentials persist in /config/auth.yaml.
-      - The brandawg93/peanut:6.0.0 Docker image tag was published on 2026-05-02.
+      - v6.3.0 adds Outlet Management, so individual UPS outlets can be viewed and controlled from the PeaNUT interface.
+      - Chart history can now optionally be loaded from an InfluxDB database, and chart data is reset when the composite device id changes.
+      - Adds a Russian (ru) translation, stops logging the AUTH_SECRET value at startup, and hardens the codebase with new security lint rules.
+      - No configuration, volume, or environment changes are required when upgrading from 6.2.0.
     fr_FR: |-
-      - v6.0.0 enables authentication by default and redirects first boot to setup when no credentials are configured.
-      - WEB_USERNAME and WEB_PASSWORD are now bootstrap-only, and credentials persist in /config/auth.yaml.
-      - The brandawg93/peanut:6.0.0 Docker image tag was published on 2026-05-02.
+      - v6.3.0 adds Outlet Management, so individual UPS outlets can be viewed and controlled from the PeaNUT interface.
+      - Chart history can now optionally be loaded from an InfluxDB database, and chart data is reset when the composite device id changes.
+      - Adds a Russian (ru) translation, stops logging the AUTH_SECRET value at startup, and hardens the codebase with new security lint rules.
+      - No configuration, volume, or environment changes are required when upgrading from 6.2.0.
     de_DE: |-
-      - v6.0.0 enables authentication by default and redirects first boot to setup when no credentials are configured.
-      - WEB_USERNAME and WEB_PASSWORD are now bootstrap-only, and credentials persist in /config/auth.yaml.
-      - The brandawg93/peanut:6.0.0 Docker image tag was published on 2026-05-02.
+      - v6.3.0 adds Outlet Management, so individual UPS outlets can be viewed and controlled from the PeaNUT interface.
+      - Chart history can now optionally be loaded from an InfluxDB database, and chart data is reset when the composite device id changes.
+      - Adds a Russian (ru) translation, stops logging the AUTH_SECRET value at startup, and hardens the codebase with new security lint rules.
+      - No configuration, volume, or environment changes are required when upgrading from 6.2.0.
     sv_SE: |-
-      - v6.0.0 enables authentication by default and redirects first boot to setup when no credentials are configured.
-      - WEB_USERNAME and WEB_PASSWORD are now bootstrap-only, and credentials persist in /config/auth.yaml.
-      - The brandawg93/peanut:6.0.0 Docker image tag was published on 2026-05-02.
+      - v6.3.0 adds Outlet Management, so individual UPS outlets can be viewed and controlled from the PeaNUT interface.
+      - Chart history can now optionally be loaded from an InfluxDB database, and chart data is reset when the composite device id changes.
+      - Adds a Russian (ru) translation, stops logging the AUTH_SECRET value at startup, and hardens the codebase with new security lint rules.
+      - No configuration, volume, or environment changes are required when upgrading from 6.2.0.
     el_GR: |-
-      - v6.0.0 enables authentication by default and redirects first boot to setup when no credentials are configured.
-      - WEB_USERNAME and WEB_PASSWORD are now bootstrap-only, and credentials persist in /config/auth.yaml.
-      - The brandawg93/peanut:6.0.0 Docker image tag was published on 2026-05-02.
+      - v6.3.0 adds Outlet Management, so individual UPS outlets can be viewed and controlled from the PeaNUT interface.
+      - Chart history can now optionally be loaded from an InfluxDB database, and chart data is reset when the composite device id changes.
+      - Adds a Russian (ru) translation, stops logging the AUTH_SECRET value at startup, and hardens the codebase with new security lint rules.
+      - No configuration, volume, or environment changes are required when upgrading from 6.2.0.
     hr_HR: |-
-      - v6.0.0 enables authentication by default and redirects first boot to setup when no credentials are configured.
-      - WEB_USERNAME and WEB_PASSWORD are now bootstrap-only, and credentials persist in /config/auth.yaml.
-      - The brandawg93/peanut:6.0.0 Docker image tag was published on 2026-05-02.
+      - v6.3.0 adds Outlet Management, so individual UPS outlets can be viewed and controlled from the PeaNUT interface.
+      - Chart history can now optionally be loaded from an InfluxDB database, and chart data is reset when the composite device id changes.
+      - Adds a Russian (ru) translation, stops logging the AUTH_SECRET value at startup, and hardens the codebase with new security lint rules.
+      - No configuration, volume, or environment changes are required when upgrading from 6.2.0.
     pt_PT: |-
-      - v6.0.0 enables authentication by default and redirects first boot to setup when no credentials are configured.
-      - WEB_USERNAME and WEB_PASSWORD are now bootstrap-only, and credentials persist in /config/auth.yaml.
-      - The brandawg93/peanut:6.0.0 Docker image tag was published on 2026-05-02.
+      - v6.3.0 adds Outlet Management, so individual UPS outlets can be viewed and controlled from the PeaNUT interface.
+      - Chart history can now optionally be loaded from an InfluxDB database, and chart data is reset when the composite device id changes.
+      - Adds a Russian (ru) translation, stops logging the AUTH_SECRET value at startup, and hardens the codebase with new security lint rules.
+      - No configuration, volume, or environment changes are required when upgrading from 6.2.0.
     ru_RU: |-
-      - v6.0.0 enables authentication by default and redirects first boot to setup when no credentials are configured.
-      - WEB_USERNAME and WEB_PASSWORD are now bootstrap-only, and credentials persist in /config/auth.yaml.
-      - The brandawg93/peanut:6.0.0 Docker image tag was published on 2026-05-02.
+      - v6.3.0 adds Outlet Management, so individual UPS outlets can be viewed and controlled from the PeaNUT interface.
+      - Chart history can now optionally be loaded from an InfluxDB database, and chart data is reset when the composite device id changes.
+      - Adds a Russian (ru) translation, stops logging the AUTH_SECRET value at startup, and hardens the codebase with new security lint rules.
+      - No configuration, volume, or environment changes are required when upgrading from 6.2.0.
     tr_TR: |-
-      - v6.0.0 enables authentication by default and redirects first boot to setup when no credentials are configured.
-      - WEB_USERNAME and WEB_PASSWORD are now bootstrap-only, and credentials persist in /config/auth.yaml.
-      - The brandawg93/peanut:6.0.0 Docker image tag was published on 2026-05-02.
+      - v6.3.0 adds Outlet Management, so individual UPS outlets can be viewed and controlled from the PeaNUT interface.
+      - Chart history can now optionally be loaded from an InfluxDB database, and chart data is reset when the composite device id changes.
+      - Adds a Russian (ru) translation, stops logging the AUTH_SECRET value at startup, and hardens the codebase with new security lint rules.
+      - No configuration, volume, or environment changes are required when upgrading from 6.2.0.
   website: ""
   repo: "https://github.com/brandawg93/peanut"
   support: "https://github.com/brandawg93/PeaNUT/issues"
-  docs: "https://github.com/brandawg93/PeaNUT#readme"
+  docs: "https://github.com/Brandawg93/PeaNUT#readme"

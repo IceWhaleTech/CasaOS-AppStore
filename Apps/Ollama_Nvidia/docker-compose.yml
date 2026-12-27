@@ -1,7 +1,7 @@
 name: ollama-nvidia
 services:
   ollama:
-    image: ollama/ollama:0.9.5
+    image: ollama/ollama:0.40.26
     container_name: ollama
     deploy:
       resources:
@@ -681,69 +681,69 @@ x-casaos:
   index: /
   title:
     en_US: Ollama(Nvidia GPU)
-  version: "0.9.5"
-  update_at: "2025-07-02"
+  version: "0.40.26"
+  update_at: "2026-12-24"
   release_notes:
     en_US: |-
-      - v0.9.5 updates the macOS and Windows applications.
-      - Ollama can now be exposed on the network, and the model storage directory can be changed.
-      - The macOS app is now native with a smaller footprint and faster startup, and fixes include CLI installation and notarization issues.
+      - v0.40.26 improves tool calling reliability and streaming performance in the OpenAI-compatible Responses API.
+      - `/v1/chat/completions` no longer errors when an earlier tool call has empty arguments.
+      - Container image updated to ollama/ollama:0.40.26; existing models in /root/.ollama are preserved.
     en_GB: |-
-      - v0.9.5 updates the macOS and Windows applications.
-      - Ollama can now be exposed on the network, and the model storage directory can be changed.
-      - The macOS app is now native with a smaller footprint and faster startup, and fixes include CLI installation and notarization issues.
+      - v0.40.26 improves tool calling reliability and streaming performance in the OpenAI-compatible Responses API.
+      - `/v1/chat/completions` no longer errors when an earlier tool call has empty arguments.
+      - Container image updated to ollama/ollama:0.40.26; existing models in /root/.ollama are preserved.
     it_IT: |-
-      - v0.9.5 aggiorna le applicazioni macOS e Windows.
-      - Ollama ora può essere esposto in rete e la directory di archiviazione del modello può essere modificata.
-      - L'app macOS è ora nativa con un ingombro ridotto e un avvio più rapido e le correzioni includono problemi di installazione e autenticazione di CLI.
+      - v0.40.26 migliora l'affidabilità delle chiamate agli strumenti e lo streaming nell'API Responses compatibile con OpenAI.
+      - `/v1/chat/completions` non restituisce più errori quando una chiamata a strumento precedente ha argomenti vuoti.
+      - Immagine del contenitore aggiornata a ollama/ollama:0.40.26; i modelli esistenti in /root/.ollama vengono conservati.
     nb_NO: |-
-      - v0.9.5 oppdaterer macOS- og Windows-applikasjonene.
-      - Ollama kan nå eksponeres på nettverket, og modelllagringskatalogen kan endres.
-      - MacOS-appen er nå innebygd med et mindre fotavtrykk og raskere oppstart, og fikser inkluderer CLI-installasjons- og notariseringsproblemer.
+      - v0.40.26 forbedrer påliteligheten til verktøykall og strømming i det OpenAI-kompatible Responses-API-et.
+      - `/v1/chat/completions` gir ikke lenger feil når et tidligere verktøykall har tomme argumenter.
+      - Containerbildet er oppdatert til ollama/ollama:0.40.26; eksisterende modeller i /root/.ollama beholdes.
     zh_CN: |-
-      - v0.9.5 更新了 macOS 和 Windows applications。
-      - Ollama 现在可以暴露到网络上，并且可以更改 model storage directory。
-      - macOS app 现在是 native，体积更小、启动更快，并修复了 CLI installation 和 notarization issues。
+      - v0.40.26 提升了工具调用的可靠性和兼容 OpenAI 的 Responses API 的流式输出性能。
+      - 当先前的工具调用参数为空时，`/v1/chat/completions` 不再返回错误。
+      - 容器镜像已更新为 ollama/ollama:0.40.26；/root/.ollama 中已有的模型会被保留。
     ja_JP: |-
-      - v0.9.5 は macOS と Windows applications を更新します。
-      - Ollama をネットワークに公開できるようになり、model storage directory も変更できるようになりました。
-      - macOS app は native になり、サイズが小さく起動が速くなり、CLI installation と notarization issues も修正されました。
+      - v0.40.26 はツール呼び出しの信頼性と OpenAI 互換 Responses API のストリーミング性能を向上させました。
+      - 以前のツール呼び出しの引数が空の場合でも `/v1/chat/completions` がエラーを返さなくなりました。
+      - コンテナイメージを ollama/ollama:0.40.26 に更新しました。/root/.ollama の既存モデルは保持されます。
     ko_KR: |-
-      - v0.9.5는 macOS 및 Windows applications를 업데이트합니다.
-      - Ollama를 이제 네트워크에 노출할 수 있고 model storage directory를 변경할 수 있습니다.
-      - macOS app은 이제 native이며 더 작고 빠르게 시작하고 CLI installation 및 notarization issues가 수정되었습니다.
+      - v0.40.26은 도구 호출 안정성과 OpenAI 호환 Responses API의 스트리밍 성능을 개선합니다.
+      - 이전 도구 호출의 인자가 비어 있어도 `/v1/chat/completions`가 더 이상 오류를 반환하지 않습니다.
+      - 컨테이너 이미지가 ollama/ollama:0.40.26으로 업데이트되었으며 /root/.ollama의 기존 모델은 유지됩니다.
     fr_FR: |-
-      - v0.9.5 met a jour les macOS et Windows applications.
-      - Ollama peut maintenant etre expose sur le reseau et le model storage directory peut etre modifie.
-      - La macOS app est maintenant native, plus legere et demarre plus vite; les problemes CLI installation et notarization issues sont corriges.
+      - v0.40.26 ameliore la fiabilite des appels d'outils et la diffusion en continu dans l'API Responses compatible OpenAI.
+      - `/v1/chat/completions` ne renvoie plus d'erreur lorsqu'un appel d'outil precedent a des arguments vides.
+      - L'image du conteneur est mise a jour vers ollama/ollama:0.40.26 ; les modeles existants dans /root/.ollama sont conserves.
     de_DE: |-
-      - v0.9.5 aktualisiert die macOS- und Windows applications.
-      - Ollama kann nun im Netzwerk freigegeben werden, und das model storage directory kann geaendert werden.
-      - Die macOS app ist nun native, kleiner und startet schneller; ausserdem wurden CLI installation und notarization issues behoben.
+      - v0.40.26 verbessert die Zuverlässigkeit von Tool-Aufrufen und das Streaming in der OpenAI-kompatiblen Responses-API.
+      - `/v1/chat/completions` liefert keinen Fehler mehr, wenn ein früherer Tool-Aufruf leere Argumente hat.
+      - Das Container-Image wurde auf ollama/ollama:0.40.26 aktualisiert; vorhandene Modelle in /root/.ollama bleiben erhalten.
     sv_SE: |-
-      - v0.9.5 uppdaterar macOS- och Windows-applikationerna.
-      - Ollama kan nu exponeras på nätverket, och modelllagringskatalogen kan ändras.
-      - MacOS-appen är nu inbyggd med ett mindre fotavtryck och snabbare uppstart, och korrigeringar inkluderar CLI installations- och notariseringsproblem.
+      - v0.40.26 förbättrar tillförlitligheten för verktygsanrop och strömning i det OpenAI-kompatibla Responses-API:et.
+      - `/v1/chat/completions` returnerar inte längre fel när ett tidigare verktygsanrop har tomma argument.
+      - Containeravbildningen är uppdaterad till ollama/ollama:0.40.26; befintliga modeller i /root/.ollama bevaras.
     el_GR: |-
-      - Το v0.9.5 ενημερώνει τις εφαρμογές macOS και Windows.
-      - Το Ollama μπορεί τώρα να εκτεθεί στο δίκτυο και ο κατάλογος αποθήκευσης μοντέλου μπορεί να αλλάξει.
-      - Η εφαρμογή macOS είναι πλέον εγγενής με μικρότερο αποτύπωμα και ταχύτερη εκκίνηση και οι διορθώσεις περιλαμβάνουν προβλήματα εγκατάστασης CLI και συμβολαιογραφικής.
+      - Το v0.40.26 βελτιώνει την αξιοπιστία των κλήσεων εργαλείων και τη ροή δεδομένων στο συμβατό με OpenAI Responses API.
+      - Το `/v1/chat/completions` δεν επιστρέφει πλέον σφάλμα όταν μια προηγούμενη κλήση εργαλείου έχει κενά ορίσματα.
+      - Η εικόνα του container ενημερώθηκε σε ollama/ollama:0.40.26· τα υπάρχοντα μοντέλα στο /root/.ollama διατηρούνται.
     hr_HR: |-
-      - v0.9.5 ažurira macOS i Windows aplikacije.
-      - Ollama sada može biti izložen na mreži, a direktorij za pohranu modela se može promijeniti.
-      - Aplikacija macOS sada je izvorna s manjim otiskom i bržim pokretanjem, a popravci uključuju probleme s instalacijom CLI i ovjerom kod javnog bilježnika.
+      - v0.40.26 poboljšava pouzdanost poziva alata i strujanje u Responses API-ju kompatibilnom s OpenAI-jem.
+      - `/v1/chat/completions` više ne vraća pogrešku kada prethodni poziv alata ima prazne argumente.
+      - Slika kontejnera ažurirana je na ollama/ollama:0.40.26; postojeći modeli u /root/.ollama se čuvaju.
     pt_PT: |-
-      - v0.9.5 atualiza as aplicações macOS e Windows.
-      - O Ollama pode agora ser exposto na rede e o diretório de armazenamento do modelo pode ser alterado.
-      - A aplicação macOS é agora nativa, ocupa menos espaço e tem um arranque mais rápido, e as correções incluem problemas de instalação e reconhecimento de assinaturas do CLI.
+      - v0.40.26 melhora a fiabilidade das chamadas de ferramentas e o streaming na API Responses compatível com OpenAI.
+      - `/v1/chat/completions` deixa de devolver erro quando uma chamada de ferramenta anterior tem argumentos vazios.
+      - A imagem do contentor foi atualizada para ollama/ollama:0.40.26; os modelos existentes em /root/.ollama são preservados.
     ru_RU: |-
-      - v0.9.5 обновляет приложения macOS и Windows.
-      - Олламу теперь можно открыть в сети, а каталог хранения модели можно изменить.
-      - Приложение macOS теперь является встроенным, занимает меньше места и быстрее запускается, а исправления включают проблемы с установкой CLI и нотариальным заверением.
+      - v0.40.26 повышает надёжность вызова инструментов и скорость потоковой передачи в совместимом с OpenAI Responses API.
+      - `/v1/chat/completions` больше не возвращает ошибку, если у предыдущего вызова инструмента пустые аргументы.
+      - Образ контейнера обновлён до ollama/ollama:0.40.26; существующие модели в /root/.ollama сохраняются.
     tr_TR: |-
-      - v0.9.5 macOS ve Windows uygulamalarını günceller.
-      - Ollama artık ağ üzerinde gösterilebilir ve model depolama dizini değiştirilebilir.
-      - macOS uygulaması artık daha az yer kaplayan ve daha hızlı başlatılabilen yerel bir uygulamadır ve düzeltmeler arasında CLI yükleme ve noter tasdiki sorunları yer alır.
+      - v0.40.26, OpenAI uyumlu Responses API'sinde araç çağrısı güvenilirliğini ve akış performansını iyileştirir.
+      - Önceki bir araç çağrısının argümanları boş olduğunda `/v1/chat/completions` artık hata döndürmez.
+      - Konteyner imajı ollama/ollama:0.40.26 sürümüne güncellendi; /root/.ollama içindeki mevcut modeller korunur.
   website: "https://ollama.com/"
   repo: "https://github.com/ollama/ollama"
   support: "https://github.com/ollama/ollama/issues"

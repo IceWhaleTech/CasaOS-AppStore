@@ -2,7 +2,7 @@ name: bentopdf
 services:
   bentopdf:
     container_name: bentopdf
-    image: ghcr.io/alam00000/bentopdf-simple:2.8.8
+    image: ghcr.io/alam00000/bentopdf-simple:2.8.12
     network_mode: bridge
     restart: unless-stopped
     deploy:
@@ -96,17 +96,19 @@ x-casaos:
   architectures:
     - amd64
     - arm64
-  version: "2.8.8"
-  update_at: "2026-09-03"
+  version: "2.8.12"
+  update_at: "2026-11-19"
   release_notes:
     en_US: |-
-      - v2.8.8 adds in-place PDF text editing with live reflow, preserved styling, find and replace, and spell-check.
-      - Improves the editor with searchable non-Latin text, editable author names, and a new duplex sorting tool.
-      - Fixes self-hosted string rendering, asset precaching, PDF-to-TIFF memory errors, commenting, redirects, and WASM initialization.
+      - v2.8.12 ships nginx 1.31.9, fixing ten nginx CVEs (including CVE-2026-123007) affecting all earlier images; upgrading is strongly recommended.
+      - Adds sorting of file lists by name, modified date or size in Merge PDF, Alternate Merge and the image/text to PDF tools.
+      - Validate Signature now detects and verifies document timestamps; workflow fixes for JPEG2000 pages and Remove Blank Pages.
+      - Includes fixes shipped in v2.8.9–v2.8.11 (security advisories GHSA-v77x-cvmx-ggp4 and GHSA-qch9-77q9-j7p6, new measurement tools, and translation updates).
     zh_CN: |-
-      - v2.8.8 新增原位 PDF 文本编辑，支持实时重排、保留样式、查找替换和拼写检查。
-      - 改进 PDF 编辑器，支持可搜索的非拉丁文字、修改作者名称，并新增双面扫描排序工具。
-      - 修复自托管版本文本显示、资源预缓存、PDF 转 TIFF 内存溢出、批注、重定向和 WASM 初始化问题。
+      - v2.8.12 内置 nginx 1.31.9，修复了影响此前所有镜像的十个 nginx 漏洞（含 CVE-2026-123007），强烈建议升级。
+      - 合并 PDF、交替合并以及图片/文本转 PDF 工具新增按名称、修改时间或大小排序文件列表。
+      - 验证签名功能现可检测并校验文档时间戳；修复工作流中 JPEG2000 页面与“移除空白页”节点的问题。
+      - 包含 v2.8.9–v2.8.11 的修复（安全公告 GHSA-v77x-cvmx-ggp4 与 GHSA-qch9-77q9-j7p6、新增测量工具以及多项翻译更新）。
   website: "https://bentopdf.com"
   repo: "https://github.com/alam00000/bentopdf"
   support: "https://github.com/alam00000/bentopdf/issues"
