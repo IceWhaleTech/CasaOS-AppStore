@@ -1,7 +1,7 @@
 name: netbird
 services:
   netbird:
-    image: netbirdio/netbird:0.62.3
+    image: netbirdio/netbird:0.86.0
     container_name: netbird
     network_mode: host
     restart: unless-stopped
@@ -153,54 +153,56 @@ x-casaos:
   index: /
   title:
     en_US: NetBird
-  version: "0.62.3"
-  update_at: "2026-01-12"
+  version: "0.86.0"
+  update_at: "2026-12-24"
   release_notes:
     en_US: |-
-      - v0.62.3 adds management-side config compatibility checks.
-      - The official changelog points to the full v0.62.2...v0.62.3 comparison.
+      - v0.86.0 makes exit nodes a dedicated management resource controlled by access policies, and adds reverse-proxy rate limiting plus a SELinux policy for the client.
+      - Breaking (v0.83.0–v0.84.0): the daemon refuses TCP daemon addresses, profiles gained owners with a local IPC authorization layer, and the CLI was reorganized so --setup-key, --hostname, --management-url and the SSH flags now belong to `netbird up`/`login` (the container entrypoint already runs `netbird up`, so the NB_* variables keep working).
+      - Self-hosted servers should also review the v0.85.x private-destination restrictions and the Traefik v3.7.23 security update.
     en_GB: |-
-      - v0.62.3 adds management-side config compatibility checks.
-      - The official changelog points to the full v0.62.2...v0.62.3 comparison.
+      - v0.86.0 makes exit nodes a dedicated management resource controlled by access policies, and adds reverse-proxy rate limiting plus a SELinux policy for the client.
+      - Breaking (v0.83.0-v0.84.0): the daemon refuses TCP daemon addresses, profiles gained owners with a local IPC authorization layer, and the CLI was reorganised so --setup-key, --hostname, --management-url and the SSH flags now belong to `netbird up`/`login` (the container entrypoint already runs `netbird up`, so the NB_* variables keep working).
+      - Self-hosted servers should also review the v0.85.x private-destination restrictions and the Traefik v3.7.23 security update.
     it_IT: |-
-      - v0.62.3 aggiunge i controlli di compatibilità della configurazione management-side.
-      - Il registro delle modifiche ufficiale punta al confronto completo v0.62.2...v0.62.3.
+      - v0.86.0 rende gli exit node una risorsa di management dedicata controllata dalle policy di accesso e aggiunge il rate limiting del reverse proxy e una policy SELinux per il client.
+      - Modifiche incompatibili (v0.83.0-v0.84.0): il daemon rifiuta gli indirizzi TCP, i profili hanno un proprietario con un livello di autorizzazione IPC locale e la CLI è stata riorganizzata (--setup-key, --hostname, --management-url e i flag SSH ora appartengono a `netbird up`/`login`; l'entrypoint del container esegue già `netbird up`, quindi le variabili NB_* continuano a funzionare).
     nb_NO: |-
-      - v0.62.3 legger til management-side konfigurasjonskompatibilitetskontroller.
-      - Den offisielle endringsloggen peker på den fullstendige v0.62.2...v0.62.3 sammenligningen.
+      - v0.86.0 gjør exit-noder til en egen management-ressurs styrt av tilgangspolicyer, og legger til rate limiting for reverse proxyen samt en SELinux-policy for klienten.
+      - Brytende endringer (v0.83.0-v0.84.0): daemonen avviser TCP-adresser, profiler har fått eiere med et lokalt IPC-autorisasjonslag, og CLI-et er omorganisert (--setup-key, --hostname, --management-url og SSH-flaggene tilhører nå `netbird up`/`login`; entrypointet i containeren kjører allerede `netbird up`, så NB_*-variablene virker fortsatt).
     zh_CN: |-
-      - v0.62.3 增加了 management 侧配置兼容性检查。
-      - 官方更新日志指向完整的 v0.62.2...v0.62.3 对比。
+      - v0.86.0 将出口节点（Exit Node）作为独立的管理资源，由访问策略控制；反向代理新增速率限制；客户端新增 SELinux 策略。
+      - 破坏性变更（v0.83.0-v0.84.0）：守护进程拒绝 TCP 守护进程地址；配置文件（profile）新增所有者并引入本地 IPC 授权层；CLI 进行了整理，--setup-key、--hostname、--management-url 及 SSH 相关参数现在只属于 `netbird up`/`login`（容器入口脚本本就调用 `netbird up`，因此 NB_* 环境变量仍然有效）。
     ja_JP: |-
-      - v0.62.3 は management 側の設定互換性チェックを追加します。
-      - 公式 changelog は v0.62.2...v0.62.3 の完全な比較を参照します。
+      - v0.86.0 では Exit Node がアクセスポリシーで制御される独立した管理リソースになり、リバースプロキシのレート制限とクライアント向け SELinux ポリシーが追加されました。
+      - 破壊的変更 (v0.83.0-v0.84.0): デーモンは TCP のデーモンアドレスを拒否し、プロファイルに所有者とローカル IPC 認可レイヤーが導入され、CLI が整理されて --setup-key、--hostname、--management-url および SSH フラグは `netbird up`/`login` に属するようになりました（コンテナのエントリポイントは既に `netbird up` を実行するため、NB_* 環境変数は引き続き動作します）。
     ko_KR: |-
-      - v0.62.3은 management 측 설정 호환성 검사를 추가합니다.
-      - 공식 변경 로그는 전체 v0.62.2...v0.62.3 비교를 가리킵니다.
+      - v0.86.0에서는 Exit Node가 접근 정책으로 제어되는 별도의 관리 리소스가 되었고, 리버스 프록시 속도 제한과 클라이언트용 SELinux 정책이 추가되었습니다.
+      - 호환성이 깨지는 변경(v0.83.0-v0.84.0): 데몬이 TCP 데몬 주소를 거부하고, 프로필에 소유자와 로컬 IPC 권한 부여 계층이 추가되었으며, CLI가 재정리되어 --setup-key, --hostname, --management-url 및 SSH 플래그는 `netbird up`/`login`에만 속합니다(컨테이너 진입점이 이미 `netbird up`을 실행하므로 NB_* 환경 변수는 계속 동작합니다).
     fr_FR: |-
-      - v0.62.3 ajoute des vérifications de compatibilité de configuration côté management.
-      - Le changelog officiel renvoie à la comparaison complète v0.62.2...v0.62.3.
+      - v0.86.0 fait des exit nodes une ressource de management à part entière contrôlée par des politiques d'accès, et ajoute une limitation de débit sur le reverse proxy ainsi qu'une politique SELinux pour le client.
+      - Changements incompatibles (v0.83.0-v0.84.0) : le daemon refuse les adresses TCP, les profils ont désormais un propriétaire avec une couche d'autorisation IPC locale, et la CLI a été réorganisée (--setup-key, --hostname, --management-url et les options SSH appartiennent désormais à `netbird up`/`login` ; le point d'entrée du conteneur appelle déjà `netbird up`, donc les variables NB_* continuent de fonctionner).
     de_DE: |-
-      - v0.62.3 ergänzt Kompatibilitätsprüfungen für die Management-Konfiguration.
-      - Das offizielle Changelog verweist auf den vollständigen Vergleich v0.62.2...v0.62.3.
+      - v0.86.0 macht Exit-Nodes zu einer eigenen Management-Ressource, die über Zugriffsrichtlinien gesteuert wird, und ergänzt Rate Limiting für den Reverse Proxy sowie eine SELinux-Policy für den Client.
+      - Breaking Changes (v0.83.0-v0.84.0): Der Daemon lehnt TCP-Daemon-Adressen ab, Profile haben nun Eigentümer mit einer lokalen IPC-Autorisierungsschicht, und die CLI wurde umstrukturiert (--setup-key, --hostname, --management-url und die SSH-Flags gehören jetzt zu `netbird up`/`login`; der Container-Entrypoint ruft bereits `netbird up` auf, daher funktionieren die NB_*-Variablen weiterhin).
     sv_SE: |-
-      - v0.62.3 lägger till management-side konfig kompatibilitetskontroller.
-      - Den officiella ändringsloggen pekar på den fullständiga v0.62.2...v0.62.3 jämförelsen.
+      - v0.86.0 gör exit-noder till en egen managementresurs som styrs av åtkomstpolicyer, och lägger till hastighetsbegränsning för reverse proxyn samt en SELinux-policy för klienten.
+      - Brytande ändringar (v0.83.0-v0.84.0): daemonen avvisar TCP-adresser, profiler har fått ägare med ett lokalt IPC-auktoriseringslager, och CLI:t har omorganiserats (--setup-key, --hostname, --management-url och SSH-flaggorna tillhör nu `netbird up`/`login`; containerns entrypoint kör redan `netbird up`, så NB_*-variablerna fungerar fortfarande).
     el_GR: |-
-      - Το v0.62.3 προσθέτει ελέγχους συμβατότητας διαμόρφωσης management-side.
-      - Το επίσημο αρχείο καταγραφής αλλαγών δείχνει την πλήρη σύγκριση v0.62.2...v0.62.3.
+      - Το v0.86.0 κάνει τους exit nodes ξεχωριστό πόρο διαχείρισης που ελέγχεται από πολιτικές πρόσβασης και προσθέτει όρια ρυθμού στον reverse proxy καθώς και πολιτική SELinux για τον client.
+      - Μη συμβατές αλλαγές (v0.83.0-v0.84.0): ο daemon απορρίπτει διευθύνσεις TCP, τα profiles απέκτησαν ιδιοκτήτη με τοπικό επίπεδο εξουσιοδότησης IPC και το CLI αναδιοργανώθηκε (τα --setup-key, --hostname, --management-url και οι παράμετροι SSH ανήκουν πλέον στα `netbird up`/`login`· το entrypoint του container καλεί ήδη `netbird up`, οπότε οι μεταβλητές NB_* συνεχίζουν να λειτουργούν).
     hr_HR: |-
-      - v0.62.3 dodaje provjere kompatibilnosti konfiguracije management-side.
-      - Službeni dnevnik promjena ukazuje na punu usporedbu v0.62.2...v0.62.3.
+      - v0.86.0 čini exit nodeove zasebnim management resursom kojim upravljaju pravila pristupa te dodaje ograničavanje brzine za reverse proxy i SELinux politiku za klijenta.
+      - Neprokompatibilne promjene (v0.83.0-v0.84.0): daemon odbija TCP adrese, profili su dobili vlasnike s lokalnim IPC slojem autorizacije, a CLI je reorganiziran (--setup-key, --hostname, --management-url i SSH zastavice sada pripadaju naredbama `netbird up`/`login`; ulazna točka kontejnera već poziva `netbird up`, pa NB_* varijable i dalje rade).
     pt_PT: |-
-      - v0.62.3 adiciona verificações de compatibilidade de configuração management-side.
-      - O changelog oficial aponta para a comparação completa de v0.62.2...v0.62.3.
+      - O v0.86.0 torna os exit nodes um recurso dedicado de gestão controlado por políticas de acesso e adiciona limitação de taxa ao reverse proxy e uma política SELinux para o cliente.
+      - Alterações incompatíveis (v0.83.0-v0.84.0): o daemon recusa endereços TCP, os perfis passaram a ter proprietário com uma camada de autorização IPC local e a CLI foi reorganizada (--setup-key, --hostname, --management-url e as opções de SSH pertencem agora a `netbird up`/`login`; o entrypoint do contentor já executa `netbird up`, pelo que as variáveis NB_* continuam a funcionar).
     ru_RU: |-
-      - v0.62.3 добавляет проверки совместимости конфигурации management-side.
-      - Официальный журнал изменений указывает на полное сравнение v0.62.2...v0.62.3.
+      - В v0.86.0 exit nodes стали отдельным ресурсом управления, управляемым политиками доступа; добавлены ограничение скорости запросов для обратного прокси и политика SELinux для клиента.
+      - Критические изменения (v0.83.0-v0.84.0): демон отклоняет TCP-адреса, у профилей появились владельцы и локальный слой авторизации IPC, а CLI реорганизован (--setup-key, --hostname, --management-url и флаги SSH теперь относятся только к `netbird up`/`login`; точка входа контейнера уже вызывает `netbird up`, поэтому переменные NB_* продолжают работать).
     tr_TR: |-
-      - v0.62.3, management-side yapılandırma uyumluluk denetimlerini ekler.
-      - Resmi değişiklik günlüğü tam v0.62.2...v0.62.3 karşılaştırmasına işaret ediyor.
+      - v0.86.0, exit node'ları erişim politikalarıyla yönetilen ayrı bir yönetim kaynağı haline getirir; ters proxy için hız sınırlaması ve istemci için SELinux politikası ekler.
+      - Uyumsuz değişiklikler (v0.83.0-v0.84.0): daemon TCP adreslerini reddeder, profiller sahip ve yerel IPC yetkilendirme katmanı kazandı ve CLI yeniden düzenlendi (--setup-key, --hostname, --management-url ve SSH bayrakları artık `netbird up`/`login` komutlarına aittir; konteyner giriş noktası zaten `netbird up` çalıştırdığından NB_* değişkenleri çalışmaya devam eder).
   website: "https://netbird.io"
   repo: "https://github.com/netbirdio/netbird"
   support: "https://netbird.io/knowledge-hub/reporting-bugs-and-requesting-features-in-netbird"
