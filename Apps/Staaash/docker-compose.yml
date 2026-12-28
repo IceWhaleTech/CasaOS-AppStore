@@ -4,18 +4,27 @@ services:
   staaash:
     container_name: staaash_server
     image: ghcr.io/itsmeares/staaash:v2.3.0
-    # The image's own command runs the database migrations, then the server.
+    # The image's own command, with the database password the db service made.
+    # ZimaOS fills in dollar signs itself, so no script in this file uses one.
+    command:
+      - sh
+      - -c
+      - |
+        export DB_PASSWORD=`cat /secrets/db-password`
+        node dist/server/prepare-database.mjs && exec node --initial-old-space-size=128 dist/server/main.mjs
     environment:
       NODE_ENV: production
       PORT: "2113"
-      # The database has no published port, so only this app's containers reach it.
-      DATABASE_URL: postgresql://postgres:staaash@db:5432/staaash
       UPLOAD_LOCATION: /data/files
       STAAASH_PUBLIC_URL: ""
     volumes:
       - type: bind
         source: /DATA/AppData/$AppID/library
         target: /data/files
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+        read_only: true
     ports:
       - target: 2113
         published: "2113"
@@ -34,15 +43,23 @@ services:
   worker:
     container_name: staaash_worker
     image: ghcr.io/itsmeares/staaash:v2.3.0
-    command: ["node", "/worker/dist/index.js"]
+    command:
+      - sh
+      - -c
+      - |
+        export DB_PASSWORD=`cat /secrets/db-password`
+        exec node /worker/dist/index.js
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgresql://postgres:staaash@db:5432/staaash
       UPLOAD_LOCATION: /data/files
     volumes:
       - type: bind
         source: /DATA/AppData/$AppID/library
         target: /data/files
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+        read_only: true
     depends_on:
       db:
         condition: service_healthy
@@ -51,14 +68,27 @@ services:
   db:
     container_name: staaash_postgres
     image: postgres:18-alpine
+    # Makes a random password on the first start and keeps it, so every install
+    # has its own.
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        if [ ! -s /secrets/db-password ]; then
+          (umask 077; head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n' > /secrets/db-password.tmp)
+          mv /secrets/db-password.tmp /secrets/db-password
+        fi
+        exec docker-entrypoint.sh postgres
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: staaash
+      POSTGRES_PASSWORD_FILE: /secrets/db-password
       POSTGRES_DB: staaash
     volumes:
       - type: bind
         source: /DATA/AppData/$AppID/postgres
         target: /var/lib/postgresql
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d staaash"]
       interval: 5s
