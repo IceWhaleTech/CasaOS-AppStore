@@ -1,0 +1,184 @@
+name: dory
+services:
+  dory:
+    image: dorylab/dory:v0.43.1
+    container_name: dory
+    restart: unless-stopped
+    init: true
+    depends_on:
+      dory-init:
+        condition: service_completed_successfully
+      dory-db:
+        condition: service_healthy
+    ports:
+      - target: 3000
+        published: "3318"
+        protocol: tcp
+    environment:
+      DORY_RUNTIME: docker
+      NEXT_PUBLIC_DORY_RUNTIME: docker
+      DB_TYPE: postgres
+      BETTER_AUTH_URL: http://localhost:3318
+      NEXT_PUBLIC_REQUIRE_EMAIL_VERIFICATION: "false"
+      DORY_LOCAL_FILES_STORAGE_DIR: /app/localdata/local-files
+      DORY_APPS_ENABLED: "false"
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        export TRUSTED_ORIGINS="`printenv BETTER_AUTH_URL`"
+        node --env-file=/run/dory/app.env dist-scripts/bootstrap.mjs
+        exec node --env-file=/run/dory/app.env apps/web/server.js
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/localdata
+        target: /app/localdata
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /run/dory
+        read_only: true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    x-casaos:
+      envs:
+        - container: BETTER_AUTH_URL
+          description:
+            en_US: Enter the URL you use to open Dory, for example http://192.168.1.42:3318
+            zh_CN: 填写浏览器访问 Dory 的完整地址，例如 http://192.168.1.42:3318
+      ports:
+        - container: "3000"
+          protocol: tcp
+          description:
+            en_US: Dory web interface
+            zh_CN: Dory 网页端口
+      volumes:
+        - container: /app/localdata
+          description:
+            en_US: Local files and workspace data
+            zh_CN: 本地文件和工作区数据
+
+  # Generate per-install credentials before either service starts.
+  dory-init:
+    image: dorylab/dory:v0.43.1
+    user: "0:0"
+    restart: "no"
+    network_mode: none
+    entrypoint: ["node", "-e"]
+    command:
+      - |
+        const fs = require('node:fs');
+        const { randomBytes } = require('node:crypto');
+        const config = '/config/app.env';
+        const password = '/db-secret/password';
+        fs.chownSync('/localdata', 1000, 1000);
+        if (fs.existsSync(password) !== fs.existsSync(config)) {
+          throw new Error('Incomplete Dory credentials. Restore config and db-secret from the same backup.');
+        }
+        if (!fs.existsSync(password)) {
+          fs.writeFileSync(password, randomBytes(32).toString('hex'), { flag: 'wx', mode: 0o600 });
+        }
+        fs.chownSync(password, 70, 70);
+        if (!fs.existsSync(config)) {
+          const env = [
+            'DATABASE_URL=postgresql://dory:' + fs.readFileSync(password, 'utf8') + '@dory-db:5432/dory',
+            'BETTER_AUTH_SECRET=' + randomBytes(32).toString('hex'),
+            'DS_SECRET_KEY=' + randomBytes(32).toString('base64')
+          ];
+          fs.writeFileSync(config, env.join('\n') + '\n', { flag: 'wx', mode: 0o600 });
+        }
+        fs.chownSync(config, 1000, 1000);
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/localdata
+        target: /localdata
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /config
+      - type: bind
+        source: /DATA/AppData/$AppID/db-secret
+        target: /db-secret
+
+  dory-db:
+    image: postgres:17-alpine
+    container_name: dory-db
+    restart: unless-stopped
+    depends_on:
+      dory-init:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_DB: dory
+      POSTGRES_USER: dory
+      POSTGRES_PASSWORD_FILE: /run/dory-db/password
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/postgres
+        target: /var/lib/postgresql/data
+      - type: bind
+        source: /DATA/AppData/$AppID/db-secret
+        target: /run/dory-db
+        read_only: true
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dory -d dory"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+x-casaos:
+  id: dev.getdory.dory
+  main: dory
+  architectures:
+    - amd64
+    - arm64
+  author: dory-finn
+  developer: dorylab
+  category: Developer
+  title:
+    en_US: Dory
+    zh_CN: Dory
+  tagline:
+    en_US: Query databases, explore schemas and chart results in your browser
+    zh_CN: 在浏览器中编写 SQL、查看表关系并生成图表
+  description:
+    en_US: |-
+      Dory is a self-hosted SQL client for databases including PostgreSQL, MySQL and ClickHouse. Browse schemas, inspect table relationships, run queries and turn results into charts. Connect an AI provider if you want help writing or explaining SQL.
+
+      This package includes a private PostgreSQL instance for Dory's own data. Native Dory Apps are disabled by default.
+    zh_CN: |-
+      Dory 是一款可自托管的 SQL 客户端，支持 PostgreSQL、MySQL、ClickHouse 等数据库。你可以浏览数据库结构、查看表之间的关系、运行查询，并将结果生成图表。配置 AI 服务后，还可以让 AI 辅助编写和解释 SQL。
+
+      本安装包内置独立的 PostgreSQL，用于保存 Dory 自身的数据。默认关闭 Dory Apps 原生应用功能。
+  tips:
+    before_install:
+      en_US: |-
+        Set BETTER_AUTH_URL to the exact address you will open in your browser, such as http://192.168.1.42:3318, without a trailing slash. Update it if the host, port or protocol changes. A mismatch prevents sign-in.
+
+        Create an account on first use. Registration is open without email verification. Keep Dory on a trusted network and use HTTPS with access controls for remote access.
+
+        Back up the entire Dory AppData folder, including config, db-secret, localdata and postgres. The keys in config are needed to recover saved credentials.
+      zh_CN: |-
+        请把 BETTER_AUTH_URL 改为浏览器实际访问的地址，例如 http://192.168.1.42:3318，末尾不加斜杠。主机、端口或协议变化后请同步更新，否则无法登录。
+
+        首次访问时请注册账号。默认开放注册且无需验证邮箱，建议仅在可信网络中使用。远程访问时请配置 HTTPS 和访问控制。
+
+        请完整备份 Dory 的 AppData 目录，包括 config、db-secret、localdata 和 postgres。恢复已保存的连接凭据需要 config 中的密钥。
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Dory/icon.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Dory/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Dory/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Dory/screenshot-3.png
+  website: https://getdory.dev
+  repo: https://github.com/dorylab/dory
+  support: https://github.com/dorylab/dory/issues
+  docs: https://www.getdory.dev/docs/deploy/self-hosting
+  index: /
+  port_map: "3318"
+  scheme: http
+  version: "0.43.1"
+  update_at: "2026-12-28"
+  release_notes:
+    en_US: Initial store release of Dory 0.43.1 with persistent storage and per-installation credentials.
+    zh_CN: Dory 0.43.1 首次上架，支持数据持久化，并为每次安装生成独立凭据。
