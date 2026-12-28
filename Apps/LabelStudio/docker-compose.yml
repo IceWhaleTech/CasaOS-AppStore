@@ -5,7 +5,7 @@ services:
       PGID: $PGID
       PUID: $PUID
       TZ: $TZ
-    image: heartexlabs/label-studio:1.23.0
+    image: heartexlabs/label-studio:1.23.2
     deploy:
       resources:
         reservations:
@@ -54,69 +54,99 @@ x-casaos:
   title:
     en_US: Label Studio   
   port_map: "3080"
-  version: "1.23.0"
-  update_at: "2026-03-13"
+  version: "1.23.2"
+  update_at: "2026-09-29"
   release_notes:
     en_US: |-
-      - v1.23.0 adds Vector and VectorLabels tags for point-based image annotations such as polylines, polygons, and skeletons.
-      - Data Manager and template-builder updates add interactive task-source viewing, filter copy/paste, JSON filter copy, row context menus, Ctrl+F search, panel resizing, and shift range selection.
-      - The heartexlabs/label-studio:1.23.0 Docker image tag was published on 2026-03-13.
+      - v1.23.1 and v1.23.2 are security-focused patch releases: SSRF protection is on by default (SSRF_PROTECTION_ENABLED=true), ML backends on localhost or private networks are blocked (ML_BLOCK_LOCAL_IP=true), error details are no longer shown in the UI, uploaded HTML/SVG/XML files are served sandboxed, and the generated SECRET_KEY file is restricted to its owner.
+      - Label Studio now runs on Django 5.2, so PostgreSQL 14 or higher is required for external databases. This CasaOS app keeps using the bundled SQLite database, so no database migration is needed.
+      - If your ML backend, MinIO, Redis or webhook receiver runs on a local or private network, set SSRF_PROTECTION_ENABLED=false and/or ML_BLOCK_LOCAL_IP=false. Set LABEL_STUDIO_HOST to your instance URL so image exports can include uploaded files.
+      - Rotate SECRET_KEY (delete the SECRET_KEY line in the data directory .env or set a new SECRET_KEY) if other local users could read your data directory; everyone will need to log in again.
+      - The heartexlabs/label-studio:1.23.2 Docker image tag was published on 2026-09-29.
     en_GB: |-
-      - v1.23.0 adds Vector and VectorLabels tags for point-based image annotations such as polylines, polygons, and skeletons.
-      - Data Manager and template-builder updates add interactive task-source viewing, filter copy/paste, JSON filter copy, row context menus, Ctrl+F search, panel resizing, and shift range selection.
-      - The heartexlabs/label-studio:1.23.0 Docker image tag was published on 2026-03-13.
+      - v1.23.1 and v1.23.2 are security-focused patch releases: SSRF protection is on by default (SSRF_PROTECTION_ENABLED=true), ML backends on localhost or private networks are blocked (ML_BLOCK_LOCAL_IP=true), error details are no longer shown in the UI, uploaded HTML/SVG/XML files are served sandboxed, and the generated SECRET_KEY file is restricted to its owner.
+      - Label Studio now runs on Django 5.2, so PostgreSQL 14 or higher is required for external databases. This CasaOS app keeps using the bundled SQLite database, so no database migration is needed.
+      - If your ML backend, MinIO, Redis or webhook receiver runs on a local or private network, set SSRF_PROTECTION_ENABLED=false and/or ML_BLOCK_LOCAL_IP=false. Set LABEL_STUDIO_HOST to your instance URL so image exports can include uploaded files.
+      - Rotate SECRET_KEY (delete the SECRET_KEY line in the data directory .env or set a new SECRET_KEY) if other local users could read your data directory; everyone will need to log in again.
+      - The heartexlabs/label-studio:1.23.2 Docker image tag was published on 2026-09-29.
     it_IT: |-
-      - v1.23.0 adds Vector and VectorLabels tags for point-based image annotations such as polylines, polygons, and skeletons.
-      - Data Manager and template-builder updates add interactive task-source viewing, filter copy/paste, JSON filter copy, row context menus, Ctrl+F search, panel resizing, and shift range selection.
-      - The heartexlabs/label-studio:1.23.0 Docker image tag was published on 2026-03-13.
+      - v1.23.1 and v1.23.2 are security-focused patch releases: SSRF protection is on by default (SSRF_PROTECTION_ENABLED=true), ML backends on localhost or private networks are blocked (ML_BLOCK_LOCAL_IP=true), error details are no longer shown in the UI, uploaded HTML/SVG/XML files are served sandboxed, and the generated SECRET_KEY file is restricted to its owner.
+      - Label Studio now runs on Django 5.2, so PostgreSQL 14 or higher is required for external databases. This CasaOS app keeps using the bundled SQLite database, so no database migration is needed.
+      - If your ML backend, MinIO, Redis or webhook receiver runs on a local or private network, set SSRF_PROTECTION_ENABLED=false and/or ML_BLOCK_LOCAL_IP=false. Set LABEL_STUDIO_HOST to your instance URL so image exports can include uploaded files.
+      - Rotate SECRET_KEY (delete the SECRET_KEY line in the data directory .env or set a new SECRET_KEY) if other local users could read your data directory; everyone will need to log in again.
+      - The heartexlabs/label-studio:1.23.2 Docker image tag was published on 2026-09-29.
     nb_NO: |-
-      - v1.23.0 adds Vector and VectorLabels tags for point-based image annotations such as polylines, polygons, and skeletons.
-      - Data Manager and template-builder updates add interactive task-source viewing, filter copy/paste, JSON filter copy, row context menus, Ctrl+F search, panel resizing, and shift range selection.
-      - The heartexlabs/label-studio:1.23.0 Docker image tag was published on 2026-03-13.
+      - v1.23.1 and v1.23.2 are security-focused patch releases: SSRF protection is on by default (SSRF_PROTECTION_ENABLED=true), ML backends on localhost or private networks are blocked (ML_BLOCK_LOCAL_IP=true), error details are no longer shown in the UI, uploaded HTML/SVG/XML files are served sandboxed, and the generated SECRET_KEY file is restricted to its owner.
+      - Label Studio now runs on Django 5.2, so PostgreSQL 14 or higher is required for external databases. This CasaOS app keeps using the bundled SQLite database, so no database migration is needed.
+      - If your ML backend, MinIO, Redis or webhook receiver runs on a local or private network, set SSRF_PROTECTION_ENABLED=false and/or ML_BLOCK_LOCAL_IP=false. Set LABEL_STUDIO_HOST to your instance URL so image exports can include uploaded files.
+      - Rotate SECRET_KEY (delete the SECRET_KEY line in the data directory .env or set a new SECRET_KEY) if other local users could read your data directory; everyone will need to log in again.
+      - The heartexlabs/label-studio:1.23.2 Docker image tag was published on 2026-09-29.
     zh_CN: |-
-      - v1.23.0 adds Vector and VectorLabels tags for point-based image annotations such as polylines, polygons, and skeletons.
-      - Data Manager and template-builder updates add interactive task-source viewing, filter copy/paste, JSON filter copy, row context menus, Ctrl+F search, panel resizing, and shift range selection.
-      - The heartexlabs/label-studio:1.23.0 Docker image tag was published on 2026-03-13.
+      - v1.23.1 与 v1.23.2 是安全性补丁版本：默认开启 SSRF 防护（SSRF_PROTECTION_ENABLED=true），阻止位于 localhost 或内网的 ML 后端（ML_BLOCK_LOCAL_IP=true），界面不再显示错误详情，上传的 HTML/SVG/XML 文件以沙箱方式提供，生成的 SECRET_KEY 文件仅所有者可读。
+      - Label Studio 现已运行在 Django 5.2 上，外部数据库需要 PostgreSQL 14 或更高版本。本 CasaOS 应用继续使用内置的 SQLite 数据库，因此无需数据库迁移。
+      - 如果您的 ML 后端、MinIO、Redis 或 webhook 接收端位于本地或私有网络，请设置 SSRF_PROTECTION_ENABLED=false 和/或 ML_BLOCK_LOCAL_IP=false。设置 LABEL_STUDIO_HOST 为本实例地址后，图片导出才能包含已上传的文件。
+      - 如果本机其他用户可能读取过您的数据目录，请轮换 SECRET_KEY（删除数据目录 .env 中的 SECRET_KEY 行，或设置新的 SECRET_KEY 环境变量）；所有用户都需要重新登录。
+      - heartexlabs/label-studio:1.23.2 镜像标签发布于 2026-09-29。
     ja_JP: |-
-      - v1.23.0 adds Vector and VectorLabels tags for point-based image annotations such as polylines, polygons, and skeletons.
-      - Data Manager and template-builder updates add interactive task-source viewing, filter copy/paste, JSON filter copy, row context menus, Ctrl+F search, panel resizing, and shift range selection.
-      - The heartexlabs/label-studio:1.23.0 Docker image tag was published on 2026-03-13.
+      - v1.23.1 と v1.23.2 はセキュリティ修正版です。SSRF 保護がデフォルトで有効になり（SSRF_PROTECTION_ENABLED=true）、localhost やプライベートネットワーク上の ML バックエンドがブロックされ（ML_BLOCK_LOCAL_IP=true）、UI にエラー詳細が表示されなくなり、アップロードされた HTML/SVG/XML ファイルはサンドボックスで配信され、生成された SECRET_KEY ファイルは所有者のみが読めるようになりました。
+      - Label Studio は Django 5.2 で動作するようになり、外部データベースには PostgreSQL 14 以上が必要です。この CasaOS アプリは同梱の SQLite データベースを引き続き使用するため、データベースの移行は不要です。
+      - ML バックエンド、MinIO、Redis、Webhook の受信先がローカルまたはプライベートネットワークにある場合は、SSRF_PROTECTION_ENABLED=false や ML_BLOCK_LOCAL_IP=false を設定してください。画像エクスポートにアップロード済みファイルを含めるには LABEL_STUDIO_HOST にインスタンスの URL を設定してください。
+      - 他のローカルユーザーがデータディレクトリを読めた可能性がある場合は SECRET_KEY をローテーションしてください（データディレクトリの .env から SECRET_KEY 行を削除するか、新しい SECRET_KEY を設定）。全ユーザーが再ログインする必要があります。
+      - heartexlabs/label-studio:1.23.2 イメージタグは 2026-09-29 に公開されました。
     ko_KR: |-
-      - v1.23.0 adds Vector and VectorLabels tags for point-based image annotations such as polylines, polygons, and skeletons.
-      - Data Manager and template-builder updates add interactive task-source viewing, filter copy/paste, JSON filter copy, row context menus, Ctrl+F search, panel resizing, and shift range selection.
-      - The heartexlabs/label-studio:1.23.0 Docker image tag was published on 2026-03-13.
+      - v1.23.1 및 v1.23.2는 보안 패치 릴리스입니다. SSRF 보호가 기본으로 활성화되고(SSRF_PROTECTION_ENABLED=true), localhost 또는 사설 네트워크의 ML 백엔드가 차단되며(ML_BLOCK_LOCAL_IP=true), UI에 오류 세부 정보가 표시되지 않고, 업로드된 HTML/SVG/XML 파일이 샌드박스로 제공되며, 생성된 SECRET_KEY 파일은 소유자만 읽을 수 있습니다.
+      - Label Studio는 이제 Django 5.2에서 실행되므로 외부 데이터베이스에는 PostgreSQL 14 이상이 필요합니다. 이 CasaOS 앱은 내장 SQLite 데이터베이스를 계속 사용하므로 데이터베이스 마이그레이션이 필요하지 않습니다.
+      - ML 백엔드, MinIO, Redis 또는 웹훅 수신기가 로컬 또는 사설 네트워크에 있는 경우 SSRF_PROTECTION_ENABLED=false 및/또는 ML_BLOCK_LOCAL_IP=false를 설정하세요. 이미지 내보내기에 업로드된 파일을 포함하려면 LABEL_STUDIO_HOST를 인스턴스 URL로 설정하세요.
+      - 다른 로컬 사용자가 데이터 디렉터리를 읽을 수 있었다면 SECRET_KEY를 교체하세요(데이터 디렉터리 .env의 SECRET_KEY 줄 삭제 또는 새 SECRET_KEY 설정). 모든 사용자가 다시 로그인해야 합니다.
+      - heartexlabs/label-studio:1.23.2 이미지 태그는 2026-09-29에 게시되었습니다.
     fr_FR: |-
-      - v1.23.0 adds Vector and VectorLabels tags for point-based image annotations such as polylines, polygons, and skeletons.
-      - Data Manager and template-builder updates add interactive task-source viewing, filter copy/paste, JSON filter copy, row context menus, Ctrl+F search, panel resizing, and shift range selection.
-      - The heartexlabs/label-studio:1.23.0 Docker image tag was published on 2026-03-13.
+      - v1.23.1 et v1.23.2 sont des versions correctives de sécurité : la protection SSRF est activée par défaut (SSRF_PROTECTION_ENABLED=true), les backends ML sur localhost ou un réseau privé sont bloqués (ML_BLOCK_LOCAL_IP=true), les détails d'erreur ne sont plus affichés dans l'interface, les fichiers HTML/SVG/XML téléversés sont servis en sandbox et le fichier SECRET_KEY généré n'est lisible que par son propriétaire.
+      - Label Studio s'exécute désormais sur Django 5.2 : PostgreSQL 14 ou supérieur est requis pour une base de données externe. Cette application CasaOS continue d'utiliser la base SQLite intégrée, aucune migration n'est donc nécessaire.
+      - Si votre backend ML, MinIO, Redis ou récepteur de webhooks se trouve sur un réseau local ou privé, définissez SSRF_PROTECTION_ENABLED=false et/ou ML_BLOCK_LOCAL_IP=false. Définissez LABEL_STUDIO_HOST avec l'URL de votre instance pour que les exports d'images incluent les fichiers téléversés.
+      - Changez le SECRET_KEY (supprimez la ligne SECRET_KEY du fichier .env du répertoire de données ou définissez un nouveau SECRET_KEY) si d'autres utilisateurs locaux ont pu lire votre répertoire de données ; tous les utilisateurs devront se reconnecter.
+      - Le tag d'image heartexlabs/label-studio:1.23.2 a été publié le 2026-09-29.
     de_DE: |-
-      - v1.23.0 adds Vector and VectorLabels tags for point-based image annotations such as polylines, polygons, and skeletons.
-      - Data Manager and template-builder updates add interactive task-source viewing, filter copy/paste, JSON filter copy, row context menus, Ctrl+F search, panel resizing, and shift range selection.
-      - The heartexlabs/label-studio:1.23.0 Docker image tag was published on 2026-03-13.
+      - v1.23.1 und v1.23.2 sind sicherheitsrelevante Patch-Releases: SSRF-Schutz ist standardmäßig aktiv (SSRF_PROTECTION_ENABLED=true), ML-Backends auf localhost oder privaten Netzen werden blockiert (ML_BLOCK_LOCAL_IP=true), Fehlerdetails werden nicht mehr in der Oberfläche angezeigt, hochgeladene HTML/SVG/XML-Dateien werden in einer Sandbox ausgeliefert und die erzeugte SECRET_KEY-Datei ist nur für den Eigentümer lesbar.
+      - Label Studio läuft jetzt auf Django 5.2, daher ist für externe Datenbanken PostgreSQL 14 oder neuer erforderlich. Diese CasaOS-App nutzt weiterhin die integrierte SQLite-Datenbank, eine Datenbankmigration ist nicht nötig.
+      - Wenn Ihr ML-Backend, MinIO, Redis oder Webhook-Empfänger in einem lokalen oder privaten Netz läuft, setzen Sie SSRF_PROTECTION_ENABLED=false und/oder ML_BLOCK_LOCAL_IP=false. Setzen Sie LABEL_STUDIO_HOST auf die URL Ihrer Instanz, damit Bild-Exporte hochgeladene Dateien enthalten.
+      - Rotieren Sie den SECRET_KEY (SECRET_KEY-Zeile in der .env des Datenverzeichnisses löschen oder neuen SECRET_KEY setzen), falls andere lokale Benutzer Ihr Datenverzeichnis lesen konnten; alle Benutzer müssen sich erneut anmelden.
+      - Das Image-Tag heartexlabs/label-studio:1.23.2 wurde am 2026-09-29 veröffentlicht.
     sv_SE: |-
-      - v1.23.0 adds Vector and VectorLabels tags for point-based image annotations such as polylines, polygons, and skeletons.
-      - Data Manager and template-builder updates add interactive task-source viewing, filter copy/paste, JSON filter copy, row context menus, Ctrl+F search, panel resizing, and shift range selection.
-      - The heartexlabs/label-studio:1.23.0 Docker image tag was published on 2026-03-13.
+      - v1.23.1 och v1.23.2 är säkerhetsinriktade patchversioner: SSRF-skydd är på som standard (SSRF_PROTECTION_ENABLED=true), ML-backendar på localhost eller privata nät blockeras (ML_BLOCK_LOCAL_IP=true), felinformation visas inte längre i gränssnittet, uppladdade HTML/SVG/XML-filer serveras i sandlåda och den genererade SECRET_KEY-filen är bara läsbar för ägaren.
+      - Label Studio körs nu på Django 5.2, så PostgreSQL 14 eller högre krävs för externa databaser. Denna CasaOS-app fortsätter att använda den inbyggda SQLite-databasen, så ingen databasmigrering behövs.
+      - Om din ML-backend, MinIO, Redis eller webhook-mottagare körs på ett lokalt eller privat nät, sätt SSRF_PROTECTION_ENABLED=false och/eller ML_BLOCK_LOCAL_IP=false. Sätt LABEL_STUDIO_HOST till din instans-URL så att bildexporter kan innehålla uppladdade filer.
+      - Byt SECRET_KEY (ta bort SECRET_KEY-raden i datakatalogens .env eller sätt en ny SECRET_KEY) om andra lokala användare kunde läsa din datakatalog; alla måste logga in igen.
+      - Docker-taggen heartexlabs/label-studio:1.23.2 publicerades 2026-09-29.
     el_GR: |-
-      - v1.23.0 adds Vector and VectorLabels tags for point-based image annotations such as polylines, polygons, and skeletons.
-      - Data Manager and template-builder updates add interactive task-source viewing, filter copy/paste, JSON filter copy, row context menus, Ctrl+F search, panel resizing, and shift range selection.
-      - The heartexlabs/label-studio:1.23.0 Docker image tag was published on 2026-03-13.
+      - Οι v1.23.1 και v1.23.2 είναι εκδόσεις με διορθώσεις ασφαλείας: η προστασία SSRF είναι ενεργή από προεπιλογή (SSRF_PROTECTION_ENABLED=true), τα ML backends στο localhost ή σε ιδιωτικά δίκτυα αποκλείονται (ML_BLOCK_LOCAL_IP=true), οι λεπτομέρειες σφαλμάτων δεν εμφανίζονται πλέον στο UI, τα μεταφορτωμένα αρχεία HTML/SVG/XML σερβίρονται σε sandbox και το αρχείο SECRET_KEY είναι αναγνώσιμο μόνο από τον ιδιοκτήτη του.
+      - Το Label Studio εκτελείται πλέον σε Django 5.2, οπότε απαιτείται PostgreSQL 14 ή νεότερη για εξωτερικές βάσεις δεδομένων. Αυτή η εφαρμογή CasaOS συνεχίζει να χρησιμοποιεί την ενσωματωμένη βάση SQLite, επομένως δεν απαιτείται μετάβαση βάσης δεδομένων.
+      - Αν το ML backend, το MinIO, το Redis ή ο δέκτης webhook εκτελείται σε τοπικό ή ιδιωτικό δίκτυο, ορίστε SSRF_PROTECTION_ENABLED=false και/ή ML_BLOCK_LOCAL_IP=false. Ορίστε LABEL_STUDIO_HOST στη διεύθυνση της εγκατάστασής σας ώστε οι εξαγωγές εικόνων να περιλαμβάνουν τα μεταφορτωμένα αρχεία.
+      - Αλλάξτε το SECRET_KEY (διαγράψτε τη γραμμή SECRET_KEY από το .env του καταλόγου δεδομένων ή ορίστε νέο SECRET_KEY) αν άλλοι τοπικοί χρήστες μπορούσαν να διαβάσουν τον κατάλογο δεδομένων σας· όλοι θα πρέπει να συνδεθούν ξανά.
+      - Το image tag heartexlabs/label-studio:1.23.2 δημοσιεύτηκε στις 2026-09-29.
     hr_HR: |-
-      - v1.23.0 adds Vector and VectorLabels tags for point-based image annotations such as polylines, polygons, and skeletons.
-      - Data Manager and template-builder updates add interactive task-source viewing, filter copy/paste, JSON filter copy, row context menus, Ctrl+F search, panel resizing, and shift range selection.
-      - The heartexlabs/label-studio:1.23.0 Docker image tag was published on 2026-03-13.
+      - v1.23.1 i v1.23.2 sigurnosna su izdanja: SSRF zaštita je uključena prema zadanim postavkama (SSRF_PROTECTION_ENABLED=true), ML pozadinski servisi na localhostu ili privatnim mrežama su blokirani (ML_BLOCK_LOCAL_IP=true), detalji pogrešaka se više ne prikazuju u sučelju, prenesene HTML/SVG/XML datoteke poslužuju se u sandboxu, a generirana SECRET_KEY datoteka čitljiva je samo vlasniku.
+      - Label Studio sada radi na Django 5.2, pa je za vanjske baze podataka potreban PostgreSQL 14 ili noviji. Ova CasaOS aplikacija i dalje koristi ugrađenu SQLite bazu podataka, pa migracija baze nije potrebna.
+      - Ako vaš ML pozadinski servis, MinIO, Redis ili webhook primatelj radi na lokalnoj ili privatnoj mreži, postavite SSRF_PROTECTION_ENABLED=false i/ili ML_BLOCK_LOCAL_IP=false. Postavite LABEL_STUDIO_HOST na URL svoje instance kako bi izvozi slika uključivali prenesene datoteke.
+      - Rotirajte SECRET_KEY (izbrišite liniju SECRET_KEY iz .env u direktoriju podataka ili postavite novi SECRET_KEY) ako su drugi lokalni korisnici mogli čitati vaš direktorij podataka; svi će se morati ponovno prijaviti.
+      - Docker oznaka heartexlabs/label-studio:1.23.2 objavljena je 2026-09-29.
     pt_PT: |-
-      - v1.23.0 adds Vector and VectorLabels tags for point-based image annotations such as polylines, polygons, and skeletons.
-      - Data Manager and template-builder updates add interactive task-source viewing, filter copy/paste, JSON filter copy, row context menus, Ctrl+F search, panel resizing, and shift range selection.
-      - The heartexlabs/label-studio:1.23.0 Docker image tag was published on 2026-03-13.
+      - As versões v1.23.1 e v1.23.2 são versões de correção de segurança: a proteção SSRF está ativa por predefinição (SSRF_PROTECTION_ENABLED=true), os backends de ML em localhost ou em redes privadas são bloqueados (ML_BLOCK_LOCAL_IP=true), os detalhes de erros já não são mostrados na interface, os ficheiros HTML/SVG/XML carregados são servidos em sandbox e o ficheiro SECRET_KEY gerado só pode ser lido pelo proprietário.
+      - O Label Studio passou a usar Django 5.2, pelo que é necessário PostgreSQL 14 ou superior para bases de dados externas. Esta aplicação CasaOS continua a usar a base de dados SQLite integrada, pelo que não é necessária migração.
+      - Se o seu backend de ML, MinIO, Redis ou recetor de webhooks estiver numa rede local ou privada, defina SSRF_PROTECTION_ENABLED=false e/ou ML_BLOCK_LOCAL_IP=false. Defina LABEL_STUDIO_HOST com o URL da sua instância para que as exportações de imagens incluam os ficheiros carregados.
+      - Rode o SECRET_KEY (elimine a linha SECRET_KEY do .env do diretório de dados ou defina um novo SECRET_KEY) se outros utilizadores locais puderam ler o seu diretório de dados; todos terão de iniciar sessão novamente.
+      - A tag de imagem heartexlabs/label-studio:1.23.2 foi publicada em 2026-09-29.
     ru_RU: |-
-      - v1.23.0 adds Vector and VectorLabels tags for point-based image annotations such as polylines, polygons, and skeletons.
-      - Data Manager and template-builder updates add interactive task-source viewing, filter copy/paste, JSON filter copy, row context menus, Ctrl+F search, panel resizing, and shift range selection.
-      - The heartexlabs/label-studio:1.23.0 Docker image tag was published on 2026-03-13.
+      - v1.23.1 и v1.23.2 — патч-релизы, посвящённые безопасности: защита SSRF включена по умолчанию (SSRF_PROTECTION_ENABLED=true), ML-бэкенды на localhost или в частных сетях блокируются (ML_BLOCK_LOCAL_IP=true), подробности ошибок больше не показываются в интерфейсе, загруженные файлы HTML/SVG/XML отдаются в песочнице, а созданный файл SECRET_KEY доступен только владельцу.
+      - Label Studio теперь работает на Django 5.2, поэтому для внешних баз данных требуется PostgreSQL 14 или выше. Это приложение CasaOS продолжает использовать встроенную базу SQLite, поэтому миграция базы данных не требуется.
+      - Если ваш ML-бэкенд, MinIO, Redis или получатель вебхуков работает в локальной или частной сети, задайте SSRF_PROTECTION_ENABLED=false и/или ML_BLOCK_LOCAL_IP=false. Задайте LABEL_STUDIO_HOST равным адресу вашего экземпляра, чтобы экспорт изображений включал загруженные файлы.
+      - Замените SECRET_KEY (удалите строку SECRET_KEY из файла .env в каталоге данных или задайте новый SECRET_KEY), если другие локальные пользователи могли читать ваш каталог данных; всем придётся войти заново.
+      - Тег образа heartexlabs/label-studio:1.23.2 опубликован 2026-09-29.
     tr_TR: |-
-      - v1.23.0 adds Vector and VectorLabels tags for point-based image annotations such as polylines, polygons, and skeletons.
-      - Data Manager and template-builder updates add interactive task-source viewing, filter copy/paste, JSON filter copy, row context menus, Ctrl+F search, panel resizing, and shift range selection.
-      - The heartexlabs/label-studio:1.23.0 Docker image tag was published on 2026-03-13.
+      - v1.23.1 ve v1.23.2 güvenlik odaklı yama sürümleridir: SSRF koruması varsayılan olarak açıktır (SSRF_PROTECTION_ENABLED=true), localhost veya özel ağlardaki ML arka uçları engellenir (ML_BLOCK_LOCAL_IP=true), hata ayrıntıları artık arayüzde gösterilmez, yüklenen HTML/SVG/XML dosyaları sandbox içinde sunulur ve oluşturulan SECRET_KEY dosyası yalnızca sahibi tarafından okunabilir.
+      - Label Studio artık Django 5.2 üzerinde çalışıyor; harici veritabanları için PostgreSQL 14 veya üzeri gereklidir. Bu CasaOS uygulaması yerleşik SQLite veritabanını kullanmaya devam ettiğinden veritabanı geçişi gerekmez.
+      - ML arka ucunuz, MinIO, Redis veya webhook alıcınız yerel ya da özel bir ağdaysa SSRF_PROTECTION_ENABLED=false ve/veya ML_BLOCK_LOCAL_IP=false ayarlayın. Görsel dışa aktarımlarının yüklenen dosyaları içermesi için LABEL_STUDIO_HOST değerini örnek adresiniz olarak ayarlayın.
+      - Diğer yerel kullanıcılar veri dizininizi okuyabildiyse SECRET_KEY değerini değiştirin (veri dizinindeki .env dosyasından SECRET_KEY satırını silin veya yeni bir SECRET_KEY ayarlayın); tüm kullanıcıların yeniden oturum açması gerekir.
+      - heartexlabs/label-studio:1.23.2 imaj etiketi 2026-09-29 tarihinde yayınlandı.
   website: "https://labelstud.io/"
   repo: "https://github.com/HumanSignal/label-studio"
   support: "https://github.com/HumanSignal/label-studio/issues"
