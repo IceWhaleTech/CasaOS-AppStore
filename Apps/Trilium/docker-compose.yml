@@ -7,7 +7,7 @@ services:
       resources:
         reservations:
           memory: "256M"
-    image: triliumnext/trilium:v0.103.0
+    image: triliumnext/trilium:v0.108.1
     labels:
       icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Trilium/icon.svg
     ports:
@@ -340,7 +340,7 @@ x-casaos:
     
       **En savoir plus :**
       - [Dépôt GitHub TriliumNext](https://github.com/TriliumNext/Trilium)
-      - [awesome-trilium](https://github.com/Nriver/awesome-trilium) pour les thèmes, scripts, plugins tiers et plus
+      - [awesome-trilium](https://github.com/Nriver/awesome-trilium) pour les thèmes, scripts et plugins tiers et plus
       - [TriliumRocks!](https://trilium.rocks/) pour les tutoriels, guides et bien plus
     de_DE: |
       TriliumNext Notes ist ein plattformübergreifendes hierarchisches Notiz-Tool, das sich auf den Aufbau großer persönlicher Wissensbasen konzentriert und robuste Organisations- und Bearbeitungsfähigkeiten bietet. Seine intuitive Benutzeroberfläche und vielseitigen Funktionen machen es ideal für Wissenschaftler, Entwickler und Notiz-Enthusiasten, die komplexes Wissen verwalten.
@@ -451,7 +451,7 @@ x-casaos:
     
       **Μάθετε περισσότερα:**
       - [TriliumNext GitHub Repository](https://github.com/TriliumNext/Trilium)
-      - [awesome-trilium](https://github.com/Nriver/awesome-trilium) για θέματα τρίτων, σκριπτ, plugins και περισσότερα
+      - [awesome-trilium](https://github.com/Nriver/awesome-trilium) για θέματα τρίτων, σκριπτ, plugins και πολλά περισσότερα
       - [TriliumRocks!](https://trilium.rocks/) για εκπαιδευτικά, οδηγούς και πολλά περισσότερα
     hr_HR: |
       TriliumNext Notes je međuplatformski hijerarhijski alat za bilješke usmjeren na izgradnju velikih osobnih baza znanja, pružajući robusne mogućnosti organizacije i uređivanja. Njegov intuitivni interface i svestrane funkcije čine ga idealnim za znanstvenike, programere i entuzijaste bilješki koji upravljaju složenim znanjem.
@@ -615,69 +615,84 @@ x-casaos:
   title:
     en_US: Trilium
     zh_CN: Trilium
-  version: "0.103.0"
-  update_at: "2026-05-13"
+  version: "0.108.1"
+  update_at: "2026-12-11"
   release_notes:
     en_US: |-
-      - TriliumNext v0.103.0 adds beta spreadsheet notes and expands anchors so they can be linked across notes and inserted with a slash command.
-      - Back-end scripting removes deprecated api.axios and deprecates api.cheerio; use the documented alternatives before relying on those APIs.
-      - Fixes cover save indicator behavior, table-of-contents refreshes, horizontal scrolling, mobile add-button snapping, note reordering reactions, and board URL quick edits.
+      - TriliumNext v0.108.1 is a maintenance and security release: it fixes a note behind share credentials being exposed on public shared pages, and dangerous content slipping through safe import. Updating is recommended if you share notes or import archives from others.
+      - Fixes Docker containers that opened an empty document after an upgrade, an outdated Docker image, and defunct processes left behind by host health checks.
+      - Fixes a server crash (`addon.initialize is not a function`) when 0.108.0 was unpacked over an older installation, sync passwords containing accented letters, mobile notes created inside protected notes, and freezes in the tree, revisions and collections.
+      - Since v0.104.0, backend scripts and the SQL console are disabled by default and can be re-enabled in config.ini; the old UI layout was removed in v0.107.0.
     en_GB: |-
-      - TriliumNext v0.103.0 adds beta spreadsheet notes and expands anchors so they can be linked across notes and inserted with a slash command.
-      - Back-end scripting removes deprecated api.axios and deprecates api.cheerio; use the documented alternatives before relying on those APIs.
-      - Fixes cover save indicator behavior, table-of-contents refreshes, horizontal scrolling, mobile add-button snapping, note reordering reactions, and board URL quick edits.
+      - TriliumNext v0.108.1 is a maintenance and security release: it fixes a note behind share credentials being exposed on public shared pages, and dangerous content slipping through safe import. Updating is recommended if you share notes or import archives from others.
+      - Fixes Docker containers that opened an empty document after an upgrade, an outdated Docker image, and defunct processes left behind by host health checks.
+      - Fixes a server crash (`addon.initialize is not a function`) when 0.108.0 was unpacked over an older installation, sync passwords containing accented letters, mobile notes created inside protected notes, and freezes in the tree, revisions and collections.
+      - Since v0.104.0, backend scripts and the SQL console are disabled by default and can be re-enabled in config.ini; the old UI layout was removed in v0.107.0.
     it_IT: |-
-      - TriliumNext v0.103.0 adds beta spreadsheet notes and expands anchors so they can be linked across notes and inserted with a slash command.
-      - Back-end scripting removes deprecated api.axios and deprecates api.cheerio; use the documented alternatives before relying on those APIs.
-      - Fixes cover save indicator behavior, table-of-contents refreshes, horizontal scrolling, mobile add-button snapping, note reordering reactions, and board URL quick edits.
+      - TriliumNext v0.108.1 is a maintenance and security release: it fixes a note behind share credentials being exposed on public shared pages, and dangerous content slipping through safe import. Updating is recommended if you share notes or import archives from others.
+      - Fixes Docker containers that opened an empty document after an upgrade, an outdated Docker image, and defunct processes left behind by host health checks.
+      - Fixes a server crash (`addon.initialize is not a function`) when 0.108.0 was unpacked over an older installation, sync passwords containing accented letters, mobile notes created inside protected notes, and freezes in the tree, revisions and collections.
+      - Since v0.104.0, backend scripts and the SQL console are disabled by default and can be re-enabled in config.ini; the old UI layout was removed in v0.107.0.
     nb_NO: |-
-      - TriliumNext v0.103.0 adds beta spreadsheet notes and expands anchors so they can be linked across notes and inserted with a slash command.
-      - Back-end scripting removes deprecated api.axios and deprecates api.cheerio; use the documented alternatives before relying on those APIs.
-      - Fixes cover save indicator behavior, table-of-contents refreshes, horizontal scrolling, mobile add-button snapping, note reordering reactions, and board URL quick edits.
+      - TriliumNext v0.108.1 is a maintenance and security release: it fixes a note behind share credentials being exposed on public shared pages, and dangerous content slipping through safe import. Updating is recommended if you share notes or import archives from others.
+      - Fixes Docker containers that opened an empty document after an upgrade, an outdated Docker image, and defunct processes left behind by host health checks.
+      - Fixes a server crash (`addon.initialize is not a function`) when 0.108.0 was unpacked over an older installation, sync passwords containing accented letters, mobile notes created inside protected notes, and freezes in the tree, revisions and collections.
+      - Since v0.104.0, backend scripts and the SQL console are disabled by default and can be re-enabled in config.ini; the old UI layout was removed in v0.107.0.
     zh_CN: |-
-      - TriliumNext v0.103.0 adds beta spreadsheet notes and expands anchors so they can be linked across notes and inserted with a slash command.
-      - Back-end scripting removes deprecated api.axios and deprecates api.cheerio; use the documented alternatives before relying on those APIs.
-      - Fixes cover save indicator behavior, table-of-contents refreshes, horizontal scrolling, mobile add-button snapping, note reordering reactions, and board URL quick edits.
+      - TriliumNext v0.108.1 is a maintenance and security release: it fixes a note behind share credentials being exposed on public shared pages, and dangerous content slipping through safe import. Updating is recommended if you share notes or import archives from others.
+      - Fixes Docker containers that opened an empty document after an upgrade, an outdated Docker image, and defunct processes left behind by host health checks.
+      - Fixes a server crash (`addon.initialize is not a function`) when 0.108.0 was unpacked over an older installation, sync passwords containing accented letters, mobile notes created inside protected notes, and freezes in the tree, revisions and collections.
+      - Since v0.104.0, backend scripts and the SQL console are disabled by default and can be re-enabled in config.ini; the old UI layout was removed in v0.107.0.
     ja_JP: |-
-      - TriliumNext v0.103.0 adds beta spreadsheet notes and expands anchors so they can be linked across notes and inserted with a slash command.
-      - Back-end scripting removes deprecated api.axios and deprecates api.cheerio; use the documented alternatives before relying on those APIs.
-      - Fixes cover save indicator behavior, table-of-contents refreshes, horizontal scrolling, mobile add-button snapping, note reordering reactions, and board URL quick edits.
+      - TriliumNext v0.108.1 is a maintenance and security release: it fixes a note behind share credentials being exposed on public shared pages, and dangerous content slipping through safe import. Updating is recommended if you share notes or import archives from others.
+      - Fixes Docker containers that opened an empty document after an upgrade, an outdated Docker image, and defunct processes left behind by host health checks.
+      - Fixes a server crash (`addon.initialize is not a function`) when 0.108.0 was unpacked over an older installation, sync passwords containing accented letters, mobile notes created inside protected notes, and freezes in the tree, revisions and collections.
+      - Since v0.104.0, backend scripts and the SQL console are disabled by default and can be re-enabled in config.ini; the old UI layout was removed in v0.107.0.
     ko_KR: |-
-      - TriliumNext v0.103.0 adds beta spreadsheet notes and expands anchors so they can be linked across notes and inserted with a slash command.
-      - Back-end scripting removes deprecated api.axios and deprecates api.cheerio; use the documented alternatives before relying on those APIs.
-      - Fixes cover save indicator behavior, table-of-contents refreshes, horizontal scrolling, mobile add-button snapping, note reordering reactions, and board URL quick edits.
+      - TriliumNext v0.108.1 is a maintenance and security release: it fixes a note behind share credentials being exposed on public shared pages, and dangerous content slipping through safe import. Updating is recommended if you share notes or import archives from others.
+      - Fixes Docker containers that opened an empty document after an upgrade, an outdated Docker image, and defunct processes left behind by host health checks.
+      - Fixes a server crash (`addon.initialize is not a function`) when 0.108.0 was unpacked over an older installation, sync passwords containing accented letters, mobile notes created inside protected notes, and freezes in the tree, revisions and collections.
+      - Since v0.104.0, backend scripts and the SQL console are disabled by default and can be re-enabled in config.ini; the old UI layout was removed in v0.107.0.
     fr_FR: |-
-      - TriliumNext v0.103.0 adds beta spreadsheet notes and expands anchors so they can be linked across notes and inserted with a slash command.
-      - Back-end scripting removes deprecated api.axios and deprecates api.cheerio; use the documented alternatives before relying on those APIs.
-      - Fixes cover save indicator behavior, table-of-contents refreshes, horizontal scrolling, mobile add-button snapping, note reordering reactions, and board URL quick edits.
+      - TriliumNext v0.108.1 is a maintenance and security release: it fixes a note behind share credentials being exposed on public shared pages, and dangerous content slipping through safe import. Updating is recommended if you share notes or import archives from others.
+      - Fixes Docker containers that opened an empty document after an upgrade, an outdated Docker image, and defunct processes left behind by host health checks.
+      - Fixes a server crash (`addon.initialize is not a function`) when 0.108.0 was unpacked over an older installation, sync passwords containing accented letters, mobile notes created inside protected notes, and freezes in the tree, revisions and collections.
+      - Since v0.104.0, backend scripts and the SQL console are disabled by default and can be re-enabled in config.ini; the old UI layout was removed in v0.107.0.
     de_DE: |-
-      - TriliumNext v0.103.0 adds beta spreadsheet notes and expands anchors so they can be linked across notes and inserted with a slash command.
-      - Back-end scripting removes deprecated api.axios and deprecates api.cheerio; use the documented alternatives before relying on those APIs.
-      - Fixes cover save indicator behavior, table-of-contents refreshes, horizontal scrolling, mobile add-button snapping, note reordering reactions, and board URL quick edits.
+      - TriliumNext v0.108.1 is a maintenance and security release: it fixes a note behind share credentials being exposed on public shared pages, and dangerous content slipping through safe import. Updating is recommended if you share notes or import archives from others.
+      - Fixes Docker containers that opened an empty document after an upgrade, an outdated Docker image, and defunct processes left behind by host health checks.
+      - Fixes a server crash (`addon.initialize is not a function`) when 0.108.0 was unpacked over an older installation, sync passwords containing accented letters, mobile notes created inside protected notes, and freezes in the tree, revisions and collections.
+      - Since v0.104.0, backend scripts and the SQL console are disabled by default and can be re-enabled in config.ini; the old UI layout was removed in v0.107.0.
     sv_SE: |-
-      - TriliumNext v0.103.0 adds beta spreadsheet notes and expands anchors so they can be linked across notes and inserted with a slash command.
-      - Back-end scripting removes deprecated api.axios and deprecates api.cheerio; use the documented alternatives before relying on those APIs.
-      - Fixes cover save indicator behavior, table-of-contents refreshes, horizontal scrolling, mobile add-button snapping, note reordering reactions, and board URL quick edits.
+      - TriliumNext v0.108.1 is a maintenance and security release: it fixes a note behind share credentials being exposed on public shared pages, and dangerous content slipping through safe import. Updating is recommended if you share notes or import archives from others.
+      - Fixes Docker containers that opened an empty document after an upgrade, an outdated Docker image, and defunct processes left behind by host health checks.
+      - Fixes a server crash (`addon.initialize is not a function`) when 0.108.0 was unpacked over an older installation, sync passwords containing accented letters, mobile notes created inside protected notes, and freezes in the tree, revisions and collections.
+      - Since v0.104.0, backend scripts and the SQL console are disabled by default and can be re-enabled in config.ini; the old UI layout was removed in v0.107.0.
     el_GR: |-
-      - TriliumNext v0.103.0 adds beta spreadsheet notes and expands anchors so they can be linked across notes and inserted with a slash command.
-      - Back-end scripting removes deprecated api.axios and deprecates api.cheerio; use the documented alternatives before relying on those APIs.
-      - Fixes cover save indicator behavior, table-of-contents refreshes, horizontal scrolling, mobile add-button snapping, note reordering reactions, and board URL quick edits.
+      - TriliumNext v0.108.1 is a maintenance and security release: it fixes a note behind share credentials being exposed on public shared pages, and dangerous content slipping through safe import. Updating is recommended if you share notes or import archives from others.
+      - Fixes Docker containers that opened an empty document after an upgrade, an outdated Docker image, and defunct processes left behind by host health checks.
+      - Fixes a server crash (`addon.initialize is not a function`) when 0.108.0 was unpacked over an older installation, sync passwords containing accented letters, mobile notes created inside protected notes, and freezes in the tree, revisions and collections.
+      - Since v0.104.0, backend scripts and the SQL console are disabled by default and can be re-enabled in config.ini; the old UI layout was removed in v0.107.0.
     hr_HR: |-
-      - TriliumNext v0.103.0 adds beta spreadsheet notes and expands anchors so they can be linked across notes and inserted with a slash command.
-      - Back-end scripting removes deprecated api.axios and deprecates api.cheerio; use the documented alternatives before relying on those APIs.
-      - Fixes cover save indicator behavior, table-of-contents refreshes, horizontal scrolling, mobile add-button snapping, note reordering reactions, and board URL quick edits.
+      - TriliumNext v0.108.1 is a maintenance and security release: it fixes a note behind share credentials being exposed on public shared pages, and dangerous content slipping through safe import. Updating is recommended if you share notes or import archives from others.
+      - Fixes Docker containers that opened an empty document after an upgrade, an outdated Docker image, and defunct processes left behind by host health checks.
+      - Fixes a server crash (`addon.initialize is not a function`) when 0.108.0 was unpacked over an older installation, sync passwords containing accented letters, mobile notes created inside protected notes, and freezes in the tree, revisions and collections.
+      - Since v0.104.0, backend scripts and the SQL console are disabled by default and can be re-enabled in config.ini; the old UI layout was removed in v0.107.0.
     pt_PT: |-
-      - TriliumNext v0.103.0 adds beta spreadsheet notes and expands anchors so they can be linked across notes and inserted with a slash command.
-      - Back-end scripting removes deprecated api.axios and deprecates api.cheerio; use the documented alternatives before relying on those APIs.
-      - Fixes cover save indicator behavior, table-of-contents refreshes, horizontal scrolling, mobile add-button snapping, note reordering reactions, and board URL quick edits.
+      - TriliumNext v0.108.1 is a maintenance and security release: it fixes a note behind share credentials being exposed on public shared pages, and dangerous content slipping through safe import. Updating is recommended if you share notes or import archives from others.
+      - Fixes Docker containers that opened an empty document after an upgrade, an outdated Docker image, and defunct processes left behind by host health checks.
+      - Fixes a server crash (`addon.initialize is not a function`) when 0.108.0 was unpacked over an older installation, sync passwords containing accented letters, mobile notes created inside protected notes, and freezes in the tree, revisions and collections.
+      - Since v0.104.0, backend scripts and the SQL console are disabled by default and can be re-enabled in config.ini; the old UI layout was removed in v0.107.0.
     ru_RU: |-
-      - TriliumNext v0.103.0 adds beta spreadsheet notes and expands anchors so they can be linked across notes and inserted with a slash command.
-      - Back-end scripting removes deprecated api.axios and deprecates api.cheerio; use the documented alternatives before relying on those APIs.
-      - Fixes cover save indicator behavior, table-of-contents refreshes, horizontal scrolling, mobile add-button snapping, note reordering reactions, and board URL quick edits.
+      - TriliumNext v0.108.1 is a maintenance and security release: it fixes a note behind share credentials being exposed on public shared pages, and dangerous content slipping through safe import. Updating is recommended if you share notes or import archives from others.
+      - Fixes Docker containers that opened an empty document after an upgrade, an outdated Docker image, and defunct processes left behind by host health checks.
+      - Fixes a server crash (`addon.initialize is not a function`) when 0.108.0 was unpacked over an older installation, sync passwords containing accented letters, mobile notes created inside protected notes, and freezes in the tree, revisions and collections.
+      - Since v0.104.0, backend scripts and the SQL console are disabled by default and can be re-enabled in config.ini; the old UI layout was removed in v0.107.0.
     tr_TR: |-
-      - TriliumNext v0.103.0 adds beta spreadsheet notes and expands anchors so they can be linked across notes and inserted with a slash command.
-      - Back-end scripting removes deprecated api.axios and deprecates api.cheerio; use the documented alternatives before relying on those APIs.
-      - Fixes cover save indicator behavior, table-of-contents refreshes, horizontal scrolling, mobile add-button snapping, note reordering reactions, and board URL quick edits.
+      - TriliumNext v0.108.1 is a maintenance and security release: it fixes a note behind share credentials being exposed on public shared pages, and dangerous content slipping through safe import. Updating is recommended if you share notes or import archives from others.
+      - Fixes Docker containers that opened an empty document after an upgrade, an outdated Docker image, and defunct processes left behind by host health checks.
+      - Fixes a server crash (`addon.initialize is not a function`) when 0.108.0 was unpacked over an older installation, sync passwords containing accented letters, mobile notes created inside protected notes, and freezes in the tree, revisions and collections.
+      - Since v0.104.0, backend scripts and the SQL console are disabled by default and can be re-enabled in config.ini; the old UI layout was removed in v0.107.0.
   website: "https://triliumnext.github.io/Docs/"
   repo: "https://github.com/TriliumNext/Trilium"
   support: "https://github.com/TriliumNext/Trilium/issues"
