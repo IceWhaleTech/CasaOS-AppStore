@@ -2,7 +2,7 @@ name: netronome
 
 services:
   netronome:
-    image: ghcr.io/autobrr/netronome:v0.13.0
+    image: ghcr.io/autobrr/netronome:v0.17.0
     container_name: netronome
     restart: unless-stopped
     entrypoint:
@@ -83,19 +83,29 @@ x-casaos:
     zh_CN: >-
       Netronome 是一套完整的网络性能监控方案，支持测速、持续丢包监控、
       分布式服务器代理、自动告警、可视化和历史数据追踪。
-  version: "0.13.0"
-  update_at: "2026-07-30"
+  version: "0.17.0"
+  update_at: "2026-11-22"
   release_notes:
     en_US: |-
-      - Removes the three-agent limit from featured dashboard agents.
-      - Adds theme support with optional premium themes.
-      - Fixes ntfy query parameter handling and PWA precaching.
-      - Resolves upstream dependency security alerts.
+      - Breaking: Netronome now stops with an error when config.toml cannot be
+        decoded instead of continuing with defaults. Back up
+        /DATA/AppData/$AppID/data/.config/netronome/config.toml before upgrading;
+        if the container stops with a decode error, delete or fix that file and
+        restart to regenerate it.
+      - Adds DNS monitoring, global speedtest server discovery, the
+        speedtest.connections setting, CSV/JSON result export, and shows the
+        running version plus outdated agents.
+      - Notification migration to a maintained shoutrrr fork, UTC-consistent API
+        and purge times, database migrations applied in numeric order with
+        rollback on failure, and builds on Go 1.27.
     zh_CN: |-
-      - 移除仪表盘精选代理的三个代理数量限制。
-      - 新增主题支持及可选高级主题。
-      - 修复 ntfy 查询参数处理和 PWA 预缓存。
-      - 修复上游依赖安全告警。
+      - 破坏性变更：config.toml 无法解析时 Netronome 现在会直接报错停止，而不再继续使用默认值。
+        升级前请备份 /DATA/AppData/$AppID/data/.config/netronome/config.toml；
+        如果容器因解析错误无法启动，请删除或修复该文件后重启以重新生成。
+      - 新增 DNS 监控、全局测速服务器发现、speedtest.connections 配置项、
+        结果导出为 CSV/JSON，并显示当前运行版本与过期代理。
+      - 通知模块迁移到持续维护的 shoutrrr 分支，API 与清理时间统一使用 UTC，
+        数据库迁移按编号顺序执行且失败时回滚，构建升级到 Go 1.27。
   website: https://netrono.me
   repo: https://github.com/autobrr/netronome
   support: https://github.com/autobrr/netronome/issues
