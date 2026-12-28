@@ -1,0 +1,93 @@
+name: wgrest
+services:
+  wgrest:
+    image: ghcr.io/suquant/wgrest:3.1.0
+    container_name: wgrest
+    network_mode: bridge
+    restart: unless-stopped
+    environment:
+      WGREST_PASSWORD: ""
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    sysctls:
+      - net.ipv4.ip_forward=1
+      - net.ipv6.conf.all.disable_ipv6=0
+      - net.ipv6.conf.all.forwarding=1
+    ports:
+      - target: 443
+        published: "4443"
+        protocol: tcp
+      - target: 51820
+        published: "51820"
+        protocol: udp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+    x-casaos:
+      envs:
+        - container: WGREST_PASSWORD
+          description:
+            en_US: First password for the user admin, at least 12 characters. It works for 24 hours after a start, until you choose your own.
+      ports:
+        - container: "443"
+          description:
+            en_US: Web UI and REST API (HTTPS)
+        - container: "51820"
+          description:
+            en_US: WireGuard port. Forward it on your router. Use 51820 in the app and on the router.
+      volumes:
+        - container: /data
+          description:
+            en_US: Networks, devices and settings
+x-casaos:
+  id: io.github.suquant.wgrest
+  architectures:
+    - amd64
+    - arm64
+  main: wgrest
+  author: suquant
+  developer: suquant
+  category: Networking
+  title:
+    en_US: wgrest
+  tagline:
+    en_US: Web UI and REST API for WireGuard
+  description:
+    en_US: |
+      wgrest manages a WireGuard VPN server from a web page or a REST API.
+
+      Type a name, scan the code with the WireGuard app, and the device is on your VPN. For somebody far away, send a link that works once. Pause, replace or remove a device, or set an end date. See who is online and how much each device used in 24 hours. When something breaks, the check follows the traffic, stops at the first broken step and says what to do.
+
+      It is one program without a database. The web page is in English only.
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Wgrest/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Wgrest/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Wgrest/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Wgrest/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Wgrest/screenshot-3.png
+  tips:
+    before_install:
+      en_US: |
+        There is no default password. Before you install, set `WGREST_PASSWORD` to one of your own with at least 12 characters. Already installed? Set it in the app's settings and save.
+
+        1. Open the app. Your browser warns you, because the app made its own certificate.
+        2. Log in as `admin` with that password. The page then asks for a new one. Too late, after 24 hours? Restart the app.
+        3. For devices outside your home, forward UDP port 51820 on your router to this machine. Before you add them, put your public IP address or name under Settings, Address. Until then wgrest uses the address you first opened it with, which may work only at home.
+
+        The host needs the WireGuard kernel module, and IPv6 must not be switched off in its kernel. WireGuard Easy uses the same UDP port 51820: do not run both.
+  index: /
+  port_map: "4443"
+  scheme: https
+  version: "3.1.0"
+  update_at: "2026-12-28"
+  release_notes:
+    en_US: |-
+      - First login without a shell: set WGREST_PASSWORD and log in as admin.
+      - Works behind a proxy in another container or on another machine, once you name it in Settings, Certificate.
+  website: "https://fvpn.net/en/wgrest/"
+  repo: "https://github.com/suquant/wgrest"
+  support: "https://github.com/suquant/wgrest/issues"
+  docs: "https://github.com/suquant/wgrest/blob/master/docs/install.md#container"
