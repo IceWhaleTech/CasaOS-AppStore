@@ -1,7 +1,7 @@
 name: openclaw
 services:
   openclaw-init:
-    image: ghcr.io/openclaw/openclaw:2026.9.6
+    image: ghcr.io/openclaw/openclaw:2026.12.20
     user: "0:0"
     volumes:
       - type: bind
@@ -17,7 +17,7 @@ services:
       - chown -R 1000:1000 /home/node/.openclaw /home/node/.config/openclaw
     restart: "no"
   openclaw:
-    image: ghcr.io/openclaw/openclaw:2026.9.6
+    image: ghcr.io/openclaw/openclaw:2026.12.20
     environment:
       HOME: /home/node
       OPENCLAW_HOME: /home/node
@@ -567,69 +567,69 @@ x-casaos:
         4. 批准后页面会自动连接。随后在网页设置中选择模型提供商，登录或填写 API Key，再选择默认模型。
 
         从 ZimaOS 图标启动时会自动传入 Gateway secret，无需运行 `onboard` 命令，也无需重启容器。同一浏览器只有在清除网站数据后才需要重新批准。更多说明请参考[配置指南](https://www.zimaspace.com/docs/zimaos/How-to-Deploy-OpenClaw)。
-  version: "2026.9.6"
-  update_at: "2026-09-24"
+  version: "2026.12.20"
+  update_at: "2026-12-24"
   release_notes:
     en_US: |-
-      - OpenClaw 2026.9.6 improves managed-update feedback, recovery of unfinished work after restarts, and retained-state migration during supported container upgrades.
-      - Adds complete 30-day Usage reporting, a GitHub reader, and Files, Memory, and Skills for configured remote workspaces.
-      - Adds optional Decision Models and support for Claude Opus 5.5, GPT-6 Sol and Luna, and Grok 4.7.
+      - OpenClaw 2026.12.20 keeps queued messages and waiting command results across Gateway restarts, and interrupted turns can retry from the original request with the tool results that already finished.
+      - The Gateway refuses to save a LAN binding with authentication off, and pairing codes can no longer replace a browser sign-in tied to a trusted proxy.
+      - `openclaw config set` now requires `--replace` to drop sibling entries, and `UV_FIND_LINKS` in workspace `.env` files is ignored.
     en_GB: |-
-      - OpenClaw 2026.9.6 improves managed-update feedback, recovery of unfinished work after restarts, and retained-state migration during supported container upgrades.
-      - Adds complete 30-day Usage reporting, a GitHub reader, and Files, Memory, and Skills for configured remote workspaces.
-      - Adds optional Decision Models and support for Claude Opus 5.5, GPT-6 Sol and Luna, and Grok 4.7.
+      - OpenClaw 2026.12.20 keeps queued messages and waiting command results across Gateway restarts, and interrupted turns can retry from the original request with the tool results that already finished.
+      - The Gateway refuses to save a LAN binding with authentication off, and pairing codes can no longer replace a browser sign-in tied to a trusted proxy.
+      - `openclaw config set` now requires `--replace` to drop sibling entries, and `UV_FIND_LINKS` in workspace `.env` files is ignored.
     it_IT: |-
-      - OpenClaw 2026.9.6 migliora i messaggi sugli aggiornamenti gestiti, il recupero delle attivita incompiute dopo il riavvio e la migrazione dei dati persistenti negli aggiornamenti dei container supportati.
-      - Aggiunge report Usage completi di 30 giorni, un lettore GitHub e File, Memoria e Skill per gli spazi di lavoro remoti configurati.
-      - Aggiunge Decision Model opzionali e supporto per Claude Opus 5.5, GPT-6 Sol e Luna e Grok 4.7.
+      - OpenClaw 2026.12.20 conserva i messaggi in coda e i risultati dei comandi in attesa dopo il riavvio del Gateway, e i turni interrotti possono ripartire dalla richiesta originale con i risultati degli strumenti gia completati.
+      - Il Gateway rifiuta di salvare un binding LAN senza autenticazione e i codici di associazione non possono piu sostituire un accesso dal browser legato a un proxy attendibile.
+      - `openclaw config set` ora richiede `--replace` per rimuovere voci affiancate e `UV_FIND_LINKS` nei file `.env` dello spazio di lavoro viene ignorato.
     nb_NO: |-
-      - OpenClaw 2026.9.6 gir tydeligere tilbakemelding om administrerte oppdateringer, gjenoppretter uferdig arbeid etter omstart og migrerer lagrede data ved støttede containeroppgraderinger.
-      - Legger til fullstendige Usage-rapporter for 30 dager, en GitHub-leser og filer, minne og ferdigheter i konfigurerte eksterne arbeidsområder.
-      - Legger til valgfrie Decision Models og støtte for Claude Opus 5.5, GPT-6 Sol og Luna og Grok 4.7.
+      - OpenClaw 2026.12.20 beholder meldinger i kø og ventende kommandoresultater gjennom omstart av Gateway, og avbrutte runder kan prøves på nytt fra den opprinnelige forespørselen med verktøyresultatene som allerede er fullført.
+      - Gateway nekter å lagre en LAN-binding uten autentisering, og parkoder kan ikke lenger erstatte en nettleserinnlogging knyttet til en klarert proxy.
+      - `openclaw config set` krever nå `--replace` for å fjerne sideordnede oppføringer, og `UV_FIND_LINKS` i `.env`-filer i arbeidsområdet blir ignorert.
     zh_CN: |-
-      - OpenClaw 2026.9.6 改进托管更新的结果提示、重启后的未完成任务恢复，并在受支持的容器升级中自动迁移持久化数据。
-      - 新增完整的 30 天用量报告、GitHub 阅读器，以及已配置远程工作区的文件、记忆和技能功能。
-      - 新增可选的决策模型，并支持 Claude Opus 5.5、GPT-6 Sol 和 Luna、Grok 4.7。
+      - OpenClaw 2026.12.20 让排队消息和等待中的命令结果在 Gateway 重启后仍然保留，被中断的对话可以使用原始请求和已完成的工具结果重试。
+      - Gateway 不再在关闭认证时保存 LAN 绑定；配对码也无法再替换绑定到受信任代理的浏览器登录。
+      - `openclaw config set` 现在需要 `--replace` 才能删除同级条目，工作区 `.env` 文件中的 `UV_FIND_LINKS` 会被忽略。
     ja_JP: |-
-      - OpenClaw 2026.9.6 では、管理された更新の結果表示、再起動後の未完了作業の復旧、対応するコンテナ更新時の永続データ移行が改善されました。
-      - 30 日間の完全な使用状況レポート、GitHub リーダー、設定済みのリモートワークスペース向けのファイル、メモリ、スキルが追加されました。
-      - オプションの Decision Model と、Claude Opus 5.5、GPT-6 Sol と Luna、Grok 4.7 への対応が追加されました。
+      - OpenClaw 2026.12.20 は、キューに入ったメッセージと待機中のコマンド結果を Gateway の再起動後も保持し、中断されたターンは元のリクエストと完了済みのツール結果を使って再試行できます。
+      - Gateway は認証が無効な LAN バインディングの保存を拒否し、ペアリングコードは信頼されたプロキシに紐づいたブラウザーのサインインを置き換えられなくなりました。
+      - `openclaw config set` は兄弟エントリを削除するために `--replace` が必要になり、ワークスペースの `.env` ファイルの `UV_FIND_LINKS` は無視されます。
     ko_KR: |-
-      - OpenClaw 2026.9.6은 관리형 업데이트 결과 안내, 재시작 후 미완료 작업 복구, 지원되는 컨테이너 업그레이드의 영구 데이터 마이그레이션을 개선합니다.
-      - 전체 30일 사용량 보고서, GitHub 리더, 설정된 원격 작업 공간의 파일, 메모리, 스킬을 추가합니다.
-      - 선택형 Decision Model과 Claude Opus 5.5, GPT-6 Sol 및 Luna, Grok 4.7 지원을 추가합니다.
+      - OpenClaw 2026.12.20은 대기 중인 메시지와 대기 중인 명령 결과를 Gateway 재시작 후에도 유지하며, 중단된 턴은 원래 요청과 이미 완료된 도구 결과로 다시 시도할 수 있습니다.
+      - Gateway는 인증이 꺼진 LAN 바인딩 저장을 거부하며, 페어링 코드로는 신뢰할 수 있는 프록시에 연결된 브라우저 로그인을 대체할 수 없습니다.
+      - `openclaw config set`은 이제 형제 항목을 삭제하려면 `--replace`가 필요하며, 작업 공간 `.env` 파일의 `UV_FIND_LINKS`는 무시됩니다.
     fr_FR: |-
-      - OpenClaw 2026.9.6 clarifie le resultat des mises a jour gerees, reprend les taches inachevees apres redemarrage et migre les donnees conservees lors des mises a niveau de conteneur prises en charge.
-      - Ajoute des rapports Usage complets sur 30 jours, un lecteur GitHub, ainsi que Fichiers, Memoire et Skills pour les espaces de travail distants configures.
-      - Ajoute des Decision Models facultatifs et la prise en charge de Claude Opus 5.5, GPT-6 Sol et Luna, et Grok 4.7.
+      - OpenClaw 2026.12.20 conserve les messages en file d'attente et les resultats de commande en attente pendant les redemarrages du Gateway, et les tours interrompus peuvent etre relances a partir de la demande d'origine avec les resultats d'outils deja termines.
+      - Le Gateway refuse d'enregistrer une liaison LAN sans authentification, et les codes d'appairage ne peuvent plus remplacer une connexion navigateur liee a un proxy de confiance.
+      - `openclaw config set` necessite desormais `--replace` pour supprimer des entrees soeurs, et `UV_FIND_LINKS` dans les fichiers `.env` de l'espace de travail est ignore.
     de_DE: |-
-      - OpenClaw 2026.9.6 verbessert Rueckmeldungen zu verwalteten Updates, die Wiederaufnahme unvollendeter Arbeit nach Neustarts und die Migration gespeicherter Daten bei unterstuetzten Container-Upgrades.
-      - Fuegt vollstaendige 30-Tage-Nutzungsberichte, einen GitHub-Reader sowie Dateien, Speicher und Skills fuer konfigurierte Remote-Arbeitsbereiche hinzu.
-      - Fuegt optionale Decision Models und Unterstuetzung fuer Claude Opus 5.5, GPT-6 Sol und Luna sowie Grok 4.7 hinzu.
+      - OpenClaw 2026.12.20 behaelt wartende Nachrichten und ausstehende Befehlsergebnisse ueber Gateway-Neustarts hinweg; unterbrochene Zuege koennen mit der urspruenglichen Anfrage und den bereits abgeschlossenen Tool-Ergebnissen neu gestartet werden.
+      - Das Gateway speichert keine LAN-Bindung ohne Authentifizierung mehr, und Pairing-Codes koennen eine an einen vertrauenswuerdigen Proxy gebundene Browser-Anmeldung nicht mehr ersetzen.
+      - `openclaw config set` erfordert jetzt `--replace`, um gleichrangige Eintraege zu entfernen, und `UV_FIND_LINKS` in `.env`-Dateien des Arbeitsbereichs wird ignoriert.
     sv_SE: |-
-      - OpenClaw 2026.9.6 ger tydligare besked om hanterade uppdateringar, återställer oavslutat arbete efter omstart och migrerar sparad data vid stödda containeruppgraderingar.
-      - Lägger till fullständiga användningsrapporter för 30 dagar, en GitHub-läsare samt filer, minne och färdigheter i konfigurerade fjärrarbetsytor.
-      - Lägger till valfria Decision Models och stöd för Claude Opus 5.5, GPT-6 Sol och Luna samt Grok 4.7.
+      - OpenClaw 2026.12.20 behåller köade meddelanden och väntande kommandoresultat genom omstarter av Gateway, och avbrutna turer kan provas igen från den ursprungliga förfrågan med de verktygsresultat som redan slutförts.
+      - Gateway vägrar spara en LAN-bindning utan autentisering, och parkoder kan inte längre ersätta en webbläsarinloggning som är kopplad till en betrodd proxy.
+      - `openclaw config set` kräver nu `--replace` för att ta bort syskonposter, och `UV_FIND_LINKS` i arbetsytans `.env`-filer ignoreras.
     el_GR: |-
-      - Το OpenClaw 2026.9.6 βελτιώνει την ενημέρωση για τις διαχειριζόμενες αναβαθμίσεις, επαναφέρει ημιτελείς εργασίες μετά από επανεκκίνηση και μεταφέρει τα διατηρούμενα δεδομένα σε υποστηριζόμενες αναβαθμίσεις κοντέινερ.
-      - Προσθέτει πλήρεις αναφορές χρήσης 30 ημερών, πρόγραμμα ανάγνωσης GitHub και Αρχεία, Μνήμη και Δεξιότητες για ρυθμισμένους απομακρυσμένους χώρους εργασίας.
-      - Προσθέτει προαιρετικά Decision Models και υποστήριξη για Claude Opus 5.5, GPT-6 Sol και Luna και Grok 4.7.
+      - Το OpenClaw 2026.12.20 διατηρεί τα μηνύματα σε ουρά και τα αποτελέσματα εντολών που περιμένουν μετά από επανεκκίνηση του Gateway, και οι διακοπείσες συνομιλίες μπορούν να επαναληφθούν από το αρχικό αίτημα με τα αποτελέσματα εργαλείων που έχουν ήδη ολοκληρωθεί.
+      - Το Gateway αρνείται να αποθηκεύσει σύνδεση LAN χωρίς έλεγχο ταυτότητας και οι κωδικοί σύζευξης δεν μπορούν πλέον να αντικαταστήσουν σύνδεση προγράμματος περιήγησης που έχει δεθεί σε έμπιστο διακομιστή μεσολάβησης.
+      - Το `openclaw config set` απαιτεί πλέον `--replace` για να αφαιρέσει παράπλευρες καταχωρήσεις, και το `UV_FIND_LINKS` στα αρχεία `.env` του χώρου εργασίας αγνοείται.
     hr_HR: |-
-      - OpenClaw 2026.9.6 jasnije prikazuje ishode upravljanih ažuriranja, oporavlja nedovršeni rad nakon ponovnog pokretanja i migrira trajne podatke pri podržanim nadogradnjama kontejnera.
-      - Dodaje potpuna izvješća o upotrebi za 30 dana, čitač GitHuba te datoteke, memoriju i vještine za konfigurirane udaljene radne prostore.
-      - Dodaje neobavezne Decision Models i podršku za Claude Opus 5.5, GPT-6 Sol i Luna te Grok 4.7.
+      - OpenClaw 2026.12.20 zadržava poruke u redu čekanja i rezultate naredbi koje čekaju kroz ponovna pokretanja Gatewaya, a prekinuti razgovori mogu se ponoviti iz izvornog zahtjeva s već dovršenim rezultatima alata.
+      - Gateway odbija spremiti LAN povezivanje bez autentifikacije, a kodovi za uparivanje više ne mogu zamijeniti prijavu preglednika vezanu uz pouzdani proxy.
+      - `openclaw config set` sada zahtijeva `--replace` za uklanjanje istovrsnih unosa, a `UV_FIND_LINKS` u `.env` datotekama radnog prostora se zanemaruje.
     pt_PT: |-
-      - O OpenClaw 2026.9.6 esclarece os resultados das atualizações geridas, recupera trabalho inacabado após reinícios e migra dados persistentes em atualizações de contentores suportadas.
-      - Adiciona relatórios de utilização completos de 30 dias, um leitor do GitHub e Ficheiros, Memória e Skills para espaços de trabalho remotos configurados.
-      - Adiciona Decision Models opcionais e suporte para Claude Opus 5.5, GPT-6 Sol e Luna e Grok 4.7.
+      - O OpenClaw 2026.12.20 mantém as mensagens em fila e os resultados de comandos em espera durante reinícios do Gateway, e os turnos interrompidos podem ser repetidos a partir do pedido original com os resultados de ferramentas já concluídos.
+      - O Gateway recusa guardar uma ligação LAN sem autenticação, e os códigos de emparelhamento já não podem substituir um início de sessão do navegador ligado a um proxy de confiança.
+      - O `openclaw config set` exige agora `--replace` para remover entradas irmãs, e o `UV_FIND_LINKS` nos ficheiros `.env` do espaço de trabalho é ignorado.
     ru_RU: |-
-      - OpenClaw 2026.9.6 яснее показывает результат управляемых обновлений, восстанавливает незавершённую работу после перезапуска и переносит сохранённые данные при поддерживаемом обновлении контейнера.
-      - Добавляет полные отчёты об использовании за 30 дней, просмотр GitHub, а также файлы, память и навыки для настроенных удалённых рабочих пространств.
-      - Добавляет необязательные Decision Models и поддержку Claude Opus 5.5, GPT-6 Sol и Luna, а также Grok 4.7.
+      - OpenClaw 2026.12.20 сохраняет сообщения в очереди и ожидающие результаты команд после перезапуска Gateway, а прерванные ходы можно повторить с исходного запроса с уже завершёнными результатами инструментов.
+      - Gateway отказывается сохранять привязку LAN без аутентификации, а коды сопряжения больше не могут заменить вход из браузера, привязанный к доверенному прокси.
+      - Команде `openclaw config set` теперь нужен `--replace`, чтобы удалить соседние записи, а `UV_FIND_LINKS` в файлах `.env` рабочего пространства игнорируется.
     tr_TR: |-
-      - OpenClaw 2026.9.6 yönetilen güncelleme sonuçlarını daha açık gösterir, yeniden başlatma sonrası tamamlanmamış işleri kurtarır ve desteklenen konteyner yükseltmelerinde kalıcı verileri taşır.
-      - Tam 30 günlük kullanım raporları, GitHub okuyucusu ve yapılandırılmış uzak çalışma alanları için Dosyalar, Bellek ve Beceriler ekler.
-      - İsteğe bağlı Decision Models ile Claude Opus 5.5, GPT-6 Sol ve Luna ve Grok 4.7 desteği ekler.
+      - OpenClaw 2026.12.20 sıradaki mesajları ve bekleyen komut sonuçlarını Gateway yeniden başlatmalarında korur; kesilen turlar orijinal istek ve tamamlanmış araç sonuçlarıyla yeniden denenebilir.
+      - Gateway, kimlik doğrulaması kapalıyken LAN bağlamasını kaydetmeyi reddeder ve eşleştirme kodları güvenilir bir proxy'ye bağlı tarayıcı oturumunu artık değiştiremez.
+      - `openclaw config set` artık kardeş girdileri kaldırmak için `--replace` gerektirir ve çalışma alanı `.env` dosyalarındaki `UV_FIND_LINKS` yok sayılır.
   website: "https://openclaw.ai"
   repo: "https://github.com/openclaw/openclaw"
   support: "https://github.com/openclaw/openclaw/issues"

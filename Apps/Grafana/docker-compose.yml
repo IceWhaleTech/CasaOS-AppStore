@@ -1,7 +1,7 @@
 name: grafana
 services:
   grafana:
-    image: grafana/grafana:13.0.1-security-01
+    image: grafana/grafana:13.4.1
     deploy:
       resources:
         reservations:
@@ -111,69 +111,84 @@ x-casaos:
     en_US: Grafana
   index: /
   port_map: "3003"
-  version: "13.0.1-security-01"
-  update_at: "2026-05-12"
+  version: "13.4.1"
+  update_at: "2026-12-22"
   release_notes:
     en_US: |-
-      - v13.0.1-security-01 ships Grafana 13.0.1 with security fixes.
-      - Security fixes cover CVE-2026-28374, CVE-2026-28376, CVE-2026-28383, CVE-2026-28380, CVE-2026-33376, CVE-2026-28379, CVE-2026-33377, CVE-2026-33378, CVE-2026-33381, and CVE-2026-33380.
-      - The grafana/grafana:13.0.1-security-01 Docker image tag was published on 2026-05-12.
+      - v13.4.1 ships Grafana 13.4.1 with security and bug fixes.
+      - Security fixes cover CVE-2026-110329, CVE-2026-111006, CVE-2026-119063, CVE-2026-130388, CVE-2026-130389, CVE-2026-130404, and CVE-2026-142621, plus the CVEs fixed in the intermediate 13.2.x and 13.3.x releases.
+      - The grafana/grafana:13.4.1 Docker image tag was published on 2026-12-22.
+      - No compose changes are required for this app: the breaking changes in 13.3.0 and 13.4.0 (config.ini section rename marketplace -> plugins_marketplace, removal of the deprecated alertId annotation query parameter) only affect custom config.ini files and API clients.
     en_GB: |-
-      - v13.0.1-security-01 ships Grafana 13.0.1 with security fixes.
-      - Security fixes cover CVE-2026-28374, CVE-2026-28376, CVE-2026-28383, CVE-2026-28380, CVE-2026-33376, CVE-2026-28379, CVE-2026-33377, CVE-2026-33378, CVE-2026-33381, and CVE-2026-33380.
-      - The grafana/grafana:13.0.1-security-01 Docker image tag was published on 2026-05-12.
+      - v13.4.1 ships Grafana 13.4.1 with security and bug fixes.
+      - Security fixes cover CVE-2026-110329, CVE-2026-111006, CVE-2026-119063, CVE-2026-130388, CVE-2026-130389, CVE-2026-130404, and CVE-2026-142621, plus the CVEs fixed in the intermediate 13.2.x and 13.3.x releases.
+      - The grafana/grafana:13.4.1 Docker image tag was published on 2026-12-22.
+      - No compose changes are required for this app: the breaking changes in 13.3.0 and 13.4.0 (config.ini section rename marketplace -> plugins_marketplace, removal of the deprecated alertId annotation query parameter) only affect custom config.ini files and API clients.
     it_IT: |-
-      - v13.0.1-security-01 ships Grafana 13.0.1 with security fixes.
-      - Security fixes cover CVE-2026-28374, CVE-2026-28376, CVE-2026-28383, CVE-2026-28380, CVE-2026-33376, CVE-2026-28379, CVE-2026-33377, CVE-2026-33378, CVE-2026-33381, and CVE-2026-33380.
-      - The grafana/grafana:13.0.1-security-01 Docker image tag was published on 2026-05-12.
+      - v13.4.1 ships Grafana 13.4.1 with security and bug fixes.
+      - Security fixes cover CVE-2026-110329, CVE-2026-111006, CVE-2026-119063, CVE-2026-130388, CVE-2026-130389, CVE-2026-130404, and CVE-2026-142621, plus the CVEs fixed in the intermediate 13.2.x and 13.3.x releases.
+      - The grafana/grafana:13.4.1 Docker image tag was published on 2026-12-22.
+      - No compose changes are required for this app: the breaking changes in 13.3.0 and 13.4.0 (config.ini section rename marketplace -> plugins_marketplace, removal of the deprecated alertId annotation query parameter) only affect custom config.ini files and API clients.
     nb_NO: |-
-      - v13.0.1-security-01 ships Grafana 13.0.1 with security fixes.
-      - Security fixes cover CVE-2026-28374, CVE-2026-28376, CVE-2026-28383, CVE-2026-28380, CVE-2026-33376, CVE-2026-28379, CVE-2026-33377, CVE-2026-33378, CVE-2026-33381, and CVE-2026-33380.
-      - The grafana/grafana:13.0.1-security-01 Docker image tag was published on 2026-05-12.
+      - v13.4.1 ships Grafana 13.4.1 with security and bug fixes.
+      - Security fixes cover CVE-2026-110329, CVE-2026-111006, CVE-2026-119063, CVE-2026-130388, CVE-2026-130389, CVE-2026-130404, and CVE-2026-142621, plus the CVEs fixed in the intermediate 13.2.x and 13.3.x releases.
+      - The grafana/grafana:13.4.1 Docker image tag was published on 2026-12-22.
+      - No compose changes are required for this app: the breaking changes in 13.3.0 and 13.4.0 (config.ini section rename marketplace -> plugins_marketplace, removal of the deprecated alertId annotation query parameter) only affect custom config.ini files and API clients.
     zh_CN: |-
-      - v13.0.1-security-01 ships Grafana 13.0.1 with security fixes.
-      - Security fixes cover CVE-2026-28374, CVE-2026-28376, CVE-2026-28383, CVE-2026-28380, CVE-2026-33376, CVE-2026-28379, CVE-2026-33377, CVE-2026-33378, CVE-2026-33381, and CVE-2026-33380.
-      - The grafana/grafana:13.0.1-security-01 Docker image tag was published on 2026-05-12.
+      - v13.4.1 ships Grafana 13.4.1 with security and bug fixes.
+      - Security fixes cover CVE-2026-110329, CVE-2026-111006, CVE-2026-119063, CVE-2026-130388, CVE-2026-130389, CVE-2026-130404, and CVE-2026-142621, plus the CVEs fixed in the intermediate 13.2.x and 13.3.x releases.
+      - The grafana/grafana:13.4.1 Docker image tag was published on 2026-12-22.
+      - No compose changes are required for this app: the breaking changes in 13.3.0 and 13.4.0 (config.ini section rename marketplace -> plugins_marketplace, removal of the deprecated alertId annotation query parameter) only affect custom config.ini files and API clients.
     ja_JP: |-
-      - v13.0.1-security-01 ships Grafana 13.0.1 with security fixes.
-      - Security fixes cover CVE-2026-28374, CVE-2026-28376, CVE-2026-28383, CVE-2026-28380, CVE-2026-33376, CVE-2026-28379, CVE-2026-33377, CVE-2026-33378, CVE-2026-33381, and CVE-2026-33380.
-      - The grafana/grafana:13.0.1-security-01 Docker image tag was published on 2026-05-12.
+      - v13.4.1 ships Grafana 13.4.1 with security and bug fixes.
+      - Security fixes cover CVE-2026-110329, CVE-2026-111006, CVE-2026-119063, CVE-2026-130388, CVE-2026-130389, CVE-2026-130404, and CVE-2026-142621, plus the CVEs fixed in the intermediate 13.2.x and 13.3.x releases.
+      - The grafana/grafana:13.4.1 Docker image tag was published on 2026-12-22.
+      - No compose changes are required for this app: the breaking changes in 13.3.0 and 13.4.0 (config.ini section rename marketplace -> plugins_marketplace, removal of the deprecated alertId annotation query parameter) only affect custom config.ini files and API clients.
     ko_KR: |-
-      - v13.0.1-security-01 ships Grafana 13.0.1 with security fixes.
-      - Security fixes cover CVE-2026-28374, CVE-2026-28376, CVE-2026-28383, CVE-2026-28380, CVE-2026-33376, CVE-2026-28379, CVE-2026-33377, CVE-2026-33378, CVE-2026-33381, and CVE-2026-33380.
-      - The grafana/grafana:13.0.1-security-01 Docker image tag was published on 2026-05-12.
+      - v13.4.1 ships Grafana 13.4.1 with security and bug fixes.
+      - Security fixes cover CVE-2026-110329, CVE-2026-111006, CVE-2026-119063, CVE-2026-130388, CVE-2026-130389, CVE-2026-130404, and CVE-2026-142621, plus the CVEs fixed in the intermediate 13.2.x and 13.3.x releases.
+      - The grafana/grafana:13.4.1 Docker image tag was published on 2026-12-22.
+      - No compose changes are required for this app: the breaking changes in 13.3.0 and 13.4.0 (config.ini section rename marketplace -> plugins_marketplace, removal of the deprecated alertId annotation query parameter) only affect custom config.ini files and API clients.
     fr_FR: |-
-      - v13.0.1-security-01 ships Grafana 13.0.1 with security fixes.
-      - Security fixes cover CVE-2026-28374, CVE-2026-28376, CVE-2026-28383, CVE-2026-28380, CVE-2026-33376, CVE-2026-28379, CVE-2026-33377, CVE-2026-33378, CVE-2026-33381, and CVE-2026-33380.
-      - The grafana/grafana:13.0.1-security-01 Docker image tag was published on 2026-05-12.
+      - v13.4.1 ships Grafana 13.4.1 with security and bug fixes.
+      - Security fixes cover CVE-2026-110329, CVE-2026-111006, CVE-2026-119063, CVE-2026-130388, CVE-2026-130389, CVE-2026-130404, and CVE-2026-142621, plus the CVEs fixed in the intermediate 13.2.x and 13.3.x releases.
+      - The grafana/grafana:13.4.1 Docker image tag was published on 2026-12-22.
+      - No compose changes are required for this app: the breaking changes in 13.3.0 and 13.4.0 (config.ini section rename marketplace -> plugins_marketplace, removal of the deprecated alertId annotation query parameter) only affect custom config.ini files and API clients.
     de_DE: |-
-      - v13.0.1-security-01 ships Grafana 13.0.1 with security fixes.
-      - Security fixes cover CVE-2026-28374, CVE-2026-28376, CVE-2026-28383, CVE-2026-28380, CVE-2026-33376, CVE-2026-28379, CVE-2026-33377, CVE-2026-33378, CVE-2026-33381, and CVE-2026-33380.
-      - The grafana/grafana:13.0.1-security-01 Docker image tag was published on 2026-05-12.
+      - v13.4.1 ships Grafana 13.4.1 with security and bug fixes.
+      - Security fixes cover CVE-2026-110329, CVE-2026-111006, CVE-2026-119063, CVE-2026-130388, CVE-2026-130389, CVE-2026-130404, and CVE-2026-142621, plus the CVEs fixed in the intermediate 13.2.x and 13.3.x releases.
+      - The grafana/grafana:13.4.1 Docker image tag was published on 2026-12-22.
+      - No compose changes are required for this app: the breaking changes in 13.3.0 and 13.4.0 (config.ini section rename marketplace -> plugins_marketplace, removal of the deprecated alertId annotation query parameter) only affect custom config.ini files and API clients.
     sv_SE: |-
-      - v13.0.1-security-01 ships Grafana 13.0.1 with security fixes.
-      - Security fixes cover CVE-2026-28374, CVE-2026-28376, CVE-2026-28383, CVE-2026-28380, CVE-2026-33376, CVE-2026-28379, CVE-2026-33377, CVE-2026-33378, CVE-2026-33381, and CVE-2026-33380.
-      - The grafana/grafana:13.0.1-security-01 Docker image tag was published on 2026-05-12.
+      - v13.4.1 ships Grafana 13.4.1 with security and bug fixes.
+      - Security fixes cover CVE-2026-110329, CVE-2026-111006, CVE-2026-119063, CVE-2026-130388, CVE-2026-130389, CVE-2026-130404, and CVE-2026-142621, plus the CVEs fixed in the intermediate 13.2.x and 13.3.x releases.
+      - The grafana/grafana:13.4.1 Docker image tag was published on 2026-12-22.
+      - No compose changes are required for this app: the breaking changes in 13.3.0 and 13.4.0 (config.ini section rename marketplace -> plugins_marketplace, removal of the deprecated alertId annotation query parameter) only affect custom config.ini files and API clients.
     el_GR: |-
-      - v13.0.1-security-01 ships Grafana 13.0.1 with security fixes.
-      - Security fixes cover CVE-2026-28374, CVE-2026-28376, CVE-2026-28383, CVE-2026-28380, CVE-2026-33376, CVE-2026-28379, CVE-2026-33377, CVE-2026-33378, CVE-2026-33381, and CVE-2026-33380.
-      - The grafana/grafana:13.0.1-security-01 Docker image tag was published on 2026-05-12.
+      - v13.4.1 ships Grafana 13.4.1 with security and bug fixes.
+      - Security fixes cover CVE-2026-110329, CVE-2026-111006, CVE-2026-119063, CVE-2026-130388, CVE-2026-130389, CVE-2026-130404, and CVE-2026-142621, plus the CVEs fixed in the intermediate 13.2.x and 13.3.x releases.
+      - The grafana/grafana:13.4.1 Docker image tag was published on 2026-12-22.
+      - No compose changes are required for this app: the breaking changes in 13.3.0 and 13.4.0 (config.ini section rename marketplace -> plugins_marketplace, removal of the deprecated alertId annotation query parameter) only affect custom config.ini files and API clients.
     hr_HR: |-
-      - v13.0.1-security-01 ships Grafana 13.0.1 with security fixes.
-      - Security fixes cover CVE-2026-28374, CVE-2026-28376, CVE-2026-28383, CVE-2026-28380, CVE-2026-33376, CVE-2026-28379, CVE-2026-33377, CVE-2026-33378, CVE-2026-33381, and CVE-2026-33380.
-      - The grafana/grafana:13.0.1-security-01 Docker image tag was published on 2026-05-12.
+      - v13.4.1 ships Grafana 13.4.1 with security and bug fixes.
+      - Security fixes cover CVE-2026-110329, CVE-2026-111006, CVE-2026-119063, CVE-2026-130388, CVE-2026-130389, CVE-2026-130404, and CVE-2026-142621, plus the CVEs fixed in the intermediate 13.2.x and 13.3.x releases.
+      - The grafana/grafana:13.4.1 Docker image tag was published on 2026-12-22.
+      - No compose changes are required for this app: the breaking changes in 13.3.0 and 13.4.0 (config.ini section rename marketplace -> plugins_marketplace, removal of the deprecated alertId annotation query parameter) only affect custom config.ini files and API clients.
     pt_PT: |-
-      - v13.0.1-security-01 ships Grafana 13.0.1 with security fixes.
-      - Security fixes cover CVE-2026-28374, CVE-2026-28376, CVE-2026-28383, CVE-2026-28380, CVE-2026-33376, CVE-2026-28379, CVE-2026-33377, CVE-2026-33378, CVE-2026-33381, and CVE-2026-33380.
-      - The grafana/grafana:13.0.1-security-01 Docker image tag was published on 2026-05-12.
+      - v13.4.1 ships Grafana 13.4.1 with security and bug fixes.
+      - Security fixes cover CVE-2026-110329, CVE-2026-111006, CVE-2026-119063, CVE-2026-130388, CVE-2026-130389, CVE-2026-130404, and CVE-2026-142621, plus the CVEs fixed in the intermediate 13.2.x and 13.3.x releases.
+      - The grafana/grafana:13.4.1 Docker image tag was published on 2026-12-22.
+      - No compose changes are required for this app: the breaking changes in 13.3.0 and 13.4.0 (config.ini section rename marketplace -> plugins_marketplace, removal of the deprecated alertId annotation query parameter) only affect custom config.ini files and API clients.
     ru_RU: |-
-      - v13.0.1-security-01 ships Grafana 13.0.1 with security fixes.
-      - Security fixes cover CVE-2026-28374, CVE-2026-28376, CVE-2026-28383, CVE-2026-28380, CVE-2026-33376, CVE-2026-28379, CVE-2026-33377, CVE-2026-33378, CVE-2026-33381, and CVE-2026-33380.
-      - The grafana/grafana:13.0.1-security-01 Docker image tag was published on 2026-05-12.
+      - v13.4.1 ships Grafana 13.4.1 with security and bug fixes.
+      - Security fixes cover CVE-2026-110329, CVE-2026-111006, CVE-2026-119063, CVE-2026-130388, CVE-2026-130389, CVE-2026-130404, and CVE-2026-142621, plus the CVEs fixed in the intermediate 13.2.x and 13.3.x releases.
+      - The grafana/grafana:13.4.1 Docker image tag was published on 2026-12-22.
+      - No compose changes are required for this app: the breaking changes in 13.3.0 and 13.4.0 (config.ini section rename marketplace -> plugins_marketplace, removal of the deprecated alertId annotation query parameter) only affect custom config.ini files and API clients.
     tr_TR: |-
-      - v13.0.1-security-01 ships Grafana 13.0.1 with security fixes.
-      - Security fixes cover CVE-2026-28374, CVE-2026-28376, CVE-2026-28383, CVE-2026-28380, CVE-2026-33376, CVE-2026-28379, CVE-2026-33377, CVE-2026-33378, CVE-2026-33381, and CVE-2026-33380.
-      - The grafana/grafana:13.0.1-security-01 Docker image tag was published on 2026-05-12.
+      - v13.4.1 ships Grafana 13.4.1 with security and bug fixes.
+      - Security fixes cover CVE-2026-110329, CVE-2026-111006, CVE-2026-119063, CVE-2026-130388, CVE-2026-130389, CVE-2026-130404, and CVE-2026-142621, plus the CVEs fixed in the intermediate 13.2.x and 13.3.x releases.
+      - The grafana/grafana:13.4.1 Docker image tag was published on 2026-12-22.
+      - No compose changes are required for this app: the breaking changes in 13.3.0 and 13.4.0 (config.ini section rename marketplace -> plugins_marketplace, removal of the deprecated alertId annotation query parameter) only affect custom config.ini files and API clients.
   website: "https://grafana.com/"
   repo: "https://github.com/grafana/grafana"
   support: "https://github.com/grafana/grafana/issues"

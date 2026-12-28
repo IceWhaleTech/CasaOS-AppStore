@@ -1,7 +1,7 @@
 name: openspeedtest
 services:
   openspeedtest:
-    image: openspeedtest/latest:v2.0.6
+    image: openspeedtest/latest:v2.0.9
     deploy:
       resources:
         reservations:
@@ -71,9 +71,15 @@ x-casaos:
     en_US: OpenSpeedTest
   index: /
   port_map: "3004"
-  version: "2.0.6"
-  update_at: "2025-01-09"
-  release_notes: ""
+  version: "2.0.9"
+  update_at: "2026-11-21"
+  release_notes:
+    en_US: |-
+      - Updated OpenSpeedTest to v2.0.9.
+      - Switches base image to docker.io/nginx/nginx-unprivileged:stable-alpine and fixes entrypoint.sh CRLF line endings.
+    zh_CN: |-
+      - 将 OpenSpeedTest 更新至 v2.0.9。
+      - 基础镜像切换为 docker.io/nginx/nginx-unprivileged:stable-alpine，并修复 entrypoint.sh 的 CRLF 换行问题。
   website: ""
   repo: "https://github.com/openspeedtest/Speed-Test"
   support: "https://github.com/openspeedtest/Speed-Test/issues"

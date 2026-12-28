@@ -5,7 +5,7 @@ services:
       PGID: $PGID
       PUID: $PUID
       TZ: $TZ
-    image: linuxserver/radarr:6.3.0
+    image: linuxserver/radarr:7.1.2
     deploy:
       resources:
         reservations:
@@ -109,68 +109,68 @@ x-casaos:
     en_US: Radarr
   index: /
   port_map: "7878"
-  version: "6.3.0"
-  update_at: "2026-08-20"
+  version: "7.1.2"
+  update_at: "2026-12-20"
   release_notes:
     en_US: |-
-      - Radarr 6.3.0.10514 fixes imports from Simkl lists and Custom Formats that use the year.
-      - Updates FFprobe to 5.1.10 and includes qBittorrent authentication fixes.
+      - Radarr 7.1.2.11103 is a major version update (.NET 10, updated FFprobe) with H.266/VVC parsing, improved indexer and download client handling, and multiple translation updates.
+      - The database is upgraded automatically on first start; back up your config directory before upgrading.
       - Docker users should update the container image rather than use the in-app updater.
     en_GB: |-
-      - Radarr 6.3.0.10514 fixes imports from Simkl lists and Custom Formats that use the year.
-      - Updates FFprobe to 5.1.10 and includes qBittorrent authentication fixes.
+      - Radarr 7.1.2.11103 is a major version update (.NET 10, updated FFprobe) with H.266/VVC parsing, improved indexer and download client handling, and multiple translation updates.
+      - The database is upgraded automatically on first start; back up your config directory before upgrading.
       - Docker users should update the container image rather than use the in-app updater.
     it_IT: |-
-      - Radarr 6.3.0.10514 corregge le importazioni dagli elenchi Simkl e i Formati personalizzati che usano l'anno.
-      - Aggiorna FFprobe alla versione 5.1.10 e include correzioni per l'autenticazione di qBittorrent.
+      - Radarr 7.1.2.11103 è un aggiornamento di versione principale (.NET 10, FFprobe aggiornato) con supporto alla decodifica H.266/VVC, gestione migliorata di indexer e client di download e numerosi aggiornamenti delle traduzioni.
+      - Il database viene aggiornato automaticamente al primo avvio; esegui il backup della cartella di configurazione prima dell'aggiornamento.
       - Gli utenti Docker devono aggiornare l'immagine del contenitore anziché usare l'aggiornamento interno.
     nb_NO: |-
-      - Radarr 6.3.0.10514 retter import fra Simkl-lister og egendefinerte formater som bruker årstall.
-      - Oppdaterer FFprobe til 5.1.10 og inkluderer rettelser for qBittorrent-autentisering.
+      - Radarr 7.1.2.11103 er en hovedversjonsoppdatering (.NET 10, oppdatert FFprobe) med H.266/VVC-parsing, forbedret håndtering av indexere og nedlastingsklienter og flere oversettelsesoppdateringer.
+      - Databasen oppgraderes automatisk ved første oppstart; ta sikkerhetskopi av konfigurasjonsmappen før oppgraderingen.
       - Docker-brukere bør oppdatere beholderbildet i stedet for å bruke oppdateringen i appen.
     zh_CN: |-
-      - Radarr 6.3.0.10514 修复了 Simkl 列表导入以及使用年份的自定义格式。
-      - 将 FFprobe 更新至 5.1.10，并包含 qBittorrent 认证修复。
+      - Radarr 7.1.2.11103 是一次大版本更新（.NET 10，更新 FFprobe），支持 H.266/VVC 解析，改进了索引器和下载客户端处理，并包含大量翻译更新。
+      - 首次启动时会自动升级数据库；升级前请备份配置目录。
       - Docker 用户应更新容器镜像，而不是使用应用内更新器。
     ja_JP: |-
-      - Radarr 6.3.0.10514 は Simkl リストからのインポートと、年を使用するカスタムフォーマットを修正します。
-      - FFprobe を 5.1.10 に更新し、qBittorrent の認証修正を含みます。
+      - Radarr 7.1.2.11103 はメジャーバージョンアップです（.NET 10、FFprobe 更新）。H.266/VVC の解析、インデクサーとダウンロードクライアントの処理改善、多数の翻訳更新を含みます。
+      - 初回起動時にデータベースが自動的にアップグレードされます。アップグレード前に設定ディレクトリをバックアップしてください。
       - Docker ユーザーはアプリ内更新ではなくコンテナイメージを更新してください。
     ko_KR: |-
-      - Radarr 6.3.0.10514는 Simkl 목록 가져오기와 연도를 사용하는 사용자 지정 형식을 수정합니다.
-      - FFprobe를 5.1.10으로 업데이트하고 qBittorrent 인증 수정 사항을 포함합니다.
+      - Radarr 7.1.2.11103은 주요 버전 업데이트입니다(.NET 10, FFprobe 업데이트). H.266/VVC 파싱, 인덱서 및 다운로드 클라이언트 처리 개선, 다수의 번역 업데이트가 포함됩니다.
+      - 첫 시작 시 데이터베이스가 자동으로 업그레이드됩니다. 업그레이드 전에 구성 디렉터리를 백업하세요.
       - Docker 사용자는 앱 내 업데이트 대신 컨테이너 이미지를 업데이트해야 합니다.
     fr_FR: |-
-      - Radarr 6.3.0.10514 corrige l'importation depuis les listes Simkl et les formats personnalisés qui utilisent l'année.
-      - Met FFprobe à jour vers la version 5.1.10 et inclut des corrections d'authentification pour qBittorrent.
-      - Les utilisateurs Docker doivent mettre à jour l'image du conteneur plutôt que l'application elle-même.
+      - Radarr 7.1.2.11103 est une mise à jour de version majeure (.NET 10, FFprobe mis à jour) avec la prise en charge de l'analyse H.266/VVC, une meilleure gestion des indexeurs et des clients de téléchargement et de nombreuses mises à jour de traductions.
+      - La base de données est mise à niveau automatiquement au premier démarrage ; sauvegardez le dossier de configuration avant la mise à niveau.
+      - Les utilisateurs Docker doivent mettre à jour l'image du conteneur plutôt que d'utiliser l'application elle-même.
     de_DE: |-
-      - Radarr 6.3.0.10514 behebt Importe aus Simkl-Listen und benutzerdefinierte Formate mit Jahresangabe.
-      - Aktualisiert FFprobe auf 5.1.10 und enthält Korrekturen für die qBittorrent-Authentifizierung.
+      - Radarr 7.1.2.11103 ist ein Hauptversions-Update (.NET 10, aktualisiertes FFprobe) mit H.266/VVC-Unterstützung, verbesserter Behandlung von Indexern und Download-Clients sowie zahlreichen Übersetzungsaktualisierungen.
+      - Die Datenbank wird beim ersten Start automatisch aktualisiert; sichern Sie vor dem Upgrade das Konfigurationsverzeichnis.
       - Docker-Nutzer sollten das Container-Image statt des In-App-Updaters aktualisieren.
     sv_SE: |-
-      - Radarr 6.3.0.10514 åtgärdar import från Simkl-listor och anpassade format som använder årtal.
-      - Uppdaterar FFprobe till 5.1.10 och innehåller korrigeringar för qBittorrent-autentisering.
+      - Radarr 7.1.2.11103 är en uppdatering av huvudversion (.NET 10, uppdaterad FFprobe) med H.266/VVC-tolkning, förbättrad hantering av indexerare och nedladdningsklienter samt flera översättningsuppdateringar.
+      - Databasen uppgraderas automatiskt vid första start; säkerhetskopiera konfigurationskatalogen före uppgraderingen.
       - Docker-användare bör uppdatera containeravbildningen i stället för att använda uppdateraren i appen.
     el_GR: |-
-      - Το Radarr 6.3.0.10514 διορθώνει τις εισαγωγές από λίστες Simkl και τις προσαρμοσμένες μορφές που χρησιμοποιούν το έτος.
-      - Ενημερώνει το FFprobe στην έκδοση 5.1.10 και περιλαμβάνει διορθώσεις ελέγχου ταυτότητας για το qBittorrent.
+      - Το Radarr 7.1.2.11103 είναι ενημέρωση κύριας έκδοσης (.NET 10, ενημερωμένο FFprobe) με υποστήριξη ανάλυσης H.266/VVC, βελτιωμένη διαχείριση indexers και πελατών λήψης και πολλές ενημερώσεις μεταφράσεων.
+      - Η βάση δεδομένων αναβαθμίζεται αυτόματα στην πρώτη εκκίνηση· δημιουργήστε αντίγραφο ασφαλείας του καταλόγου ρυθμίσεων πριν την αναβάθμιση.
       - Οι χρήστες Docker πρέπει να ενημερώσουν την εικόνα του κοντέινερ αντί να χρησιμοποιήσουν την ενημέρωση μέσα από την εφαρμογή.
     hr_HR: |-
-      - Radarr 6.3.0.10514 ispravlja uvoz sa Simkl popisa i prilagođene formate koji koriste godinu.
-      - Ažurira FFprobe na 5.1.10 i uključuje ispravke autentifikacije za qBittorrent.
+      - Radarr 7.1.2.11103 je ažuriranje glavne verzije (.NET 10, ažurirani FFprobe) s podrškom za H.266/VVC, poboljšanim rukovanjem indexerima i klijentima za preuzimanje te brojnim ažuriranjima prijevoda.
+      - Baza podataka se automatski nadograđuje pri prvom pokretanju; sigurnosno kopirajte mapu konfiguracije prije nadogradnje.
       - Korisnici Dockera trebaju ažurirati sliku spremnika umjesto ažuriranja unutar aplikacije.
     pt_PT: |-
-      - O Radarr 6.3.0.10514 corrige importações de listas Simkl e formatos personalizados que usam o ano.
-      - Atualiza o FFprobe para a versão 5.1.10 e inclui correções de autenticação do qBittorrent.
+      - O Radarr 7.1.2.11103 é uma atualização de versão principal (.NET 10, FFprobe atualizado) com suporte de análise H.266/VVC, melhor gestão de indexadores e clientes de download e várias atualizações de traduções.
+      - A base de dados é atualizada automaticamente no primeiro arranque; faça uma cópia de segurança da pasta de configuração antes de atualizar.
       - Os utilizadores de Docker devem atualizar a imagem do contentor em vez de usar o atualizador interno.
     ru_RU: |-
-      - Radarr 6.3.0.10514 исправляет импорт из списков Simkl и пользовательские форматы, использующие год.
-      - Обновляет FFprobe до версии 5.1.10 и включает исправления аутентификации qBittorrent.
+      - Radarr 7.1.2.11103 — обновление основной версии (.NET 10, обновлённый FFprobe) с поддержкой разбора H.266/VVC, улучшенной обработкой индексаторов и торрент-клиентов и множеством обновлений переводов.
+      - База данных обновляется автоматически при первом запуске; перед обновлением сделайте резервную копию каталога конфигурации.
       - Пользователям Docker следует обновлять образ контейнера, а не использовать встроенное обновление.
     tr_TR: |-
-      - Radarr 6.3.0.10514, Simkl listelerinden içe aktarmayı ve yılı kullanan Özel Biçimleri düzeltir.
-      - FFprobe'u 5.1.10 sürümüne günceller ve qBittorrent kimlik doğrulama düzeltmelerini içerir.
+      - Radarr 7.1.2.11103, büyük sürüm güncellemesidir (.NET 10, güncellenmiş FFprobe); H.266/VVC ayrıştırma, geliştirilmiş indexer ve indirme istemcisi işleme ve birçok çeviri güncellemesi içerir.
+      - Veritabanı ilk başlatmada otomatik olarak yükseltilir; yükseltmeden önce yapılandırma klasörünü yedekleyin.
       - Docker kullanıcıları uygulama içi güncelleyici yerine konteyner görüntüsünü güncellemelidir.
   website: "https://radarr.video"
   repo: "https://github.com/Radarr/Radarr"

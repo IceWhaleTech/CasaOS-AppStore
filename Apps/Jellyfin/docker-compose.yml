@@ -12,7 +12,7 @@ services:
       PGID: $PGID
       PUID: $PUID
       TZ: $TZ
-    image: linuxserver/jellyfin:12.2ubu2604-ls53
+    image: linuxserver/jellyfin:12.4ubu2604-ls65
     deploy:
       resources:
         reservations:
@@ -222,54 +222,69 @@ x-casaos:
     en_US: Jellyfin
   index: /
   port_map: "8097"
-  version: "12.2.0"
-  update_at: "2026-10-09"
+  version: "12.4"
+  update_at: "2026-10-26"
   release_notes:
     en_US: |-
-      - Jellyfin 12.2 is a stable bugfix release.
-      - Includes a Jellyfin Web security fix and improvements to playback, transcoding, library scanning, and database stability.
+      - Jellyfin 12.4 is a stable bugfix release.
+      - Includes an update to .NET 10.0.14 and minor bug fixes over 12.3 / 12.2.
+      - Please back up your Jellyfin configuration directory before upgrading.
     en_GB: |-
-      - Jellyfin 12.2 is a stable bugfix release.
-      - Includes a Jellyfin Web security fix and improvements to playback, transcoding, library scanning, and database stability.
+      - Jellyfin 12.4 is a stable bugfix release.
+      - Includes an update to .NET 10.0.14 and minor bug fixes over 12.3 / 12.2.
+      - Please back up your Jellyfin configuration directory before upgrading.
     it_IT: |-
-      - Jellyfin 12.2 è una versione stabile con correzioni di bug.
-      - Include una correzione di sicurezza per Jellyfin Web e miglioramenti alla riproduzione, alla transcodifica, alla scansione delle librerie e alla stabilità del database.
+      - Jellyfin 12.4 è una versione stabile con correzioni di bug.
+      - Include l'aggiornamento a .NET 10.0.14 e piccole correzioni di bug rispetto a 12.3 / 12.2.
+      - Eseguire un backup della cartella di configurazione di Jellyfin prima dell'aggiornamento.
     nb_NO: |-
-      - Jellyfin 12.2 er en stabil versjon med feilrettinger.
-      - Inneholder en sikkerhetsretting for Jellyfin Web og forbedringer i avspilling, transkoding, bibliotekskanning og databasestabilitet.
+      - Jellyfin 12.4 er en stabil versjon med feilrettinger.
+      - Inneholder oppdatering til .NET 10.0.14 og mindre feilrettinger siden 12.3 / 12.2.
+      - Ta sikkerhetskopi av Jellyfin-konfigurasjonen før oppgradering.
     zh_CN: |-
-      - Jellyfin 12.2 是稳定的错误修复版本。
-      - 包含 Jellyfin Web 安全修复，并改进播放、转码、媒体库扫描和数据库稳定性。
+      - Jellyfin 12.4 是稳定的错误修复版本。
+      - 包含 .NET 10.0.14 更新以及相较 12.3 / 12.2 的小型错误修复。
+      - 升级前请备份 Jellyfin 配置目录。
     ja_JP: |-
-      - Jellyfin 12.2 はバグ修正を含む安定版です。
-      - Jellyfin Web のセキュリティ修正に加え、再生、トランスコード、ライブラリのスキャン、データベースの安定性を改善しました。
+      - Jellyfin 12.4 はバグ修正を含む安定版です。
+      - .NET 10.0.14 への更新と、12.3 / 12.2 からの細かなバグ修正が含まれます。
+      - アップグレード前に Jellyfin の設定ディレクトリをバックアップしてください。
     ko_KR: |-
-      - Jellyfin 12.2는 버그 수정이 포함된 안정 버전입니다.
-      - Jellyfin Web 보안 수정과 재생, 트랜스코딩, 라이브러리 스캔 및 데이터베이스 안정성 개선이 포함되어 있습니다.
+      - Jellyfin 12.4는 버그 수정이 포함된 안정 버전입니다.
+      - .NET 10.0.14 업데이트와 12.3 / 12.2 대비 소규모 버그 수정이 포함되어 있습니다.
+      - 업그레이드 전에 Jellyfin 설정 디렉터리를 백업하세요.
     fr_FR: |-
-      - Jellyfin 12.2 est une version stable apportant des corrections de bugs.
-      - Elle comprend un correctif de sécurité pour Jellyfin Web et des améliorations de la lecture, du transcodage, de l'analyse des bibliothèques et de la stabilité de la base de données.
+      - Jellyfin 12.4 est une version stable apportant des corrections de bugs.
+      - Elle comprend la mise à jour vers .NET 10.0.14 et des corrections mineures depuis 12.3 / 12.2.
+      - Veuillez sauvegarder le répertoire de configuration de Jellyfin avant la mise à jour.
     de_DE: |-
-      - Jellyfin 12.2 ist eine stabile Version mit Fehlerbehebungen.
-      - Enthält eine Sicherheitskorrektur für Jellyfin Web sowie Verbesserungen bei Wiedergabe, Transkodierung, Bibliotheksscans und Datenbankstabilität.
+      - Jellyfin 12.4 ist eine stabile Version mit Fehlerbehebungen.
+      - Enthält die Aktualisierung auf .NET 10.0.14 sowie kleinere Fehlerbehebungen seit 12.3 / 12.2.
+      - Bitte sichern Sie das Jellyfin-Konfigurationsverzeichnis vor dem Upgrade.
     sv_SE: |-
-      - Jellyfin 12.2 är en stabil version med buggfixar.
-      - Innehåller en säkerhetsfix för Jellyfin Web och förbättringar av uppspelning, transkodning, biblioteksskanning och databasstabilitet.
+      - Jellyfin 12.4 är en stabil version med buggfixar.
+      - Innehåller uppdatering till .NET 10.0.14 och mindre buggfixar sedan 12.3 / 12.2.
+      - Säkerhetskopiera Jellyfins konfigurationskatalog före uppgradering.
     el_GR: |-
-      - Το Jellyfin 12.2 είναι μια σταθερή έκδοση με διορθώσεις σφαλμάτων.
-      - Περιλαμβάνει μια διόρθωση ασφαλείας για το Jellyfin Web και βελτιώσεις στην αναπαραγωγή, τη μετακωδικοποίηση, τη σάρωση βιβλιοθηκών και τη σταθερότητα της βάσης δεδομένων.
+      - Το Jellyfin 12.4 είναι μια σταθερή έκδοση με διορθώσεις σφαλμάτων.
+      - Περιλαμβάνει ενημέρωση σε .NET 10.0.14 και μικρές διορθώσεις σφαλμάτων από τις 12.3 / 12.2.
+      - Δημιουργήστε αντίγραφο ασφαλείας του καταλόγου ρυθμίσεων του Jellyfin πριν από την αναβάθμιση.
     hr_HR: |-
-      - Jellyfin 12.2 stabilna je verzija s ispravcima pogrešaka.
-      - Uključuje sigurnosni ispravak za Jellyfin Web i poboljšanja reprodukcije, transkodiranja, skeniranja biblioteka i stabilnosti baze podataka.
+      - Jellyfin 12.4 stabilna je verzija s ispravcima pogrešaka.
+      - Uključuje nadogradnju na .NET 10.0.14 i manje ispravke pogrešaka u odnosu na 12.3 / 12.2.
+      - Prije nadogradnje napravite sigurnosnu kopiju konfiguracijske mape Jellyfina.
     pt_PT: |-
-      - Jellyfin 12.2 é uma versão estável com correções de erros.
-      - Inclui uma correção de segurança para o Jellyfin Web e melhorias na reprodução, transcodificação, análise das bibliotecas e estabilidade da base de dados.
+      - Jellyfin 12.4 é uma versão estável com correções de erros.
+      - Inclui a atualização para .NET 10.0.14 e pequenas correções desde 12.3 / 12.2.
+      - Faça uma cópia de segurança da pasta de configuração do Jellyfin antes de atualizar.
     ru_RU: |-
-      - Jellyfin 12.2 — стабильный выпуск с исправлениями ошибок.
-      - Включает исправление безопасности Jellyfin Web и улучшения воспроизведения, транскодирования, сканирования медиатек и стабильности базы данных.
+      - Jellyfin 12.4 — стабильный выпуск с исправлениями ошибок.
+      - Включает обновление до .NET 10.0.14 и небольшие исправления по сравнению с 12.3 / 12.2.
+      - Перед обновлением сделайте резервную копию каталога конфигурации Jellyfin.
     tr_TR: |-
-      - Jellyfin 12.2, hata düzeltmeleri içeren kararlı bir sürümdür.
-      - Jellyfin Web için bir güvenlik düzeltmesi ile oynatma, kod dönüştürme, kitaplık taraması ve veritabanı kararlılığı iyileştirmelerini içerir.
+      - Jellyfin 12.4, hata düzeltmeleri içeren kararlı bir sürümdür.
+      - .NET 10.0.14 güncellemesini ve 12.3 / 12.2'ye göre küçük hata düzeltmelerini içerir.
+      - Güncellemeden önce Jellyfin yapılandırma dizininizi yedekleyin.
   website: "https://jellyfin.org/"
   repo: "https://github.com/jellyfin/jellyfin"
   support: "https://github.com/jellyfin/jellyfin/issues"

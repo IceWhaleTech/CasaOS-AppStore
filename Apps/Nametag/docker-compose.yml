@@ -1,7 +1,7 @@
 name: nametag
 services:
   nametag:
-    image: ghcr.io/mattogodoy/nametag:0.64.0
+    image: ghcr.io/mattogodoy/nametag:0.70.0
     container_name: nametag
     restart: unless-stopped
     deploy:
@@ -214,7 +214,36 @@ x-casaos:
   repo: https://github.com/mattogodoy/nametag
   docs: https://docs.nametag.one
   support: https://github.com/mattogodoy/nametag/issues
-  version: "0.64.0"
-  update_at: "2026-10-15"
+  version: "0.70.0"
+  update_at: "2026-12-21"
   release_notes:
-    en_US: First version in the ZimaOS App Store.
+    en_US: |
+      Updates Nametag from 0.64.0 to 0.70.0.
+
+      Highlights:
+      - Support for Photon as an alternative geocoding provider (optional GEOCODER_PROVIDER=photon setting). Default Nominatim geocoding keeps working unchanged.
+      - New Calendar view for important dates and contact reminders, with bookmarkable month URLs.
+      - CardDAV contacts can be ignored and later restored, and contacts can be created faster with a "Create and add another" button.
+      - Contact and profile photo caching using HTTP ETags.
+      - New delta sync endpoint (/api/sync) for native apps, signed-in device management, full Brazilian Portuguese localization.
+
+      Upgrade notes:
+      - This update includes database migrations. Nothing to do manually on ZimaOS/Docker: the container applies them automatically on start, and on large instances the first start may take a moment.
+      - The image now runs on Node.js 24; no action is needed for Docker installs.
+      - API error responses now use more specific HTTP status codes (for example 409 Conflict for duplicate names, 413 Payload Too Large for oversized photos). Update any custom API scripts that check for 400.
+      - Existing data, photos and secrets in the app data folder are preserved.
+    es_ES: |
+      Actualiza Nametag de 0.64.0 a 0.70.0.
+
+      Novedades:
+      - Compatibilidad con Photon como proveedor de geocodificación alternativo (ajuste opcional GEOCODER_PROVIDER=photon). La geocodificación con Nominatim sigue funcionando igual por defecto.
+      - Nueva vista de Calendario para fechas importantes y recordatorios de contactos, con URLs de mes que se pueden guardar.
+      - Los contactos de CardDAV se pueden ignorar y restaurar más tarde, y los contactos se crean más rápido con el botón "Crear y añadir otro".
+      - Caché de fotos de contactos y de perfil mediante ETags HTTP.
+      - Nuevo endpoint de sincronización delta (/api/sync) para apps nativas, gestión de dispositivos con sesión iniciada y localización completa en portugués de Brasil.
+
+      Notas de actualización:
+      - Esta versión incluye migraciones de base de datos. No hay que hacer nada manualmente en ZimaOS/Docker: el contenedor las aplica automáticamente al iniciar, y en instancias grandes el primer arranque puede tardar un poco.
+      - La imagen ahora usa Node.js 24; no se requiere ninguna acción en instalaciones Docker.
+      - Las respuestas de error de la API usan ahora códigos HTTP más específicos (por ejemplo 409 Conflict para nombres duplicados y 413 Payload Too Large para fotos demasiado grandes). Actualiza los scripts personalizados que comprueben el código 400.
+      - Los datos, las fotos y los secretos existentes en la carpeta de datos de la app se conservan.

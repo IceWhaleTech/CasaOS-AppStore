@@ -1,7 +1,7 @@
 name: blinko
 services:
   blinko:
-    image: blinkospace/blinko:1.8.7
+    image: blinkospace/blinko:1.8.9
     container_name: blinko
     restart: unless-stopped
     networks:
@@ -47,7 +47,7 @@ services:
             nb_NO: Modus for Node.js-miljøet (utvikling, produksjon eller testing)
             pt_PT: Modo de ambiente do Node.js (desenvolvimento, produção ou teste)
             ru_RU: Режим среды Node.js (разработка, производство или тестирование)
-            sv_SE: Node.js-miljöläge (utveckling, produktion eller test)
+            sv_SE: Node.js miljöläge (utveckling, produktion eller test)
             tr_TR: Node.js ortam modu (geliştirme, üretim veya test)
             zh_CN: Node.js 环境模式（开发、生产或测试）
         - container: NEXTAUTH_URL
@@ -81,7 +81,7 @@ services:
             nb_NO: Offentlig base-URL for klient-siden Next.js-applikasjon
             pt_PT: URL base público para aplicação do lado do cliente do Next.js
             ru_RU: Публичный базовый URL для клиентского приложения Next.js
-            sv_SE: Public basadress för klientbaserad Next.js-app
+            sv_SE: Publik basadress för klientbaserad Next.js-app
             tr_TR: İstemci tarafı Next.js uygulaması için public temel URL
             zh_CN: 客户端 Next.js 应用的公共基础 URL
         - container: NEXTAUTH_SECRET
@@ -152,7 +152,7 @@ services:
             pt_PT: Dados da aplicação Blinko, carregamentos e ficheiros de configuração
             ru_RU: Данные приложения Blinko, загрузки и файлы конфигурации
             sv_SE: Data för Blinko-appen, uppladdningar och konfigurationsfiler
-            tr_TR: Blinko uygulama verileri, yüklemeleri ve yapılandırma dosyaları
+            tr_TR: Blinko uygulama verileri, yüklemeler ve yapılandırma dosyaları
             zh_CN: Blinko 应用程序数据、上传文件和配置文件
   blinko-postgres:
     image: postgres:14
@@ -267,7 +267,7 @@ services:
             ja_JP: PostgreSQL データディレクトリ（永続的なデータベースストレージ用）
             ko_KR: PostgreSQL 데이터 디렉토리는 영구적인 데이터베이스 저장에 사용됩니다.
             nb_NO: PostgreSQL-datakatalog for varig lagring av databaser
-            pt_PT: Diretório de dados do PostgreSQL para armazenamento persistente de base de dados
+            pt_PT: Diretório de dados PostgreSQL para armazenamento persistente de base de dados
             ru_RU: Каталог данных PostgreSQL для постоянного хранения базы данных
             sv_SE: PostgreSQL-datakatalog för permanent lagring av databaser
             tr_TR: PostgreSQL veri dizini kalıcı veritabanı depolama için
@@ -320,7 +320,7 @@ x-casaos:
 
       Το έργο δίνει έμφαση στην απλότητα και την προσαρμογή, υποστηρίζει ευέλικτους συνδυασμούς διαφόρων τύπων περιεχομένου (κείμενο, ετικέτες, σύνδεσμοι κ.λπ.), ενώ μέσω σαφούς δομημένου σχεδιασμού βοηθά τους χρήστες να επιτυγχάνουν αποτελεσματική ανάκτηση και συσχετισμό σε τεράστιες ποσότητες πληροφοριών. Το Blinko παρέχει επίσης καλές δυνατότητες επέκτασης, διευκολύνοντας τους προγραμματιστές να προσαρμόζουν και να βελτιώνουν λειτουργίες σύμφωνα με τις ανάγκες τους.
 
-      Στην πρακτική χρήση, το Blinko συνδυάζει ευκολία χρήσης και λειτουργικότητα, προσφέροντας μια ομαλή εμπειρία είτε για καθημερινές σημειώσεις, συσσώρευση γνώσης είτε για διαχείριση εγγράφων έργων – ένα ιδανικό εργαλείο γνώσης για μακροπρόθεσμη προσωπική ανάπτυξη.
+      Στην πρακτική χρήση, το Blinko συνδυάζει ευκολία χρήσης και λειτουργικότητα, προσφέροντας μια ομαλή εμπειρία είτε για καθημερινές σημειώσεις, συσσώρευση γνώσης είτε για διαχείριση έγγραφων έργων – ένα ιδανικό εργαλείο γνώσης για μακροπρόθεσμη προσωπική ανάπτυξη.
 
       **Κύριες λειτουργίες:**
 
@@ -583,69 +583,84 @@ x-casaos:
     - arm64
   index: /
   scheme: http
-  version: "1.8.7"
-  update_at: "2026-04-12"
+  version: "1.8.9"
+  update_at: "2026-11-05"
   release_notes:
     en_US: |-
-      - Blinko 1.8.7 adds MiniMax as a first-class LLM provider.
-      - It fixes upload filename sanitization, tag filter reset behavior, and Turkish translations.
-      - The release also streamlines search state and URL updates, adds file upload tests, removes CircleCI config, and refreshes localization content.
+      - Blinko 1.8.9 includes maintenance improvements, security hardening, and compatibility fixes.
+      - Update the server and clients together, and restart any unfinished sign-in flow after upgrading.
+      - Self-hosted deployments using stdio MCP should review the operator allowlist configuration before updating; keep the public application URL configured correctly and refresh cached attachment responses where applicable.
+      - Back up the database and file volumes before updating. No new application database migration is required by this release.
     en_GB: |-
-      - Blinko 1.8.7 adds MiniMax as a first-class LLM provider.
-      - It fixes upload filename sanitization, tag filter reset behavior, and Turkish translations.
-      - The release also streamlines search state and URL updates, adds file upload tests, removes CircleCI config, and refreshes localization content.
+      - Blinko 1.8.9 includes maintenance improvements, security hardening, and compatibility fixes.
+      - Update the server and clients together, and restart any unfinished sign-in flow after upgrading.
+      - Self-hosted deployments using stdio MCP should review the operator allowlist configuration before updating; keep the public application URL configured correctly and refresh cached attachment responses where applicable.
+      - Back up the database and file volumes before updating. No new application database migration is required by this release.
     it_IT: |-
-      - Blinko 1.8.7 aggiunge MiniMax come provider first-class LLM.
-      - Corregge la sanificazione dei nomi dei file di caricamento, il comportamento di reimpostazione del filtro dei tag e le traduzioni in turco.
-      - La versione semplifica inoltre lo stato di ricerca e gli aggiornamenti di URL, aggiunge test di caricamento dei file, rimuove la configurazione di CircleCI e aggiorna il contenuto della localizzazione.
+      - Blinko 1.8.9 include miglioramenti di manutenzione, irrobustimento della sicurezza e correzioni di compatibilità.
+      - Aggiorna server e client insieme e riavvia eventuali flussi di accesso non completati dopo l'aggiornamento.
+      - Le installazioni self-hosted con stdio MCP devono rivedere la configurazione dell'allowlist operatore prima dell'aggiornamento; mantieni correttamente configurato l'URL pubblico dell'applicazione e aggiorna le risposte degli allegati in cache dove applicabile.
+      - Esegui il backup del database e dei volumi dei file prima dell'aggiornamento. Questa versione non richiede nuove migrazioni del database applicativo.
     nb_NO: |-
-      - Blinko 1.8.7 legger til MiniMax som en first-class LLM leverandør.
-      - Den fikser opplasting av filnavnsanering, tilbakestilling av tagfilter og tyrkiske oversettelser.
-      - Utgivelsen effektiviserer også søkestatus og URL-oppdateringer, legger til filopplastingstester, fjerner CircleCI-konfigurasjon og oppdaterer lokaliseringsinnhold.
+      - Blinko 1.8.9 inneholder vedlikeholdsforbedringer, sikkerhetsherding og kompatibilitetsrettelser.
+      - Oppdater server og klienter sammen, og start eventuelle uferdige påloggingsflyter på nytt etter oppgraderingen.
+      - Selvhostede utplasseringer som bruker stdio MCP bør gjennomgå operator allowlist-konfigurasjonen før oppdatering; hold den offentlige applikasjons-URL-en riktig konfigurert og oppdater bufrede vedleggssvar der det er relevant.
+      - Ta sikkerhetskopi av databasen og filvolumene før oppdatering. Denne utgivelsen krever ingen ny applikasjonsdatabase-migrering.
     zh_CN: |-
-      - Blinko 1.8.7 将 MiniMax 增加为一等 LLM provider。
-      - 修复了上传文件名清理、tag filter 重置行为和土耳其语翻译。
-      - 此版本还简化了搜索状态和 URL 更新，增加文件上传测试，移除 CircleCI 配置，并刷新本地化内容。
+      - Blinko 1.8.9 包含维护性改进、安全加固和兼容性修复。
+      - 请同时更新服务端和客户端，并在升级后重新发起未完成的登录流程。
+      - 使用 stdio MCP 的自托管部署应在升级前检查 operator allowlist 配置；保持公共访问 URL 配置正确，并在适用时刷新缓存的附件响应。
+      - 升级前请备份数据库和文件卷。此版本不需要新的应用数据库迁移。
     ja_JP: |-
-      - Blinko 1.8.7 は MiniMax を第一級の LLM provider として追加します。
-      - アップロードファイル名のサニタイズ、tag filter のリセット動作、トルコ語翻訳が修正されました。
-      - このリリースでは検索状態と URL 更新も簡素化され、ファイルアップロードテストの追加、CircleCI 設定の削除、ローカライズ内容の更新が行われました。
+      - Blinko 1.8.9 には保守的な改善、セキュリティ強化、互換性の修正が含まれます。
+      - サーバーとクライアントを同時に更新し、アップグレード後に未完了のサインインフローを再開してください。
+      - stdio MCP を使用するセルフホスト環境では、更新前に operator allowlist 設定を確認してください。公開アプリケーション URL を正しく設定し、必要に応じてキャッシュされた添付ファイル応答を更新してください。
+      - 更新前にデータベースとファイルボリュームをバックアップしてください。このリリースでは新しいアプリケーションデータベースのマイグレーションは不要です。
     ko_KR: |-
-      - Blinko 1.8.7은 MiniMax를 일급 LLM provider로 추가합니다.
-      - 업로드 파일명 정리, tag filter reset 동작, 터키어 번역이 수정되었습니다.
-      - 이 릴리스는 검색 상태와 URL 업데이트를 단순화하고 파일 업로드 테스트를 추가하며 CircleCI 설정을 제거하고 지역화 콘텐츠를 갱신합니다.
+      - Blinko 1.8.9에는 유지보수 개선, 보안 강화 및 호환성 수정이 포함되어 있습니다.
+      - 서버와 클라이언트를 함께 업데이트하고 업그레이드 후 미완료된 로그인 흐름을 다시 시작하세요.
+      - stdio MCP를 사용하는 자가 호스팅 배포는 업데이트 전에 operator allowlist 설정을 검토하세요. 공개 애플리케이션 URL을 올바르게 설정하고 필요한 경우 캐시된 첨부 파일 응답을 새로 고치세요.
+      - 업데이트 전에 데이터베이스와 파일 볼륨을 백업하세요. 이 릴리스에는 새로운 애플리케이션 데이터베이스 마이그레이션이 필요하지 않습니다.
     fr_FR: |-
-      - Blinko 1.8.7 ajoute MiniMax comme LLM provider de premier niveau.
-      - Le nettoyage des noms de fichiers uploades, le comportement de reinitialisation tag filter et les traductions turques ont ete corriges.
-      - Cette version simplifie aussi l'etat de recherche et les mises a jour d'URL, ajoute des tests d'upload de fichiers, supprime la configuration CircleCI et rafraichit le contenu de localisation.
+      - Blinko 1.8.9 inclut des améliorations de maintenance, un renforcement de la sécurité et des correctifs de compatibilité.
+      - Mettez à jour le serveur et les clients ensemble et relancez toute connexion inachevée après la mise à niveau.
+      - Les déploiements auto-hébergés utilisant stdio MCP doivent vérifier la configuration de l'allowlist opérateur avant la mise à jour ; assurez-vous que l'URL publique de l'application est correctement configurée et actualisez les réponses d'attachement en cache le cas échéant.
+      - Sauvegardez la base de données et les volumes de fichiers avant la mise à jour. Aucune nouvelle migration de base de données applicative n'est requise par cette version.
     de_DE: |-
-      - Blinko 1.8.7 fuegt MiniMax als erstklassigen LLM provider hinzu.
-      - Upload-Dateinamenbereinigung, tag filter-Reset-Verhalten und tuerkische Uebersetzungen wurden korrigiert.
-      - Das Release vereinfacht ausserdem Suchstatus und URL-Updates, fuegt Datei-Upload-Tests hinzu, entfernt die CircleCI-Konfiguration und aktualisiert Lokalisierungsinhalte.
+      - Blinko 1.8.9 enthält Wartungsverbesserungen, Sicherheitshärtung und Kompatibilitätskorrekturen.
+      - Aktualisieren Sie Server und Clients gemeinsam und starten Sie nach dem Upgrade begonnene Anmeldevorgänge neu.
+      - Selbstgehostete Deployments mit stdio MCP sollten vor dem Update die Operator-Allowlist-Konfiguration prüfen; halten Sie die öffentliche Anwendungs-URL korrekt konfiguriert und aktualisieren Sie gecachte Anhangsantworten bei Bedarf.
+      - Sichern Sie Datenbank und Dateivolumes vor dem Update. Dieses Release erfordert keine neue Anwendungs-Datenbankmigration.
     sv_SE: |-
-      - Blinko 1.8.7 lägger till MiniMax som en first-class LLM leverantör.
-      - Det fixar sanering av uppladdningsfilnamn, återställningsbeteende för taggfilter och turkiska översättningar.
-      - Utgåvan effektiviserar också sökstatus och URL-uppdateringar, lägger till filuppladdningstester, tar bort CircleCI-konfiguration och uppdaterar lokaliseringsinnehåll.
+      - Blinko 1.8.9 innehåller underhållsförbättringar, säkerhetshärdning och kompatibilitetskorrigeringar.
+      - Uppdatera server och klienter tillsammans och starta om eventuella oavslutade inloggningsflöden efter uppgraderingen.
+      - Självhostade distributioner som använder stdio MCP bör granska operator allowlist-konfigurationen före uppdatering; håll den offentliga applikations-URL:en korrekt konfigurerad och uppdatera cachade bilagssvar där det är tillämpligt.
+      - Säkerhetskopiera databasen och filvolymerna före uppdatering. Denna utgåva kräver ingen ny applikationsdatabasmigrering.
     el_GR: |-
-      - Η Blinko 1.8.7 προσθέτει τον MiniMax ως πάροχο first-class LLM.
-      - Διορθώνει την εξυγίανση των ονομάτων αρχείου μεταφόρτωσης, τη συμπεριφορά επαναφοράς φίλτρου ετικετών και τις τουρκικές μεταφράσεις.
-      - Η έκδοση βελτιστοποιεί επίσης τις ενημερώσεις κατάστασης αναζήτησης και URL, προσθέτει δοκιμές μεταφόρτωσης αρχείων, καταργεί τις ρυθμίσεις CircleCI και ανανεώνει το περιεχόμενο τοπικής προσαρμογής.
+      - Η Blinko 1.8.9 περιλαμβάνει βελτιώσεις συντήρησης, ενίσχυση ασφάλειας και διορθώσεις συμβατότητας.
+      - Ενημερώστε διακομιστή και πελάτες μαζί και επανεκκινήστε τυχόν ημιτελείς ροές σύνδεσης μετά την αναβάθμιση.
+      - Οι αυτο-φιλοξενούμενες εγκαταστάσεις που χρησιμοποιούν stdio MCP πρέπει να ελέγξουν τη διαμόρφωση operator allowlist πριν από την ενημέρωση· διατηρήστε σωστά διαμορφωμένη τη δημόσια διεύθυνση URL της εφαρμογής και ανανεώστε τις προσωρινά αποθηκευμένες απαντήσεις συνημμένων όπου ισχύει.
+      - Δημιουργήστε αντίγραφο ασφαλείας της βάσης δεδομένων και των τόμων αρχείων πριν από την ενημέρωση. Αυτή η έκδοση δεν απαιτεί νέα μετανάστευση βάσης δεδομένων της εφαρμογής.
     hr_HR: |-
-      - Blinko 1.8.7 dodaje MiniMax kao first-class LLM pružatelja usluga.
-      - Popravlja čišćenje naziva datoteke za prijenos, ponašanje poništavanja filtra oznaka i prijevode na turski.
-      - Izdanje također pojednostavljuje stanje pretraživanja i ažuriranja URL, dodaje testove za učitavanje datoteka, uklanja konfiguraciju CircleCI i osvježava sadržaj lokalizacije.
+      - Blinko 1.8.9 uključuje poboljšanja održavanja, jačanje sigurnosti i ispravke kompatibilnosti.
+      - Ažurirajte poslužitelj i klijente zajedno i ponovno pokrenite nedovršene tokove prijave nakon nadogradnje.
+      - Samostalne instalacije koje koriste stdio MCP trebaju pregledati konfiguraciju operator allowlist prije ažuriranja; držite javni URL aplikacije ispravno konfiguriran i osvježite predmemorirane odgovore privitaka gdje je primjenjivo.
+      - Napravite sigurnosnu kopiju baze podataka i datotečnih volumena prije ažuriranja. Ovo izdanje ne zahtijeva novu migraciju baze podataka aplikacije.
     pt_PT: |-
-      - Blinko 1.8.7 adiciona MiniMax como fornecedor first-class LLM.
-      - Corrige a higienização do nome do ficheiro de carregamento, o comportamento de redefinição do filtro de etiquetas e as traduções para turco.
-      - A versão também simplifica o estado de pesquisa e as atualizações de URL, adiciona testes de carregamento de ficheiros, remove a configuração de CircleCI e atualiza o conteúdo de localização.
+      - O Blinko 1.8.9 inclui melhorias de manutenção, reforço de segurança e correções de compatibilidade.
+      - Atualize o servidor e os clientes em conjunto e reinicie qualquer fluxo de início de sessão inacabado após a atualização.
+      - Implementações auto-alojadas com stdio MCP devem rever a configuração de allowlist do operador antes de atualizar; mantenha o URL público da aplicação corretamente configurado e atualize as respostas de anexos em cache quando aplicável.
+      - Faça cópia de segurança da base de dados e dos volumes de ficheiros antes de atualizar. Esta versão não requer nova migração da base de dados da aplicação.
     ru_RU: |-
-      - Blinko 1.8.7 добавляет MiniMax в качестве поставщика first-class LLM.
-      - Исправлена ​​очистка имени загружаемого файла, поведение сброса фильтра тегов и переводы на турецкий язык.
-      - В выпуске также оптимизировано состояние поиска и обновления URL, добавлены тесты загрузки файлов, удалена конфигурация CircleCI и обновлен контент локализации.
+      - Blinko 1.8.9 включает улучшения обслуживания, усиление безопасности и исправления совместимости.
+      - Обновляйте сервер и клиенты вместе и перезапускайте незавершённые процессы входа после обновления.
+      - Самостоятельным развёртываниям с stdio MCP следует проверить конфигурацию operator allowlist перед обновлением; поддерживайте корректно настроенный публичный URL приложения и при необходимости обновите кэшированные ответы вложений.
+      - Сделайте резервную копию базы данных и файловых томов перед обновлением. Этот выпуск не требует новой миграции базы данных приложения.
     tr_TR: |-
-      - Blinko 1.8.7, MiniMax'yi first-class LLM sağlayıcısı olarak ekler.
-      - Yükleme dosya adı temizliğini, etiket filtresi sıfırlama davranışını ve Türkçe çevirileri düzeltir.
-      - Sürüm ayrıca arama durumunu ve URL güncellemelerini kolaylaştırır, dosya yükleme testleri ekler, CircleCI yapılandırmasını kaldırır ve yerelleştirme içeriğini yeniler.
+      - Blinko 1.8.9 bakım iyileştirmeleri, güvenlik sıkılaştırmaları ve uyumluluk düzeltmeleri içerir.
+      - Sunucu ve istemcileri birlikte güncelleyin ve yükseltmeden sonra tamamlanmamış oturum açma akışlarını yeniden başlatın.
+      - stdio MCP kullanan kendi kendine barındırılan kurulumlar güncellemeden önce operator allowlist yapılandırmasını gözden geçirmelidir; genel uygulama URL'sini doğru şekilde yapılandırılmış halde tutun ve gerektiğinde önbelleğe alınmış ek yanıtlarını yenileyin.
+      - Güncellemeden önce veritabanını ve dosya birimlerini yedekleyin. Bu sürüm yeni bir uygulama veritabanı geçişi gerektirmez.
   website: https://blinko.space/
   repo: https://github.com/blinkospace/blinko
   support: ""

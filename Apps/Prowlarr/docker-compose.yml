@@ -5,7 +5,7 @@ services:
       PGID: "1000"
       PUID: "1000"
       TZ: Europe/London
-    image: linuxserver/prowlarr:2.5.2
+    image: linuxserver/prowlarr:3.2.1
     deploy:
       resources:
         reservations:
@@ -87,69 +87,99 @@ x-casaos:
   title:
     en_US: Prowlarr
   port_map: "9696"
-  version: "2.5.2"
-  update_at: "2026-08-20"
+  version: "3.2.1"
+  update_at: "2026-12-20"
   release_notes:
     en_US: |-
-      - Prowlarr 2.5.2.5491 adds the DesiGaane and NZBIndex indexers and new IPTorrents sorting options.
-      - Improves size precision and fixes indexer category and parsing issues.
+      - Prowlarr 3.2.1.5871 is the first 3.x line release for this app, moving to .NET 10 with an updated database migration stack.
+      - Adds indexer fixes: SecretCinema and HD-Torrents migrated to YAML, plus category updates for SpeedApp, GGn, RuTracker.org, XSpeeds and NzbIndex.
+      - Improves privacy by hiding Telegram bot tokens and Slack webhook URLs in logs and cleansing API keys from logged query strings.
       - Docker users should update the container image rather than use the in-app updater.
+      - Only users running an external PostgreSQL database need version 15 or newer; the default SQLite setup is upgraded automatically.
     en_GB: |-
-      - Prowlarr 2.5.2.5491 adds the DesiGaane and NZBIndex indexers and new IPTorrents sorting options.
-      - Improves size precision and fixes indexer category and parsing issues.
+      - Prowlarr 3.2.1.5871 is the first 3.x line release for this app, moving to .NET 10 with an updated database migration stack.
+      - Adds indexer fixes: SecretCinema and HD-Torrents migrated to YAML, plus category updates for SpeedApp, GGn, RuTracker.org, XSpeeds and NzbIndex.
+      - Improves privacy by hiding Telegram bot tokens and Slack webhook URLs in logs and cleansing API keys from logged query strings.
       - Docker users should update the container image rather than use the in-app updater.
+      - Only users running an external PostgreSQL database need version 15 or newer; the default SQLite setup is upgraded automatically.
     it_IT: |-
-      - Prowlarr 2.5.2.5491 aggiunge gli indicizzatori DesiGaane e NZBIndex e nuove opzioni di ordinamento per IPTorrents.
-      - Migliora la precisione delle dimensioni e corregge problemi di categorie e analisi degli indicizzatori.
+      - Prowlarr 3.2.1.5871 è la prima release della serie 3.x per questa app, basata su .NET 10 con una pila di migrazione del database aggiornata.
+      - Aggiunge correzioni agli indicizzatori: SecretCinema e HD-Torrents passano a YAML, con categorie aggiornate per SpeedApp, GGn, RuTracker.org, XSpeeds e NzbIndex.
+      - Migliora la privacy nascondendo token dei bot Telegram e URL di webhook Slack nei log e ripulendo le API key dalle query registrate.
       - Gli utenti Docker devono aggiornare l'immagine del contenitore anziché usare l'aggiornamento interno.
+      - Solo chi usa un database PostgreSQL esterno necessita della versione 15 o superiore; l'installazione SQLite predefinita viene aggiornata automaticamente.
     nb_NO: |-
-      - Prowlarr 2.5.2.5491 legger til indeksererne DesiGaane og NZBIndex samt nye sorteringsvalg for IPTorrents.
-      - Forbedrer størrelsespresisjon og retter problemer med indekskategorier og parsing.
+      - Prowlarr 3.2.1.5871 er den første utgivelsen i 3.x-serien for denne appen, basert på .NET 10 med oppdatert databasemigrering.
+      - Legger til indekserfikser: SecretCinema og HD-Torrents flyttes til YAML, samt oppdaterte kategorier for SpeedApp, GGn, RuTracker.org, XSpeeds og NzbIndex.
+      - Forbedrer personvernet ved å skjule Telegram-bottokener og Slack-webhook-URL-er i logger og rense API-nøkler fra loggede spørringer.
       - Docker-brukere bør oppdatere beholderbildet i stedet for å bruke oppdateringen i appen.
+      - Kun brukere med ekstern PostgreSQL-database trenger versjon 15 eller nyere; standard SQLite-oppsett oppgraderes automatisk.
     zh_CN: |-
-      - Prowlarr 2.5.2.5491 新增 DesiGaane 和 NZBIndex 索引器，以及 IPTorrents 排序选项。
-      - 提高大小解析精度，并修复索引器分类和解析问题。
+      - Prowlarr 3.2.1.5871 是本应用 3.x 系列的首个版本，升级到 .NET 10 并更新数据库迁移组件。
+      - 修复索引器：SecretCinema 与 HD-Torrents 迁移到 YAML，并更新 SpeedApp、GGn、RuTracker.org、XSpeeds 和 NzbIndex 的分类。
+      - 提升隐私保护：日志中隐藏 Telegram 机器人令牌与 Slack Webhook 地址，并清理日志查询中的 API 密钥。
       - Docker 用户应更新容器镜像，而不是使用应用内更新器。
+      - 仅使用外部 PostgreSQL 数据库的用户需要 15 或更高版本；默认的 SQLite 配置会自动升级。
     ja_JP: |-
-      - Prowlarr 2.5.2.5491 は DesiGaane と NZBIndex インデクサー、および IPTorrents の新しい並べ替えオプションを追加します。
-      - サイズ精度を改善し、インデクサーのカテゴリと解析の問題を修正します。
+      - Prowlarr 3.2.1.5871 は本アプリの 3.x 系初のリリースで、.NET 10 と更新されたデータベース移行基盤に移行します。
+      - インデクサーの修正：SecretCinema と HD-Torrents を YAML に移行し、SpeedApp、GGn、RuTracker.org、XSpeeds、NzbIndex のカテゴリを更新しました。
+      - プライバシーを改善し、ログ内の Telegram ボットトークンと Slack Webhook URL を隠し、クエリの API キーを除去します。
       - Docker ユーザーはアプリ内更新ではなくコンテナイメージを更新してください。
+      - 外部 PostgreSQL を使用する場合のみバージョン 15 以上が必要です。既定の SQLite 構成は自動的に更新されます。
     ko_KR: |-
-      - Prowlarr 2.5.2.5491은 DesiGaane 및 NZBIndex 인덱서와 새로운 IPTorrents 정렬 옵션을 추가합니다.
-      - 크기 정밀도를 개선하고 인덱서 카테고리 및 파싱 문제를 수정합니다.
+      - Prowlarr 3.2.1.5871은 이 앱의 3.x 계열 첫 릴리스로, .NET 10과 업데이트된 데이터베이스 마이그레이션 스택으로 이동합니다.
+      - 인덱서 수정: SecretCinema와 HD-Torrents가 YAML로 이전되었고 SpeedApp, GGn, RuTracker.org, XSpeeds, NzbIndex 카테고리가 업데이트되었습니다.
+      - Telegram 봇 토큰과 Slack 웹훅 URL을 로그에서 숨기고 기록된 쿼리의 API 키를 정리해 개인정보 보호를 강화합니다.
       - Docker 사용자는 앱 내 업데이트 대신 컨테이너 이미지를 업데이트해야 합니다.
+      - 외부 PostgreSQL을 사용하는 경우에만 버전 15 이상이 필요하며 기본 SQLite 구성은 자동으로 업그레이드됩니다.
     fr_FR: |-
-      - Prowlarr 2.5.2.5491 ajoute les indexeurs DesiGaane et NZBIndex ainsi que de nouvelles options de tri IPTorrents.
-      - Améliore la précision des tailles et corrige des problèmes de catégories et d'analyse des indexeurs.
+      - Prowlarr 3.2.1.5871 est la première version de la série 3.x pour cette application, basée sur .NET 10 avec une pile de migration de base de données mise à jour.
+      - Corrections d'indexeurs : SecretCinema et HD-Torrents passent en YAML, avec des catégories mises à jour pour SpeedApp, GGn, RuTracker.org, XSpeeds et NzbIndex.
+      - Améliore la confidentialité en masquant les jetons de bot Telegram et les URL de webhook Slack dans les journaux et en nettoyant les clés API des requêtes journalisées.
       - Les utilisateurs Docker doivent mettre à jour l'image du conteneur plutôt que l'application elle-même.
+      - Seuls les utilisateurs d'une base PostgreSQL externe nécessitent la version 15 ou supérieure ; l'installation SQLite par défaut est mise à niveau automatiquement.
     de_DE: |-
-      - Prowlarr 2.5.2.5491 fügt die Indexer DesiGaane und NZBIndex sowie neue IPTorrents-Sortieroptionen hinzu.
-      - Verbessert die Größengenauigkeit und behebt Probleme bei Indexer-Kategorien und der Analyse.
+      - Prowlarr 3.2.1.5871 ist die erste Version der 3.x-Reihe für diese App und basiert auf .NET 10 mit aktualisierter Datenbank-Migrationsbasis.
+      - Indexer-Korrekturen: SecretCinema und HD-Torrents auf YAML umgestellt, dazu aktualisierte Kategorien für SpeedApp, GGn, RuTracker.org, XSpeeds und NzbIndex.
+      - Verbessert den Datenschutz durch Ausblenden von Telegram-Bot-Tokens und Slack-Webhook-URLs in Logs sowie Bereinigung von API-Schlüsseln in protokollierten Abfragen.
       - Docker-Nutzer sollten das Container-Image statt des In-App-Updaters aktualisieren.
+      - Nur bei externer PostgreSQL-Datenbank ist Version 15 oder neuer erforderlich; die Standard-SQLite-Installation wird automatisch aktualisiert.
     sv_SE: |-
-      - Prowlarr 2.5.2.5491 lägger till indexerarna DesiGaane och NZBIndex samt nya sorteringsalternativ för IPTorrents.
-      - Förbättrar storleksprecisionen och åtgärdar problem med indexerkategorier och tolkning.
+      - Prowlarr 3.2.1.5871 är den första utgåvan i 3.x-serien för denna app och bygger på .NET 10 med uppdaterad databasmigrering.
+      - Indexeringsfixar: SecretCinema och HD-Torrents flyttas till YAML samt uppdaterade kategorier för SpeedApp, GGn, RuTracker.org, XSpeeds och NzbIndex.
+      - Förbättrar integriteten genom att dölja Telegram-bottokens och Slack-webhook-URL:er i loggar och rensa API-nycklar från loggade frågor.
       - Docker-användare bör uppdatera containeravbildningen i stället för att använda uppdateraren i appen.
+      - Endast användare med extern PostgreSQL-databas behöver version 15 eller senare; standardinstallationen med SQLite uppgraderas automatiskt.
     el_GR: |-
-      - Το Prowlarr 2.5.2.5491 προσθέτει τα ευρετήρια DesiGaane και NZBIndex και νέες επιλογές ταξινόμησης για το IPTorrents.
-      - Βελτιώνει την ακρίβεια μεγέθους και διορθώνει προβλήματα κατηγοριών και ανάλυσης ευρετηρίων.
+      - Το Prowlarr 3.2.1.5871 είναι η πρώτη έκδοση της σειράς 3.x για αυτή την εφαρμογή, με βάση το .NET 10 και ανανεωμένη βάση μεταφοράς δεδομένων.
+      - Διορθώσεις ευρετηρίων: τα SecretCinema και HD-Torrents μεταφέρθηκαν σε YAML, με ενημερωμένες κατηγορίες για SpeedApp, GGn, RuTracker.org, XSpeeds και NzbIndex.
+      - Βελτιώνει την ιδιωτικότητα κρύβοντας διακριτικά Telegram bot και URL webhook Slack στα αρχεία καταγραφής και καθαρίζοντας κλειδιά API από τα καταγεγραμμένα ερωτήματα.
       - Οι χρήστες Docker πρέπει να ενημερώσουν την εικόνα του κοντέινερ αντί να χρησιμοποιήσουν την ενημέρωση μέσα από την εφαρμογή.
+      - Μόνο όσοι χρησιμοποιούν εξωτερική βάση PostgreSQL χρειάζονται έκδοση 15 ή νεότερη· η προεπιλεγμένη εγκατάσταση SQLite αναβαθμίζεται αυτόματα.
     hr_HR: |-
-      - Prowlarr 2.5.2.5491 dodaje indeksere DesiGaane i NZBIndex te nove mogućnosti sortiranja za IPTorrents.
-      - Poboljšava preciznost veličine i ispravlja probleme s kategorijama i raščlanjivanjem indeksera.
+      - Prowlarr 3.2.1.5871 prvo je izdanje 3.x serije za ovu aplikaciju, na .NET 10 s ažuriranim sustavom migracije baze podataka.
+      - Ispravci indeksera: SecretCinema i HD-Torrents prebačeni su na YAML te ažurirane kategorije za SpeedApp, GGn, RuTracker.org, XSpeeds i NzbIndex.
+      - Poboljšava privatnost skrivanjem Telegram bot tokena i Slack webhook URL-ova u zapisima te čišćenjem API ključeva iz zapisanih upita.
       - Korisnici Dockera trebaju ažurirati sliku spremnika umjesto ažuriranja unutar aplikacije.
+      - Samo korisnici s vanjskom PostgreSQL bazom trebaju verziju 15 ili noviju; zadana SQLite postavka nadograđuje se automatski.
     pt_PT: |-
-      - O Prowlarr 2.5.2.5491 adiciona os indexadores DesiGaane e NZBIndex e novas opções de ordenação do IPTorrents.
-      - Melhora a precisão dos tamanhos e corrige problemas de categorias e análise dos indexadores.
+      - O Prowlarr 3.2.1.5871 é a primeira versão da série 3.x desta aplicação, baseada em .NET 10 com uma pilha de migração de base de dados atualizada.
+      - Correções de indexadores: SecretCinema e HD-Torrents passaram para YAML, com categorias atualizadas para SpeedApp, GGn, RuTracker.org, XSpeeds e NzbIndex.
+      - Melhora a privacidade ao ocultar tokens de bot do Telegram e URLs de webhook do Slack nos registos e ao limpar chaves de API das consultas registadas.
       - Os utilizadores de Docker devem atualizar a imagem do contentor em vez de usar o atualizador interno.
+      - Apenas quem usa uma base PostgreSQL externa necessita da versão 15 ou superior; a configuração SQLite predefinida é atualizada automaticamente.
     ru_RU: |-
-      - Prowlarr 2.5.2.5491 добавляет индексаторы DesiGaane и NZBIndex, а также новые параметры сортировки IPTorrents.
-      - Повышает точность размеров и исправляет проблемы категорий и анализа индексаторов.
+      - Prowlarr 3.2.1.5871 — первый выпуск ветки 3.x для этого приложения, переведённый на .NET 10 с обновлённой системой миграции базы данных.
+      - Исправления индексаторов: SecretCinema и HD-Torrents переведены на YAML, обновлены категории для SpeedApp, GGn, RuTracker.org, XSpeeds и NzbIndex.
+      - Повышена приватность: токены Telegram-бота и URL вебхуков Slack скрываются в журналах, а API-ключи очищаются из записанных запросов.
       - Пользователям Docker следует обновлять образ контейнера, а не использовать встроенное обновление.
+      - Только при использовании внешней базы PostgreSQL требуется версия 15 или новее; конфигурация по умолчанию на SQLite обновляется автоматически.
     tr_TR: |-
-      - Prowlarr 2.5.2.5491, DesiGaane ve NZBIndex indeksleyicilerini ve yeni IPTorrents sıralama seçeneklerini ekler.
-      - Boyut hassasiyetini iyileştirir ve indeksleyici kategori ve ayrıştırma sorunlarını düzeltir.
+      - Prowlarr 3.2.1.5871, bu uygulama için 3.x serisinin ilk sürümüdür; .NET 10 ve güncellenmiş veritabanı geçiş altyapısına geçer.
+      - İndeksleyici düzeltmeleri: SecretCinema ve HD-Torrents YAML'a taşındı; SpeedApp, GGn, RuTracker.org, XSpeeds ve NzbIndex kategorileri güncellendi.
+      - Gizliliği artırır: Telegram bot belirteçleri ve Slack webhook adresleri günlüklerde gizlenir, kaydedilen sorgulardaki API anahtarları temizlenir.
       - Docker kullanıcıları uygulama içi güncelleyici yerine konteyner görüntüsünü güncellemelidir.
+      - Yalnızca harici PostgreSQL veritabanı kullananlar için sürüm 15 veya üzeri gerekir; varsayılan SQLite kurulumu otomatik olarak yükseltilir.
   website: "https://prowlarr.com"
   repo: "https://github.com/Prowlarr/Prowlarr"
   support: "https://wiki.servarr.com/prowlarr/troubleshooting"

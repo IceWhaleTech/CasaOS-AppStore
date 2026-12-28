@@ -1,7 +1,7 @@
 name: podfetch
 services:
   podfetch:
-    image: samuel19982/podfetch:v5.2.3
+    image: samuel19982/podfetch:v6.1.1
     environment:
       DATABASE_URL: sqlite:///app/db/podcast.db
       POLLING_INTERVAL: "300"
@@ -73,13 +73,15 @@ x-casaos:
   index: /
   port_map: "8000"
   scheme: http
-  version: "5.2.3"
-  update_at: "2026-09-03"
+  version: "6.1.1"
+  update_at: "2026-12-24"
   release_notes:
     en_US: |-
-      - Adds Podcasting 2.0 transcript support and episode range downloads.
-      - Improves aggregated RSS items with real links and source-podcast tags.
-      - Fixes IME text input, English localization, and configured cover filenames during downloads and rescans.
+      - Redesigned interface with a new player bar, now playing view and mobile layout.
+      - Adds episode bookmarks, chapters and transcripts in the player, playback speed and sleep timer.
+      - Adds inbox and waiting list, unified search for podcasts, episodes and transcripts, and notification channels (ntfy, Gotify, Telegram, webhooks).
+      - Adds loudness normalization for downloaded episodes and keeps long episode file names within filesystem limits.
+      - Database schema is migrated automatically on first start; back up /app/db before upgrading.
   website: "https://samtv12345.github.io/PodFetch/"
   repo: "https://github.com/SamTV12345/PodFetch"
   support: "https://github.com/SamTV12345/PodFetch/issues"
