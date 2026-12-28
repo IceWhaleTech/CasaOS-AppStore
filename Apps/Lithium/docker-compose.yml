@@ -1,0 +1,75 @@
+name: lithium
+services:
+  lithium:
+    image: ghcr.io/element-3-labs/lithium:0.9.4
+    container_name: lithium
+    restart: unless-stopped
+    # Root, so the server can write the AppData folder Docker creates as root.
+    user: "0:0"
+    network_mode: bridge
+    environment:
+      TZ: $TZ
+    ports:
+      - target: 8730
+        published: "8730"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+      - type: bind
+        source: /DATA/Media
+        target: /media
+    x-casaos:
+      envs:
+        - container: TZ
+          description:
+            en_US: TimeZone
+      ports:
+        - container: "8730"
+          description:
+            en_US: WebUI HTTP Port, also used by the Lithium apps
+      volumes:
+        - container: /data
+          description:
+            en_US: Lithium database, keys and caches.
+        - container: /media
+          description:
+            en_US: Your movies, shows and music.
+x-casaos:
+  id: stream.lithium.server
+  architectures:
+    - amd64
+    - arm64
+    - arm
+  main: lithium
+  author: Element 3 Labs
+  developer: Element 3 Labs
+  category: Media
+  title:
+    en_US: Lithium
+  tagline:
+    en_US: Your movies, shows and music, with apps for every screen
+  description:
+    en_US: |
+      Lithium is a free, open source media server. Point it at your movies, shows and music, and watch or listen in the browser or in the Lithium apps for desktop, phones and TVs.
+
+      It can also follow the shows, films and artists you choose and fetch new episodes, films and albums with its built-in download engine, from the sources you add.
+
+      Open the web app on port 8730 and create the first account; your media folder is at /media inside the app.
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Lithium/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Lithium/thumbnail.jpg
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Lithium/screenshot-1.jpg
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Lithium/screenshot-2.jpg
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Lithium/screenshot-3.jpg
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Lithium/screenshot-4.jpg
+  tips: {}
+  index: /
+  port_map: "8730"
+  scheme: http
+  version: "0.9.4"
+  update_at: "2026-12-19"
+  website: https://lithium.stream
+  repo: https://github.com/Element-3-Labs/lithium
+  support: https://github.com/Element-3-Labs/lithium/issues
