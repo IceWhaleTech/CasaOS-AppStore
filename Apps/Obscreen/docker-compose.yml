@@ -1,0 +1,131 @@
+name: obscreen
+services:
+  obscreen:
+    image: obscreen/obscreen:v2026.11.6
+    container_name: obscreen
+    restart: unless-stopped
+    network_mode: bridge
+    # Each install gets its own SECRET_KEY: it is generated once into the data
+    # folder on first start, then reused. No shell variables are used in this
+    # script because ZimaOS interpolates the compose file twice.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        if [ ! -s /app/data/.secret_key ]; then
+          python -c "import secrets; print(secrets.token_hex(32))" > /app/data/.secret_key
+          chmod 600 /app/data/.secret_key
+        fi
+        exec env SECRET_KEY="`cat /app/data/.secret_key`" python /app/obscreen-studio-launcher.py
+    environment:
+      PORT: "5000"
+      NO_ZEROCONF: "true"
+      TZ: $TZ
+    ports:
+      - target: 5000
+        published: "5080"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /app/data
+      - type: bind
+        source: /DATA/AppData/$AppID/license
+        target: /app/license
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:5000/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    x-casaos:
+      envs:
+        - container: PORT
+          description:
+            en_US: Port the Studio listens on inside the container. Keep 5000.
+            fr_FR: Port d'écoute du Studio dans le conteneur. Laissez 5000.
+        - container: NO_ZEROCONF
+          description:
+            en_US: Disables zeroconf discovery, which needs host networking.
+            fr_FR: Désactive la découverte zeroconf, qui nécessite le réseau hôte.
+        - container: TZ
+          description:
+            en_US: Time zone.
+            fr_FR: Fuseau horaire.
+      ports:
+        - container: "5000"
+          description:
+            en_US: Obscreen Studio web UI (HTTP)
+            fr_FR: Interface web Obscreen Studio (HTTP)
+      volumes:
+        - container: /app/data
+          description:
+            en_US: Database, uploaded content and the generated secret key.
+            fr_FR: Base de données, contenus importés et clé secrète générée.
+        - container: /app/license
+          description:
+            en_US: License file (obscreen.lic).
+            fr_FR: Fichier de licence (obscreen.lic).
+
+x-casaos:
+  id: io.obscreen.obscreen
+  main: obscreen
+  index: /
+  port_map: "5080"
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+    - arm
+  author: jr-k
+  developer: Obscreen
+  category: Media
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Obscreen/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Obscreen/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Obscreen/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Obscreen/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Obscreen/screenshot-3.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Obscreen/screenshot-4.png
+  title:
+    en_US: Obscreen
+    fr_FR: Obscreen
+  tagline:
+    en_US: Self-hosted digital signage for any screen
+    fr_FR: Affichage dynamique auto-hébergé pour tous vos écrans
+  description:
+    en_US: |
+      Obscreen is a self-hosted digital signage platform to manage playlists and display images, videos and web pages on TVs, computers, tablets or any browser.
+
+      This package installs Obscreen Studio, the web interface where you upload content, build playlists and manage your players. Content and database stay on your device.
+
+      Obscreen is commercial software with a free plan: the Solo license (1 screen, personal use) is free, and paid plans are available for more screens. A license file is required on first start.
+    fr_FR: |
+      Obscreen est une plateforme d'affichage dynamique auto-hébergée pour gérer des playlists et diffuser images, vidéos et pages web sur des téléviseurs, ordinateurs, tablettes ou tout navigateur.
+
+      Ce paquet installe Obscreen Studio, l'interface web où vous importez vos contenus, créez vos playlists et gérez vos lecteurs. Contenus et base de données restent sur votre appareil.
+
+      Obscreen est un logiciel commercial avec une offre gratuite : la licence Solo (1 écran, usage personnel) est gratuite, et des offres payantes existent pour plus d'écrans. Un fichier de licence est demandé au premier démarrage.
+  tips:
+    before_install:
+      en_US: |
+        **License:** Obscreen needs a license file. On first start, the setup screen asks you to upload it. Get a free Solo license (1 screen, personal use) or a paid plan on obscreen.io, then upload the obscreen.lic file. You can also place it in the app license folder (/DATA/AppData/obscreen/license by default).
+
+        **Security:** authentication is disabled by default, so anyone who can reach port 5080 can manage your screens. Enable it in Settings > General > Security (default login admin / admin) and change the password right away.
+
+        **Players:** this package uses the bridge network, so ObscreenOS devices will not discover the Studio automatically (zeroconf is off). Point your players to http://<your-device-IP>:5080. If players reach the Studio through another address, add the variable FROZEN_VAR_EXTERNAL_URL with that URL. Behind a reverse proxy, also add BEHIND_REVERSE_PROXY=true.
+      fr_FR: |
+        **Licence :** Obscreen a besoin d'un fichier de licence. Au premier démarrage, l'écran de configuration vous demande de l'importer. Obtenez une licence Solo gratuite (1 écran, usage personnel) ou une offre payante sur obscreen.io, puis importez le fichier obscreen.lic. Vous pouvez aussi le placer dans le dossier de licence de l'application (/DATA/AppData/obscreen/license par défaut).
+
+        **Sécurité :** l'authentification est désactivée par défaut, donc toute personne qui accède au port 5080 peut gérer vos écrans. Activez-la dans Settings > General > Security (identifiants par défaut admin / admin) et changez le mot de passe immédiatement.
+
+        **Lecteurs :** ce paquet utilise le réseau bridge, les appareils ObscreenOS ne découvriront donc pas le Studio automatiquement (zeroconf désactivé). Indiquez à vos lecteurs l'adresse http://<IP-de-votre-appareil>:5080. Si les lecteurs joignent le Studio par une autre adresse, ajoutez la variable FROZEN_VAR_EXTERNAL_URL avec cette URL. Derrière un reverse proxy, ajoutez aussi BEHIND_REVERSE_PROXY=true.
+  website: https://obscreen.io
+  repo: https://github.com/obscreen/obscreen
+  docs: https://docs.obscreen.io
+  support: https://github.com/obscreen/obscreen/issues
+  version: "2026.11.6"
+  update_at: "2026-11-24"
+  release_notes:
+    en_US: First version in the ZimaOS App Store.
+    fr_FR: Première version dans le ZimaOS App Store.
