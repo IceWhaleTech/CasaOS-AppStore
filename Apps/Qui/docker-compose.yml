@@ -3,7 +3,7 @@ services:
   # Qui Application
   qui:
     container_name: qui
-    image: ghcr.io/autobrr/qui:v1.28.0
+    image: ghcr.io/autobrr/qui:v1.40.0
     restart: unless-stopped
     depends_on:
       postgres:
@@ -150,17 +150,21 @@ x-casaos:
   index: /
   port_map: "7476"
   scheme: http
-  version: "1.28.0"
-  update_at: "2026-09-03"
+  version: "1.40.0"
+  update_at: "2026-12-22"
   release_notes:
     en_US: |-
-      - v1.28.0 fixes automation tracker conditions so they match against every tracker on a torrent.
-      - Cross-seed webhook notifications now reflect the actual apply outcome.
-      - Refreshes user documentation and includes dependency and maintenance updates.
+      - v1.40.0 makes automations more consistent (tracker patterns check every tracker on qBittorrent 5.1+, group conditions apply to all actions, "Remove with files (preserve cross-seeds)" leaves no orphaned files) and checks the orphan scan auto-cleanup Max Files Threshold against every orphan file.
+      - Includes the v1.36.1 security fix (GHSA-9c3v-4vv2-9wrf): API keys can no longer change the log file path. Upgrade and review the path in Settings → Logs.
+      - Breaking (API/scripts only, no compose changes): API keys are refused (403) on browser-only routes; Cross-Seed and orphan scan run list responses changed shape; a workflow may only use one condition across all enabled actions.
+      - Highlights since v1.28.0: Statistics page and new Dashboard, lower memory use on large libraries, Transfer/Share torrents (Beta), remote SSH file access, scoped API keys, Group copies, command palette and themes.
+      - Behavior note: orphan scan lists hardlinks of seeding torrents in other locations again — add an ignore path if a scan root holds hardlinks you want to keep.
     zh_CN: |-
-      - v1.28.0 修复了自动化 tracker 条件，使其能够匹配种子关联的每个 tracker。
-      - 交叉做种 Webhook 通知现在会准确反映实际应用结果。
-      - 更新了用户文档，并包含依赖项与维护更新。
+      - v1.40.0 让自动化行为更一致（在 qBittorrent 5.1+ 上 tracker 规则会检查每个 tracker，分组条件应用于所有动作，“删除文件（保留交叉做种）”不再留下孤立文件），孤立文件扫描的自动清理会在超过最大文件阈值时先等待人工确认。
+      - 包含 v1.36.1 的安全修复（GHSA-9c3v-4vv2-9wrf）：API 密钥不再能修改日志文件路径，请升级后在 设置 → 日志 中检查该路径。
+      - 破坏性变更（仅影响 API/脚本，无需修改 compose）：API 密钥访问浏览器专属接口会返回 403；交叉做种与孤立扫描的运行列表响应结构已变更；同一工作流内所有启用的动作必须使用相同的条件。
+      - 自 v1.28.0 以来的亮点：统计页面与新仪表盘、大幅降低大库内存占用、传输/共享种子（Beta）、远程 SSH 文件访问、可限定权限的 API 密钥、副本分组、命令面板与主题。
+      - 行为提示：孤立扫描会再次列出位于其他位置的做种种子的硬链接——若扫描根目录中存在需要保留的硬链接，请添加忽略路径。
   website: "https://getqui.com"
   repo: "https://github.com/autobrr/qui"
   support: "https://github.com/autobrr/qui/issues"
