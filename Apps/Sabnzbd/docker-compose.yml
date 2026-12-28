@@ -5,7 +5,7 @@ services:
       PGID: "1000"
       PUID: "1000"
       TZ: Europe/London
-    image: linuxserver/sabnzbd:5.0.3
+    image: linuxserver/sabnzbd:5.2.0
     deploy:
       resources:
         reservations:
@@ -104,69 +104,69 @@ x-casaos:
   title:
     en_US: Sabnzbd
   port_map: "8282"
-  version: "5.0.3"
-  update_at: "2026-05-21"
+  version: "5.2.0"
+  update_at: "2026-12-14"
   release_notes:
     en_US: |-
-      - SABnzbd 5.0.3 includes the fifth major release updates with NNTP pipelining, direct write, a reworked cache, safer processing, and platform updates.
-      - Fixes in 5.0.1 through 5.0.3 cover new-install NZB fetching, queue loading after upgrade, duplicate nzo_id handling, RSS priority, duplicate filename stalls, IPv6 binding, and post-processing queue saves.
-      - The linuxserver/sabnzbd:5.0.3 Docker image tag was published on 2026-05-21.
+      - SABnzbd 5.2.0 reworks download and post-processing: data can be written directly to disk, par2cmdline is built in (verify while downloading and repair in place), and indexer search/download is available inside the UI.
+      - Fixes multiple vulnerabilities (GHSA-rpwc-qfxm-7h2v, GHSA-c5x2-896f-g5g8, GHSA-73q2-vw82-jr46, GHSA-727m-c877-c8gf); scripts no longer receive command-line arguments (use SAB_* environment variables) and download folders may no longer be inside the program directory.
+      - The linuxserver/sabnzbd:5.2.0 Docker image tag was published for amd64 and arm64. You can upgrade directly from SABnzbd 3.0.0 and newer.
     en_GB: |-
-      - SABnzbd 5.0.3 includes the fifth major release updates with NNTP pipelining, direct write, a reworked cache, safer processing, and platform updates.
-      - Fixes in 5.0.1 through 5.0.3 cover new-install NZB fetching, queue loading after upgrade, duplicate nzo_id handling, RSS priority, duplicate filename stalls, IPv6 binding, and post-processing queue saves.
-      - The linuxserver/sabnzbd:5.0.3 Docker image tag was published on 2026-05-21.
+      - SABnzbd 5.2.0 reworks download and post-processing: data can be written directly to disk, par2cmdline is built in (verify while downloading and repair in place), and indexer search/download is available inside the UI.
+      - Fixes multiple vulnerabilities (GHSA-rpwc-qfxm-7h2v, GHSA-c5x2-896f-g5g8, GHSA-73q2-vw82-jr46, GHSA-727m-c877-c8gf); scripts no longer receive command-line arguments (use SAB_* environment variables) and download folders may no longer be inside the program directory.
+      - The linuxserver/sabnzbd:5.2.0 Docker image tag was published for amd64 and arm64. You can upgrade directly from SABnzbd 3.0.0 and newer.
     it_IT: |-
-      - SABnzbd 5.0.3 includes the fifth major release updates with NNTP pipelining, direct write, a reworked cache, safer processing, and platform updates.
-      - Fixes in 5.0.1 through 5.0.3 cover new-install NZB fetching, queue loading after upgrade, duplicate nzo_id handling, RSS priority, duplicate filename stalls, IPv6 binding, and post-processing queue saves.
-      - The linuxserver/sabnzbd:5.0.3 Docker image tag was published on 2026-05-21.
+      - SABnzbd 5.2.0 reworks download and post-processing: data can be written directly to disk, par2cmdline is built in (verify while downloading and repair in place), and indexer search/download is available inside the UI.
+      - Fixes multiple vulnerabilities (GHSA-rpwc-qfxm-7h2v, GHSA-c5x2-896f-g5g8, GHSA-73q2-vw82-jr46, GHSA-727m-c877-c8gf); scripts no longer receive command-line arguments (use SAB_* environment variables) and download folders may no longer be inside the program directory.
+      - The linuxserver/sabnzbd:5.2.0 Docker image tag was published for amd64 and arm64. You can upgrade directly from SABnzbd 3.0.0 and newer.
     nb_NO: |-
-      - SABnzbd 5.0.3 includes the fifth major release updates with NNTP pipelining, direct write, a reworked cache, safer processing, and platform updates.
-      - Fixes in 5.0.1 through 5.0.3 cover new-install NZB fetching, queue loading after upgrade, duplicate nzo_id handling, RSS priority, duplicate filename stalls, IPv6 binding, and post-processing queue saves.
-      - The linuxserver/sabnzbd:5.0.3 Docker image tag was published on 2026-05-21.
+      - SABnzbd 5.2.0 reworks download and post-processing: data can be written directly to disk, par2cmdline is built in (verify while downloading and repair in place), and indexer search/download is available inside the UI.
+      - Fixes multiple vulnerabilities (GHSA-rpwc-qfxm-7h2v, GHSA-c5x2-896f-g5g8, GHSA-73q2-vw82-jr46, GHSA-727m-c877-c8gf); scripts no longer receive command-line arguments (use SAB_* environment variables) and download folders may no longer be inside the program directory.
+      - The linuxserver/sabnzbd:5.2.0 Docker image tag was published for amd64 and arm64. You can upgrade directly from SABnzbd 3.0.0 and newer.
     zh_CN: |-
-      - SABnzbd 5.0.3 includes the fifth major release updates with NNTP pipelining, direct write, a reworked cache, safer processing, and platform updates.
-      - Fixes in 5.0.1 through 5.0.3 cover new-install NZB fetching, queue loading after upgrade, duplicate nzo_id handling, RSS priority, duplicate filename stalls, IPv6 binding, and post-processing queue saves.
-      - The linuxserver/sabnzbd:5.0.3 Docker image tag was published on 2026-05-21.
+      - SABnzbd 5.2.0 reworks download and post-processing: data can be written directly to disk, par2cmdline is built in (verify while downloading and repair in place), and indexer search/download is available inside the UI.
+      - Fixes multiple vulnerabilities (GHSA-rpwc-qfxm-7h2v, GHSA-c5x2-896f-g5g8, GHSA-73q2-vw82-jr46, GHSA-727m-c877-c8gf); scripts no longer receive command-line arguments (use SAB_* environment variables) and download folders may no longer be inside the program directory.
+      - The linuxserver/sabnzbd:5.2.0 Docker image tag was published for amd64 and arm64. You can upgrade directly from SABnzbd 3.0.0 and newer.
     ja_JP: |-
-      - SABnzbd 5.0.3 includes the fifth major release updates with NNTP pipelining, direct write, a reworked cache, safer processing, and platform updates.
-      - Fixes in 5.0.1 through 5.0.3 cover new-install NZB fetching, queue loading after upgrade, duplicate nzo_id handling, RSS priority, duplicate filename stalls, IPv6 binding, and post-processing queue saves.
-      - The linuxserver/sabnzbd:5.0.3 Docker image tag was published on 2026-05-21.
+      - SABnzbd 5.2.0 reworks download and post-processing: data can be written directly to disk, par2cmdline is built in (verify while downloading and repair in place), and indexer search/download is available inside the UI.
+      - Fixes multiple vulnerabilities (GHSA-rpwc-qfxm-7h2v, GHSA-c5x2-896f-g5g8, GHSA-73q2-vw82-jr46, GHSA-727m-c877-c8gf); scripts no longer receive command-line arguments (use SAB_* environment variables) and download folders may no longer be inside the program directory.
+      - The linuxserver/sabnzbd:5.2.0 Docker image tag was published for amd64 and arm64. You can upgrade directly from SABnzbd 3.0.0 and newer.
     ko_KR: |-
-      - SABnzbd 5.0.3 includes the fifth major release updates with NNTP pipelining, direct write, a reworked cache, safer processing, and platform updates.
-      - Fixes in 5.0.1 through 5.0.3 cover new-install NZB fetching, queue loading after upgrade, duplicate nzo_id handling, RSS priority, duplicate filename stalls, IPv6 binding, and post-processing queue saves.
-      - The linuxserver/sabnzbd:5.0.3 Docker image tag was published on 2026-05-21.
+      - SABnzbd 5.2.0 reworks download and post-processing: data can be written directly to disk, par2cmdline is built in (verify while downloading and repair in place), and indexer search/download is available inside the UI.
+      - Fixes multiple vulnerabilities (GHSA-rpwc-qfxm-7h2v, GHSA-c5x2-896f-g5g8, GHSA-73q2-vw82-jr46, GHSA-727m-c877-c8gf); scripts no longer receive command-line arguments (use SAB_* environment variables) and download folders may no longer be inside the program directory.
+      - The linuxserver/sabnzbd:5.2.0 Docker image tag was published for amd64 and arm64. You can upgrade directly from SABnzbd 3.0.0 and newer.
     fr_FR: |-
-      - SABnzbd 5.0.3 includes the fifth major release updates with NNTP pipelining, direct write, a reworked cache, safer processing, and platform updates.
-      - Fixes in 5.0.1 through 5.0.3 cover new-install NZB fetching, queue loading after upgrade, duplicate nzo_id handling, RSS priority, duplicate filename stalls, IPv6 binding, and post-processing queue saves.
-      - The linuxserver/sabnzbd:5.0.3 Docker image tag was published on 2026-05-21.
+      - SABnzbd 5.2.0 reworks download and post-processing: data can be written directly to disk, par2cmdline is built in (verify while downloading and repair in place), and indexer search/download is available inside the UI.
+      - Fixes multiple vulnerabilities (GHSA-rpwc-qfxm-7h2v, GHSA-c5x2-896f-g5g8, GHSA-73q2-vw82-jr46, GHSA-727m-c877-c8gf); scripts no longer receive command-line arguments (use SAB_* environment variables) and download folders may no longer be inside the program directory.
+      - The linuxserver/sabnzbd:5.2.0 Docker image tag was published for amd64 and arm64. You can upgrade directly from SABnzbd 3.0.0 and newer.
     de_DE: |-
-      - SABnzbd 5.0.3 includes the fifth major release updates with NNTP pipelining, direct write, a reworked cache, safer processing, and platform updates.
-      - Fixes in 5.0.1 through 5.0.3 cover new-install NZB fetching, queue loading after upgrade, duplicate nzo_id handling, RSS priority, duplicate filename stalls, IPv6 binding, and post-processing queue saves.
-      - The linuxserver/sabnzbd:5.0.3 Docker image tag was published on 2026-05-21.
+      - SABnzbd 5.2.0 reworks download and post-processing: data can be written directly to disk, par2cmdline is built in (verify while downloading and repair in place), and indexer search/download is available inside the UI.
+      - Fixes multiple vulnerabilities (GHSA-rpwc-qfxm-7h2v, GHSA-c5x2-896f-g5g8, GHSA-73q2-vw82-jr46, GHSA-727m-c877-c8gf); scripts no longer receive command-line arguments (use SAB_* environment variables) and download folders may no longer be inside the program directory.
+      - The linuxserver/sabnzbd:5.2.0 Docker image tag was published for amd64 and arm64. You can upgrade directly from SABnzbd 3.0.0 and newer.
     sv_SE: |-
-      - SABnzbd 5.0.3 includes the fifth major release updates with NNTP pipelining, direct write, a reworked cache, safer processing, and platform updates.
-      - Fixes in 5.0.1 through 5.0.3 cover new-install NZB fetching, queue loading after upgrade, duplicate nzo_id handling, RSS priority, duplicate filename stalls, IPv6 binding, and post-processing queue saves.
-      - The linuxserver/sabnzbd:5.0.3 Docker image tag was published on 2026-05-21.
+      - SABnzbd 5.2.0 reworks download and post-processing: data can be written directly to disk, par2cmdline is built in (verify while downloading and repair in place), and indexer search/download is available inside the UI.
+      - Fixes multiple vulnerabilities (GHSA-rpwc-qfxm-7h2v, GHSA-c5x2-896f-g5g8, GHSA-73q2-vw82-jr46, GHSA-727m-c877-c8gf); scripts no longer receive command-line arguments (use SAB_* environment variables) and download folders may no longer be inside the program directory.
+      - The linuxserver/sabnzbd:5.2.0 Docker image tag was published for amd64 and arm64. You can upgrade directly from SABnzbd 3.0.0 and newer.
     el_GR: |-
-      - SABnzbd 5.0.3 includes the fifth major release updates with NNTP pipelining, direct write, a reworked cache, safer processing, and platform updates.
-      - Fixes in 5.0.1 through 5.0.3 cover new-install NZB fetching, queue loading after upgrade, duplicate nzo_id handling, RSS priority, duplicate filename stalls, IPv6 binding, and post-processing queue saves.
-      - The linuxserver/sabnzbd:5.0.3 Docker image tag was published on 2026-05-21.
+      - SABnzbd 5.2.0 reworks download and post-processing: data can be written directly to disk, par2cmdline is built in (verify while downloading and repair in place), and indexer search/download is available inside the UI.
+      - Fixes multiple vulnerabilities (GHSA-rpwc-qfxm-7h2v, GHSA-c5x2-896f-g5g8, GHSA-73q2-vw82-jr46, GHSA-727m-c877-c8gf); scripts no longer receive command-line arguments (use SAB_* environment variables) and download folders may no longer be inside the program directory.
+      - The linuxserver/sabnzbd:5.2.0 Docker image tag was published for amd64 and arm64. You can upgrade directly from SABnzbd 3.0.0 and newer.
     hr_HR: |-
-      - SABnzbd 5.0.3 includes the fifth major release updates with NNTP pipelining, direct write, a reworked cache, safer processing, and platform updates.
-      - Fixes in 5.0.1 through 5.0.3 cover new-install NZB fetching, queue loading after upgrade, duplicate nzo_id handling, RSS priority, duplicate filename stalls, IPv6 binding, and post-processing queue saves.
-      - The linuxserver/sabnzbd:5.0.3 Docker image tag was published on 2026-05-21.
+      - SABnzbd 5.2.0 reworks download and post-processing: data can be written directly to disk, par2cmdline is built in (verify while downloading and repair in place), and indexer search/download is available inside the UI.
+      - Fixes multiple vulnerabilities (GHSA-rpwc-qfxm-7h2v, GHSA-c5x2-896f-g5g8, GHSA-73q2-vw82-jr46, GHSA-727m-c877-c8gf); scripts no longer receive command-line arguments (use SAB_* environment variables) and download folders may no longer be inside the program directory.
+      - The linuxserver/sabnzbd:5.2.0 Docker image tag was published for amd64 and arm64. You can upgrade directly from SABnzbd 3.0.0 and newer.
     pt_PT: |-
-      - SABnzbd 5.0.3 includes the fifth major release updates with NNTP pipelining, direct write, a reworked cache, safer processing, and platform updates.
-      - Fixes in 5.0.1 through 5.0.3 cover new-install NZB fetching, queue loading after upgrade, duplicate nzo_id handling, RSS priority, duplicate filename stalls, IPv6 binding, and post-processing queue saves.
-      - The linuxserver/sabnzbd:5.0.3 Docker image tag was published on 2026-05-21.
+      - SABnzbd 5.2.0 reworks download and post-processing: data can be written directly to disk, par2cmdline is built in (verify while downloading and repair in place), and indexer search/download is available inside the UI.
+      - Fixes multiple vulnerabilities (GHSA-rpwc-qfxm-7h2v, GHSA-c5x2-896f-g5g8, GHSA-73q2-vw82-jr46, GHSA-727m-c877-c8gf); scripts no longer receive command-line arguments (use SAB_* environment variables) and download folders may no longer be inside the program directory.
+      - The linuxserver/sabnzbd:5.2.0 Docker image tag was published for amd64 and arm64. You can upgrade directly from SABnzbd 3.0.0 and newer.
     ru_RU: |-
-      - SABnzbd 5.0.3 includes the fifth major release updates with NNTP pipelining, direct write, a reworked cache, safer processing, and platform updates.
-      - Fixes in 5.0.1 through 5.0.3 cover new-install NZB fetching, queue loading after upgrade, duplicate nzo_id handling, RSS priority, duplicate filename stalls, IPv6 binding, and post-processing queue saves.
-      - The linuxserver/sabnzbd:5.0.3 Docker image tag was published on 2026-05-21.
+      - SABnzbd 5.2.0 reworks download and post-processing: data can be written directly to disk, par2cmdline is built in (verify while downloading and repair in place), and indexer search/download is available inside the UI.
+      - Fixes multiple vulnerabilities (GHSA-rpwc-qfxm-7h2v, GHSA-c5x2-896f-g5g8, GHSA-73q2-vw82-jr46, GHSA-727m-c877-c8gf); scripts no longer receive command-line arguments (use SAB_* environment variables) and download folders may no longer be inside the program directory.
+      - The linuxserver/sabnzbd:5.2.0 Docker image tag was published for amd64 and arm64. You can upgrade directly from SABnzbd 3.0.0 and newer.
     tr_TR: |-
-      - SABnzbd 5.0.3 includes the fifth major release updates with NNTP pipelining, direct write, a reworked cache, safer processing, and platform updates.
-      - Fixes in 5.0.1 through 5.0.3 cover new-install NZB fetching, queue loading after upgrade, duplicate nzo_id handling, RSS priority, duplicate filename stalls, IPv6 binding, and post-processing queue saves.
-      - The linuxserver/sabnzbd:5.0.3 Docker image tag was published on 2026-05-21.
+      - SABnzbd 5.2.0 reworks download and post-processing: data can be written directly to disk, par2cmdline is built in (verify while downloading and repair in place), and indexer search/download is available inside the UI.
+      - Fixes multiple vulnerabilities (GHSA-rpwc-qfxm-7h2v, GHSA-c5x2-896f-g5g8, GHSA-73q2-vw82-jr46, GHSA-727m-c877-c8gf); scripts no longer receive command-line arguments (use SAB_* environment variables) and download folders may no longer be inside the program directory.
+      - The linuxserver/sabnzbd:5.2.0 Docker image tag was published for amd64 and arm64. You can upgrade directly from SABnzbd 3.0.0 and newer.
   website: "https://sabnzbd.org"
   repo: "https://github.com/sabnzbd/sabnzbd"
   support: "https://forums.sabnzbd.org"
