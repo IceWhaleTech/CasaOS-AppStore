@@ -1,0 +1,149 @@
+name: openmule
+services:
+  openmule:
+    image: muttlabs/openmule:0.1.2
+    container_name: openmule
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      TZ: $TZ
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    ports:
+      - target: 4680
+        published: "4680"
+        protocol: tcp
+      - target: 4662
+        published: "4662"
+        protocol: tcp
+      - target: 4672
+        published: "4672"
+        protocol: udp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /config
+      - type: bind
+        source: /DATA/AppData/$AppID/temp
+        target: /data/temp
+      - type: bind
+        source: /DATA/Downloads/openmule
+        target: /data/incoming
+    depends_on:
+      openmule-init:
+        condition: service_completed_successfully
+    x-casaos:
+      envs:
+        - container: TZ
+          description:
+            en_US: Time zone, for the hours of the speed schedule
+      ports:
+        - container: "4680"
+          description:
+            en_US: Web interface
+        - container: "4662"
+          description:
+            en_US: eD2K connections (TCP). Keep the same number on both sides.
+        - container: "4672"
+          description:
+            en_US: Kad and eD2K (UDP). Keep the same number on both sides.
+      volumes:
+        - container: /config
+          description:
+            en_US: Settings, identity, credits and server list
+        - container: /data/temp
+          description:
+            en_US: Unfinished downloads
+        - container: /data/incoming
+          description:
+            en_US: Finished downloads. Everything in this folder is shared.
+
+  # openmule runs as UID 1000, but Docker creates bind-mounted folders as root.
+  openmule-init:
+    image: muttlabs/openmule:0.1.2
+    container_name: openmule-init
+    restart: "no"
+    user: "0:0"
+    network_mode: none
+    healthcheck:
+      disable: true
+    entrypoint: ["/bin/chown", "1000:1000", "/config", "/data/temp", "/data/incoming"]
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /config
+      - type: bind
+        source: /DATA/AppData/$AppID/temp
+        target: /data/temp
+      - type: bind
+        source: /DATA/Downloads/openmule
+        target: /data/incoming
+
+x-casaos:
+  id: io.muttlabs.openmule
+  main: openmule
+  index: /
+  port_map: "4680"
+  scheme: http
+  author: Muttlabs
+  developer: Muttlabs
+  category: Media
+  architectures:
+    - amd64
+    - arm64
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/openmule/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/openmule/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/openmule/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/openmule/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/openmule/screenshot-3.png
+  title:
+    en_US: openmule
+  tagline:
+    en_US: Client for the eD2K and Kad networks
+    es_ES: Cliente para las redes eD2K y Kad
+  description:
+    en_US: |
+      openmule is a client for the eD2K and Kad networks, written from scratch in Rust. It shares files with everyone using eMule and aMule. It has no ads or telemetry.
+
+      - Searches eD2K servers and the Kad network at once.
+      - Plays videos and music in the browser, with subtitles.
+      - Works with Sonarr and Radarr.
+      - Imports credits, servers and unfinished downloads from eMule or aMule.
+      - Changes the speed limits by itself, by days and hours.
+
+      openmule is an independent project, not affiliated with eMule or aMule.
+    es_ES: |
+      openmule es un cliente para las redes eD2K y Kad, escrito desde cero en Rust. Comparte archivos con todos los que usan eMule y aMule. No tiene anuncios ni telemetría.
+
+      - Busca a la vez en los servidores eD2K y en la red Kad.
+      - Reproduce vídeos y música en el navegador, con subtítulos.
+      - Funciona con Sonarr y Radarr.
+      - Importa créditos, servidores y descargas sin terminar de eMule o aMule.
+      - Cambia los límites de velocidad por sí solo, por días y horas.
+
+      openmule es un proyecto independiente, sin relación con eMule ni aMule.
+  tips:
+    before_install:
+      en_US: |
+        The web interface asks for an access token. It is made on the first start: look for it in the log of the openmule container.
+
+        For faster downloads, forward TCP 4662 and UDP 4672 on your router to this device.
+
+        Finished downloads go to `/DATA/Downloads/openmule`, and everything in that folder is shared.
+      es_ES: |
+        La interfaz web pide un token de acceso. Se crea en el primer arranque: búscalo en el registro del contenedor openmule.
+
+        Para descargar más rápido, abre en el router los puertos TCP 4662 y UDP 4672 hacia este dispositivo.
+
+        Las descargas terminadas van a `/DATA/Downloads/openmule`, y todo lo que hay en esa carpeta se comparte.
+  version: "0.1.2"
+  update_at: "2026-12-25"
+  release_notes:
+    en_US: First version in this store.
+  website: https://openmule.muttlabs.io
+  repo: https://github.com/muttlabs/openmule
+  support: https://github.com/muttlabs/openmule/issues
+  docs: https://github.com/muttlabs/openmule/blob/main/docs/guide/docker.md
