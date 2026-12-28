@@ -1,7 +1,7 @@
 name: upload-assistant
 services:
   upload-assistant:
-    image: ghcr.io/wastaken7/upload-assistant:v4.9
+    image: ghcr.io/wastaken7/upload-assistant:v5.4
     container_name: upload-assistant
     command: ["--webui", "0.0.0.0:5000"]
     restart: unless-stopped
@@ -34,10 +34,15 @@ x-casaos:
   index: /
   port_map: "5000"
   scheme: http
-  version: "4.9.0"
-  update_at: "2026-11-07"
+  version: "5.4"
+  update_at: "2026-12-24"
   release_notes:
-    en_US: First version in the ZimaOS App Store.
+    en_US: |
+      Updated to 5.4: new AnimeCove and RetroToon World trackers, Luminarr
+      banned groups and encode rules, many tracker fixes and WebUI/performance
+      improvements.
+      Breaking change from 5.3: RetroFlix now requires a profile API key in the
+      configuration (username/password are no longer used).
   architectures:
     - amd64
     - arm64
