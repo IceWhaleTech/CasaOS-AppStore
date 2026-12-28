@@ -1,7 +1,7 @@
 name: kontolupe
 services:
   kontolupe:
-    image: ghcr.io/t0m5d1n3r/kontolupe-server:1.1.0
+    image: ghcr.io/t0m5d1n3r/kontolupe-server:1.2.0
     container_name: kontolupe
     deploy:
       resources:
@@ -135,15 +135,17 @@ x-casaos:
   index: /
   title:
     en_US: Kontolupe
-  version: "1.1.0"
-  update_at: "2026-12-13"
+  version: "1.2.0"
+  update_at: "2026-12-15"
   release_notes:
     en_US: |-
-      - v1.1.0 renames the project from Finance Console to Kontolupe and adds a new logo.
-      - The user interface is now available in 12 languages.
+      - Paperless-ngx can now be used as a tax archive: tax tags per year, private/business tags and a document checklist.
+      - Fixes connection test and upload failing with HTTP 406 on current Paperless-ngx 2.x.
+      - Tax groups recognise many more payees and no longer mix up some donations and craftsmen's services.
     de_DE: |-
-      - v1.1.0 benennt das Projekt von Finance Console in Kontolupe um und bringt ein neues Logo.
-      - Die Oberfläche gibt es jetzt in 12 Sprachen.
+      - Paperless-ngx lässt sich jetzt als Steuerablage nutzen: Steuer-Tags je Jahr, Privat/Gewerblich und Beleg-Checkliste.
+      - Verbindungstest und Upload scheitern mit aktuellem Paperless-ngx 2.x nicht mehr an HTTP 406.
+      - Die Steuerbereiche erkennen viel mehr Empfänger und ordnen Spenden und Handwerkerleistungen richtig zu.
   website: "https://github.com/t0m5d1n3r/kontolupe-server"
   repo: "https://github.com/t0m5d1n3r/kontolupe-server"
   support: "https://github.com/t0m5d1n3r/kontolupe-server/issues"
