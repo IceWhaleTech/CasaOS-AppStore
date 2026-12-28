@@ -5,7 +5,7 @@ services:
       PGID: $PGID
       PUID: $PUID
       TZ: $TZ
-    image: linuxserver/syncthing:1.29.7
+    image: linuxserver/syncthing:2.2.0
     deploy:
       resources:
         reservations:
@@ -294,39 +294,39 @@ x-casaos:
     en_US: Syncthing
   index: /
   port_map: "8384"
-  version: "1.29.7"
-  update_at: "2025-06-14"
+  version: "2.2.0"
+  update_at: "2026-12-08"
   release_notes:
     en_US: |-
-      Syncthing 1.29.7 is an upstream release; see official release notes for detailed fixes and changes.
+      Syncthing 2.2.0 is a major upstream release (v2.x series, includes security fixes). On first start the database is migrated from LevelDB to SQLite, which can take a while on large setups; back up /config before upgrading, as downgrading to v1 requires restoring that backup. See official release notes for details.
     en_GB: |-
-      Syncthing 1.29.7 is an upstream release; see official release notes for detailed fixes and changes.
+      Syncthing 2.2.0 is a major upstream release (v2.x series, includes security fixes). On first start the database is migrated from LevelDB to SQLite, which can take a while on large setups; back up /config before upgrading, as downgrading to v1 requires restoring that backup. See official release notes for details.
     it_IT: |-
-      Syncthing 1.29.7 è una versione upstream; vedere le note di rilascio ufficiali per correzioni e modifiche dettagliate.
+      Syncthing 2.2.0 è una release upstream importante (serie v2.x, con correzioni di sicurezza). Al primo avvio il database viene migrato da LevelDB a SQLite, operazione che può richiedere tempo su installazioni di grandi dimensioni; eseguire il backup di /config prima dell'aggiornamento, poiché il ritorno alla v1 richiede il ripristino di tale backup. Vedere le note di rilascio ufficiali per i dettagli.
     nb_NO: |-
-      Syncthing 1.29.7 er en oppstrømsutgivelse; se offisielle versjonsmerknader for detaljerte rettelser og endringer.
+      Syncthing 2.2.0 er en viktig oppstrømsutgivelse (v2.x-serien, med sikkerhetsrettelser). Ved første oppstart migreres databasen fra LevelDB til SQLite, noe som kan ta tid for store oppsett; ta sikkerhetskopi av /config før oppgradering, siden nedgradering til v1 krever gjenoppretting av denne kopien. Se offisielle versjonsmerknader for detaljer.
     zh_CN: |-
-      Syncthing 1.29.7 是上游发布版本；详细修复和变更请参考官方 release notes。
+      Syncthing 2.2.0 是上游重要版本（v2.x 系列，包含安全修复）。首次启动时数据库会从 LevelDB 迁移到 SQLite，大型实例可能需要较长时间；升级前请备份 /config 目录，因为降级回 v1 需要还原该备份。详细变更请参考官方 release notes。
     ja_JP: |-
-      Syncthing 1.29.7 は upstream release です。詳細な修正と変更は公式 release notes を参照してください。
+      Syncthing 2.2.0 はアップストリームのメジャーリリースです（v2.x 系、セキュリティ修正を含む）。初回起動時にデータベースが LevelDB から SQLite へ移行され、大規模な環境では時間がかかる場合があります。v1 へのダウングレードにはバックアップの復元が必要なため、アップグレード前に /config をバックアップしてください。詳細は公式 release notes を参照してください。
     ko_KR: |-
-      Syncthing 1.29.7은 upstream release입니다. 자세한 수정 사항과 변경 사항은 공식 release notes를 참조하세요.
+      Syncthing 2.2.0은 업스트림 주요 릴리스(v2.x 계열, 보안 수정 포함)입니다. 첫 실행 시 데이터베이스가 LevelDB에서 SQLite로 마이그레이션되며 대규모 환경에서는 시간이 걸릴 수 있습니다. v1으로 다운그레이드하려면 백업 복원이 필요하므로 업그레이드 전에 /config를 백업하세요. 자세한 내용은 공식 release notes를 참조하세요.
     fr_FR: |-
-      Syncthing 1.29.7 est une release upstream; consultez les release notes officielles pour les correctifs et changements detailles.
+      Syncthing 2.2.0 est une version majeure en amont (série v2.x, avec correctifs de sécurité). Au premier démarrage, la base de données est migrée de LevelDB vers SQLite, ce qui peut être long pour de grandes installations ; sauvegardez /config avant la mise à jour, car un retour vers la v1 nécessite la restauration de cette sauvegarde. Consultez les release notes officielles pour plus de détails.
     de_DE: |-
-      Syncthing 1.29.7 ist ein upstream Release; detaillierte Korrekturen und Aenderungen stehen in den offiziellen release notes.
+      Syncthing 2.2.0 ist ein wichtiges Upstream-Release (v2.x-Reihe, inklusive Sicherheitskorrekturen). Beim ersten Start wird die Datenbank von LevelDB auf SQLite migriert, was bei großen Installationen dauern kann; sichern Sie /config vor dem Upgrade, da ein Downgrade auf v1 die Wiederherstellung dieses Backups erfordert. Details finden Sie in den offiziellen Release Notes.
     sv_SE: |-
-      Syncthing 1.29.7 är en uppströmsversion; se officiella release notes för detaljerade korrigeringar och ändringar.
+      Syncthing 2.2.0 är en större uppströmsutgåva (v2.x-serien, med säkerhetskorrigeringar). Vid första start migreras databasen från LevelDB till SQLite, vilket kan ta tid vid stora installationer; säkerhetskopiera /config före uppgradering, eftersom en nedgradering till v1 kräver att kopian återställs. Se officiella release notes för detaljer.
     el_GR: |-
-      Το Syncthing 1.29.7 είναι μια upstream κυκλοφορία. δείτε τις επίσημες σημειώσεις έκδοσης για λεπτομερείς διορθώσεις και αλλαγές.
+      Το Syncthing 2.2.0 είναι μια σημαντική upstream κυκλοφορία (σειρά v2.x, με διορθώσεις ασφαλείας). Κατά την πρώτη εκκίνηση η βάση δεδομένων μεταφέρεται από LevelDB σε SQLite, κάτι που μπορεί να διαρκέσει σε μεγάλες εγκαταστάσεις· δημιουργήστε αντίγραφο ασφαλείας του /config πριν την αναβάθμιση, καθώς η υποβάθμιση σε v1 απαιτεί επαναφορά αυτού του αντιγράφου. Δείτε τις επίσημες σημειώσεις έκδοσης για λεπτομέρειες.
     hr_HR: |-
-      Syncthing 1.29.7 je uzvodno izdanje; pogledajte službene napomene o izdanju za detaljne popravke i promjene.
+      Syncthing 2.2.0 je važno uzvodno izdanje (serija v2.x, sa sigurnosnim ispravcima). Pri prvom pokretanju baza podataka se migrira s LevelDB na SQLite, što može potrajati kod velikih postavki; napravite sigurnosnu kopiju /config prije nadogradnje jer vraćanje na v1 zahtijeva obnovu te kopije. Pogledajte službene napomene o izdanju za pojedinosti.
     pt_PT: |-
-      Syncthing 1.29.7 é uma versão upstream; consulte as notas de lançamento oficiais para correções e alterações detalhadas.
+      O Syncthing 2.2.0 é uma versão upstream importante (série v2.x, com correções de segurança). No primeiro arranque a base de dados é migrada de LevelDB para SQLite, o que pode demorar em instalações grandes; faça uma cópia de segurança de /config antes de atualizar, pois a reversão para a v1 exige restaurar essa cópia. Consulte as notas de lançamento oficiais para detalhes.
     ru_RU: |-
-      Syncthing 1.29.7 — это вышестоящая версия; подробные исправления и изменения см. в официальных примечаниях к выпуску.
+      Syncthing 2.2.0 — значительный вышестоящий выпуск (линейка v2.x, включая исправления безопасности). При первом запуске база данных переносится с LevelDB на SQLite, что может занять время на больших установках; перед обновлением сделайте резервную копию /config, так как откат на v1 требует её восстановления. Подробности см. в официальных примечаниях к выпуску.
     tr_TR: |-
-      1.29.7 senkronizasyonu bir yukarı akış sürümüdür; ayrıntılı düzeltmeler ve değişiklikler için resmi sürüm notlarına bakın.
+      Syncthing 2.2.0 önemli bir yukarı akış sürümüdür (v2.x serisi, güvenlik düzeltmeleri içerir). İlk başlatmada veritabanı LevelDB'den SQLite'a taşınır; büyük kurulumlarda bu işlem uzun sürebilir. v1'e geri dönüş bu yedeğin geri yüklenmesini gerektirdiğinden, güncellemeden önce /config dizinini yedekleyin. Ayrıntılar için resmi sürüm notlarına bakın.
   website: "https://syncthing.net"
   repo: "https://github.com/syncthing/syncthing"
   support: "https://forum.syncthing.net"
