@@ -3,7 +3,7 @@ name: minecraft-stats
 services:
   minecraft-stats:
     container_name: minecraft-stats
-    image: ghcr.io/aggthelegoman/minecraft-stats-js:0.1.1
+    image: ghcr.io/aggthelegoman/minecraft-stats-js:latest
     restart: unless-stopped
     depends_on:
       minecraft-stats-db:
@@ -24,10 +24,23 @@ services:
       SESSION_SECRET: change-this-session-secret-to-a-long-random-string
       SITE_TITLE: Minecraft Server Stats
       FETCH_HEADS_ON_DEMAND: "1"
+      # Used by the bundled stats/advancement sync scripts.
+      WORLD_PATH: /server/world
+      USER_CACHE_PATH: /server/usercache.json
+      # Optional overrides for non-standard layouts (e.g. world/players/stats).
+      # STATS_PATH: /server/world/stats
+      # ADVANCEMENTS_PATH: /server/world/advancements
     volumes:
       - type: bind
         source: /DATA/AppData/$AppID/skins
         target: /app/player_skins
+      # Read-only Minecraft server root. CHANGE the source to the folder that
+      # contains both world/ and usercache.json, not the world folder itself.
+      # Keep WORLD_PATH=/server/world.
+      - type: bind
+        source: /DATA/Server/minecraft
+        target: /server
+        read_only: true
     networks:
       - minecraft-stats-net
     x-casaos:
@@ -58,6 +71,9 @@ services:
         - container: /app/player_skins
           description:
             en_US: Cached player head images. Safe to delete.
+        - container: /server
+          description:
+            en_US: Read-only Minecraft server root. Must contain both world/ and usercache.json.
 
   minecraft-stats-db:
     container_name: minecraft-stats-db
@@ -101,9 +117,8 @@ x-casaos:
       used by 1.13 and newer.
 
       A MariaDB database is bundled. On first start the app creates its tables
-      automatically. Use the Python ingestion scripts from the project README
-      to copy the server's world/stats and world/advancements folders into the
-      database.
+      automatically. Mount the server root read-only and run the sync from
+      /admin to import world/stats, world/advancements and usercache.json.
   developer: aggthelegoman
   icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/MinecraftStats/icon.png
   thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/MinecraftStats/thumbnail.png
@@ -118,13 +133,24 @@ x-casaos:
         session secret before first start. The bundled database only reads its
         passwords when its data folder is first created; changing them later
         requires changing them inside MariaDB as well.
+
+        To import stats and player names, point the /server mount at your
+        Minecraft server root (the folder that contains both world/ and
+        usercache.json). Then open /admin, set the world path to
+        /server/world, and run Sync now. For non-standard layouts, set the
+        Stats/Advancements folder fields in /admin (or STATS_PATH /
+        ADVANCEMENTS_PATH env vars).
+
+        This listing follows the latest image tag and pins the digest when the
+        store catalog is rebuilt, so reinstall/update the app from CasaOS to
+        pick up newer builds.
   title:
     en_US: Minecraft Stats
   index: /
   scheme: http
   port_map: "8781"
-  version: "0.1.1"
-  update_at: "2026-12-07"
+  version: "0.1.2"
+  update_at: "2026-12-27"
   website: https://github.com/aggthelegoman/minecraft-stats-js
   repo: https://github.com/aggthelegoman/minecraft-stats-js
   support: https://github.com/aggthelegoman/minecraft-stats-js/issues
