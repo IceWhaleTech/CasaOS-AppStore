@@ -1,7 +1,7 @@
 name: nginxproxymanager
 services:
   nginxproxymanager:
-    image: jc21/nginx-proxy-manager:2.13.5
+    image: jc21/nginx-proxy-manager:2.17.1
     deploy:
       resources:
         reservations:
@@ -57,7 +57,6 @@ x-casaos:
   architectures:
     - amd64
     - arm64
-    - arm
   main: nginxproxymanager
   author: ZimaOS Team
   category: Networking
@@ -125,69 +124,84 @@ x-casaos:
     zh_CN: Nginx 代理管理器
   index: /
   port_map: "81"
-  version: "2.13.5"
-  update_at: "2025-11-18"
+  version: "2.17.1"
+  update_at: "2026-12-22"
   release_notes:
     en_US: |-
-      - v2.13.5 adds Vietnamese and Italian locales, with Dutch added and Polish, Russian, Slovak, and Chinese translations updated.
-      - Fixes include web crashes when viewing Custom Certificates and translation text spacing issues.
-      - Upgrade notifications, mobile UI/UX improvements, certbot-azure-dns updates, and refreshed OpenResty, Certbot, and s6-overlay components are included.
+      - v2.17.1 refreshes the base image with OpenResty 1.31.9.1 (including nginx2root backported fixes), Certbot 5.10.0 and s6-overlay 3.2.3.2.
+      - Fixed SSL toggles resetting to off when requesting a new certificate while creating a host.
+      - Nginx variables were moved into their own include file and the forward_host variable was re-added.
+      - Certbot was updated: DNS plugins may need dependency tweaks. 32-bit ARM (armv7) is no longer supported since v2.14.
     en_GB: |-
-      - v2.13.5 adds Vietnamese and Italian locales, with Dutch added and Polish, Russian, Slovak, and Chinese translations updated.
-      - Fixes include web crashes when viewing Custom Certificates and translation text spacing issues.
-      - Upgrade notifications, mobile UI/UX improvements, certbot-azure-dns updates, and refreshed OpenResty, Certbot, and s6-overlay components are included.
+      - v2.17.1 refreshes the base image with OpenResty 1.31.9.1 (including nginx2root backported fixes), Certbot 5.10.0 and s6-overlay 3.2.3.2.
+      - Fixed SSL toggles resetting to off when requesting a new certificate whilst creating a host.
+      - Nginx variables were moved into their own include file and the forward_host variable was re-added.
+      - Certbot was updated: DNS plugins may need dependency tweaks. 32-bit ARM (armv7) is no longer supported since v2.14.
     it_IT: |-
-      - v2.13.5 aggiunge le versioni locali vietnamita e italiana, con l'aggiunta dell'olandese e l'aggiornamento delle traduzioni polacca, russa, slovacca e cinese.
-      - Le correzioni includono arresti anomali del Web durante la visualizzazione di certificati personalizzati e problemi di spaziatura del testo di traduzione.
-      - Sono inclusi notifiche di aggiornamento, miglioramenti UI/UX mobili, aggiornamenti certbot-azure-dns e componenti OpenResty, Certbot e s6-overlay aggiornati.
+      - v2.17.1 aggiorna l'immagine di base con OpenResty 1.31.9.1 (con le correzioni backportate da nginx2root), Certbot 5.10.0 e s6-overlay 3.2.3.2.
+      - Risolto il problema per cui gli interruttori SSL tornavano su off quando si richiedeva un nuovo certificato durante la creazione di un host.
+      - Le variabili Nginx sono state spostate in un file include dedicato e la variabile forward_host è stata reintrodotta.
+      - Certbot è stato aggiornato: i plugin DNS potrebbero richiedere modifiche alle dipendenze. ARM a 32 bit (armv7) non è più supportato da v2.14.
     nb_NO: |-
-      - v2.13.5 legger til vietnamesiske og italienske lokaliteter, med nederlandsk lagt til og polske, russiske, slovakiske og kinesiske oversettelser oppdatert.
-      - Rettelser inkluderer nettkrasj ved visning av tilpassede sertifikater og problemer med oversettelse av tekstavstand.
-      - Oppgraderingsvarsler, mobile UI/UX forbedringer, certbot-azure-dns oppdateringer og oppdaterte OpenResty, Certbot og s6-overlay komponenter er inkludert.
+      - v2.17.1 oppdaterer basis-imaget med OpenResty 1.31.9.1 (inkludert backportede rettelser fra nginx2root), Certbot 5.10.0 og s6-overlay 3.2.3.2.
+      - Rettet at SSL-brytere tilbakestilles til av når man ber om et nytt sertifikat ved oppretting av en vert.
+      - Nginx-variabler er flyttet til en egen include-fil og forward_host-variabelen er lagt tilbake.
+      - Certbot er oppdatert: DNS-plugins kan trenge justeringer av avhengigheter. 32-biters ARM (armv7) støttes ikke lenger fra v2.14.
     zh_CN: |-
-      - v2.13.5 增加了 Vietnamese 和 Italian locales，同时新增 Dutch，并更新 Polish、Russian、Slovak 和 Chinese translations。
-      - 修复了查看 Custom Certificates 时 web crashes 和 translation text spacing issues。
-      - 包含 upgrade notifications、mobile UI/UX 改进、certbot-azure-dns 更新，以及刷新的 OpenResty、Certbot 和 s6-overlay 组件。
+      - v2.17.1 更新基础镜像：OpenResty 1.31.9.1（包含 nginx2root 回合修复）、Certbot 5.10.0 以及 s6-overlay 3.2.3.2。
+      - 修复创建主机时申请新证书会导致 SSL 开关重置为关闭的问题。
+      - Nginx 变量已移至单独的 include 文件，并重新加入 forward_host 变量。
+      - Certbot 已更新：DNS 插件可能需要调整依赖。自 v2.14 起不再支持 32 位 ARM（armv7）。
     ja_JP: |-
-      - v2.13.5 は Vietnamese と Italian locales を追加し、Dutch を追加、Polish、Russian、Slovak、Chinese translations を更新します。
-      - Custom Certificates 表示時の web crashes と translation text spacing issues が修正されました。
-      - upgrade notifications、mobile UI/UX 改善、certbot-azure-dns 更新、更新された OpenResty、Certbot、s6-overlay コンポーネントが含まれます。
+      - v2.17.1 ではベースイメージが更新され、OpenResty 1.31.9.1（nginx2root のバックポート修正を含む）、Certbot 5.10.0、s6-overlay 3.2.3.2 になりました。
+      - ホスト作成時に新しい証明書を要求すると SSL トグルがオフに戻ってしまう問題を修正しました。
+      - Nginx 変数を専用の include ファイルに移動し、forward_host 変数を再追加しました。
+      - Certbot が更新されました。DNS プラグインは依存関係の調整が必要な場合があります。32 ビット ARM（armv7）は v2.14 以降サポートされなくなりました。
     ko_KR: |-
-      - v2.13.5는 Vietnamese 및 Italian locales를 추가하고 Dutch를 추가하며 Polish, Russian, Slovak, Chinese translations를 업데이트합니다.
-      - Custom Certificates 보기 중 web crashes와 translation text spacing issues가 수정되었습니다.
-      - upgrade notifications, mobile UI/UX 개선, certbot-azure-dns 업데이트, 갱신된 OpenResty, Certbot, s6-overlay 구성 요소가 포함됩니다.
+      - v2.17.1은 OpenResty 1.31.9.1(nginx2root 백포트 수정 포함), Certbot 5.10.0, s6-overlay 3.2.3.2로 기본 이미지를 갱신했습니다.
+      - 호스트 생성 중 새 인증서를 요청할 때 SSL 토글이 꺼짐으로 초기화되는 문제를 수정했습니다.
+      - Nginx 변수를 별도의 include 파일로 이동하고 forward_host 변수를 다시 추가했습니다.
+      - Certbot이 업데이트되었습니다. DNS 플러그인은 종속성 조정이 필요할 수 있습니다. 32비트 ARM(armv7)은 v2.14부터 더 이상 지원되지 않습니다.
     fr_FR: |-
-      - v2.13.5 ajoute Vietnamese et Italian locales, ajoute Dutch et met a jour Polish, Russian, Slovak et Chinese translations.
-      - Les web crashes lors de l'affichage de Custom Certificates et les translation text spacing issues ont ete corriges.
-      - Inclut upgrade notifications, des ameliorations mobile UI/UX, des mises a jour certbot-azure-dns et des composants OpenResty, Certbot et s6-overlay rafraichis.
+      - v2.17.1 actualise l'image de base avec OpenResty 1.31.9.1 (incluant les correctifs rétroportés de nginx2root), Certbot 5.10.0 et s6-overlay 3.2.3.2.
+      - Correction des interrupteurs SSL qui revenaient sur off lors de la demande d'un nouveau certificat pendant la création d'un hôte.
+      - Les variables Nginx ont été déplacées dans un fichier include dédié et la variable forward_host a été réintroduite.
+      - Certbot a été mis à jour : les plugins DNS peuvent nécessiter des ajustements de dépendances. ARM 32 bits (armv7) n'est plus pris en charge depuis la v2.14.
     de_DE: |-
-      - v2.13.5 fuegt Vietnamese und Italian locales hinzu, ergaenzt Dutch und aktualisiert Polish, Russian, Slovak und Chinese translations.
-      - Behoben wurden web crashes beim Anzeigen von Custom Certificates und translation text spacing issues.
-      - Enthalten sind upgrade notifications, mobile UI/UX-Verbesserungen, certbot-azure-dns-Updates sowie aktualisierte OpenResty-, Certbot- und s6-overlay-Komponenten.
+      - v2.17.1 aktualisiert das Basis-Image auf OpenResty 1.31.9.1 (inklusive der zurückportierten nginx2root-Fixes), Certbot 5.10.0 und s6-overlay 3.2.3.2.
+      - Behoben: SSL-Schalter wurden beim Anfordern eines neuen Zertifikats während der Host-Erstellung auf Aus zurückgesetzt.
+      - Die Nginx-Variablen wurden in eine eigene Include-Datei verschoben und die Variable forward_host wieder hinzugefügt.
+      - Certbot wurde aktualisiert: DNS-Plugins benötigen möglicherweise Anpassungen der Abhängigkeiten. 32-Bit-ARM (armv7) wird seit v2.14 nicht mehr unterstützt.
     sv_SE: |-
-      - v2.13.5 lägger till vietnamesiska och italienska språk, med holländska tillagda och polska, ryska, slovakiska och kinesiska översättningar uppdaterade.
-      - Korrigeringar inkluderar webbkrascher vid visning av anpassade certifikat och problem med översättningstextavstånd.
-      - Uppgraderingsmeddelanden, mobila UI/UX förbättringar, certbot-azure-dns uppdateringar och uppdaterade OpenResty, Certbot och s6-overlay komponenter ingår.
+      - v2.17.1 uppdaterar basavbildningen med OpenResty 1.31.9.1 (inklusive bakåtporterade nginx2root-fixar), Certbot 5.10.0 och s6-overlay 3.2.3.2.
+      - Åtgärdat att SSL-reglage sätts till av när ett nytt certifikat begärs vid skapande av en värd.
+      - Nginx-variabler har flyttats till en egen include-fil och variabeln forward_host har lagts tillbaka.
+      - Certbot har uppdaterats: DNS-plugin kan behöva justerade beroenden. 32-bitars ARM (armv7) stöds inte längre från v2.14.
     el_GR: |-
-      - Το v2.13.5 προσθέτει βιετναμέζικα και ιταλικά τοπικά, με προσθήκη Ολλανδικών και ενημερωμένες μεταφράσεις στα Πολωνικά, Ρωσικά, Σλοβακικά και Κινέζικα.
-      - Οι διορθώσεις περιλαμβάνουν σφάλματα ιστού κατά την προβολή προσαρμοσμένων πιστοποιητικών και ζητήματα απόστασης κειμένου μετάφρασης.
-      - Περιλαμβάνονται ειδοποιήσεις αναβάθμισης, βελτιώσεις UI/UX για κινητά, ενημερώσεις certbot-azure-dns και ανανεωμένα στοιχεία OpenResty, Certbot και s6-overlay.
+      - Το v2.17.1 ανανεώνει τη βασική εικόνα με OpenResty 1.31.9.1 (με τα backported fixes του nginx2root), Certbot 5.10.0 και s6-overlay 3.2.3.2.
+      - Διορθώθηκε η επαναφορά των διακοπτών SSL σε off κατά την αίτηση νέου πιστοποιητικού στη δημιουργία κεντρικού υπολογιστή.
+      - Οι μεταβλητές Nginx μετακινήθηκαν σε δικό τους αρχείο include και η μεταβλητή forward_host προστέθηκε ξανά.
+      - Το Certbot ενημερώθηκε: τα DNS plugins ίσως χρειάζονται προσαρμογές εξαρτήσεων. Το 32-bit ARM (armv7) δεν υποστηρίζεται πλέον από την v2.14.
     hr_HR: |-
-      - v2.13.5 dodaje vijetnamske i talijanske lokalitete, s dodanim nizozemskim i ažuriranim prijevodima na poljski, ruski, slovački i kineski.
-      - Popravci uključuju rušenje weba prilikom pregledavanja prilagođenih certifikata i probleme s razmacima u tekstu prijevoda.
-      - Uključene su obavijesti o nadogradnji, mobilna UI/UX poboljšanja, certbot-azure-dns ažuriranja i osvježene OpenResty, Certbot i s6-overlay komponente.
+      - v2.17.1 osvježava osnovnu sliku s OpenResty 1.31.9.1 (uključujući backportane ispravke iz nginx2root), Certbot 5.10.0 i s6-overlay 3.2.3.2.
+      - Ispravljeno je vraćanje SSL prekidača na isključeno pri traženju novog certifikata tijekom stvaranja hosta.
+      - Nginx varijable su premještene u zasebnu include datoteku, a varijabla forward_host je ponovno dodana.
+      - Certbot je ažuriran: DNS dodaci mogu zahtijevati prilagodbe ovisnosti. 32-bitni ARM (armv7) više se ne podržava od v2.14.
     pt_PT: |-
-      - v2.13.5 acrescenta as localizações vietnamita e italiana, com o holandês adicionado e as traduções para polaco, russo, eslovaco e chinês atualizadas.
-      - As correções incluem falhas na web ao visualizar certificados personalizados e problemas de espaçamento de texto de tradução.
-      - Estão incluídas notificações de atualização, melhorias móveis UI/UX, atualizações certbot-azure-dns e componentes atualizados OpenResty, Certbot e s6-overlay.
+      - v2.17.1 atualiza a imagem base com OpenResty 1.31.9.1 (incluindo correções backportadas do nginx2root), Certbot 5.10.0 e s6-overlay 3.2.3.2.
+      - Corrigido o problema em que os interruptores SSL voltavam para off ao pedir um novo certificado durante a criação de um host.
+      - As variáveis Nginx foram movidas para um ficheiro include próprio e a variável forward_host foi adicionada novamente.
+      - O Certbot foi atualizado: os plugins de DNS podem precisar de ajustes nas dependências. ARM de 32 bits (armv7) já não é suportado desde a v2.14.
     ru_RU: |-
-      - v2.13.5 добавляет вьетнамский и итальянский языки, добавлен голландский и обновлены польский, русский, словацкий и китайский переводы.
-      - Исправления включают сбои в работе сети при просмотре пользовательских сертификатов и проблемы с расстоянием между текстами при переводе.
-      - Включены уведомления об обновлениях, улучшения мобильных UI/UX, обновления certbot-azure-dns и обновленные компоненты OpenResty, Certbot и s6-overlay.
+      - v2.17.1 обновляет базовый образ: OpenResty 1.31.9.1 (включая бэкпортированные исправления nginx2root), Certbot 5.10.0 и s6-overlay 3.2.3.2.
+      - Исправлено: переключатели SSL сбрасывались в положение «выкл» при запросе нового сертификата при создании хоста.
+      - Переменные Nginx вынесены в отдельный include-файл, а переменная forward_host вновь добавлена.
+      - Certbot обновлён: для DNS-плагинов может потребоваться корректировка зависимостей. 32-битный ARM (armv7) больше не поддерживается начиная с v2.14.
     tr_TR: |-
-      - v2.13.5 Vietnamca ve İtalyanca yerel ayarları ekler; Felemenkçe eklenir ve Lehçe, Rusça, Slovakça ve Çince çeviriler güncellenir.
-      - Düzeltmeler, Özel Sertifikaları görüntülerken web çökmelerini ve çeviri metni aralığı sorunlarını içerir.
-      - Yükseltme bildirimleri, mobil UI/UX iyileştirmeleri, certbot-azure-dns güncellemeleri ve yenilenen OpenResty, Certbot ve s6-overlay bileşenleri dahildir.
+      - v2.17.1; OpenResty 1.31.9.1 (nginx2root geri taşınmış düzeltmeleri dahil), Certbot 5.10.0 ve s6-overlay 3.2.3.2 ile temel imajı yeniler.
+      - Ana makine oluştururken yeni sertifika istenmesi durumunda SSL anahtarlarının kapalı konuma sıfırlanması düzeltildi.
+      - Nginx değişkenleri ayrı bir include dosyasına taşındı ve forward_host değişkeni yeniden eklendi.
+      - Certbot güncellendi: DNS eklentileri bağımlılık ayarlamaları gerektirebilir. 32 bit ARM (armv7) v2.14'ten itibaren desteklenmiyor.
   website: "https://nginxproxymanager.com"
   repo: "https://github.com/NginxProxyManager/nginx-proxy-manager"
   support: "https://github.com/NginxProxyManager/nginx-proxy-manager/issues"
