@@ -2,7 +2,7 @@ name: langflow
 services:
   langflow:
     container_name: langflow
-    image: langflowai/langflow:1.9.3
+    image: langflowai/langflow:1.14.1
     user: "0:0"
     ports:
       - target: 7860
@@ -496,69 +496,84 @@ x-casaos:
     pt_PT: Langflow
     ru_RU: Langflow
     tr_TR: Langflow
-  version: "1.9.3"
-  update_at: "2026-05-15"
+  version: "1.14.1"
+  update_at: "2026-12-15"
   release_notes:
     en_US: |-
-      - v1.9.3 is a critical security release with SSRF protection, DNS rebinding prevention, and CVE-related dependency fixes.
-      - The release adds Python 3.14 support and fixes provider/model UI behavior including model toggle stability and Agent dropdown refresh.
-      - The langflowai/langflow:1.9.3 Docker image tag was published on 2026-05-15.
+      - v1.14.1 is a cumulative upgrade from 1.9.3 across the 1.10-1.14 releases, bundling security fixes for multiple CVEs (MCP and project authorization checks, git/file loader confinement, custom component policy enforcement, deprecated model handling).
+      - Breaking flow changes: the ALTK Agent, Chroma Vector Store and Local DB components are retired in 1.14 and must be replaced manually (Agent component or a supported Knowledge Base / remote vector store).
+      - The compose layout is unchanged: PostgreSQL 16, LANGFLOW_DATABASE_URL and /app/langflow storage stay compatible; database migrations run automatically on first start, so back up the app data directory before upgrading.
+      - The langflowai/langflow:1.14.1 Docker image tag was published on 2026-12-15.
     en_GB: |-
-      - v1.9.3 is a critical security release with SSRF protection, DNS rebinding prevention, and CVE-related dependency fixes.
-      - The release adds Python 3.14 support and fixes provider/model UI behavior including model toggle stability and Agent dropdown refresh.
-      - The langflowai/langflow:1.9.3 Docker image tag was published on 2026-05-15.
+      - v1.14.1 is a cumulative upgrade from 1.9.3 across the 1.10-1.14 releases, bundling security fixes for multiple CVEs (MCP and project authorization checks, git/file loader confinement, custom component policy enforcement, deprecated model handling).
+      - Breaking flow changes: the ALTK Agent, Chroma Vector Store and Local DB components are retired in 1.14 and must be replaced manually (Agent component or a supported Knowledge Base / remote vector store).
+      - The compose layout is unchanged: PostgreSQL 16, LANGFLOW_DATABASE_URL and /app/langflow storage stay compatible; database migrations run automatically on first start, so back up the app data directory before upgrading.
+      - The langflowai/langflow:1.14.1 Docker image tag was published on 2026-12-15.
     it_IT: |-
-      - v1.9.3 is a critical security release with SSRF protection, DNS rebinding prevention, and CVE-related dependency fixes.
-      - The release adds Python 3.14 support and fixes provider/model UI behavior including model toggle stability and Agent dropdown refresh.
-      - The langflowai/langflow:1.9.3 Docker image tag was published on 2026-05-15.
+      - v1.14.1 is a cumulative upgrade from 1.9.3 across the 1.10-1.14 releases, bundling security fixes for multiple CVEs (MCP and project authorization checks, git/file loader confinement, custom component policy enforcement, deprecated model handling).
+      - Breaking flow changes: the ALTK Agent, Chroma Vector Store and Local DB components are retired in 1.14 and must be replaced manually (Agent component or a supported Knowledge Base / remote vector store).
+      - The compose layout is unchanged: PostgreSQL 16, LANGFLOW_DATABASE_URL and /app/langflow storage stay compatible; database migrations run automatically on first start, so back up the app data directory before upgrading.
+      - The langflowai/langflow:1.14.1 Docker image tag was published on 2026-12-15.
     nb_NO: |-
-      - v1.9.3 is a critical security release with SSRF protection, DNS rebinding prevention, and CVE-related dependency fixes.
-      - The release adds Python 3.14 support and fixes provider/model UI behavior including model toggle stability and Agent dropdown refresh.
-      - The langflowai/langflow:1.9.3 Docker image tag was published on 2026-05-15.
+      - v1.14.1 is a cumulative upgrade from 1.9.3 across the 1.10-1.14 releases, bundling security fixes for multiple CVEs (MCP and project authorization checks, git/file loader confinement, custom component policy enforcement, deprecated model handling).
+      - Breaking flow changes: the ALTK Agent, Chroma Vector Store and Local DB components are retired in 1.14 and must be replaced manually (Agent component or a supported Knowledge Base / remote vector store).
+      - The compose layout is unchanged: PostgreSQL 16, LANGFLOW_DATABASE_URL and /app/langflow storage stay compatible; database migrations run automatically on first start, so back up the app data directory before upgrading.
+      - The langflowai/langflow:1.14.1 Docker image tag was published on 2026-12-15.
     zh_CN: |-
-      - v1.9.3 is a critical security release with SSRF protection, DNS rebinding prevention, and CVE-related dependency fixes.
-      - The release adds Python 3.14 support and fixes provider/model UI behavior including model toggle stability and Agent dropdown refresh.
-      - The langflowai/langflow:1.9.3 Docker image tag was published on 2026-05-15.
+      - v1.14.1 is a cumulative upgrade from 1.9.3 across the 1.10-1.14 releases, bundling security fixes for multiple CVEs (MCP and project authorization checks, git/file loader confinement, custom component policy enforcement, deprecated model handling).
+      - Breaking flow changes: the ALTK Agent, Chroma Vector Store and Local DB components are retired in 1.14 and must be replaced manually (Agent component or a supported Knowledge Base / remote vector store).
+      - The compose layout is unchanged: PostgreSQL 16, LANGFLOW_DATABASE_URL and /app/langflow storage stay compatible; database migrations run automatically on first start, so back up the app data directory before upgrading.
+      - The langflowai/langflow:1.14.1 Docker image tag was published on 2026-12-15.
     ja_JP: |-
-      - v1.9.3 is a critical security release with SSRF protection, DNS rebinding prevention, and CVE-related dependency fixes.
-      - The release adds Python 3.14 support and fixes provider/model UI behavior including model toggle stability and Agent dropdown refresh.
-      - The langflowai/langflow:1.9.3 Docker image tag was published on 2026-05-15.
+      - v1.14.1 is a cumulative upgrade from 1.9.3 across the 1.10-1.14 releases, bundling security fixes for multiple CVEs (MCP and project authorization checks, git/file loader confinement, custom component policy enforcement, deprecated model handling).
+      - Breaking flow changes: the ALTK Agent, Chroma Vector Store and Local DB components are retired in 1.14 and must be replaced manually (Agent component or a supported Knowledge Base / remote vector store).
+      - The compose layout is unchanged: PostgreSQL 16, LANGFLOW_DATABASE_URL and /app/langflow storage stay compatible; database migrations run automatically on first start, so back up the app data directory before upgrading.
+      - The langflowai/langflow:1.14.1 Docker image tag was published on 2026-12-15.
     ko_KR: |-
-      - v1.9.3 is a critical security release with SSRF protection, DNS rebinding prevention, and CVE-related dependency fixes.
-      - The release adds Python 3.14 support and fixes provider/model UI behavior including model toggle stability and Agent dropdown refresh.
-      - The langflowai/langflow:1.9.3 Docker image tag was published on 2026-05-15.
+      - v1.14.1 is a cumulative upgrade from 1.9.3 across the 1.10-1.14 releases, bundling security fixes for multiple CVEs (MCP and project authorization checks, git/file loader confinement, custom component policy enforcement, deprecated model handling).
+      - Breaking flow changes: the ALTK Agent, Chroma Vector Store and Local DB components are retired in 1.14 and must be replaced manually (Agent component or a supported Knowledge Base / remote vector store).
+      - The compose layout is unchanged: PostgreSQL 16, LANGFLOW_DATABASE_URL and /app/langflow storage stay compatible; database migrations run automatically on first start, so back up the app data directory before upgrading.
+      - The langflowai/langflow:1.14.1 Docker image tag was published on 2026-12-15.
     fr_FR: |-
-      - v1.9.3 is a critical security release with SSRF protection, DNS rebinding prevention, and CVE-related dependency fixes.
-      - The release adds Python 3.14 support and fixes provider/model UI behavior including model toggle stability and Agent dropdown refresh.
-      - The langflowai/langflow:1.9.3 Docker image tag was published on 2026-05-15.
+      - v1.14.1 is a cumulative upgrade from 1.9.3 across the 1.10-1.14 releases, bundling security fixes for multiple CVEs (MCP and project authorization checks, git/file loader confinement, custom component policy enforcement, deprecated model handling).
+      - Breaking flow changes: the ALTK Agent, Chroma Vector Store and Local DB components are retired in 1.14 and must be replaced manually (Agent component or a supported Knowledge Base / remote vector store).
+      - The compose layout is unchanged: PostgreSQL 16, LANGFLOW_DATABASE_URL and /app/langflow storage stay compatible; database migrations run automatically on first start, so back up the app data directory before upgrading.
+      - The langflowai/langflow:1.14.1 Docker image tag was published on 2026-12-15.
     de_DE: |-
-      - v1.9.3 is a critical security release with SSRF protection, DNS rebinding prevention, and CVE-related dependency fixes.
-      - The release adds Python 3.14 support and fixes provider/model UI behavior including model toggle stability and Agent dropdown refresh.
-      - The langflowai/langflow:1.9.3 Docker image tag was published on 2026-05-15.
+      - v1.14.1 is a cumulative upgrade from 1.9.3 across the 1.10-1.14 releases, bundling security fixes for multiple CVEs (MCP and project authorization checks, git/file loader confinement, custom component policy enforcement, deprecated model handling).
+      - Breaking flow changes: the ALTK Agent, Chroma Vector Store and Local DB components are retired in 1.14 and must be replaced manually (Agent component or a supported Knowledge Base / remote vector store).
+      - The compose layout is unchanged: PostgreSQL 16, LANGFLOW_DATABASE_URL and /app/langflow storage stay compatible; database migrations run automatically on first start, so back up the app data directory before upgrading.
+      - The langflowai/langflow:1.14.1 Docker image tag was published on 2026-12-15.
     sv_SE: |-
-      - v1.9.3 is a critical security release with SSRF protection, DNS rebinding prevention, and CVE-related dependency fixes.
-      - The release adds Python 3.14 support and fixes provider/model UI behavior including model toggle stability and Agent dropdown refresh.
-      - The langflowai/langflow:1.9.3 Docker image tag was published on 2026-05-15.
+      - v1.14.1 is a cumulative upgrade from 1.9.3 across the 1.10-1.14 releases, bundling security fixes for multiple CVEs (MCP and project authorization checks, git/file loader confinement, custom component policy enforcement, deprecated model handling).
+      - Breaking flow changes: the ALTK Agent, Chroma Vector Store and Local DB components are retired in 1.14 and must be replaced manually (Agent component or a supported Knowledge Base / remote vector store).
+      - The compose layout is unchanged: PostgreSQL 16, LANGFLOW_DATABASE_URL and /app/langflow storage stay compatible; database migrations run automatically on first start, so back up the app data directory before upgrading.
+      - The langflowai/langflow:1.14.1 Docker image tag was published on 2026-12-15.
     el_GR: |-
-      - v1.9.3 is a critical security release with SSRF protection, DNS rebinding prevention, and CVE-related dependency fixes.
-      - The release adds Python 3.14 support and fixes provider/model UI behavior including model toggle stability and Agent dropdown refresh.
-      - The langflowai/langflow:1.9.3 Docker image tag was published on 2026-05-15.
+      - v1.14.1 is a cumulative upgrade from 1.9.3 across the 1.10-1.14 releases, bundling security fixes for multiple CVEs (MCP and project authorization checks, git/file loader confinement, custom component policy enforcement, deprecated model handling).
+      - Breaking flow changes: the ALTK Agent, Chroma Vector Store and Local DB components are retired in 1.14 and must be replaced manually (Agent component or a supported Knowledge Base / remote vector store).
+      - The compose layout is unchanged: PostgreSQL 16, LANGFLOW_DATABASE_URL and /app/langflow storage stay compatible; database migrations run automatically on first start, so back up the app data directory before upgrading.
+      - The langflowai/langflow:1.14.1 Docker image tag was published on 2026-12-15.
     hr_HR: |-
-      - v1.9.3 is a critical security release with SSRF protection, DNS rebinding prevention, and CVE-related dependency fixes.
-      - The release adds Python 3.14 support and fixes provider/model UI behavior including model toggle stability and Agent dropdown refresh.
-      - The langflowai/langflow:1.9.3 Docker image tag was published on 2026-05-15.
+      - v1.14.1 is a cumulative upgrade from 1.9.3 across the 1.10-1.14 releases, bundling security fixes for multiple CVEs (MCP and project authorization checks, git/file loader confinement, custom component policy enforcement, deprecated model handling).
+      - Breaking flow changes: the ALTK Agent, Chroma Vector Store and Local DB components are retired in 1.14 and must be replaced manually (Agent component or a supported Knowledge Base / remote vector store).
+      - The compose layout is unchanged: PostgreSQL 16, LANGFLOW_DATABASE_URL and /app/langflow storage stay compatible; database migrations run automatically on first start, so back up the app data directory before upgrading.
+      - The langflowai/langflow:1.14.1 Docker image tag was published on 2026-12-15.
     pt_PT: |-
-      - v1.9.3 is a critical security release with SSRF protection, DNS rebinding prevention, and CVE-related dependency fixes.
-      - The release adds Python 3.14 support and fixes provider/model UI behavior including model toggle stability and Agent dropdown refresh.
-      - The langflowai/langflow:1.9.3 Docker image tag was published on 2026-05-15.
+      - v1.14.1 is a cumulative upgrade from 1.9.3 across the 1.10-1.14 releases, bundling security fixes for multiple CVEs (MCP and project authorization checks, git/file loader confinement, custom component policy enforcement, deprecated model handling).
+      - Breaking flow changes: the ALTK Agent, Chroma Vector Store and Local DB components are retired in 1.14 and must be replaced manually (Agent component or a supported Knowledge Base / remote vector store).
+      - The compose layout is unchanged: PostgreSQL 16, LANGFLOW_DATABASE_URL and /app/langflow storage stay compatible; database migrations run automatically on first start, so back up the app data directory before upgrading.
+      - The langflowai/langflow:1.14.1 Docker image tag was published on 2026-12-15.
     ru_RU: |-
-      - v1.9.3 is a critical security release with SSRF protection, DNS rebinding prevention, and CVE-related dependency fixes.
-      - The release adds Python 3.14 support and fixes provider/model UI behavior including model toggle stability and Agent dropdown refresh.
-      - The langflowai/langflow:1.9.3 Docker image tag was published on 2026-05-15.
+      - v1.14.1 is a cumulative upgrade from 1.9.3 across the 1.10-1.14 releases, bundling security fixes for multiple CVEs (MCP and project authorization checks, git/file loader confinement, custom component policy enforcement, deprecated model handling).
+      - Breaking flow changes: the ALTK Agent, Chroma Vector Store and Local DB components are retired in 1.14 and must be replaced manually (Agent component or a supported Knowledge Base / remote vector store).
+      - The compose layout is unchanged: PostgreSQL 16, LANGFLOW_DATABASE_URL and /app/langflow storage stay compatible; database migrations run automatically on first start, so back up the app data directory before upgrading.
+      - The langflowai/langflow:1.14.1 Docker image tag was published on 2026-12-15.
     tr_TR: |-
-      - v1.9.3 is a critical security release with SSRF protection, DNS rebinding prevention, and CVE-related dependency fixes.
-      - The release adds Python 3.14 support and fixes provider/model UI behavior including model toggle stability and Agent dropdown refresh.
-      - The langflowai/langflow:1.9.3 Docker image tag was published on 2026-05-15.
+      - v1.14.1 is a cumulative upgrade from 1.9.3 across the 1.10-1.14 releases, bundling security fixes for multiple CVEs (MCP and project authorization checks, git/file loader confinement, custom component policy enforcement, deprecated model handling).
+      - Breaking flow changes: the ALTK Agent, Chroma Vector Store and Local DB components are retired in 1.14 and must be replaced manually (Agent component or a supported Knowledge Base / remote vector store).
+      - The compose layout is unchanged: PostgreSQL 16, LANGFLOW_DATABASE_URL and /app/langflow storage stay compatible; database migrations run automatically on first start, so back up the app data directory before upgrading.
+      - The langflowai/langflow:1.14.1 Docker image tag was published on 2026-12-15.
   website: "https://www.langflow.org"
   repo: "https://github.com/langflow-ai/langflow"
   support: "https://github.com/langflow-ai/langflow/issues"
