@@ -12,23 +12,23 @@
     "/apps/org.icewhale.navidrome/assets/screenshot-1.webp",
     "/apps/org.icewhale.navidrome/assets/screenshot-2.webp"
   ],
-  "update_at": "2026-04-12",
+  "update_at": "2026-12-23",
   "website": "https://www.navidrome.org",
   "repo": "https://github.com/navidrome/navidrome",
   "support": "https://github.com/navidrome/navidrome/issues",
   "docs": "https://www.navidrome.org/docs/",
   "title": "Navidrome",
-  "release_note": "- v0.61.2 fixes transcoding channel clamping and lets WAV files play directly in browsers without unnecessary transcoding.\n- Scanner and artwork fixes include ORIGYEAR support for VorbisComment/MP4, configurable max cover-art upload size, and shared disc-art handling.\n- Plugin and server fixes add file path to TrackInfo, improve ShareURL handling, surface SQLite backup errors, and improve configuration validation.",
+  "release_note": "- v0.66.0 fixes nine security vulnerabilities (two rated High), including memory exhaustion in the Subsonic login limiter and gzip responses, plus file reads through symlinked lyrics and playlist images.\n- Breaking: the database is migrated to a new UTC date format on first start (back up /data/navidrome.db first, older versions cannot read it), Last.fm is no longer a default metadata agent (Agents defaults to deezer,listenbrainz), and smart playlist sorting changed. Run a full scan after upgrading.\n- Also new: plugin based single sign-on (OIDC plugin), private SQLite database per plugin, Deezer album covers, and much faster M3U playlist imports.",
   "base_url": "https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@gh-pages",
   "id": "org.icewhale.navidrome",
-  "version": "0.61.2",
+  "version": "0.66.0",
   "categories": [
     "media"
   ],
   "min_memory": 1073741824,
   "min_image_size": {
-    "amd64": 88759279,
-    "arm": 75575372,
-    "arm64": 86694130
+    "amd64": 96387173,
+    "arm": 82651548,
+    "arm64": 93508515
   }
 }

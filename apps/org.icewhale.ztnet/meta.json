@@ -20,22 +20,22 @@
   "tips": {
     "before_install": "Prerequisites for using ZTnet:\n1. Allow ZTNET to manage your local ZeroTier instance, refer to [Step 2 of the documentation: Configure ZeroTier](https://ztnet.network/usage/migrate)\n2. (ZimaOS users do not need to perform this step) Modify the `ZT_ADDR` environment variable to your ZeroTier controller address\n"
   },
-  "update_at": "2026-04-04",
+  "update_at": "2026-11-26",
   "website": "https://ztnet.network/",
   "repo": "https://github.com/sinamics/ztnet",
   "support": "https://github.com/sinamics/ztnet/issues",
   "docs": "https://ztnet.network/installation/docker-compose",
   "title": "ZTnet",
-  "release_note": "- v0.7.18 updates dependency packages, including defu 6.1.6.\n- The installer dependencies were also updated.\n- The sinamics/ztnet:0.7.18 Docker image tag was published on 2026-04-04.",
+  "release_note": "- v0.8.8 adds organization quotas, per-member notes, an opt-in member status log, per-client rate limiting and re-activation of permanently deleted members.\n- Since v0.8.0 authentication moved from next-auth to better-auth. Back up your data (Admin -> Backup & Restore) before upgrading; existing users may need to log in again.\n- Live updates now use WebSockets (/socket.io/). If ZTnet runs behind a reverse proxy, forward WebSocket upgrades, otherwise the UI falls back to polling.\n- NEXTAUTH_SECRET must be a unique random value per installation - keep the value you already use when upgrading.",
   "base_url": "https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@gh-pages",
   "id": "org.icewhale.ztnet",
-  "version": "0.7.18",
+  "version": "0.8.8",
   "categories": [
     "networking"
   ],
   "min_memory": 268435456,
   "min_image_size": {
-    "amd64": 483635527,
-    "arm64": 479746733
+    "amd64": 358935353,
+    "arm64": 355551797
   }
 }

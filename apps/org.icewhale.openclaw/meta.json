@@ -17,22 +17,22 @@
   "tips": {
     "before_install": "The first launch requires a one-time browser approval:\n1. Open OpenClaw from its ZimaOS app icon and keep the \"Approve this browser\" page open.\n2. Return to the ZimaOS home screen, click `...` at the top-right of the OpenClaw app card, choose `Terminal`, and open the `openclaw` service terminal (not `openclaw-init`).\n3. Copy the complete command shown under \"Run on the Gateway host\" on the approval page and run it in the terminal. It has the form `openclaw devices approve <request-id>`; the request ID is different for every installation.\n4. The page connects automatically after approval. Then choose a model provider in the web setup, sign in or enter its API key, and select the default model.\n\nThe launch link supplies the Gateway secret automatically. There is no need to run `onboard` or restart the container. The same browser needs approval again only if its site data is cleared. See the [Configuration Guide](https://www.zimaspace.com/docs/zimaos/How-to-Deploy-OpenClaw) for details."
   },
-  "update_at": "2026-09-24",
+  "update_at": "2026-12-24",
   "website": "https://openclaw.ai",
   "repo": "https://github.com/openclaw/openclaw",
   "support": "https://github.com/openclaw/openclaw/issues",
   "docs": "https://docs.openclaw.ai/",
   "title": "OpenClaw",
-  "release_note": "- OpenClaw 2026.9.6 improves managed-update feedback, recovery of unfinished work after restarts, and retained-state migration during supported container upgrades.\n- Adds complete 30-day Usage reporting, a GitHub reader, and Files, Memory, and Skills for configured remote workspaces.\n- Adds optional Decision Models and support for Claude Opus 5.5, GPT-6 Sol and Luna, and Grok 4.7.",
+  "release_note": "- OpenClaw 2026.12.20 keeps queued messages and waiting command results across Gateway restarts, and interrupted turns can retry from the original request with the tool results that already finished.\n- The Gateway refuses to save a LAN binding with authentication off, and pairing codes can no longer replace a browser sign-in tied to a trusted proxy.\n- `openclaw config set` now requires `--replace` to drop sibling entries, and `UV_FIND_LINKS` in workspace `.env` files is ignored.",
   "base_url": "https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@gh-pages",
   "id": "org.icewhale.openclaw",
-  "version": "2026.9.6",
+  "version": "2026.12.20",
   "categories": [
     "ai"
   ],
   "min_memory": 0,
   "min_image_size": {
-    "amd64": 1171242640,
-    "arm64": 1201644232
+    "amd64": 702140423,
+    "arm64": 698161260
   }
 }

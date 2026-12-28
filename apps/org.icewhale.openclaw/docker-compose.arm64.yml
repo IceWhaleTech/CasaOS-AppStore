@@ -1,7 +1,7 @@
 name: openclaw
 services:
   openclaw-init:
-    image: ghcr.io/openclaw/openclaw:2026.9.6@sha256:62040ed3fe6f566adb39e60c5428cce078989a39cc713d63e873c4dccf166892
+    image: ghcr.io/openclaw/openclaw:2026.12.20@sha256:e2bf98fe30cdc88ab0400c9497e8d047720106d87e0b6abda523f325df2d3ad8
     user: "0:0"
     volumes:
       - type: bind
@@ -17,7 +17,7 @@ services:
       - chown -R 1000:1000 /home/node/.openclaw /home/node/.config/openclaw
     restart: "no"
   openclaw:
-    image: ghcr.io/openclaw/openclaw:2026.9.6@sha256:62040ed3fe6f566adb39e60c5428cce078989a39cc713d63e873c4dccf166892
+    image: ghcr.io/openclaw/openclaw:2026.12.20@sha256:e2bf98fe30cdc88ab0400c9497e8d047720106d87e0b6abda523f325df2d3ad8
     environment:
       HOME: /home/node
       OPENCLAW_HOME: /home/node
@@ -87,4 +87,4 @@ x-casaos:
   port_map: "24190"
   index: /#token=casaos
   scheme: http
-  version: "2026.9.6"
+  version: "2026.12.20"

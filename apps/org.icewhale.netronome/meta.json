@@ -13,22 +13,22 @@
   ],
   "tagline": "Monitor, analyze, and alert on network performance.",
   "description": "Netronome is a complete network performance monitoring solution with speed tests, continuous packet-loss monitoring, distributed server agents, automated alerts, visualizations, and historical tracking.",
-  "update_at": "2026-07-30",
+  "update_at": "2026-11-22",
   "website": "https://netrono.me",
   "repo": "https://github.com/autobrr/netronome",
   "support": "https://github.com/autobrr/netronome/issues",
   "docs": "https://netrono.me",
   "title": "Netronome",
-  "release_note": "- Removes the three-agent limit from featured dashboard agents.\n- Adds theme support with optional premium themes.\n- Fixes ntfy query parameter handling and PWA precaching.\n- Resolves upstream dependency security alerts.",
+  "release_note": "- Breaking: Netronome now stops with an error when config.toml cannot be\n  decoded instead of continuing with defaults. Back up\n  /DATA/AppData/$AppID/data/.config/netronome/config.toml before upgrading;\n  if the container stops with a decode error, delete or fix that file and\n  restart to regenerate it.\n- Adds DNS monitoring, global speedtest server discovery, the\n  speedtest.connections setting, CSV/JSON result export, and shows the\n  running version plus outdated agents.\n- Notification migration to a maintained shoutrrr fork, UTC-consistent API\n  and purge times, database migrations applied in numeric order with\n  rollback on failure, and builds on Go 1.27.",
   "base_url": "https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@gh-pages",
   "id": "org.icewhale.netronome",
-  "version": "0.13.0",
+  "version": "0.17.0",
   "categories": [
     "networking"
   ],
   "min_memory": 0,
   "min_image_size": {
-    "amd64": 45355844,
-    "arm64": 43481645
+    "amd64": 46755084,
+    "arm64": 44694455
   }
 }

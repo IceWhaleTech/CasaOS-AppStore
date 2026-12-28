@@ -1,7 +1,7 @@
 {
   "id": "org.icewhale.netronome",
   "title": "Netronome",
-  "release_note": "- 移除仪表盘精选代理的三个代理数量限制。\n- 新增主题支持及可选高级主题。\n- 修复 ntfy 查询参数处理和 PWA 预缓存。\n- 修复上游依赖安全告警。",
-  "description": "Netronome 是一套完整的网络性能监控方案，支持测速、持续丢包监控、 分布式服务器代理、自动告警、可视化和历史数据追踪。",
-  "tagline": "监控、分析网络性能并及时告警。"
+  "tagline": "监控、分析网络性能并及时告警。",
+  "release_note": "- 破坏性变更：config.toml 无法解析时 Netronome 现在会直接报错停止，而不再继续使用默认值。\n  升级前请备份 /DATA/AppData/$AppID/data/.config/netronome/config.toml；\n  如果容器因解析错误无法启动，请删除或修复该文件后重启以重新生成。\n- 新增 DNS 监控、全局测速服务器发现、speedtest.connections 配置项、\n  结果导出为 CSV/JSON，并显示当前运行版本与过期代理。\n- 通知模块迁移到持续维护的 shoutrrr 分支，API 与清理时间统一使用 UTC，\n  数据库迁移按编号顺序执行且失败时回滚，构建升级到 Go 1.27。",
+  "description": "Netronome 是一套完整的网络性能监控方案，支持测速、持续丢包监控、 分布式服务器代理、自动告警、可视化和历史数据追踪。"
 }

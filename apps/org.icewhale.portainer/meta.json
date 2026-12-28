@@ -15,23 +15,23 @@
   "tagline": "Lightweight Docker management UI",
   "thumbnail": "/apps/org.icewhale.portainer/assets/thumbnail.webp",
   "tips": null,
-  "update_at": "2025-07-03",
+  "update_at": "2026-12-17",
   "website": "https://www.portainer.io/",
   "repo": "https://github.com/portainer/portainer",
   "support": "https://docs.portainer.io/faqs/getting-support",
   "docs": "https://docs.portainer.io",
   "title": "Portainer",
-  "release_note": "- 2.31.3 adds the --trusted-origins CLI option and TRUSTED_ORIGINS environment variable.\n- The option is used to configure allowed domains when Portainer is behind a reverse proxy and avoids Origin invalid errors.\n- The release documents known limitations for Podman support.",
+  "release_note": "- 2.45.6 is an LTS release that rolls up the 2.40-2.44 changes and fixes many security issues (Go toolchain 1.26.12, golang.org/x/net, x/crypto and dependency CVEs).\n- \"Breaking: CSRF protection now requires every trusted origin to be a full URL including the scheme. If you set TRUSTED_ORIGINS, use e.g. https://portainer.example.com/ - bare hostnames make Portainer fail to start.\"\n- If you reach Portainer through a reverse proxy that rewrites the Host header, add your external URL to TRUSTED_ORIGINS, otherwise state-changing actions return 403 Forbidden.\n- Podman 5 and 6 are supported in rootful mode only, with known limitations.",
   "base_url": "https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@gh-pages",
   "id": "org.icewhale.portainer",
-  "version": "2.31.3",
+  "version": "2.45.6",
   "categories": [
     "developer"
   ],
   "min_memory": 33554432,
   "min_image_size": {
-    "amd64": 58439452,
-    "arm": 54548393,
-    "arm64": 54955337
+    "amd64": 45136514,
+    "arm": 42610920,
+    "arm64": 41600489
   }
 }

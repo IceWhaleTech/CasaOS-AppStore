@@ -1,8 +1,7 @@
 {
   "architectures": [
     "amd64",
-    "arm64",
-    "arm"
+    "arm64"
   ],
   "author": "ZimaOS Team",
   "category": "Networking",
@@ -18,23 +17,22 @@
   "tips": {
     "before_install": "⚠️ Warning!\nThis is a technical app, please make sure you know what you are doing.\nNginx Proxy Manager occupies ports 80 and 443 by default for built-in Nginx use. It occupies port 81 for the admin page.\nPlease change the CasaOS WebUI port to a port other than 80/81/443. And pay attention to whether the ports conflict with other apps. Otherwise, it may cause your CasaOS to run abnormally.\n\nDefault Administrator User\n\n| Username | Password |\n| -------- | -------- |\n| `admin@example.com` | `changeme` |\n"
   },
-  "update_at": "2025-11-18",
+  "update_at": "2026-12-22",
   "website": "https://nginxproxymanager.com",
   "repo": "https://github.com/NginxProxyManager/nginx-proxy-manager",
   "support": "https://github.com/NginxProxyManager/nginx-proxy-manager/issues",
   "docs": "https://nginxproxymanager.com/guide/",
   "title": "Nginx Proxy Manager",
-  "release_note": "- v2.13.5 adds Vietnamese and Italian locales, with Dutch added and Polish, Russian, Slovak, and Chinese translations updated.\n- Fixes include web crashes when viewing Custom Certificates and translation text spacing issues.\n- Upgrade notifications, mobile UI/UX improvements, certbot-azure-dns updates, and refreshed OpenResty, Certbot, and s6-overlay components are included.",
+  "release_note": "- v2.17.1 refreshes the base image with OpenResty 1.31.9.1 (including nginx2root backported fixes), Certbot 5.10.0 and s6-overlay 3.2.3.2.\n- Fixed SSL toggles resetting to off when requesting a new certificate while creating a host.\n- Nginx variables were moved into their own include file and the forward_host variable was re-added.\n- Certbot was updated: DNS plugins may need dependency tweaks. 32-bit ARM (armv7) is no longer supported since v2.14.",
   "base_url": "https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@gh-pages",
   "id": "org.icewhale.nginxproxymanager",
-  "version": "2.13.5",
+  "version": "2.17.1",
   "categories": [
     "networking"
   ],
   "min_memory": 134217728,
   "min_image_size": {
-    "amd64": 382440629,
-    "arm": 343004461,
-    "arm64": 373292580
+    "amd64": 494526991,
+    "arm64": 487167541
   }
 }

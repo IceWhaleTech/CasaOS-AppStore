@@ -17,22 +17,22 @@
   "tips": {
     "before_install": "## Getting Started\n\n1. Open the Web UI at `http://<your-zima-ip>:7476`.\n2. On first launch, create your administrator account on the setup screen.\n3. Add one or more qBittorrent instances (host, port, username and password) to start managing them from Qui.\n\n## Cross-seeding & indexers\n\nQui can automatically find and add matching torrents across your trackers. Point it at your Torznab-compatible indexers (for example Prowlarr or Jackett) to enable cross-seeding.\n\n> A PostgreSQL database is deployed automatically alongside Qui — no manual setup required.\n"
   },
-  "update_at": "2026-09-03",
+  "update_at": "2026-12-22",
   "website": "https://getqui.com",
   "repo": "https://github.com/autobrr/qui",
   "support": "https://github.com/autobrr/qui/issues",
   "docs": "https://getqui.com/docs",
   "title": "Qui",
-  "release_note": "- v1.28.0 fixes automation tracker conditions so they match against every tracker on a torrent.\n- Cross-seed webhook notifications now reflect the actual apply outcome.\n- Refreshes user documentation and includes dependency and maintenance updates.",
+  "release_note": "- v1.40.0 makes automations more consistent (tracker patterns check every tracker on qBittorrent 5.1+, group conditions apply to all actions, \"Remove with files (preserve cross-seeds)\" leaves no orphaned files) and checks the orphan scan auto-cleanup Max Files Threshold against every orphan file.\n- Includes the v1.36.1 security fix (GHSA-9c3v-4vv2-9wrf): API keys can no longer change the log file path. Upgrade and review the path in Settings → Logs.\n- Breaking (API/scripts only, no compose changes): API keys are refused (403) on browser-only routes; Cross-Seed and orphan scan run list responses changed shape; a workflow may only use one condition across all enabled actions.\n- Highlights since v1.28.0: Statistics page and new Dashboard, lower memory use on large libraries, Transfer/Share torrents (Beta), remote SSH file access, scoped API keys, Group copies, command palette and themes.\n- Behavior note: orphan scan lists hardlinks of seeding torrents in other locations again — add an ignore path if a scan root holds hardlinks you want to keep.",
   "base_url": "https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@gh-pages",
   "id": "org.icewhale.qui",
-  "version": "1.28.0",
+  "version": "1.40.0",
   "categories": [
     "media"
   ],
   "min_memory": 268435456,
   "min_image_size": {
-    "amd64": 144544988,
-    "arm64": 141243214
+    "amd64": 151501237,
+    "arm64": 147643079
   }
 }
