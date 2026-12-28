@@ -1,7 +1,7 @@
 name: portainer
 services:
   portainer:
-    image: portainer/portainer-ce:2.31.3
+    image: portainer/portainer-ce:2.45.6
     deploy:
       resources:
         reservations:
@@ -373,69 +373,84 @@ x-casaos:
   index: /
   port_map: "9000"
   scheme: http
-  version: "2.31.3"
-  update_at: "2025-07-03"
+  version: "2.45.6"
+  update_at: "2026-12-17"
   release_notes:
     en_US: |-
-      - 2.31.3 adds the --trusted-origins CLI option and TRUSTED_ORIGINS environment variable.
-      - The option is used to configure allowed domains when Portainer is behind a reverse proxy and avoids Origin invalid errors.
-      - The release documents known limitations for Podman support.
+      - 2.45.6 is an LTS release that rolls up the 2.40-2.44 changes and fixes many security issues (Go toolchain 1.26.12, golang.org/x/net, x/crypto and dependency CVEs).
+      - "Breaking: CSRF protection now requires every trusted origin to be a full URL including the scheme. If you set TRUSTED_ORIGINS, use e.g. https://portainer.example.com/ - bare hostnames make Portainer fail to start."
+      - If you reach Portainer through a reverse proxy that rewrites the Host header, add your external URL to TRUSTED_ORIGINS, otherwise state-changing actions return 403 Forbidden.
+      - Podman 5 and 6 are supported in rootful mode only, with known limitations.
     en_GB: |-
-      - 2.31.3 adds the --trusted-origins CLI option and TRUSTED_ORIGINS environment variable.
-      - The option is used to configure allowed domains when Portainer is behind a reverse proxy and avoids Origin invalid errors.
-      - The release documents known limitations for Podman support.
+      - 2.45.6 is an LTS release that rolls up the 2.40-2.44 changes and fixes many security issues (Go toolchain 1.26.12, golang.org/x/net, x/crypto and dependency CVEs).
+      - "Breaking: CSRF protection now requires every trusted origin to be a full URL including the scheme. If you set TRUSTED_ORIGINS, use e.g. https://portainer.example.com/ - bare hostnames make Portainer fail to start."
+      - If you reach Portainer through a reverse proxy that rewrites the Host header, add your external URL to TRUSTED_ORIGINS, otherwise state-changing actions return 403 Forbidden.
+      - Podman 5 and 6 are supported in rootful mode only, with known limitations.
     it_IT: |-
-      - 2.31.3 aggiunge l'opzione --trusted-origins CLI e la variabile di ambiente TRUSTED_ORIGINS.
-      - L'opzione viene utilizzata per configurare i domini consentiti quando Portainer si trova dietro un proxy inverso ed evita errori di Origin non validi.
-      - La versione documenta le limitazioni note per il supporto Podman.
+      - 2.45.6 è una versione LTS che raccoglie le modifiche 2.40-2.44 e corregge numerosi problemi di sicurezza (toolchain Go 1.26.12, golang.org/x/net, x/crypto e CVE delle dipendenze).
+      - "Modifica incompatibile: la protezione CSRF ora richiede che ogni origin fidato sia un URL completo con schema. Se imposti TRUSTED_ORIGINS, usa ad esempio https://portainer.example.com/ - i soli nomi host impediscono l'avvio di Portainer."
+      - Se accedi a Portainer tramite un reverse proxy che riscrive l'header Host, aggiungi il tuo URL esterno a TRUSTED_ORIGINS, altrimenti le azioni che modificano lo stato restituiscono 403 Forbidden.
+      - Podman 5 e 6 sono supportati solo in modalità rootful, con limitazioni note.
     nb_NO: |-
-      - 2.31.3 legger til --trusted-origins CLI alternativet og TRUSTED_ORIGINS miljøvariabelen.
-      - Alternativet brukes til å konfigurere tillatte domener når Portainer står bak en omvendt proxy og unngår Origin ugyldige feil.
-      - Utgivelsen dokumenterer kjente begrensninger for Podman-støtte.
+      - 2.45.6 er en LTS-utgivelse som samler endringene fra 2.40-2.44 og fikser mange sikkerhetsproblemer (Go toolchain 1.26.12, golang.org/x/net, x/crypto og CVE-er i avhengigheter).
+      - "Brudd: CSRF-beskyttelsen krever nå at hver betrodd origin er en fullstendig URL med skjema. Hvis du setter TRUSTED_ORIGINS, bruk for eksempel https://portainer.example.com/ - bare vertsnavn gjør at Portainer ikke starter."
+      - Hvis du når Portainer via en omvendt proxy som skriver om Host-headeren, legg til din eksterne URL i TRUSTED_ORIGINS, ellers gir endrende handlinger 403 Forbidden.
+      - Podman 5 og 6 støttes kun i rootful-modus, med kjente begrensninger.
     zh_CN: |-
-      - 2.31.3 增加了 --trusted-origins CLI option 和 TRUSTED_ORIGINS environment variable。
-      - 该选项用于在 Portainer 位于 reverse proxy 后方时配置允许的 domains，并避免 Origin invalid errors。
-      - 此版本记录了 Podman support 的已知限制。
+      - 2.45.6 为 LTS 版本，汇总了 2.40-2.44 的更改，并修复了大量安全问题（Go toolchain 1.26.12、golang.org/x/net、x/crypto 以及依赖项 CVE）。
+      - 破坏性变更：CSRF 保护现在要求每个受信任来源都是包含协议的完整 URL。如果设置了 TRUSTED_ORIGINS，请使用例如 https://portainer.example.com/ ，仅填写主机名会导致 Portainer 无法启动。
+      - 如果通过会重写 Host 请求头的反向代理访问 Portainer，请将外部访问地址加入 TRUSTED_ORIGINS，否则写操作将返回 403 Forbidden。
+      - Podman 5 和 6 仅支持 rootful 模式，且存在已知限制。
     ja_JP: |-
-      - 2.31.3 は --trusted-origins CLI option と TRUSTED_ORIGINS environment variable を追加します。
-      - このオプションは Portainer が reverse proxy の背後にある場合に許可 domains を設定し、Origin invalid errors を回避します。
-      - このリリースでは Podman support の既知の制限が文書化されています。
+      - 2.45.6 は LTS リリースで、2.40〜2.44 の変更をまとめ、多くのセキュリティ問題を修正します（Go toolchain 1.26.12、golang.org/x/net、x/crypto、依存関係の CVE）。
+      - "破壊的変更: CSRF 保護では、信頼する各オリジンをスキーム付きの完全な URL で指定する必要があります。TRUSTED_ORIGINS を設定する場合は https://portainer.example.com/ のように指定してください。ホスト名のみだと Portainer が起動しません。"
+      - Host ヘッダーを書き換えるリバースプロキシ経由でアクセスする場合は、外部 URL を TRUSTED_ORIGINS に追加してください。追加しないと状態を変更する操作が 403 Forbidden になります。
+      - Podman 5 および 6 は rootful モードのみサポートされ、既知の制限があります。
     ko_KR: |-
-      - 2.31.3은 --trusted-origins CLI option과 TRUSTED_ORIGINS environment variable을 추가합니다.
-      - 이 옵션은 Portainer가 reverse proxy 뒤에 있을 때 허용된 domains를 구성하고 Origin invalid errors를 방지하는 데 사용됩니다.
-      - 이 릴리스는 Podman support의 알려진 제한 사항을 문서화합니다.
+      - 2.45.6은 2.40~2.44 변경 사항을 통합하고 다양한 보안 문제를 해결한 LTS 릴리스입니다(Go toolchain 1.26.12, golang.org/x/net, x/crypto 및 종속성 CVE).
+      - "호환성 변경: CSRF 보호는 이제 신뢰할 수 있는 각 origin을 스킴이 포함된 전체 URL로 요구합니다. TRUSTED_ORIGINS를 설정하는 경우 https://portainer.example.com/ 형식으로 입력하세요. 호스트 이름만 입력하면 Portainer가 시작되지 않습니다."
+      - Host 헤더를 재작성하는 리버스 프록시를 통해 접속하는 경우 외부 URL을 TRUSTED_ORIGINS에 추가하세요. 그렇지 않으면 상태 변경 작업이 403 Forbidden으로 실패합니다.
+      - Podman 5와 6은 rootful 모드만 지원되며 알려진 제한 사항이 있습니다.
     fr_FR: |-
-      - 2.31.3 ajoute --trusted-origins CLI option et TRUSTED_ORIGINS environment variable.
-      - Cette option configure les domains autorises lorsque Portainer est derriere un reverse proxy et evite les Origin invalid errors.
-      - Cette version documente les limitations connues de Podman support.
+      - 2.45.6 est une version LTS qui regroupe les changements 2.40-2.44 et corrige de nombreux problèmes de sécurité (toolchain Go 1.26.12, golang.org/x/net, x/crypto et CVE des dépendances).
+      - "Changement incompatible : la protection CSRF exige désormais que chaque origine approuvée soit une URL complète avec schéma. Si vous définissez TRUSTED_ORIGINS, utilisez par exemple https://portainer.example.com/ - un simple nom d'hôte empêche Portainer de démarrer."
+      - Si vous accédez à Portainer via un reverse proxy qui réécrit l'en-tête Host, ajoutez votre URL externe à TRUSTED_ORIGINS, sinon les actions modifiant l'état renvoient 403 Forbidden.
+      - Podman 5 et 6 ne sont pris en charge qu'en mode rootful, avec des limitations connues.
     de_DE: |-
-      - 2.31.3 fuegt die --trusted-origins CLI option und die TRUSTED_ORIGINS environment variable hinzu.
-      - Die Option konfiguriert erlaubte Domains, wenn Portainer hinter einem reverse proxy liegt, und vermeidet Origin invalid errors.
-      - Das Release dokumentiert bekannte Einschraenkungen fuer Podman support.
+      - 2.45.6 ist ein LTS-Release, das die Änderungen 2.40-2.44 bündelt und viele Sicherheitsprobleme behebt (Go-Toolchain 1.26.12, golang.org/x/net, x/crypto und CVE-Updates für Abhängigkeiten).
+      - "Inkompatible Änderung: Der CSRF-Schutz verlangt nun, dass jeder vertrauenswürdige Origin eine vollständige URL mit Schema ist. Wenn Sie TRUSTED_ORIGINS setzen, verwenden Sie z. B. https://portainer.example.com/ - blosse Hostnamen verhindern den Start von Portainer."
+      - Wenn Sie Portainer über einen Reverse Proxy erreichen, der den Host-Header umschreibt, fügen Sie Ihre externe URL zu TRUSTED_ORIGINS hinzu, sonst liefern zustandsändernde Aktionen 403 Forbidden.
+      - Podman 5 und 6 werden nur im rootful-Modus unterstützt, mit bekannten Einschränkungen.
     sv_SE: |-
-      - 2.31.3 lägger till alternativet --trusted-origins CLI och miljövariabeln TRUSTED_ORIGINS.
-      - Alternativet används för att konfigurera tillåtna domäner när Portainer ligger bakom en omvänd proxy och undviker felaktiga Origin ogiltiga fel.
-      - Releasen dokumenterar kända begränsningar för Podman-support.
+      - 2.45.6 är en LTS-utgåva som samlar ändringarna i 2.40-2.44 och åtgärdar många säkerhetsproblem (Go toolchain 1.26.12, golang.org/x/net, x/crypto och CVE:er i beroenden).
+      - "Brytande ändring: CSRF-skyddet kräver nu att varje betrodd origin är en fullständig URL med schema. Om du sätter TRUSTED_ORIGINS ska du använda t.ex. https://portainer.example.com/ - enbart värdnamn gör att Portainer inte startar."
+      - Om du når Portainer via en omvänd proxy som skriver om Host-huvudet, lägg till din externa URL i TRUSTED_ORIGINS, annars svarar tillståndsändrande åtgärder med 403 Forbidden.
+      - Podman 5 och 6 stöds endast i rootful-läge, med kända begränsningar.
     el_GR: |-
-      - Ο 2.31.3 προσθέτει την επιλογή --trusted-origins CLI και τη μεταβλητή περιβάλλοντος TRUSTED_ORIGINS.
-      - Η επιλογή χρησιμοποιείται για τη διαμόρφωση των επιτρεπόμενων τομέων όταν το Portainer βρίσκεται πίσω από έναν αντίστροφο διακομιστή μεσολάβησης και αποφεύγει τα μη έγκυρα σφάλματα προέλευσης.
-      - Η έκδοση τεκμηριώνει τους γνωστούς περιορισμούς για την υποστήριξη του Podman.
+      - Ο 2.45.6 είναι έκδοση LTS που συγκεντρώνει τις αλλαγές 2.40-2.44 και διορθώνει πολλά ζητήματα ασφαλείας (Go toolchain 1.26.12, golang.org/x/net, x/crypto και CVE εξαρτήσεων).
+      - "Μη συμβατή αλλαγή: η προστασία CSRF απαιτεί πλέον κάθε έμπιστη προέλευση να είναι πλήρες URL με σχήμα. Αν ορίσετε TRUSTED_ORIGINS, χρησιμοποιήστε π.χ. https://portainer.example.com/ - σκέτα ονόματα κεντρικού υπολογιστή εμποδίζουν την εκκίνηση του Portainer."
+      - Αν προσπελαύνετε το Portainer μέσω αντίστροφου διακομιστή μεσολάβησης που ξαναγράφει την κεφαλίδα Host, προσθέστε το εξωτερικό URL στο TRUSTED_ORIGINS, διαφορετικά οι ενέργειες που αλλάζουν κατάσταση επιστρέφουν 403 Forbidden.
+      - Τα Podman 5 και 6 υποστηρίζονται μόνο σε λειτουργία rootful, με γνωστούς περιορισμούς.
     hr_HR: |-
-      - 2.31.3 dodaje opciju --trusted-origins CLI i TRUSTED_ORIGINS varijablu okruženja.
-      - Opcija se koristi za konfiguriranje dopuštenih domena kada je Portainer iza obrnutog proxyja i izbjegava nevažeće pogreške podrijetla.
-      - Izdanje dokumentira poznata ograničenja za Podman podršku.
+      - 2.45.6 je LTS izdanje koje objedinjuje promjene 2.40-2.44 i ispravlja mnoge sigurnosne probleme (Go toolchain 1.26.12, golang.org/x/net, x/crypto i CVE-ovi ovisnosti).
+      - "Nekompatibilna promjena: CSRF zaštita sada zahtijeva da svako pouzdano podrijetlo bude puni URL sa shemom. Ako postavljate TRUSTED_ORIGINS, koristite npr. https://portainer.example.com/ - samo naziv hosta onemogućuje pokretanje Portainera."
+      - Ako Portaineru pristupate kroz obrnuti proxy koji prepisuje Host zaglavlje, dodajte svoj vanjski URL u TRUSTED_ORIGINS, inače radnje koje mijenjaju stanje vraćaju 403 Forbidden.
+      - Podman 5 i 6 podržani su samo u rootful načinu, s poznatim ograničenjima.
     pt_PT: |-
-      - 2.31.3 adiciona a opção --trusted-origins CLI e a variável de ambiente TRUSTED_ORIGINS.
-      - A opção é utilizada para configurar domínios permitidos quando o Portainer está atrás de um proxy reverso e evita erros Origin inválidos.
-      - O lançamento documenta limitações conhecidas para o suporte do Podman.
+      - O 2.45.6 é uma versão LTS que reúne as alterações 2.40-2.44 e corrige muitos problemas de segurança (Go toolchain 1.26.12, golang.org/x/net, x/crypto e CVE das dependências).
+      - "Alteração incompatível: a proteção CSRF exige agora que cada origem confiável seja um URL completo com esquema. Se definir TRUSTED_ORIGINS, utilize por exemplo https://portainer.example.com/ - apenas o nome do host impede o arranque do Portainer."
+      - Se aceder ao Portainer através de um proxy reverso que reescreve o cabeçalho Host, adicione o seu URL externo a TRUSTED_ORIGINS, caso contrário as ações que alteram estado devolvem 403 Forbidden.
+      - Podman 5 e 6 são suportados apenas em modo rootful, com limitações conhecidas.
     ru_RU: |-
-      - 2.31.3 добавляет параметр --trusted-origins CLI и переменную среды TRUSTED_ORIGINS.
-      - Эта опция используется для настройки разрешенных доменов, когда Portainer находится за обратным прокси-сервером, и позволяет избежать недопустимых ошибок Origin.
-      - В релизе документированы известные ограничения поддержки Podman.
+      - 2.45.6 — LTS-релиз, объединяющий изменения 2.40-2.44 и исправляющий множество проблем безопасности (Go toolchain 1.26.12, golang.org/x/net, x/crypto и CVE в зависимостях).
+      - "Несовместимое изменение: защита CSRF теперь требует, чтобы каждый доверенный источник был полным URL со схемой. Если задаёте TRUSTED_ORIGINS, используйте, например, https://portainer.example.com/ - имя хоста без схемы приводит к невозможности запуска Portainer."
+      - Если вы обращаетесь к Portainer через обратный прокси, переписывающий заголовок Host, добавьте свой внешний URL в TRUSTED_ORIGINS, иначе изменяющие состояние действия будут возвращать 403 Forbidden.
+      - Podman 5 и 6 поддерживаются только в режиме rootful, с известными ограничениями.
     tr_TR: |-
-      - 2.31.3 --trusted-origins CLI seçeneğini ve TRUSTED_ORIGINS ortam değişkenini ekler.
-      - Bu seçenek, Portainer bir ters proxy arkasında olduğunda ve Origin geçersiz hatalarını önlediğinde izin verilen etki alanlarını yapılandırmak için kullanılır.
-      - Sürüm, Podman desteğine ilişkin bilinen sınırlamaları belgeliyor.
+      - 2.45.6, 2.40-2.44 değişikliklerini birleştiren ve birçok güvenlik sorununu gideren bir LTS sürümüdür (Go toolchain 1.26.12, golang.org/x/net, x/crypto ve bağımlılık CVE'leri).
+      - "Uyumsuz değişiklik: CSRF koruması artık her güvenilen kaynağın şema içeren tam bir URL olmasını gerektiriyor. TRUSTED_ORIGINS ayarlarsanız örn. https://portainer.example.com/ kullanın - yalnızca ana makine adı Portainer'ın başlamasını engeller."
+      - Portainer'a Host başlığını yeniden yazan bir ters proxy üzerinden erişiyorsanız, harici URL'nizi TRUSTED_ORIGINS'e ekleyin; aksi halde durum değiştiren işlemler 403 Forbidden döndürür.
+      - Podman 5 ve 6 yalnızca rootful modda desteklenir ve bilinen sınırlamalar geçerlidir.
   website: "https://www.portainer.io/"
   repo: "https://github.com/portainer/portainer"
   support: "https://docs.portainer.io/faqs/getting-support"
