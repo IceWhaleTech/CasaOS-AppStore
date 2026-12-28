@@ -1,7 +1,7 @@
 name: hermes
 services:
   hermes:
-    image: nousresearch/hermes-agent:v2026.6.5
+    image: nousresearch/hermes-agent:v1.1.0
     container_name: hermes
     deploy:
       resources:
@@ -423,174 +423,156 @@ x-casaos:
   index: /
   title:
     en_US: Hermes
-  version: "0.16.0"
-  update_at: "2026-06-05"
+  version: "1.1.0"
+  update_at: "2026-12-23"
   release_notes:
     en_US: |-
       ## Functional Updates
 
-      - The web dashboard is now a much more complete admin panel: you can configure messaging channels, MCP catalog entries, credentials, webhooks, memory, and gateway settings directly from the browser.
-      - First-run setup is simpler with Quick Setup via Nous Portal and a clearer split between Quick Setup and Full Setup, so new users can get to their first message faster.
-      - The model picker now supports fuzzy search across the web dashboard, TUI, and CLI, groups multi-endpoint providers more cleanly, and refreshes the model catalog more frequently.
-      - `/undo [N]` lets you roll back the last N turns, prefill your last message for editing, and resend it more easily across CLI, TUI, and messaging flows.
-      - You can now choose whether `hermes chat` opens the CLI or the TUI by default, and the TUI also gets a unified `/model` command plus a Sessions overlay.
-      - The default skill set was trimmed to reduce noise, while `NVIDIA/skills` was added as a built-in trusted tap for easier discovery and installation of verified skills.
+      - Directable video: hand Hermes photos of a person, a product or a place and get a video with them in it, storyboard up to six shots, create talking avatars, and edit footage you already have. FAL video models grow from 21 to 49.
+      - The Hermes Plugin SDK (beta) ships `hermes_sdk` so plugin authors can register tools, hooks, commands, chat platforms and providers; existing plugins keep working.
+      - Computer use now plans several steps at a time, Voice Chat answers in 1.2-2.2 seconds instead of 8.8-12.5, and long chats are compacted in the background instead of making you wait.
+      - Work resumes after a network drop for up to 6 hours, `/goal` runs up to 250 turns, `hermes machines add` saves SSH machines by name, and agents can be copied to Hermes Cloud side by side.
+      - Safer skill installs: skills.sh and ClawHub are no longer used and revoked skills are refused; install from GitHub with `hermes skills install owner/repo/path-to-skill`.
 
-      [https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5)
+      ## Upgrade Notes
+
+      - Language servers are off by default (`hermes config set lsp.enabled true` re-enables them), plugins auto-update unless you run `hermes plugins auto-update off`, and Hermes may suggest scheduled jobs (`cron.proactive: false` stops it).
+      - New models include Claude Opus 5.6, Sonnet 5.6, Gemini Helium, GPT-6.3 Astra and Inkling 2 Mini.
+
+      [https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0)
     en_GB: |-
       ## Functional Updates
 
-      - The web dashboard is now a much more complete admin panel: you can configure messaging channels, MCP catalog entries, credentials, webhooks, memory, and gateway settings directly from the browser.
-      - First-run setup is simpler with Quick Setup via Nous Portal and a clearer split between Quick Setup and Full Setup, so new users can get to their first message faster.
-      - The model picker now supports fuzzy search across the web dashboard, TUI, and CLI, groups multi-endpoint providers more cleanly, and refreshes the model catalog more frequently.
-      - `/undo [N]` lets you roll back the last N turns, prefill your last message for editing, and resend it more easily across CLI, TUI, and messaging flows.
-      - You can now choose whether `hermes chat` opens the CLI or the TUI by default, and the TUI also gets a unified `/model` command plus a Sessions overlay.
-      - The default skill set was trimmed to reduce noise, while `NVIDIA/skills` was added as a built-in trusted tap for easier discovery and installation of verified skills.
+      - Directable video: hand Hermes photos of a person, a product or a place and get a video with them in it, storyboard up to six shots, create talking avatars, and edit footage you already have. FAL video models grow from 21 to 49.
+      - The Hermes Plugin SDK (beta) ships `hermes_sdk` so plugin authors can register tools, hooks, commands, chat platforms and providers; existing plugins keep working.
+      - Computer use now plans several steps at a time, Voice Chat answers in 1.2-2.2 seconds instead of 8.8-12.5, and long chats are compacted in the background instead of making you wait.
+      - Work resumes after a network drop for up to 6 hours, `/goal` runs up to 250 turns, `hermes machines add` saves SSH machines by name, and agents can be copied to Hermes Cloud side by side.
+      - Safer skill installs: skills.sh and ClawHub are no longer used and revoked skills are refused; install from GitHub with `hermes skills install owner/repo/path-to-skill`.
 
-      [https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5)
+      ## Upgrade Notes
+
+      - Language servers are off by default (`hermes config set lsp.enabled true` re-enables them), plugins auto-update unless you run `hermes plugins auto-update off`, and Hermes may suggest scheduled jobs (`cron.proactive: false` stops it).
+      - New models include Claude Opus 5.6, Sonnet 5.6, Gemini Helium, GPT-6.3 Astra and Inkling 2 Mini.
+
+      [https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0)
     it_IT: |-
       ## Aggiornamenti Funzionali
 
-      - La dashboard web e ora un pannello di amministrazione molto piu completo: puoi configurare canali di messaggistica, voci del catalogo MCP, credenziali, webhook, memoria e impostazioni del gateway direttamente dal browser.
-      - La configurazione iniziale e stata semplificata con Quick Setup via Nous Portal e con una distinzione piu chiara tra Quick Setup e Full Setup, cosi i nuovi utenti arrivano prima al primo messaggio.
-      - Il selettore dei modelli ora supporta la ricerca fuzzy nella dashboard web, nella TUI e nella CLI, raggruppa meglio i provider con piu endpoint e aggiorna il catalogo modelli piu spesso.
-      - `/undo [N]` permette di annullare gli ultimi N turni, precompilare l'ultimo messaggio per modificarlo e reinviarlo piu facilmente in CLI, TUI e flussi di messaggistica.
-      - Ora puoi scegliere se `hermes chat` deve aprire di default la CLI o la TUI, e la TUI riceve anche un comando `/model` unificato piu un overlay Sessions.
-      - Il set di skill predefinito e stato snellito per ridurre il rumore, mentre `NVIDIA/skills` e stato aggiunto come trusted tap integrato per facilitare scoperta e installazione di skill verificate.
+      - Video generation diretta: con foto di una persona, un prodotto o un luogo Hermes crea un video che li include, con storyboard fino a sei inquadrature, avatar parlanti e montaggio di filmati esistenti. I modelli video FAL passano da 21 a 49.
+      - Hermes Plugin SDK (beta) offre `hermes_sdk` per strumenti, hook, comandi, piattaforme di chat e provider; computer use pianifica piu passi alla volta e Voice Chat risponde in 1,2-2,2 secondi.
+      - Installazione di skill piu sicura: skills.sh e ClawHub non vengono piu usati e le skill revocate sono rifiutate; installa da GitHub con `hermes skills install owner/repo/path-to-skill`.
+      - Nota di aggiornamento: i language server sono disattivati per impostazione predefinita, i plugin si aggiornano automaticamente e Hermes puo suggerire job pianificati.
 
-      [https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5)
+      [https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0)
     nb_NO: |-
       ## Funksjonelle Oppdateringer
 
-      - Nettdashbordet er nå et langt mer komplett administrasjonspanel: du kan konfigurere meldingskanaler, MCP-katalogoppføringer, legitimasjon, webhooks, minne og gateway-innstillinger direkte fra nettleseren.
-      - Førstegangsoppsettet er enklere med Quick Setup via Nous Portal og et tydeligere skille mellom Quick Setup og Full Setup, slik at nye brukere raskere kommer til sin første melding.
-      - Modellvelgeren støtter nå fuzzy-søk i nettdashbordet, TUI og CLI, grupperer leverandører med flere endepunkter bedre og oppdaterer modellkatalogen oftere.
-      - `/undo [N]` lar deg rulle tilbake de siste N rundene, forhåndsfylle den siste meldingen for redigering og sende den på nytt enklere på tvers av CLI, TUI og meldingsflyter.
-      - Du kan nå velge om `hermes chat` skal åpne CLI eller TUI som standard, og TUI-en får også en samlet `/model`-kommando og et Sessions-overlay.
-      - Standardsettet med ferdigheter er slanket for å redusere støy, mens `NVIDIA/skills` er lagt til som en innebygd trusted tap for enklere oppdagelse og installasjon av verifiserte ferdigheter.
+      - Video du kan styre: gi Hermes bilder av en person, et produkt eller et sted og få en video med dem i, med storyboard opptil seks klipp, snakkende avatarer og redigering av eksisterende opptak. FAL-videomodeller går fra 21 til 49.
+      - Hermes Plugin SDK (beta) gir `hermes_sdk` for verktøy, hooks, kommandoer, chatplattformer og leverandører; computer use planlegger flere steg om gangen og Voice Chat svarer på 1,2-2,2 sekunder.
+      - Tryggere skill-installasjon: skills.sh og ClawHub brukes ikke lenger og tilbakekalte skills avvises; installer fra GitHub med `hermes skills install owner/repo/path-to-skill`.
+      - Oppgraderingsnotat: language servere er av som standard, plugins oppdaterer seg selv og Hermes kan foreslå planlagte jobber.
 
-      [https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5)
+      [https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0)
     zh_CN: |-
       ## 功能更新
 
-      - Web 仪表盘现在已经成为更完整的管理面板，你可以直接在浏览器里配置消息渠道、MCP 目录项、凭据、Webhook、记忆和网关设置。
-      - 首次配置流程通过 Nous Portal 的 Quick Setup 得到简化，同时 Quick Setup 和 Full Setup 的分工也更清晰，新用户可以更快进入第一次对话。
-      - 模型选择器现在在 Web 仪表盘、TUI 和 CLI 中都支持模糊搜索，对多端点 provider 的分组也更清晰，而且模型目录刷新更频繁。
-      - `/undo [N]` 现在可以回退最近 N 轮对话，自动带回上一条消息供你编辑后重发，在 CLI、TUI 和消息渠道流程里都更好用。
-      - 现在你可以决定 `hermes chat` 默认进入 CLI 还是 TUI，同时 TUI 也新增了统一的 `/model` 命令和 Sessions 浮层。
-      - 默认技能集被进一步精简以减少噪音，同时 `NVIDIA/skills` 被加入为内置信任 tap，方便发现和安装经过验证的技能。
+      - 可导演的视频：把人物、产品或地点的照片交给 Hermes，即可生成包含它们的视频，支持最多六个镜头的分镜、说话头像以及对已有素材的剪辑。FAL 视频模型从 21 个增加到 49 个。
+      - Hermes Plugin SDK（beta）提供 `hermes_sdk`，可注册工具、钩子、命令、聊天平台与 provider；computer use 可一次规划多步操作，Voice Chat 首句响应缩短到 1.2-2.2 秒。
+      - 技能安装更安全：不再使用 skills.sh 和 ClawHub，并拒绝已撤销的技能；请通过 `hermes skills install owner/repo/path-to-skill` 从 GitHub 安装。
+      - 升级说明：语言服务器默认关闭，插件会自动更新，Hermes 也可能建议定时任务。
 
-      [https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5)
+      [https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0)
     ja_JP: |-
       ## 機能アップデート
 
-      - Webダッシュボードは、ブラウザーからメッセージチャネル、MCPカタログ項目、認証情報、Webhook、メモリ、ゲートウェイ設定を直接管理できる、より完成度の高い管理パネルになりました。
-      - 初回セットアップは Nous Portal の Quick Setup によって簡単になり、Quick Setup と Full Setup の役割もより明確になったため、新規ユーザーが最初のメッセージまでたどり着きやすくなりました。
-      - モデルピッカーは Webダッシュボード、TUI、CLI でファジー検索に対応し、複数エンドポイントを持つプロバイダーの整理も改善され、モデルカタログの更新頻度も上がりました。
-      - `/undo [N]` により直近 N ターンを巻き戻し、直前のメッセージを編集用に再入力して送り直しやすくなり、CLI、TUI、メッセージフロー全体で使いやすくなりました。
-      - `hermes chat` を既定で CLI と TUI のどちらで開くか選べるようになり、TUI には統一された `/model` コマンドと Sessions オーバーレイも追加されました。
-      - デフォルトのスキルセットはノイズ削減のために整理され、`NVIDIA/skills` は検証済みスキルを見つけて導入しやすい組み込み trusted tap として追加されました。
+      - 演出できるビデオ：人物・商品・場所の写真を渡すと、それらが登場するビデオを生成できます。最大6ショットのストーリーボード、トーキングアバター、既存映像の編集にも対応。FAL のビデオモデルは 21 から 49 に増えました。
+      - Hermes Plugin SDK（ベータ）が `hermes_sdk` を提供し、ツール、フック、コマンド、チャットプラットフォーム、プロバイダーを登録できます。computer use は複数ステップをまとめて計画し、Voice Chat の応答は 1.2〜2.2 秒になります。
+      - スキル導入がより安全に：skills.sh と ClawHub は使われなくなり、取り消されたスキルは拒否されます。GitHub からは `hermes skills install owner/repo/path-to-skill` で導入します。
+      - アップグレード注意：ランゲージサーバーは既定でオフ、プラグインは自動更新され、Hermes がスケジュールジョブを提案することがあります。
 
-      [https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5)
+      [https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0)
     ko_KR: |-
       ## 기능 업데이트
 
-      - 웹 대시보드는 이제 메시징 채널, MCP 카탈로그 항목, 자격 증명, 웹훅, 메모리, 게이트웨이 설정을 브라우저에서 직접 구성할 수 있는 훨씬 더 완성도 높은 관리 패널이 되었습니다.
-      - 초기 설정은 Nous Portal의 Quick Setup 으로 더 단순해졌고, Quick Setup 과 Full Setup 의 구분도 더 명확해져 신규 사용자가 첫 메시지까지 더 빠르게 도달할 수 있습니다.
-      - 모델 선택기는 이제 웹 대시보드, TUI, CLI 전반에서 퍼지 검색을 지원하고, 다중 엔드포인트 provider 를 더 깔끔하게 묶어 주며, 모델 카탈로그도 더 자주 갱신됩니다.
-      - `/undo [N]` 은 최근 N개 턴을 되돌리고, 마지막 메시지를 편집용으로 다시 채워 넣어 CLI, TUI, 메시징 흐름 전반에서 더 쉽게 다시 보낼 수 있게 해줍니다.
-      - 이제 `hermes chat` 이 기본적으로 CLI 와 TUI 중 무엇을 열지 선택할 수 있고, TUI 에는 통합 `/model` 명령과 Sessions 오버레이도 추가되었습니다.
-      - 기본 스킬 세트는 노이즈를 줄이기 위해 정리되었고, `NVIDIA/skills` 는 검증된 스킬을 더 쉽게 찾고 설치할 수 있는 내장 trusted tap 으로 추가되었습니다.
+      - 직접 연출하는 비디오: 사람, 제품, 장소의 사진을 주면 그것들이 등장하는 비디오를 생성합니다. 최대 6개 샷 스토리보드, 토킹 아바타, 기존 영상 편집을 지원하며 FAL 비디오 모델이 21개에서 49개로 늘었습니다.
+      - Hermes Plugin SDK(베타)가 `hermes_sdk` 를 제공해 도구, 훅, 명령, 채팅 플랫폼, provider 를 등록할 수 있습니다. computer use 는 여러 단계를 한 번에 계획하고 Voice Chat 응답은 1.2~2.2초로 빨라졌습니다.
+      - 스킬 설치가 더 안전해졌습니다. skills.sh 와 ClawHub 는 더 이상 사용되지 않고 취소된 스킬은 거부되며, GitHub 에서는 `hermes skills install owner/repo/path-to-skill` 로 설치합니다.
+      - 업그레이드 참고: 언어 서버는 기본적으로 꺼져 있고, 플러그인은 자동 업데이트되며, Hermes 가 예약 작업을 제안할 수 있습니다.
 
-      [https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5)
+      [https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0)
     fr_FR: |-
       ## Mises a Jour Fonctionnelles
 
-      - Le tableau de bord web est maintenant un panneau d'administration bien plus complet : vous pouvez configurer directement depuis le navigateur les canaux de messagerie, les entrees du catalogue MCP, les identifiants, les webhooks, la memoire et les parametres de la passerelle.
-      - La configuration initiale est plus simple grace a Quick Setup via Nous Portal et a une separation plus claire entre Quick Setup et Full Setup, ce qui permet aux nouveaux utilisateurs d'atteindre plus vite leur premier message.
-      - Le selecteur de modeles prend maintenant en charge la recherche floue dans le tableau de bord web, la TUI et la CLI, regroupe plus proprement les fournisseurs a plusieurs endpoints et actualise plus souvent le catalogue de modeles.
-      - `/undo [N]` permet de revenir sur les N derniers tours, de pre-remplir votre dernier message pour le modifier puis le renvoyer plus facilement dans les flux CLI, TUI et messagerie.
-      - Vous pouvez maintenant choisir si `hermes chat` ouvre par defaut la CLI ou la TUI, et la TUI gagne aussi une commande `/model` unifiee ainsi qu'un overlay Sessions.
-      - Le jeu de skills par defaut a ete allege pour reduire le bruit, tandis que `NVIDIA/skills` a ete ajoute comme trusted tap integre pour faciliter la decouverte et l'installation de skills verifiees.
+      - Video que vous dirigez : confiez a Hermes des photos d'une personne, d'un produit ou d'un lieu pour obtenir une video ou ils apparaissent, avec un storyboard jusqu'a six plans, des avatars parlants et le montage de vos propres rushes. Les modeles video FAL passent de 21 a 49.
+      - Le Hermes Plugin SDK (beta) fournit `hermes_sdk` pour enregistrer outils, hooks, commandes, plateformes de chat et fournisseurs ; le computer use planifie plusieurs etapes a la fois et Voice Chat repond en 1,2-2,2 secondes.
+      - Installation des skills plus sure : skills.sh et ClawHub ne sont plus utilises et les skills revoques sont refuses ; installez depuis GitHub avec `hermes skills install owner/repo/path-to-skill`.
+      - Note de mise a niveau : les language servers sont desactives par defaut, les plugins se mettent a jour automatiquement et Hermes peut suggerer des taches planifiees.
 
-      [https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5)
+      [https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0)
     de_DE: |-
       ## Funktionale Updates
 
-      - Das Web-Dashboard ist jetzt ein deutlich vollstaendigeres Administrationspanel: Messaging-Kanaele, MCP-Katalogeintraege, Zugangsdaten, Webhooks, Memory und Gateway-Einstellungen lassen sich direkt im Browser konfigurieren.
-      - Die Ersteinrichtung wurde mit Quick Setup ueber Nous Portal vereinfacht, und die Trennung zwischen Quick Setup und Full Setup ist klarer geworden, sodass neue Nutzer schneller zur ersten Nachricht kommen.
-      - Der Modellwaehler unterstuetzt jetzt Fuzzy-Suche im Web-Dashboard, in der TUI und in der CLI, gruppiert Anbieter mit mehreren Endpunkten sauberer und aktualisiert den Modellkatalog haeufiger.
-      - `/undo [N]` erlaubt es, die letzten N Zuege zurueckzunehmen, die letzte Nachricht zum Bearbeiten vorzufuellen und sie ueber CLI, TUI und Messaging-Ablaufe leichter erneut zu senden.
-      - Sie koennen jetzt waehlen, ob `hermes chat` standardmaessig die CLI oder die TUI oeffnet, und die TUI erhaelt zusaetzlich einen vereinheitlichten `/model`-Befehl sowie ein Sessions-Overlay.
-      - Das Standard-Skill-Set wurde verschlankt, um Rauschen zu reduzieren, waehrend `NVIDIA/skills` als integrierter trusted tap fuer die einfachere Entdeckung und Installation verifizierter Skills hinzugefuegt wurde.
+      - Videos, die Sie inszenieren: Geben Sie Hermes Fotos einer Person, eines Produkts oder eines Ortes und erhalten Sie ein Video mit ihnen, inklusive Storyboard mit bis zu sechs Einstellungen, sprechenden Avataren und Schnitt vorhandenen Materials. FAL-Videomodelle wachsen von 21 auf 49.
+      - Das Hermes Plugin SDK (Beta) liefert `hermes_sdk` fuer Tools, Hooks, Befehle, Chat-Plattformen und Provider; Computer Use plant mehrere Schritte auf einmal und Voice Chat antwortet in 1,2-2,2 Sekunden.
+      - Sicherere Skill-Installation: skills.sh und ClawHub werden nicht mehr genutzt, widerrufene Skills werden abgelehnt; installieren Sie von GitHub mit `hermes skills install owner/repo/path-to-skill`.
+      - Hinweis zum Upgrade: Language Server sind standardmaessig aus, Plugins aktualisieren sich selbst und Hermes kann geplante Jobs vorschlagen.
 
-      [https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5)
+      [https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0)
     sv_SE: |-
       ## Funktionella Uppdateringar
 
-      - Webbpanelen ar nu ett mycket mer komplett administrationsverktyg: du kan konfigurera meddelandekanaler, MCP-katalogposter, autentiseringsuppgifter, webbkopplingar, minne och gateway-inställningar direkt i webblasaren.
-      - Forstagangsinstallationen ar enklare med Quick Setup via Nous Portal och en tydligare uppdelning mellan Quick Setup och Full Setup, sa att nya anvandare snabbare kan komma till sitt forsta meddelande.
-      - Modellvaljaren har nu fuzzy-sok i webbpanelen, TUI och CLI, grupperar leverantorer med flera endpunkter renare och uppdaterar modellkatalogen oftare.
-      - `/undo [N]` later dig rulla tillbaka de senaste N turerna, forifylla ditt senaste meddelande for redigering och skicka om det enklare over CLI, TUI och meddelandefloden.
-      - Du kan nu valja om `hermes chat` som standard ska oppna CLI eller TUI, och TUI far dessutom ett enhetligt `/model`-kommando och ett Sessions-overlay.
-      - Standarduppsattningen av skills har bantats ned for att minska brus, medan `NVIDIA/skills` har lagts till som en inbyggd trusted tap for enklare upptackt och installation av verifierade skills.
+      - Video du regisserar: ge Hermes bilder av en person, en produkt eller en plats och få en video med dem i, med storyboard på upp till sex tagningar, talande avatarer och redigering av befintligt material. FAL-videomodeller växer från 21 till 49.
+      - Hermes Plugin SDK (beta) ger `hermes_sdk` för verktyg, hooks, kommandon, chattplattformar och leverantörer; computer use planerar flera steg åt gången och Voice Chat svarar på 1,2-2,2 sekunder.
+      - Säkrare skill-installation: skills.sh och ClawHub används inte längre och återkallade skills avvisas; installera från GitHub med `hermes skills install owner/repo/path-to-skill`.
+      - Uppgraderingsnotis: språkservrar är av som standard, plugins uppdaterar sig själva och Hermes kan föreslå schemalagda jobb.
 
-      [https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5)
+      [https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0)
     el_GR: |-
       ## Λειτουργικες Ενημερωσεις
 
-      - Το web dashboard ειναι τωρα ενα πολυ πιο ολοκληρωμενο admin panel: μπορειτε να ρυθμισετε messaging channels, καταχωρησεις MCP catalog, credentials, webhooks, memory και gateway settings απευθειας απο τον browser.
-      - Η αρχικη ρυθμιση ειναι πλεον πιο απλη με Quick Setup μεσω Nous Portal και με πιο καθαρο διαχωρισμο αναμεσα σε Quick Setup και Full Setup, ωστε οι νεοι χρηστες να φτανουν γρηγοροτερα στο πρωτο τους μηνυμα.
-      - Ο επιλογεας μοντελων υποστηριζει πλεον fuzzy search στο web dashboard, στο TUI και στο CLI, ομαδοποιει καλυτερα τους providers με πολλα endpoints και ανανεωνει συχνοτερα τον καταλογο μοντελων.
-      - Το `/undo [N]` σας επιτρεπει να αναιρεσετε τα τελευταια N turns, να επαναφερετε το τελευταιο μηνυμα για επεξεργασια και να το ξαναστειλετε πιο ευκολα σε CLI, TUI και messaging flows.
-      - Μπορειτε πλεον να επιλεξετε αν το `hermes chat` θα ανοιγει απο προεπιλογη το CLI ή το TUI, και το TUI αποκτα επισης ενοποιημενη εντολη `/model` και overlay Sessions.
-      - Το προεπιλεγμενο skill set μειωθηκε για λιγοτερο θορυβο, ενω το `NVIDIA/skills` προστεθηκε ως ενσωματωμενο trusted tap για ευκολοτερη ανακαλυψη και εγκατασταση verified skills.
+      - Βιντεο που σκηνοθετειτε: δωστε στο Hermes φωτογραφιες ενος προσωπου, προϊοντος ή τοπου και παρτε βιντεο με αυτα, με storyboard εως εξι ληψεις, avatars που μιλουν και μονταζ υπαρχοντος υλικου. Τα μοντελα βιντεο FAL αυξανονται απο 21 σε 49.
+      - Το Hermes Plugin SDK (beta) παρεχει `hermes_sdk` για εργαλεια, hooks, εντολες, πλατφορμες chat και providers· το computer use σχεδιαζει πολλα βηματα μαζι και το Voice Chat απαντα σε 1,2-2,2 δευτερολεπτα.
+      - Ασφαλεστερη εγκατασταση skills: τα skills.sh και ClawHub δεν χρησιμοποιουνται πλεον και ανακλημενα skills απορριπτονται· εγκαταστηστε απο το GitHub με `hermes skills install owner/repo/path-to-skill`.
+      - Σημειωση αναβαθμισης: οι language servers ειναι ανενεργοι απο προεπιλογη, τα plugins ενημερωνονται μονα τους και το Hermes μπορει να προτεινει προγραμματισμενες εργασιες.
 
-      [https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5)
+      [https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0)
     hr_HR: |-
       ## Funkcionalna Azuriranja
 
-      - Web nadzorna ploca sada je znatno potpuniji administracijski panel: izravno u pregledniku mozete konfigurirati kanale za poruke, MCP katalog stavke, vjerodajnice, webhookove, memoriju i gateway postavke.
-      - Pocetno postavljanje sada je jednostavnije uz Quick Setup preko Nous Portala i jasniju podjelu izmedu Quick Setup i Full Setup, tako da novi korisnici brze dolaze do prve poruke.
-      - Odabir modela sada podrzava fuzzy pretragu u web nadzornoj ploci, TUI-u i CLI-u, urednije grupira providere s vise endpointa i cesce osvjezava katalog modela.
-      - `/undo [N]` omogucuje vracanje posljednjih N poteza, ponovno popunjavanje zadnje poruke za uredjivanje i jednostavnije ponovno slanje kroz CLI, TUI i tokove poruka.
-      - Sada mozete odabrati hoce li `hermes chat` zadano otvarati CLI ili TUI, a TUI dobiva i objedinjenu `/model` naredbu te Sessions overlay.
-      - Zadani skup skillova je smanjen kako bi bilo manje suma, dok je `NVIDIA/skills` dodan kao ugradeni trusted tap za lakse otkrivanje i instalaciju provjerenih skillova.
+      - Video koji sami rezirate: dajte Hermesu fotografije osobe, proizvoda ili mjesta i dobijte video s njima, uz storyboard do sest kadrova, avatare koji govore i montazu postojeceg materijala. FAL video modeli rastu s 21 na 49.
+      - Hermes Plugin SDK (beta) donosi `hermes_sdk` za alate, hookove, naredbe, chat platforme i providere; computer use planira vise koraka odjednom, a Voice Chat odgovara u 1,2-2,2 sekunde.
+      - Sigurnija instalacija skillova: skills.sh i ClawHub se vise ne koriste, a opozvani skillovi se odbijaju; instalirajte s GitHuba naredbom `hermes skills install owner/repo/path-to-skill`.
+      - Napomena o nadogradnji: language serveri su zadano iskljuceni, pluginovi se sami azuriraju, a Hermes moze predloziti zakazane poslove.
 
-      [https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5)
+      [https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0)
     pt_PT: |-
       ## Atualizacoes Funcionais
 
-      - O dashboard web e agora um painel de administracao muito mais completo: pode configurar canais de mensagens, entradas do catalogo MCP, credenciais, webhooks, memoria e definicoes do gateway diretamente no browser.
-      - A configuracao inicial ficou mais simples com o Quick Setup via Nous Portal e com uma separacao mais clara entre Quick Setup e Full Setup, para que novos utilizadores cheguem mais rapidamente a primeira mensagem.
-      - O seletor de modelos passa agora a suportar pesquisa difusa no dashboard web, na TUI e na CLI, agrupa melhor providers com varios endpoints e atualiza o catalogo de modelos com mais frequencia.
-      - `/undo [N]` permite recuar os ultimos N turnos, preencher novamente a ultima mensagem para edicao e reenviá-la com mais facilidade em fluxos de CLI, TUI e mensagens.
-      - Agora pode escolher se `hermes chat` abre por defeito a CLI ou a TUI, e a TUI tambem recebe um comando `/model` unificado e um overlay Sessions.
-      - O conjunto de skills por defeito foi reduzido para diminuir o ruido, enquanto `NVIDIA/skills` foi adicionado como um trusted tap integrado para facilitar a descoberta e instalacao de skills verificadas.
+      - Video que dirige: entregue ao Hermes fotos de uma pessoa, produto ou local e receba um video com eles, com storyboard ate seis planos, avatares falantes e edicao de footage existente. Os modelos de video FAL passam de 21 para 49.
+      - O Hermes Plugin SDK (beta) traz `hermes_sdk` para ferramentas, hooks, comandos, plataformas de chat e providers; o computer use planeia varios passos de uma vez e o Voice Chat responde em 1,2-2,2 segundos.
+      - Instalacao de skills mais segura: skills.sh e ClawHub deixam de ser usados e as skills revogadas sao recusadas; instale a partir do GitHub com `hermes skills install owner/repo/path-to-skill`.
+      - Nota de atualizacao: os language servers estao desativados por defeito, os plugins atualizam-se automaticamente e o Hermes pode sugerir tarefas agendadas.
 
-      [https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5)
+      [https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0)
     ru_RU: |-
       ## Функциональные Обновления
 
-      - Веб-панель теперь стала гораздо более полноценной административной панелью: прямо из браузера можно настраивать каналы сообщений, записи каталога MCP, учетные данные, вебхуки, память и параметры gateway.
-      - Первичная настройка стала проще благодаря Quick Setup через Nous Portal и более понятному разделению между Quick Setup и Full Setup, поэтому новым пользователям легче быстрее дойти до первого сообщения.
-      - Выбор модели теперь поддерживает нечеткий поиск в веб-панели, TUI и CLI, аккуратнее группирует providers с несколькими endpoints и чаще обновляет каталог моделей.
-      - `/undo [N]` позволяет откатить последние N ходов, вернуть последнюю реплику для редактирования и проще отправить ее заново в CLI, TUI и потоках сообщений.
-      - Теперь можно выбрать, будет ли `hermes chat` по умолчанию открывать CLI или TUI, а TUI также получила унифицированную команду `/model` и overlay Sessions.
-      - Набор навыков по умолчанию был сокращен, чтобы уменьшить шум, а `NVIDIA/skills` добавлен как встроенный trusted tap для более простого поиска и установки проверенных навыков.
+      - Видео, которым управляете вы: передайте Hermes фото человека, товара или места и получите видео с ними, раскадровку до шести кадров, говорящие аватары и монтаж уже имеющихся записей. Видеомоделей FAL стало 49 вместо 21.
+      - Hermes Plugin SDK (beta) предоставляет `hermes_sdk` для инструментов, хуков, команд, платформ чата и providers; computer use планирует несколько шагов сразу, а Voice Chat отвечает за 1,2-2,2 секунды.
+      - Более безопасная установка навыков: skills.sh и ClawHub больше не используются, а отозванные навыки отклоняются; устанавливайте с GitHub через `hermes skills install owner/repo/path-to-skill`.
+      - Примечание к обновлению: языковые серверы по умолчанию отключены, плагины обновляются сами, а Hermes может предлагать задачи по расписанию.
 
-      [https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5)
+      [https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0)
     tr_TR: |-
       ## Islevsel Guncellemeler
 
-      - Web panosu artik cok daha tamamlanmis bir yonetim paneli: mesajlasma kanallari, MCP katalog girdileri, kimlik bilgileri, webhook'lar, bellek ve gateway ayarlari dogrudan tarayicidan yapilandirilabiliyor.
-      - Ilk kurulum, Nous Portal uzerinden Quick Setup ve Quick Setup ile Full Setup arasindaki daha net ayrim sayesinde sadeleşti; boylece yeni kullanicilar ilk mesajlarina daha hizli ulasabiliyor.
-      - Model secici artik web panosu, TUI ve CLI genelinde bulanik aramayi destekliyor, coklu endpoint'e sahip provider'lari daha duzenli grupluyor ve model katalogunu daha sik yeniliyor.
-      - `/undo [N]`, son N turu geri almanizi, son mesaji duzenleme icin yeniden doldurmanizi ve CLI, TUI ve mesajlasma akislarinda daha kolay yeniden gondermenizi saglar.
-      - Artik `hermes chat` komutunun varsayilan olarak CLI mi yoksa TUI mi acacagini secebiliyorsunuz; TUI'ye ayrica birlesik `/model` komutu ve Sessions overlay de eklendi.
-      - Varsayilan skill set'i gurultuyu azaltmak icin sadeleştirildi; `NVIDIA/skills` ise dogrulanmis skill'leri daha kolay kesfetmek ve kurmak icin yerlesik bir trusted tap olarak eklendi.
+      - Yonettiginiz video: Hermes'e bir kisinin, urunun veya yerin fotograflarini verin ve onlari iceren bir video alin; alti cekime kadar storyboard, konusan avatarlar ve mevcut goruntuleri duzenleme desteklenir. FAL video modelleri 21'den 49'a cikti.
+      - Hermes Plugin SDK (beta) arac, kanca, komut, sohbet platformu ve provider kaydetmek icin `hermes_sdk` sunar; computer use birden fazla adimi birlikte planlar ve Voice Chat 1,2-2,2 saniyede yanit verir.
+      - Daha guvenli skill kurulumu: skills.sh ve ClawHub artik kullanilmiyor ve iptal edilmis skill'ler reddediliyor; GitHub'dan `hermes skills install owner/repo/path-to-skill` ile kurun.
+      - Yukseltme notu: language server'lar varsayilan olarak kapali, plugin'ler kendini gunceller ve Hermes zamanlanmis isler onerebilir.
 
-      [https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5)
+      [https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0)
   store_app_id: hermes
   website: "https://hermes-agent.nousresearch.com/"
   repo: "https://github.com/NousResearch/hermes-agent"
