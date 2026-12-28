@@ -1,0 +1,64 @@
+name: herald-tizen-installer
+services:
+  herald-tizen-installer:
+    image: ghcr.io/iwinties/herald-tizen-installer:0.1.5
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      HERALD_TIZEN_DATA_DIR: /data
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+
+x-casaos:
+  id: co.tbrkr.herald.tizen-installer
+  architectures:
+    - amd64
+    - arm64
+  main: herald-tizen-installer
+  category: Home
+  developer: Tiebreaker Labs
+  author: iwinties
+  title:
+    en_US: Herald Samsung Tizen Installer
+  tagline:
+    en_US: Install and auto-update Herald on Samsung Tizen 4.0+ TVs over SDB with certificate management.
+  description:
+    en_US: |
+      Herald Samsung Tizen Installer deploys and updates the open-source (Apache-2.0) Herald TV notification, live camera overlay, and Quick Controls receiver on Samsung Tizen 4.0+ TVs over SDB (`TCP :26101`).
+
+      It manages Samsung developer signing certificate profiles (with backup export/import), signs official release packages locally, and checks for daily TV receiver updates while running.
+
+      **Security & Web Wizard Access:**
+      Uses host networking for SSDP/mDNS LAN discovery and SDB connections. Standalone mode strictly binds to loopback (`127.0.0.1:8799`, plus OAuth callback `127.0.0.1:4794`) and refuses non-loopback peers so local Samsung signing certificates are never exposed unauthenticated on your LAN. Open the setup wizard over an SSH tunnel:
+
+      `ssh -L 8799:127.0.0.1:8799 -L 4794:127.0.0.1:4794 <user>@<host>` -> `http://127.0.0.1:8799`
+  tips:
+    before_install:
+      en_US: |
+        Standalone mode binds strictly to loopback (127.0.0.1:8799 and OAuth callback 127.0.0.1:4794) for local security so Samsung signing certificates are never exposed unauthenticated on your LAN.
+
+        To open the setup wizard from another computer, run:
+        ssh -L 8799:127.0.0.1:8799 -L 4794:127.0.0.1:4794 <user>@<host>
+        Then open http://127.0.0.1:8799 in your browser.
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HeraldTizenInstaller/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HeraldTizenInstaller/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HeraldTizenInstaller/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HeraldTizenInstaller/screenshot-2.png
+  index: /
+  version: "0.1.5"
+  update_at: "2026-12-25"
+  release_notes:
+    en_US: |-
+      - Initial CasaOS / ZimaOS AppStore release of Herald Samsung Tizen Installer 0.1.5.
+      - Supports Samsung Tizen 4.0+ TVs over SDB, local Samsung developer signing certificate management, and automatic daily TV updates.
+  website: "https://herald.tbrkr.co/samsung-tizen-tv-notifications"
+  repo: "https://github.com/iwinties/herald"
+  support: "https://github.com/iwinties/herald/issues"
+  docs: "https://github.com/iwinties/herald/blob/main/tizen/installer/README.md"
