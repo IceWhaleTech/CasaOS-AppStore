@@ -6,7 +6,7 @@ services:
       resources:
         reservations:
           memory: 1024M
-    image: deluan/navidrome:0.61.2
+    image: deluan/navidrome:0.66.0
     labels:
       icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Navidrome/icon.svg
     restart: unless-stopped
@@ -91,69 +91,69 @@ x-casaos:
   store_app_id: navidrome
   title:
     en_US: Navidrome
-  version: "0.61.2"
-  update_at: "2026-04-12"
+  version: "0.66.0"
+  update_at: "2026-12-23"
   release_notes:
     en_US: |-
-      - v0.61.2 fixes transcoding channel clamping and lets WAV files play directly in browsers without unnecessary transcoding.
-      - Scanner and artwork fixes include ORIGYEAR support for VorbisComment/MP4, configurable max cover-art upload size, and shared disc-art handling.
-      - Plugin and server fixes add file path to TrackInfo, improve ShareURL handling, surface SQLite backup errors, and improve configuration validation.
+      - v0.66.0 fixes nine security vulnerabilities (two rated High), including memory exhaustion in the Subsonic login limiter and gzip responses, plus file reads through symlinked lyrics and playlist images.
+      - Breaking: the database is migrated to a new UTC date format on first start (back up /data/navidrome.db first, older versions cannot read it), Last.fm is no longer a default metadata agent (Agents defaults to deezer,listenbrainz), and smart playlist sorting changed. Run a full scan after upgrading.
+      - Also new: plugin based single sign-on (OIDC plugin), private SQLite database per plugin, Deezer album covers, and much faster M3U playlist imports.
     en_GB: |-
-      - v0.61.2 fixes transcoding channel clamping and lets WAV files play directly in browsers without unnecessary transcoding.
-      - Scanner and artwork fixes include ORIGYEAR support for VorbisComment/MP4, configurable max cover-art upload size, and shared disc-art handling.
-      - Plugin and server fixes add file path to TrackInfo, improve ShareURL handling, surface SQLite backup errors, and improve configuration validation.
+      - v0.66.0 fixes nine security vulnerabilities (two rated High), including memory exhaustion in the Subsonic login limiter and gzip responses, plus file reads through symlinked lyrics and playlist images.
+      - Breaking: the database is migrated to a new UTC date format on first start (back up /data/navidrome.db first, older versions cannot read it), Last.fm is no longer a default metadata agent (Agents defaults to deezer,listenbrainz), and smart playlist sorting changed. Run a full scan after upgrading.
+      - Also new: plugin based single sign-on (OIDC plugin), private SQLite database per plugin, Deezer album covers, and much faster M3U playlist imports.
     it_IT: |-
-      - v0.61.2 fixes transcoding channel clamping and lets WAV files play directly in browsers without unnecessary transcoding.
-      - Scanner and artwork fixes include ORIGYEAR support for VorbisComment/MP4, configurable max cover-art upload size, and shared disc-art handling.
-      - Plugin and server fixes add file path to TrackInfo, improve ShareURL handling, surface SQLite backup errors, and improve configuration validation.
+      - v0.66.0 fixes nine security vulnerabilities (two rated High), including memory exhaustion in the Subsonic login limiter and gzip responses, plus file reads through symlinked lyrics and playlist images.
+      - Breaking: the database is migrated to a new UTC date format on first start (back up /data/navidrome.db first, older versions cannot read it), Last.fm is no longer a default metadata agent (Agents defaults to deezer,listenbrainz), and smart playlist sorting changed. Run a full scan after upgrading.
+      - Also new: plugin based single sign-on (OIDC plugin), private SQLite database per plugin, Deezer album covers, and much faster M3U playlist imports.
     nb_NO: |-
-      - v0.61.2 fixes transcoding channel clamping and lets WAV files play directly in browsers without unnecessary transcoding.
-      - Scanner and artwork fixes include ORIGYEAR support for VorbisComment/MP4, configurable max cover-art upload size, and shared disc-art handling.
-      - Plugin and server fixes add file path to TrackInfo, improve ShareURL handling, surface SQLite backup errors, and improve configuration validation.
+      - v0.66.0 fixes nine security vulnerabilities (two rated High), including memory exhaustion in the Subsonic login limiter and gzip responses, plus file reads through symlinked lyrics and playlist images.
+      - Breaking: the database is migrated to a new UTC date format on first start (back up /data/navidrome.db first, older versions cannot read it), Last.fm is no longer a default metadata agent (Agents defaults to deezer,listenbrainz), and smart playlist sorting changed. Run a full scan after upgrading.
+      - Also new: plugin based single sign-on (OIDC plugin), private SQLite database per plugin, Deezer album covers, and much faster M3U playlist imports.
     zh_CN: |-
-      - v0.61.2 fixes transcoding channel clamping and lets WAV files play directly in browsers without unnecessary transcoding.
-      - Scanner and artwork fixes include ORIGYEAR support for VorbisComment/MP4, configurable max cover-art upload size, and shared disc-art handling.
-      - Plugin and server fixes add file path to TrackInfo, improve ShareURL handling, surface SQLite backup errors, and improve configuration validation.
+      - v0.66.0 fixes nine security vulnerabilities (two rated High), including memory exhaustion in the Subsonic login limiter and gzip responses, plus file reads through symlinked lyrics and playlist images.
+      - Breaking: the database is migrated to a new UTC date format on first start (back up /data/navidrome.db first, older versions cannot read it), Last.fm is no longer a default metadata agent (Agents defaults to deezer,listenbrainz), and smart playlist sorting changed. Run a full scan after upgrading.
+      - Also new: plugin based single sign-on (OIDC plugin), private SQLite database per plugin, Deezer album covers, and much faster M3U playlist imports.
     ja_JP: |-
-      - v0.61.2 fixes transcoding channel clamping and lets WAV files play directly in browsers without unnecessary transcoding.
-      - Scanner and artwork fixes include ORIGYEAR support for VorbisComment/MP4, configurable max cover-art upload size, and shared disc-art handling.
-      - Plugin and server fixes add file path to TrackInfo, improve ShareURL handling, surface SQLite backup errors, and improve configuration validation.
+      - v0.66.0 fixes nine security vulnerabilities (two rated High), including memory exhaustion in the Subsonic login limiter and gzip responses, plus file reads through symlinked lyrics and playlist images.
+      - Breaking: the database is migrated to a new UTC date format on first start (back up /data/navidrome.db first, older versions cannot read it), Last.fm is no longer a default metadata agent (Agents defaults to deezer,listenbrainz), and smart playlist sorting changed. Run a full scan after upgrading.
+      - Also new: plugin based single sign-on (OIDC plugin), private SQLite database per plugin, Deezer album covers, and much faster M3U playlist imports.
     ko_KR: |-
-      - v0.61.2 fixes transcoding channel clamping and lets WAV files play directly in browsers without unnecessary transcoding.
-      - Scanner and artwork fixes include ORIGYEAR support for VorbisComment/MP4, configurable max cover-art upload size, and shared disc-art handling.
-      - Plugin and server fixes add file path to TrackInfo, improve ShareURL handling, surface SQLite backup errors, and improve configuration validation.
+      - v0.66.0 fixes nine security vulnerabilities (two rated High), including memory exhaustion in the Subsonic login limiter and gzip responses, plus file reads through symlinked lyrics and playlist images.
+      - Breaking: the database is migrated to a new UTC date format on first start (back up /data/navidrome.db first, older versions cannot read it), Last.fm is no longer a default metadata agent (Agents defaults to deezer,listenbrainz), and smart playlist sorting changed. Run a full scan after upgrading.
+      - Also new: plugin based single sign-on (OIDC plugin), private SQLite database per plugin, Deezer album covers, and much faster M3U playlist imports.
     fr_FR: |-
-      - v0.61.2 fixes transcoding channel clamping and lets WAV files play directly in browsers without unnecessary transcoding.
-      - Scanner and artwork fixes include ORIGYEAR support for VorbisComment/MP4, configurable max cover-art upload size, and shared disc-art handling.
-      - Plugin and server fixes add file path to TrackInfo, improve ShareURL handling, surface SQLite backup errors, and improve configuration validation.
+      - v0.66.0 fixes nine security vulnerabilities (two rated High), including memory exhaustion in the Subsonic login limiter and gzip responses, plus file reads through symlinked lyrics and playlist images.
+      - Breaking: the database is migrated to a new UTC date format on first start (back up /data/navidrome.db first, older versions cannot read it), Last.fm is no longer a default metadata agent (Agents defaults to deezer,listenbrainz), and smart playlist sorting changed. Run a full scan after upgrading.
+      - Also new: plugin based single sign-on (OIDC plugin), private SQLite database per plugin, Deezer album covers, and much faster M3U playlist imports.
     de_DE: |-
-      - v0.61.2 fixes transcoding channel clamping and lets WAV files play directly in browsers without unnecessary transcoding.
-      - Scanner and artwork fixes include ORIGYEAR support for VorbisComment/MP4, configurable max cover-art upload size, and shared disc-art handling.
-      - Plugin and server fixes add file path to TrackInfo, improve ShareURL handling, surface SQLite backup errors, and improve configuration validation.
+      - v0.66.0 fixes nine security vulnerabilities (two rated High), including memory exhaustion in the Subsonic login limiter and gzip responses, plus file reads through symlinked lyrics and playlist images.
+      - Breaking: the database is migrated to a new UTC date format on first start (back up /data/navidrome.db first, older versions cannot read it), Last.fm is no longer a default metadata agent (Agents defaults to deezer,listenbrainz), and smart playlist sorting changed. Run a full scan after upgrading.
+      - Also new: plugin based single sign-on (OIDC plugin), private SQLite database per plugin, Deezer album covers, and much faster M3U playlist imports.
     sv_SE: |-
-      - v0.61.2 fixes transcoding channel clamping and lets WAV files play directly in browsers without unnecessary transcoding.
-      - Scanner and artwork fixes include ORIGYEAR support for VorbisComment/MP4, configurable max cover-art upload size, and shared disc-art handling.
-      - Plugin and server fixes add file path to TrackInfo, improve ShareURL handling, surface SQLite backup errors, and improve configuration validation.
+      - v0.66.0 fixes nine security vulnerabilities (two rated High), including memory exhaustion in the Subsonic login limiter and gzip responses, plus file reads through symlinked lyrics and playlist images.
+      - Breaking: the database is migrated to a new UTC date format on first start (back up /data/navidrome.db first, older versions cannot read it), Last.fm is no longer a default metadata agent (Agents defaults to deezer,listenbrainz), and smart playlist sorting changed. Run a full scan after upgrading.
+      - Also new: plugin based single sign-on (OIDC plugin), private SQLite database per plugin, Deezer album covers, and much faster M3U playlist imports.
     el_GR: |-
-      - v0.61.2 fixes transcoding channel clamping and lets WAV files play directly in browsers without unnecessary transcoding.
-      - Scanner and artwork fixes include ORIGYEAR support for VorbisComment/MP4, configurable max cover-art upload size, and shared disc-art handling.
-      - Plugin and server fixes add file path to TrackInfo, improve ShareURL handling, surface SQLite backup errors, and improve configuration validation.
+      - v0.66.0 fixes nine security vulnerabilities (two rated High), including memory exhaustion in the Subsonic login limiter and gzip responses, plus file reads through symlinked lyrics and playlist images.
+      - Breaking: the database is migrated to a new UTC date format on first start (back up /data/navidrome.db first, older versions cannot read it), Last.fm is no longer a default metadata agent (Agents defaults to deezer,listenbrainz), and smart playlist sorting changed. Run a full scan after upgrading.
+      - Also new: plugin based single sign-on (OIDC plugin), private SQLite database per plugin, Deezer album covers, and much faster M3U playlist imports.
     hr_HR: |-
-      - v0.61.2 fixes transcoding channel clamping and lets WAV files play directly in browsers without unnecessary transcoding.
-      - Scanner and artwork fixes include ORIGYEAR support for VorbisComment/MP4, configurable max cover-art upload size, and shared disc-art handling.
-      - Plugin and server fixes add file path to TrackInfo, improve ShareURL handling, surface SQLite backup errors, and improve configuration validation.
+      - v0.66.0 fixes nine security vulnerabilities (two rated High), including memory exhaustion in the Subsonic login limiter and gzip responses, plus file reads through symlinked lyrics and playlist images.
+      - Breaking: the database is migrated to a new UTC date format on first start (back up /data/navidrome.db first, older versions cannot read it), Last.fm is no longer a default metadata agent (Agents defaults to deezer,listenbrainz), and smart playlist sorting changed. Run a full scan after upgrading.
+      - Also new: plugin based single sign-on (OIDC plugin), private SQLite database per plugin, Deezer album covers, and much faster M3U playlist imports.
     pt_PT: |-
-      - v0.61.2 fixes transcoding channel clamping and lets WAV files play directly in browsers without unnecessary transcoding.
-      - Scanner and artwork fixes include ORIGYEAR support for VorbisComment/MP4, configurable max cover-art upload size, and shared disc-art handling.
-      - Plugin and server fixes add file path to TrackInfo, improve ShareURL handling, surface SQLite backup errors, and improve configuration validation.
+      - v0.66.0 fixes nine security vulnerabilities (two rated High), including memory exhaustion in the Subsonic login limiter and gzip responses, plus file reads through symlinked lyrics and playlist images.
+      - Breaking: the database is migrated to a new UTC date format on first start (back up /data/navidrome.db first, older versions cannot read it), Last.fm is no longer a default metadata agent (Agents defaults to deezer,listenbrainz), and smart playlist sorting changed. Run a full scan after upgrading.
+      - Also new: plugin based single sign-on (OIDC plugin), private SQLite database per plugin, Deezer album covers, and much faster M3U playlist imports.
     ru_RU: |-
-      - v0.61.2 fixes transcoding channel clamping and lets WAV files play directly in browsers without unnecessary transcoding.
-      - Scanner and artwork fixes include ORIGYEAR support for VorbisComment/MP4, configurable max cover-art upload size, and shared disc-art handling.
-      - Plugin and server fixes add file path to TrackInfo, improve ShareURL handling, surface SQLite backup errors, and improve configuration validation.
+      - v0.66.0 fixes nine security vulnerabilities (two rated High), including memory exhaustion in the Subsonic login limiter and gzip responses, plus file reads through symlinked lyrics and playlist images.
+      - Breaking: the database is migrated to a new UTC date format on first start (back up /data/navidrome.db first, older versions cannot read it), Last.fm is no longer a default metadata agent (Agents defaults to deezer,listenbrainz), and smart playlist sorting changed. Run a full scan after upgrading.
+      - Also new: plugin based single sign-on (OIDC plugin), private SQLite database per plugin, Deezer album covers, and much faster M3U playlist imports.
     tr_TR: |-
-      - v0.61.2 fixes transcoding channel clamping and lets WAV files play directly in browsers without unnecessary transcoding.
-      - Scanner and artwork fixes include ORIGYEAR support for VorbisComment/MP4, configurable max cover-art upload size, and shared disc-art handling.
-      - Plugin and server fixes add file path to TrackInfo, improve ShareURL handling, surface SQLite backup errors, and improve configuration validation.
+      - v0.66.0 fixes nine security vulnerabilities (two rated High), including memory exhaustion in the Subsonic login limiter and gzip responses, plus file reads through symlinked lyrics and playlist images.
+      - Breaking: the database is migrated to a new UTC date format on first start (back up /data/navidrome.db first, older versions cannot read it), Last.fm is no longer a default metadata agent (Agents defaults to deezer,listenbrainz), and smart playlist sorting changed. Run a full scan after upgrading.
+      - Also new: plugin based single sign-on (OIDC plugin), private SQLite database per plugin, Deezer album covers, and much faster M3U playlist imports.
   website: "https://www.navidrome.org"
   repo: "https://github.com/navidrome/navidrome"
   support: "https://github.com/navidrome/navidrome/issues"
