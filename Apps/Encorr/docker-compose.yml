@@ -1,0 +1,111 @@
+name: encorr
+services:
+  encorr:
+    image: smokingquack/encorr:0.2.0
+    container_name: encorr
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PUBLIC_URL: ""
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    ports:
+      - target: 5056
+        published: "5056"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /config
+    depends_on:
+      encorr-init:
+        condition: service_completed_successfully
+    x-casaos:
+      envs:
+        - container: PUBLIC_URL
+          description:
+            en_US: The full address people use, such as https://encorr.example.com. Leave empty if you only use Encorr at home.
+      ports:
+        - container: "5056"
+          description:
+            en_US: Web interface
+      volumes:
+        - container: /config
+          description:
+            en_US: Accounts, requests and settings. Back up this folder and keep the backup private.
+
+  # Encorr runs as UID 1000, but Docker creates bind-mounted folders as root.
+  encorr-init:
+    image: smokingquack/encorr:0.2.0
+    container_name: encorr-init
+    restart: "no"
+    user: "0:0"
+    network_mode: none
+    healthcheck:
+      disable: true
+    entrypoint: ["/bin/chown", "-R", "1000:1000", "/config"]
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /config
+
+x-casaos:
+  id: app.encorr.encorr
+  main: encorr
+  index: /
+  port_map: "5056"
+  scheme: http
+  author: SmokingQuack
+  developer: SmokingQuack
+  category: Media
+  architectures:
+    - amd64
+    - arm64
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Encorr/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Encorr/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Encorr/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Encorr/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Encorr/screenshot-3.png
+  title:
+    en_US: Encorr
+  tagline:
+    en_US: Music requests for your family and friends, through Lidarr
+  description:
+    en_US: |
+      Encorr lets the people you share music with ask for albums and artists. They find an album and press Request, and Lidarr does the rest. If you know Jellyseerr or Overseerr for films and TV, this is the same idea for music.
+
+      - Search for artists, albums, songs and genres. Small spelling mistakes are fine.
+      - Listen to 30-second song previews before requesting.
+      - Follow artists and see their new albums.
+      - Import playlists from Spotify and YouTube.
+      - Give everyone an account, with approval and request limits.
+      - Sign in with a password, Plex or single sign-on.
+      - Send notifications through Discord or a webhook.
+
+      Encorr needs Lidarr, already set up and able to download music.
+  tips:
+    before_install:
+      en_US: |
+        You need Lidarr, already set up. You can install it from this store.
+
+        The first page asks for a setup code. Look for it in the log of the encorr container, on the line that starts with `Setup code:`. It changes each time Encorr restarts, so use the last one.
+
+        When you connect Lidarr, use this device's network address, such as `http://192.168.1.10:8686`, not `localhost`.
+
+        Do not open port 5056 on your router. To use Encorr away from home, put HTTPS in front of it: https://encorr.app/guides/open-to-the-internet/
+  version: "0.2.0"
+  update_at: "2026-12-27"
+  release_notes:
+    en_US: First version in this store.
+  website: https://encorr.app
+  repo: https://github.com/SmokingQuack/encorr
+  support: https://github.com/SmokingQuack/encorr/issues
+  docs: https://encorr.app/guides/
