@@ -1,0 +1,75 @@
+name: plaintext
+services:
+  plaintext:
+    image: ghcr.io/backmeupplz/plaintext-server:0.1.8
+    # CasaOS makes the data folder as root, and the image's own user can't write to it; root needs no capabilities for that.
+    user: "0:0"
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        reservations:
+          memory: "64M"
+    network_mode: bridge
+    ports:
+      - target: 8080
+        published: "8327"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+    environment:
+      PLAINTEXT_URL: http://casaos.local:8327,http://zimaos.local:8327
+    x-casaos:
+      envs:
+        - container: PLAINTEXT_URL
+          description:
+            en_US: The addresses your devices use to reach this server, comma-separated. Logins are signed for the address you connect to.
+      ports:
+        - container: "8080"
+          description:
+            en_US: The port your devices connect to
+      volumes:
+        - container: /data
+          description:
+            en_US: The database, already encrypted, and an hourly backup copy of it
+    container_name: plaintext
+x-casaos:
+  id: org.getplaintext.server
+  architectures:
+    - amd64
+    - arm64
+  main: plaintext
+  author: Borodutch Labs
+  developer: Borodutch Labs
+  category: Productivity
+  description:
+    en_US: Plaintext is an open-source password manager that keeps logins, passkeys, notes and files in vaults encrypted on your own devices, with post-quantum cryptography, before anything reaches a server. This is the server, which keeps your vaults in sync across your devices but only ever holds ciphertext, so nobody who breaks into it can read them or crack your password offline. Vaults can be shared with family, teammates and AI agents, with roles, expiry and an audit log.
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Plaintext/icon.svg
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Plaintext/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Plaintext/screenshot-2.png
+  tagline:
+    en_US: An end-to-end encrypted password manager server
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Plaintext/screenshot-1.png
+  tips:
+    before_install:
+      en_US: |
+        Set PLAINTEXT_URL to the address your devices will use, such as http://casaos.local:8327 with your server's name, or several separated by commas. Logins are signed for the address you connect to, so one that isn't listed can't sign in.
+
+        Then install Plaintext on your devices from getplaintext.org, choose My own server when you create your account and give it that address. The first account becomes the server's admin, so create yours right after installing; everyone after that joins with an invite from an admin.
+  title:
+    en_US: Plaintext
+  index: /
+  port_map: "8327"
+  scheme: http
+  version: "0.1.8"
+  update_at: "2026-12-15"
+  release_notes:
+    en_US: https://github.com/backmeupplz/plaintext/releases/tag/v0.1.8
+  website: https://getplaintext.org
+  repo: https://github.com/backmeupplz/plaintext
+  support: https://github.com/backmeupplz/plaintext/issues
+  docs: https://github.com/backmeupplz/plaintext#run-the-server
