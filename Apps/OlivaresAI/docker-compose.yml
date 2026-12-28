@@ -1,0 +1,94 @@
+name: olivares-ai
+services:
+  olivares-init:
+    image: ghcr.io/olivaresai/olivares:1.0.5
+    user: "0:0"
+    network_mode: none
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /var/lib/olivares
+    entrypoint:
+      - /bin/sh
+      - -c
+    command:
+      - chown 65532:65532 /var/lib/olivares && chmod 700 /var/lib/olivares
+    restart: "no"
+  olivares:
+    image: ghcr.io/olivaresai/olivares:1.0.5
+    container_name: olivares
+    hostname: olivares
+    depends_on:
+      olivares-init:
+        condition: service_completed_successfully
+    command:
+      - serve
+      - --listen=:8443
+      - --grpc-listen=127.0.0.1:8444
+      - --data-dir=/var/lib/olivares
+    ports:
+      - target: 8443
+        published: "8443"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /var/lib/olivares
+    user: "65532:65532"
+    read_only: true
+    tmpfs:
+      - /tmp:size=2g,noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    # Each session makes its own sandbox with user, PID and network namespaces.
+    # Docker's default profiles block that.
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=unconfined
+      - apparmor=unconfined
+      - systempaths=unconfined
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    stop_grace_period: 90s
+    restart: unless-stopped
+x-casaos:
+  id: ai.olivares.community
+  main: olivares
+  index: /
+  port_map: "8443"
+  scheme: https
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OlivaresAI/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OlivaresAI/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OlivaresAI/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OlivaresAI/screenshot-2.png
+  title:
+    en_US: Olivares AI
+  tagline:
+    en_US: Run coding tools such as Claude Code, Codex and OpenCode from your browser
+  description:
+    en_US: |
+      Olivares AI installs coding tools such as Claude Code, Codex and OpenCode on your server and runs them in sessions you open from a browser. A session keeps running after you close the page. Each tool uses your own account or your own provider key.
+
+      Each session runs in its own sandbox and has its own network. To make those sandboxes, the container runs without Docker's default seccomp and AppArmor profiles. It is not privileged, runs as a normal user and does not use the Docker socket.
+
+      This is the Community edition, free software under AGPL-3.0.
+  tips:
+    before_install:
+      en_US: |
+        The server makes its own certificate, so the browser warns you on the first visit.
+
+        The first page asks for a setup token, which works once. Open the terminal of the `olivares` container and run:
+
+        `olivares first-boot --new-token`
+  author: Olivares AI
+  developer: Olivares AI
+  category: Developer
+  architectures:
+    - amd64
+  version: "1.0.5"
+  update_at: "2026-12-20"
+  website: https://olivares.ai
+  repo: https://github.com/olivaresai/olivares
+  support: https://github.com/olivaresai/olivares/issues
+  docs: https://docs.olivares.ai
