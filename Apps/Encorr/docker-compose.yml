@@ -1,7 +1,7 @@
 name: encorr
 services:
   encorr:
-    image: smokingquack/encorr:0.2.0
+    image: smokingquack/encorr:0.2.1
     container_name: encorr
     restart: unless-stopped
     user: "1000:1000"
@@ -10,8 +10,6 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
-    environment:
-      PUBLIC_URL: ""
     deploy:
       resources:
         reservations:
@@ -28,10 +26,6 @@ services:
       encorr-init:
         condition: service_completed_successfully
     x-casaos:
-      envs:
-        - container: PUBLIC_URL
-          description:
-            en_US: The full address people use, such as https://encorr.example.com. Leave empty if you only use Encorr at home.
       ports:
         - container: "5056"
           description:
@@ -43,7 +37,7 @@ services:
 
   # Encorr runs as UID 1000, but Docker creates bind-mounted folders as root.
   encorr-init:
-    image: smokingquack/encorr:0.2.0
+    image: smokingquack/encorr:0.2.1
     container_name: encorr-init
     restart: "no"
     user: "0:0"
@@ -96,13 +90,13 @@ x-casaos:
       en_US: |
         You need Lidarr, already set up. You can install it from this store.
 
-        The first page asks for a setup code. Look for it in the log of the encorr container, on the line that starts with `Setup code:`. It changes each time Encorr restarts, so use the last one.
+        Open Encorr right after installing it and create your account. The first person to do this is the admin.
 
         When you connect Lidarr, use this device's network address, such as `http://192.168.1.10:8686`, not `localhost`.
 
         Do not open port 5056 on your router. To use Encorr away from home, put HTTPS in front of it: https://encorr.app/guides/open-to-the-internet/
-  version: "0.2.0"
-  update_at: "2026-12-27"
+  version: "0.2.1"
+  update_at: "2026-12-28"
   release_notes:
     en_US: First version in this store.
   website: https://encorr.app
