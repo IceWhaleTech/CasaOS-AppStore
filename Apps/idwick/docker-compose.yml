@@ -1,0 +1,89 @@
+name: idwick
+services:
+  idwick:
+    image: ghcr.io/nvclab/idwick:v0.8.0
+    deploy:
+      resources:
+        reservations:
+          memory: 32M
+    network_mode: bridge
+    ports:
+      - target: 8080
+        published: "8080"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+    environment:
+      OIDC_ISSUER: http://localhost:8080
+      DATABASE_URL: sqlite:///data/idwick.db
+      SERVE_UI: "true"
+      MASTER_ENCRYPTION_KEY: 0000000000000000000000000000000000000000000000000000000000000000
+      TRUSTED_PROXIES: 127.0.0.1/32,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+    x-casaos:
+      envs:
+        - container: OIDC_ISSUER
+          description:
+            en_US: Public HTTPS URL of your idwick instance (e.g. https://auth.example.com)
+            ru_RU: Публичный HTTPS URL вашего экземпляра idwick (например, https://auth.example.com)
+        - container: MASTER_ENCRYPTION_KEY
+          description:
+            en_US: 64-char hex or 32-byte base64 AES-256-GCM key. Generate a unique key before production use (`idwick keys generate-kek`).
+            ru_RU: 64-символьный hex или 32-байтный base64 ключ AES-256-GCM. Сгенерируйте уникальный ключ перед использованием (`idwick keys generate-kek`).
+        - container: DATABASE_URL
+          description:
+            en_US: SQLite WAL file path inside the container (default sqlite:///data/idwick.db) or PostgreSQL connection URL.
+            ru_RU: Путь к файлу SQLite WAL внутри контейнера или строка подключения PostgreSQL.
+      ports:
+        - container: "8080"
+          description:
+            en_US: HTTP Web UI and OIDC/REST API port
+            ru_RU: HTTP-порт веб-интерфейса и OIDC/REST API
+      volumes:
+        - container: /data
+          description:
+            en_US: Persistent SQLite WAL database directory
+            ru_RU: Каталог для хранения базы данных SQLite WAL
+    container_name: idwick
+x-casaos:
+  id: com.nvclab.idwick
+  architectures:
+    - amd64
+    - arm64
+  main: idwick
+  author: NvcLab
+  developer: NvcLab
+  category: Developer
+  description:
+    en_US: idwick is a lightweight, headless-first self-hosted OpenID Connect (OIDC) Identity Provider written in Rust (~18 MB RAM, zero telemetry). Deploy in single-container SQLite WAL mode or with PostgreSQL + Valkey. Includes Passkeys (WebAuthn), TOTP/Email 2FA, Magic Links, Google/GitHub/Discord/Apple/Telegram login, Caddy/Nginx/Traefik ForwardAuth, one-click homelab OIDC presets (Grafana, Forgejo, Immich, Nextcloud, OpenCloud, Outline, Portainer), offline MaxMind GeoIP, and official TS/Python/Rust SDKs.
+    ru_RU: idwick — лёгкий self-hosted OpenID Connect (OIDC) провайдер идентификации на Rust (~18 МБ RAM, без телеметрии). Работает в одном контейнере на SQLite WAL или в связке PostgreSQL + Valkey. Поддерживает Passkeys (WebAuthn), TOTP/Email 2FA, Magic Links, вход через Google/GitHub/Discord/Apple/Telegram, ForwardAuth для Caddy/Nginx/Traefik, пресеты в один клик (Grafana, Forgejo, Immich, Nextcloud, OpenCloud, Outline, Portainer), офлайн GeoIP и официальные SDK для TS/Python/Rust.
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/idwick/icon.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/idwick/screenshot-1.png
+  tagline:
+    en_US: Lightweight self-hosted OIDC Identity Provider in Rust (~18 MB RAM)
+    ru_RU: Лёгкий self-hosted OIDC Identity Provider на Rust (~18 МБ RAM)
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/idwick/thumbnail.png
+  tips:
+    before_install:
+      en_US: Replace MASTER_ENCRYPTION_KEY with a randomly generated 64-char hex key (e.g. `openssl rand -hex 32`) and set OIDC_ISSUER to your public URL before exposing idwick.
+      ru_RU: Замените MASTER_ENCRYPTION_KEY на случайно сгенерированный 64-символьный hex-ключ (`openssl rand -hex 32`) и укажите ваш публичный URL в OIDC_ISSUER.
+  title:
+    en_US: idwick
+  index: /
+  port_map: "8080"
+  version: "0.8.0"
+  update_at: "2026-12-29"
+  release_notes:
+    en_US: |-
+      - Initial CasaOS/ZimaOS AppStore release of idwick v0.8.0.
+      - Single-container SQLite WAL mode (~18 MB RAM), 8 one-click OIDC/ForwardAuth presets, ops CLI, and optional offline MaxMind GeoIP.
+    ru_RU: |-
+      - Первый релиз idwick v0.8.0 в CasaOS/ZimaOS AppStore.
+      - Одноконтейнерный режим SQLite WAL (~18 МБ RAM), 8 пресетов OIDC/ForwardAuth, CLI-утилиты и опциональный офлайн GeoIP.
+  website: "https://idwick.nvclab.com"
+  repo: "https://github.com/NvcLab/idwick"
+  support: "https://github.com/NvcLab/idwick/issues"
+  docs: "https://github.com/NvcLab/idwick/blob/main/docs/architecture.md"
