@@ -1,0 +1,182 @@
+name: nexus-mega-store
+services:
+  frontend:
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    tmpfs:
+    - /tmp:size=64m,mode=1777
+    labels:
+      com.nexus.core: 'true'
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: '3'
+    container_name: nexus-frontend
+    image: docker.io/pecque/nexus-mega-store-frontend:1.2.1
+    ports:
+    - target: 8080
+      published: '13400'
+      protocol: tcp
+    networks:
+    - edge
+    depends_on:
+      backend:
+        condition: service_healthy
+    mem_limit: 96m
+  backend:
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    tmpfs:
+    - /tmp:size=64m,mode=1777
+    labels:
+      com.nexus.core: 'true'
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: '3'
+    container_name: nexus-backend
+    image: docker.io/pecque/nexus-mega-store-backend:1.2.1
+    user: 1000:1000
+    environment:
+      NEXUS_PUBLIC_PORT: '13400'
+      NEXUS_APPS_ROOT: /DATA/AppData/nexus-apps
+      NEXUS_APP_UID: '1000'
+      NEXUS_APP_GID: '1000'
+      NEXUS_SUBNET_POOL: 10.213.0.0/16
+      NEXUS_PORT_RANGE: 20000-29999
+      NEXUS_ALLOWED_HOSTS: '*.local'
+      NEXUS_COOKIE_SECURE: 'false'
+      NEXUS_SYNC_ON_START: 'true'
+      TZ: $TZ
+      HOME: /tmp
+      NEXUS_TOKEN_FILE: /jeton/agent
+      NEXUS_SETUP_LOG: 'true'
+    volumes:
+    - /DATA/AppData/$AppID/nexus:/data
+    - /DATA/AppData/$AppID/copies:/copies
+    - /DATA/AppData/$AppID/jeton:/jeton:ro
+    networks:
+    - edge
+    - agent
+    extra_hosts:
+    - host.docker.internal:host-gateway
+    depends_on:
+      docker-agent:
+        condition: service_healthy
+    mem_limit: 768m
+    stop_grace_period: 20s
+  docker-agent:
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    tmpfs:
+    - /tmp:size=64m,mode=1777
+    labels:
+      com.nexus.core: 'true'
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: '3'
+    container_name: nexus-docker-agent
+    image: docker.io/pecque/nexus-mega-store-docker-agent:1.2.1
+    user: 0:0
+    cap_add:
+    - CHOWN
+    - DAC_OVERRIDE
+    - FOWNER
+    environment:
+      NEXUS_APPS_ROOT: /DATA/AppData/nexus-apps
+      NEXUS_SUBNET_POOL: 10.213.0.0/16
+      TZ: $TZ
+      NEXUS_TOKEN_FILE: /jeton/agent
+      NEXUS_APP_UID: '1000'
+      NEXUS_APP_GID: '1000'
+      NEXUS_PREPARE: /prepare/nexus,/prepare/copies
+    volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+    - /DATA/AppData/nexus-apps:/DATA/AppData/nexus-apps
+    - /DATA/AppData/$AppID/agent:/state
+    - /DATA/AppData/$AppID/gardien:/guard:ro
+    - /proc/1/net:/host/net:ro
+    - /DATA/AppData/$AppID/jeton:/jeton
+    - /DATA/AppData/$AppID/nexus:/prepare/nexus
+    - /DATA/AppData/$AppID/copies:/prepare/copies
+    networks:
+    - agent
+    mem_limit: 256m
+networks:
+  edge:
+    name: nexus-core-edge
+    labels:
+      com.nexus.core: 'true'
+    ipam:
+      config:
+      - subnet: 10.212.250.0/28
+  agent:
+    name: nexus-core-agent
+    internal: true
+    labels:
+      com.nexus.core: 'true'
+    ipam:
+      config:
+      - subnet: 10.212.250.16/28
+x-casaos:
+  id: io.github.paco59140.nexus-mega-store
+  main: frontend
+  index: /
+  port_map: '13400'
+  scheme: http
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: 1.2.1
+  author: paco59140
+  developer: paco59140
+  icon: https://raw.githubusercontent.com/paco59140/nexus-mega-store/main/frontend/public/icon.svg
+  title:
+    en_US: NEXUS MEGA STORE
+    fr_FR: NEXUS MEGA STORE
+  tagline:
+    en_US: Docker app store
+    fr_FR: Magasin d'applications Docker
+  description:
+    en_US: 'Docker app store: public catalogues merged, guided installs, encrypted backups, updates with rollback.
+
+
+      NEXUS uses the Docker socket, which is equivalent to root access on the server. Keep it on a private network.'
+    fr_FR: 'Magasin d''applications Docker : catalogues publics réunis, installations guidées, sauvegardes chiffrées, mises à jour avec retour arrière.
+
+
+      NEXUS utilise le socket Docker, ce qui équivaut à un accès administrateur du serveur. Gardez-le sur un réseau privé.'
+  tips:
+    before_install:
+      en_US: 'NEXUS uses the Docker socket, which is equivalent to root access on the server. Keep it on a private network.
+
+
+        First start: the setup code is in the log of the nexus-backend container.'
+      fr_FR: 'NEXUS utilise le socket Docker, ce qui équivaut à un accès administrateur du serveur. Gardez-le sur un réseau privé.
+
+
+        Premier démarrage : le code d''installation est dans le journal du conteneur nexus-backend.'
+  screenshot_link:
+  - screenshot-1.png
+  - screenshot-2.png
+  thumbnail: thumbnail.png
+  website: https://github.com/paco59140/nexus-mega-store
+  repo: https://github.com/paco59140/nexus-mega-store
+  support: https://github.com/paco59140/nexus-mega-store/issues
