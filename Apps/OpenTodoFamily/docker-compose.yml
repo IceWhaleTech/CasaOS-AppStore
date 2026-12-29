@@ -1,0 +1,97 @@
+name: opentodofamily
+services:
+  opentodofamily-init:
+    image: busybox:1.37.0
+    user: "0:0"
+    command: ["chown", "-R", "65532:65532", "/data"]
+    network_mode: none
+    restart: "no"
+    volumes:
+      - /DATA/AppData/$AppID/data:/data
+  opentodofamily:
+    image: ghcr.io/opentodoapp/opentodofamily:0.7.0
+    container_name: opentodofamily
+    depends_on:
+      opentodofamily-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    network_mode: bridge
+    ports:
+      - target: 8080
+        published: "8419"
+        protocol: tcp
+    environment:
+      OTF_SETUP_CODE: ""
+      OTF_PUBLIC_URL: ""
+      TZ: $TZ
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "/opentodofamily", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    deploy:
+      resources:
+        reservations:
+          memory: 32M
+    x-casaos:
+      envs:
+        - container: OTF_SETUP_CODE
+          description:
+            en_US: "A code of your own, of 12 characters or more, that the app asks for when you connect your home. Left empty, a new one is in the log at each start."
+        - container: OTF_PUBLIC_URL
+          description:
+            en_US: "The address people open, such as https://family.example.com. Left empty, it is the one where you connect the home. Set it to move to another one, for example to https."
+        - container: TZ
+          description:
+            en_US: "The time zone of your home, such as Europe/Rome. It decides when a day is over."
+      ports:
+        - container: "8080"
+          description:
+            en_US: Web UI port
+      volumes:
+        - container: /data
+          description:
+            en_US: The sign-ins and the key that protects them. The home itself is in OpenTodo.
+x-casaos:
+  id: app.open-todo.opentodofamily
+  main: opentodofamily
+  index: /
+  port_map: "8419"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OpenTodoFamily/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OpenTodoFamily/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OpenTodoFamily/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OpenTodoFamily/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OpenTodoFamily/screenshot-3.png
+  title:
+    en_US: OpenTodoFamily
+  tagline:
+    en_US: "The home you share, on your own OpenTodo"
+  description:
+    en_US: "OpenTodoFamily is for the people you live with: who does what today, a shopping list sorted by aisle that works in the store without a network, meals, and a screen for the kitchen. It needs an OpenTodo, version 1.18 or later, on this server or anywhere it can reach; everything is kept there."
+  tips:
+    before_install:
+      en_US: "You need an OpenTodo, version 1.18 or later. Set OTF_SETUP_CODE to a code of your own before installing, or find one in the log. Open it and enter the setup code. Then give the address of your OpenTodo, as this server reaches it, and sign in with the account that owns the workspace of your home."
+  author: OpenTodo
+  developer: OpenTodo
+  category: Productivity
+  architectures:
+    - amd64
+    - arm64
+  version: "0.7.0"
+  update_at: "2026-12-22"
+  release_notes:
+    en_US: "OpenTodoFamily 0.7.0, the first version in this app store. Changes: https://github.com/OpenTodoApp/OpenTodoFamily/blob/main/CHANGELOG.md"
+  website: https://github.com/OpenTodoApp/OpenTodoFamily
+  repo: https://github.com/OpenTodoApp/OpenTodoFamily
+  support: https://github.com/OpenTodoApp/OpenTodoFamily/issues
+  docs: https://github.com/OpenTodoApp/OpenTodoFamily/blob/main/docs/platforms.md#casaos-and-zimaos
