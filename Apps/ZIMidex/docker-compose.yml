@@ -1,0 +1,76 @@
+name: zimidex
+services:
+  zimidex:
+    container_name: zimidex
+    image: ghcr.io/em-px/zimidex:1.0.0
+    network_mode: bridge
+    restart: unless-stopped
+    shm_size: 1gb
+    environment:
+      ARCHIVER_ENABLED: "true"
+      AUTO_UPDATE: "true"
+      DEFAULT_LANGUAGES: deu,eng
+      MAX_DOWNLOADS: "2"
+      MIN_FREE_GB: "5"
+      PGID: "1000"
+      PUID: "1000"
+      TZ: $TZ
+      UPDATE_HOUR: "3"
+    ports:
+      - target: 3100
+        published: "3100"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/zim
+        target: /zim
+      - type: bind
+        source: /DATA/AppData/$AppID/imports
+        target: /imports
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+    x-casaos:
+      ports:
+        - container: "3100"
+          description:
+            en_US: WebUI HTTP Port
+            de_DE: WebUI HTTP-Port
+      volumes:
+        - container: /zim
+          description:
+            en_US: ZIM archive storage
+            de_DE: Speicherort für ZIM-Archive
+        - container: /imports
+          description:
+            en_US: Folder for importing ZIM files
+            de_DE: Ordner zum Importieren von ZIM-Dateien
+        - container: /data
+          description:
+            en_US: Application data and index
+            de_DE: Anwendungsdaten und Index
+
+x-casaos:
+  id: io.github.em-px.zimidex
+  main: zimidex
+  index: /
+  port_map: "3100"
+  scheme: http
+  version: "1.0.0"
+  architectures:
+    - amd64
+    - arm64
+  author: em-px
+  developer: em-px
+  category: Utilities
+  repo: https://github.com/em-px/zimidex
+  icon: https://raw.githubusercontent.com/em-px/zimidex/main/app/static/zimidex-logo.png
+  title:
+    en_US: ZIMidex
+    de_DE: ZIMidex
+  tagline:
+    en_US: Your personal library for ZIM archives.
+    de_DE: Deine persönliche ZIM-Archivbibliothek.
+  description:
+    en_US: Self-hosted manager, reader and search engine for ZIM archives.
+    de_DE: Selbst gehostete Verwaltung, Suche und Lesefunktion für ZIM-Archive.
