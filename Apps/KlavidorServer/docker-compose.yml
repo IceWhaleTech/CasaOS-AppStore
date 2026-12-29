@@ -1,0 +1,88 @@
+name: klavidor-server
+services:
+  klavidor-server:
+    image: ghcr.io/arsslensoft/klavidor-server:0.6.0
+    container_name: klavidor-server
+    # The data folder belongs to root here. The process has no capabilities and can't gain any.
+    user: "0:0"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    deploy:
+      resources:
+        reservations:
+          memory: "256M"
+    network_mode: bridge
+    restart: unless-stopped
+    stop_grace_period: 70s
+    environment:
+      KEMLOCK_DOMAIN: https://vault.example.com
+      KEMLOCK_SIGNUPS_ALLOWED: "false"
+    ports:
+      - target: 8080
+        published: "10480"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+    x-casaos:
+      envs:
+        - container: KEMLOCK_DOMAIN
+          description:
+            en_US: The https:// address people open. Your reverse proxy serves it.
+        - container: KEMLOCK_SIGNUPS_ALLOWED
+          description:
+            en_US: With false, only people the admin invites can make an account.
+      ports:
+        - container: "8080"
+          description:
+            en_US: WebUI HTTP port, for your reverse proxy
+      volumes:
+        - container: /data
+          description:
+            en_US: Klavidor Server data directory
+x-casaos:
+  id: com.arsslensoft.klavidor-server
+  architectures:
+    - amd64
+    - arm64
+  main: klavidor-server
+  author: Arsslensoft
+  developer: Arsslensoft
+  category: Productivity
+  title:
+    en_US: Klavidor Server
+  tagline:
+    en_US: Encrypted sync for the Klavidor password manager
+  description:
+    en_US: Klavidor Server is a self-hosted, end-to-end encrypted server and web vault for the Klavidor password manager and authenticator. It syncs logins, one-time codes, passkeys and files between your devices, and shares them with family or a team. The web vault needs HTTPS, so you need a domain and a reverse proxy with a certificate. The project has had no independent security audit yet, and parts of its code are written with AI tools.
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/KlavidorServer/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/KlavidorServer/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/KlavidorServer/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/KlavidorServer/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/KlavidorServer/screenshot-3.png
+  tips:
+    before_install:
+      en_US: |
+        The web vault works only over HTTPS. Before you open it:
+
+        1. Set `KEMLOCK_DOMAIN` to your own https:// address.
+        2. Point a reverse proxy with a certificate, with WebSockets on, at port 10480.
+        3. Open your https:// address. The setup page asks for a one-time code, which is in the app's log.
+
+        Back up `server.key` from the data folder apart from the rest. If it is lost, people can't sign in any more.
+  index: /
+  port_map: "10480"
+  scheme: http
+  version: "0.6.0"
+  update_at: "2026-12-29"
+  release_notes:
+    en_US: First version in this store.
+  website: https://github.com/Arsslensoft/Klavidor-Server
+  repo: https://github.com/Arsslensoft/Klavidor-Server
+  support: https://github.com/Arsslensoft/Klavidor-Server/issues
+  docs: https://github.com/Arsslensoft/Klavidor-Server/blob/main/docs/self-hosting.md
