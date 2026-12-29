@@ -1,0 +1,108 @@
+name: guestroll
+services:
+  guestroll:
+    image: ghcr.io/achedon12/guestroll:1.1.0
+    container_name: guestroll
+    restart: unless-stopped
+    ports:
+      - target: 3000
+        published: "10381"
+        protocol: tcp
+    environment:
+      # The container starts as root, gives /data to this user and runs as it,
+      # so the photos stay readable from the Files app.
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+      PUBLIC_URL: ""
+      ADMIN_EMAIL: ""
+      ADMIN_PASSWORD: ""
+      TRUST_PROXY: "false"
+      SECURE_COOKIES: "false"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+    x-casaos:
+      ports:
+        - container: "3000"
+          description:
+            en_US: WebUI HTTP Port
+            fr_FR: Port HTTP de l'interface web
+      volumes:
+        - container: /data
+          description:
+            en_US: Database, photos and videos
+            fr_FR: Base de données, photos et vidéos
+      envs:
+        - container: PUBLIC_URL
+          description:
+            en_US: The address guests open, for example https://photos.example.com. It goes in the QR codes.
+            fr_FR: L'adresse qu'ouvrent les invités, par exemple https://photos.example.com. Elle va dans les QR codes.
+        - container: ADMIN_EMAIL
+          description:
+            en_US: Optional. The email you sign in to the admin with. Empty, you sign in as admin.
+            fr_FR: Facultatif. L'email avec lequel vous vous connectez à l'admin. Vide, vous vous connectez avec admin.
+        - container: ADMIN_PASSWORD
+          description:
+            en_US: Optional. Empty, a password is generated on first start and printed in the app's logs.
+            fr_FR: Facultatif. Vide, un mot de passe est généré au premier démarrage et affiché dans les journaux de l'app.
+        - container: TRUST_PROXY
+          description:
+            en_US: Set to true only behind a reverse proxy you control
+            fr_FR: À mettre à true seulement derrière un reverse proxy que vous contrôlez
+        - container: SECURE_COOKIES
+          description:
+            en_US: Set to true once the app is served over HTTPS
+            fr_FR: À mettre à true dès que l'app est servie en HTTPS
+
+x-casaos:
+  id: io.github.achedon12.guestroll
+  main: guestroll
+  index: /admin
+  port_map: "10381"
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+  author: achedon12
+  developer: achedon12
+  category: Media
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Guestroll/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Guestroll/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Guestroll/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Guestroll/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Guestroll/screenshot-3.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Guestroll/screenshot-4.png
+  title:
+    en_US: Guestroll
+  tagline:
+    en_US: Guests scan a QR code and share their photos, no app needed
+    fr_FR: Les invités scannent un QR code et partagent leurs photos, sans application
+  description:
+    en_US: Guestroll collects the photos and videos of a wedding or any event. Print a QR code; guests open it on their phone, take or pick photos, and they land in an album you moderate, with a live wall for the screen at the party, challenges, a guestbook and a ZIP of everything at the end. No app and no account for guests, and the photos stay on your server.
+    fr_FR: Guestroll rassemble les photos et vidéos d'un mariage ou de tout événement. Imprimez un QR code ; les invités l'ouvrent sur leur téléphone, prennent ou choisissent des photos, et elles arrivent dans un album que vous modérez, avec un mur en direct pour l'écran de la soirée, des défis, un livre d'or et un ZIP de tout à la fin. Ni application ni compte pour les invités, et les photos restent sur votre serveur.
+  tips:
+    before_install:
+      en_US: |
+        Set PUBLIC_URL to the address guests will open before you print any QR code.
+
+        Sign in at /admin with ADMIN_EMAIL, or with the username admin when it is empty. Leave ADMIN_PASSWORD empty to have a password generated: it is printed once in the app's logs.
+
+        Phone cameras only open in a page served over HTTPS. Over http://<your-device>:10381 guests can still send photos from their gallery or their camera app. For the camera in the page, serve Guestroll through a reverse proxy or a tunnel with a certificate, then set PUBLIC_URL to that address, TRUST_PROXY and SECURE_COOKIES to true.
+      fr_FR: |
+        Réglez PUBLIC_URL sur l'adresse qu'ouvriront les invités avant d'imprimer un QR code.
+
+        Connectez-vous sur /admin avec ADMIN_EMAIL, ou avec le nom d'utilisateur admin s'il est vide. Laissez ADMIN_PASSWORD vide pour qu'un mot de passe soit généré : il est affiché une fois dans les journaux de l'app.
+
+        Les téléphones n'ouvrent l'appareil photo dans une page qu'en HTTPS. Sur http://<votre-appareil>:10381, les invités peuvent tout de même envoyer des photos depuis leur galerie ou leur application photo. Pour l'appareil photo dans la page, servez Guestroll derrière un reverse proxy ou un tunnel avec un certificat, puis réglez PUBLIC_URL sur cette adresse, TRUST_PROXY et SECURE_COOKIES sur true.
+  website: https://achedon12.github.io/guestroll/
+  repo: https://github.com/achedon12/guestroll
+  docs: https://achedon12.github.io/guestroll/deployment
+  support: https://github.com/achedon12/guestroll/issues
+  version: "1.1.0"
+  update_at: "2026-12-28"
+  release_notes:
+    en_US: First version in the store. See https://github.com/achedon12/guestroll/releases/tag/v1.1.0
+    fr_FR: Première version dans le store. Voir https://github.com/achedon12/guestroll/releases/tag/v1.1.0
