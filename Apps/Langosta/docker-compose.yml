@@ -1,7 +1,7 @@
 name: langosta
 services:
   langosta:
-    image: ghcr.io/juan-de-costa-rica/langosta:v1.4.1
+    image: ghcr.io/juan-de-costa-rica/langosta:v1.6.0
     container_name: langosta
     init: true
     restart: unless-stopped
@@ -62,7 +62,7 @@ x-casaos:
   title:
     en_US: Langosta
   tagline:
-    en_US: Read Reddit like a morning paper.
+    en_US: Reddit posts it five times. Read it once.
   description:
     en_US: |-
       I was spending too much time on Reddit. I still wanted the good stuff, but there was always one more post. A newspaper has a last page, so I made a Reddit reader that has one too. Langosta looks at the subs you follow, picks the posts that stand out, and puts them on one list. You read it, and then you're done.
@@ -71,7 +71,7 @@ x-casaos:
 
       No Reddit account needed. It only reads, so you can't vote or comment.
 
-      There's no password, so keep it on your own network. Free for noncommercial use (PolyForm Strict license). You can read the code, but it isn't open source.
+      There's no password, so keep it on your own network. Free and open source (AGPL).
   tips:
     before_install:
       en_US: "Run it at home: Reddit blocks most data centers. Give it about a minute to make the first list, then put your own subs in Settings (the cog at the top right)."
@@ -83,7 +83,7 @@ x-casaos:
   index: /
   port_map: "8080"
   scheme: http
-  version: "1.4.1"
+  version: "1.6.0"
   update_at: "2026-12-25"
   release_notes:
     en_US: First release in this store.
