@@ -1,0 +1,72 @@
+name: open-overleaf
+services:
+  open-overleaf:
+    container_name: open-overleaf
+    image: ghcr.io/hariprashad-ravikumar/open-overleaf:0.2.0
+    # CasaOS makes the data folder as root, and the image's own user could not write to it.
+    user: '0:0'
+    restart: unless-stopped
+    network_mode: bridge
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    ports:
+      - target: 3210
+        published: '3210'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/open-overleaf/data
+        target: /data
+    x-casaos:
+      ports:
+        - container: '3210'
+          description:
+            en_US: Web page
+      volumes:
+        - container: /data
+          description:
+            en_US: Projects, history, accounts and keys
+x-casaos:
+  id: io.github.hariprashad-ravikumar.open-overleaf
+  main: open-overleaf
+  index: /
+  port_map: '3210'
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+  category: Productivity
+  author: Hariprashad Ravikumar
+  developer: Hariprashad Ravikumar
+  version: '0.2.0'
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Open-OverLeaf/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Open-OverLeaf/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Open-OverLeaf/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Open-OverLeaf/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Open-OverLeaf/screenshot-3.png
+  title:
+    en_US: Open-OverLeaf
+  tagline:
+    en_US: Write LaTeX papers with your co-authors
+  description:
+    en_US: |
+      Write LaTeX papers in the browser with the people you publish with. TeX Live is included, so the download is about 3 GB.
+
+      **Main features**
+      - Several people can type in the same file
+      - Tracked changes, and a reviewer role that can only suggest
+      - A visual editor and the LaTeX source for the same paper
+      - Sync with a GitHub repository, plus git clone and push
+      - The full history, with versions you can name
+
+      Open-OverLeaf is an independent open-source project (MIT). It is not affiliated with or endorsed by Overleaf and shares no code with it. It was built with a lot of help from Claude, an AI model. It is new, so keep a copy of anything important.
+  tips:
+    before_install:
+      en_US: |
+        Open the page right after you install it. The first account you create becomes the admin.
+  website: https://hariprashad-ravikumar.github.io/projects/open-overleaf/
+  repo: https://github.com/Hariprashad-Ravikumar/Open-OverLeaf
+  support: https://github.com/Hariprashad-Ravikumar/Open-OverLeaf/issues
