@@ -1,0 +1,95 @@
+name: screencast
+services:
+  screencast:
+    image: ghcr.io/hopekayo/screencast:1.1.0
+    container_name: screencast
+    deploy:
+      resources:
+        reservations:
+          memory: "64M"
+    network_mode: bridge
+    ports:
+      - target: 3700
+        published: "3700"
+        protocol: tcp
+    restart: unless-stopped
+    environment:
+      - PORT=3700
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /app/data
+      - type: bind
+        source: /DATA/AppData/$AppID/uploads
+        target: /app/uploads
+    x-casaos:
+      ports:
+        - container: "3700"
+          description:
+            en_US: WebUI HTTP Port (/admin for console, /player for display)
+            zh_CN: Web 界面端口（/admin 为管理后台，/player 为大屏播放端）
+      volumes:
+        - container: /app/data
+          description:
+            en_US: ScreenCast configuration and device database directory.
+            zh_CN: ScreenCast 配置与设备数据目录。
+        - container: /app/uploads
+          description:
+            en_US: Uploaded images, videos, and custom brand logos.
+            zh_CN: 上传的图片、视频与自定义品牌 Logo 目录。
+x-casaos:
+  id: org.icewhale.screencast
+  architectures:
+    - amd64
+    - arm64
+  author: hopekayo
+  developer: hopekayo
+  category: Productivity
+  title:
+    en_US: ScreenCast
+    zh_CN: ScreenCast 播控大屏
+  tagline:
+    en_US: Lightweight, zero-DB remote digital signage & screen broadcast system.
+    zh_CN: 轻量级、零数据库的开源远程大屏与数字标牌播控系统。
+  description:
+    en_US: |
+      ScreenCast is a lightweight, zero-database remote digital signage and screen broadcast system built for meeting room door tablets, lobby displays, office dashboards, and spare iPads or Android tablets.
+
+      Key features:
+      - Zero external database: Single Node.js/Express container storing config atomically in data/db.json and local uploads/.
+      - Real-time SSE push: Instant screen updates in milliseconds with 30s HTTP polling fallback and offline localStorage caching.
+      - 4 content types + marquee: Keep-alive web URL iframes, images, muted autoplay videos, fullscreen welcome banners, temporary overrides, and scrolling bottom marquees.
+      - Batch-first admin & live preview: Multi-select group filtering, per-screen overrides, floating 16:9 live preview dock, and offline QR code pairing.
+      - PWA & Kiosk friendly: HTTPS install banner, auto-resumes the last opened screen, Screen Wake Lock, and invisible 5-tap corner switcher.
+    zh_CN: |
+      ScreenCast 是一款轻量级、零外部数据库依赖的开源远程大屏与数字标牌播控系统，适用于会议室门口屏、大堂迎宾屏、展厅看板，以及将闲置 iPad / 安卓平板改造成电子看板。
+
+      主要特性：
+      - 零数据库单容器：配置原子落盘 data/db.json，本地 uploads/ 托管图片与视频素材。
+      - SSE 毫秒级实时推送：后台下发后大屏瞬间切换，自带 30 秒轮询兜底与断网本地缓存防白屏。
+      - 4 类内容与跑马灯：网页链接（轮播保活 iframe）、图片、静音自动循环视频、内置主题全屏欢迎牌，支持临时插播与一键恢复默认。
+      - 批量群控与实时预览：支持多选分组筛选、按屏覆写、16:9 悬浮实时预览小窗与离线扫码直连。
+      - PWA 全屏常亮体验：HTTPS 安装引导、自动记忆上次打开的大屏、防息屏 Wake Lock 与左上角 5 连点隐形切屏。
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/ScreenCast/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/ScreenCast/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/ScreenCast/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/ScreenCast/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/ScreenCast/screenshot-3.png
+  index: /admin
+  main: screencast
+  port_map: "3700"
+  scheme: http
+  version: "1.1.0"
+  update_at: "2026-12-25"
+  release_notes:
+    en_US: |-
+      - Initial release of ScreenCast v1.1.0 in CasaOS / ZimaOS AppStore.
+      - Includes real-time SSE broadcast, batch playlists, per-screen overrides, HTTPS PWA install banner, auto-resume last screen, and bilingual UI (EN / ZH).
+    zh_CN: |-
+      - 首次上架 ScreenCast v1.1.0。
+      - 支持 SSE 实时播控、批量播放列表、按屏覆写、HTTPS PWA 安装引导、自动记忆上次大屏与中英双语界面。
+  website: "https://github.com/hopekayo/ScreenCast"
+  repo: "https://github.com/hopekayo/ScreenCast"
+  support: "https://github.com/hopekayo/ScreenCast/issues"
+  docs: "https://github.com/hopekayo/ScreenCast#readme"
