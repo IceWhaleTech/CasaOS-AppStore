@@ -1,0 +1,179 @@
+name: openlmnp
+services:
+  openlmnp:
+    image: manganate06/openlmnp:2.7.0
+    container_name: openlmnp
+    restart: unless-stopped
+    # Starts as root to hand the data folders to www-data, then drops privileges itself.
+    # init forwards stop signals, so the app shuts down at once instead of after the timeout.
+    init: true
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    ports:
+      - target: 8000
+        published: "8031"
+        protocol: tcp
+    environment:
+      # Links built outside a request (e-mails sent by the scheduler) start with this address.
+      # Links on the pages follow the address the user opened.
+      APP_URL: http://localhost:8031
+      # Accept any hostname: CasaOS is opened by its IP address or by casaos.local.
+      TRUSTED_HOSTS: "*"
+      # The administrator is created on first start, only if no account exists yet,
+      # and sign-ups stay closed, so the app never opens on a registration page.
+      OPENLMNP_ADMIN_EMAIL: admin@casaos.local
+      OPENLMNP_ADMIN_PASSWORD: please-change
+      ALLOW_REGISTRATION: "false"
+      # Updates come from the app store, not from the in-app updater.
+      UPDATE_SELF_APPLY: "false"
+      UPDATE_SELF_APPLY_HINT: "mettez à jour OpenLMNP depuis l'App Store de CasaOS, vos données sont conservées."
+      # HSTS would apply to the whole device hostname, CasaOS dashboard included.
+      HSTS_MAX_AGE: "0"
+      # No e-mail is sent until SMTP is set up (MAIL_MAILER=smtp and MAIL_*).
+      MAIL_MAILER: log
+      TELEMETRY_ENABLED: "true"
+      TELEMETRY_INSTALL_TYPE: casaos
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/database
+        target: /var/www/html/database
+      - type: bind
+        source: /DATA/AppData/$AppID/storage
+        target: /var/www/html/storage
+    healthcheck:
+      # The image is Alpine-based and ships neither curl nor wget.
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8000/up') === false ? 1 : 0);"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+    x-casaos:
+      ports:
+        - container: "8000"
+          description:
+            en_US: Web interface
+            fr_FR: Interface web
+      volumes:
+        - container: /var/www/html/database
+          description:
+            en_US: SQLite database
+            fr_FR: Base de données SQLite
+        - container: /var/www/html/storage
+          description:
+            en_US: Receipts, generated documents, logs and the app key
+            fr_FR: Justificatifs, documents générés, journaux et clé de l'application
+      envs:
+        - container: APP_URL
+          description:
+            en_US: The address you open OpenLMNP at, for example http://192.168.1.10:8031. Used in links sent by e-mail.
+            fr_FR: L'adresse à laquelle vous ouvrez OpenLMNP, par exemple http://192.168.1.10:8031. Sert aux liens envoyés par e-mail.
+        - container: TRUSTED_HOSTS
+          description:
+            en_US: Hostnames the app answers to, comma-separated. * accepts any hostname.
+            fr_FR: Noms d'hôte acceptés, séparés par des virgules. * les accepte tous.
+        - container: OPENLMNP_ADMIN_EMAIL
+          description:
+            en_US: Administrator e-mail, used only on first start when no account exists. Change it later in your profile.
+            fr_FR: E-mail de l'administrateur, utilisé seulement au premier démarrage, quand aucun compte n'existe. Modifiable ensuite dans votre profil.
+        - container: OPENLMNP_ADMIN_PASSWORD
+          description:
+            en_US: Administrator password (8 characters or more), used only on first start when no account exists. Change it later in your profile.
+            fr_FR: Mot de passe de l'administrateur (8 caractères minimum), utilisé seulement au premier démarrage, quand aucun compte n'existe. Modifiable ensuite dans votre profil.
+        - container: ALLOW_REGISTRATION
+          description:
+            en_US: Set to true to let other people create an account on this instance.
+            fr_FR: Mettre true pour permettre à d'autres personnes de créer un compte sur cette instance.
+        - container: MAIL_MAILER
+          description:
+            en_US: Set to smtp and add MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD and MAIL_FROM_ADDRESS to send e-mails such as password reset links. With log, no e-mail is sent.
+            fr_FR: Mettre smtp et ajouter MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD et MAIL_FROM_ADDRESS pour envoyer des e-mails (réinitialisation du mot de passe). Avec log, aucun e-mail n'est envoyé.
+        - container: TELEMETRY_ENABLED
+          description:
+            en_US: Daily anonymous check-in (random instance ID, version, aggregate counts, no personal or accounting data) used to count installs and to show security notices. Set to false to turn it off.
+            fr_FR: Signal quotidien anonyme (identifiant tiré au hasard, version, compteurs agrégés, aucune donnée personnelle ni comptable) qui sert à compter les installations et à afficher les avis de sécurité. Mettre false pour le couper.
+
+x-casaos:
+  id: fr.openlmnp.openlmnp
+  main: openlmnp
+  index: /
+  port_map: "8031"
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+  author: OpenLMNP
+  developer: OpenLMNP
+  category: Finance
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OpenLMNP/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OpenLMNP/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OpenLMNP/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OpenLMNP/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OpenLMNP/screenshot-3.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OpenLMNP/screenshot-4.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OpenLMNP/screenshot-5.png
+  title:
+    en_US: OpenLMNP
+  tagline:
+    en_US: Bookkeeping and tax return for French furnished rentals
+    fr_FR: Comptabilité et déclaration fiscale de la location meublée (LMNP)
+  description:
+    en_US: |
+      OpenLMNP is bookkeeping software for people in France who rent out furnished homes under the LMNP tax status, short or long term, for example on Airbnb or Booking.com. Its interface is in French.
+
+      - Record rental income, expenses, loans and furniture, or import Airbnb and Booking.com payout reports
+      - Depreciate the property by component, with the useful lives and pro rata rules of the "régime réel"
+      - Compare the micro-BIC and réel regimes on your own figures
+      - Fill in the 2031 and 2033 tax forms, ready to copy into your online tax return, and download them as a PDF
+      - Export the FEC accounting file required by the French tax administration
+      - Keep receipts attached to each expense, work or piece of furniture
+
+      Some features read French public open data (address lookup, property price estimates), so they need an internet connection.
+    fr_FR: |
+      OpenLMNP est un logiciel libre de comptabilité pour les loueurs en meublé non professionnels (LMNP), en courte ou en longue durée, par exemple sur Airbnb ou Booking.com.
+
+      - Saisie des recettes, charges, emprunts et mobilier, ou import des relevés de versements Airbnb et Booking.com
+      - Amortissement du bien par composant, avec les durées et le prorata temporis du régime réel
+      - Comparaison du micro-BIC et du réel sur vos propres chiffres
+      - Liasse 2031 et 2033 prête à recopier dans votre déclaration en ligne, et téléchargeable en PDF
+      - Export du fichier des écritures comptables (FEC)
+      - Justificatifs rattachés à chaque charge, travaux ou meuble
+
+      Certaines fonctions interrogent des données publiques (recherche d'adresse, estimation de la valeur du bien) et demandent une connexion à internet.
+  tips:
+    before_install:
+      en_US: |
+        **First login**
+
+        | E-mail | Password |
+        |--------|----------|
+        | `admin@casaos.local` | `please-change` |
+
+        After logging in, open your profile (top right) and change the e-mail and the password. Sign-ups are closed: nobody else can create an account.
+
+        To choose your own credentials before installation, use Custom Installation instead of Install and change OPENLMNP_ADMIN_EMAIL and OPENLMNP_ADMIN_PASSWORD (8 characters or more). They are only used on first start, when no account exists yet: later, change them in the app, not in the app settings.
+
+        Set APP_URL to the address you open OpenLMNP at, for example http://192.168.1.10:8031, if you set up e-mail (MAIL_MAILER=smtp). Updates come from the app store, and your data is kept.
+      fr_FR: |
+        **Première connexion**
+
+        | E-mail | Mot de passe |
+        |--------|--------------|
+        | `admin@casaos.local` | `please-change` |
+
+        Une fois connecté, ouvrez votre profil (en haut à droite) et changez l'e-mail et le mot de passe. Les inscriptions sont fermées : personne d'autre ne peut créer de compte.
+
+        Pour choisir vos identifiants avant l'installation, passez par l'installation personnalisée et modifiez OPENLMNP_ADMIN_EMAIL et OPENLMNP_ADMIN_PASSWORD (8 caractères minimum). Ils ne servent qu'au premier démarrage, tant qu'aucun compte n'existe : ensuite, changez-les dans l'application, pas dans les réglages de l'app.
+
+        Si vous configurez l'envoi d'e-mails (MAIL_MAILER=smtp), réglez APP_URL sur l'adresse à laquelle vous ouvrez OpenLMNP, par exemple http://192.168.1.10:8031. Les mises à jour passent par l'App Store, et vos données sont conservées.
+  website: https://openlmnp.fr
+  repo: https://github.com/manganate006/openlmnp
+  support: https://github.com/manganate006/openlmnp/issues
+  docs: https://github.com/manganate006/openlmnp#readme
+  version: "2.7.0"
+  update_at: "2026-12-19"
+  release_notes:
+    en_US: First release in the store.
+    fr_FR: Première version dans le store.
