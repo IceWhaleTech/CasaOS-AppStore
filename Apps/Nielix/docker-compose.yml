@@ -1,0 +1,79 @@
+name: nielix
+services:
+  nielix:
+    image: ghcr.io/themsn/nielix:0.4.4
+    container_name: nielix
+    # Host network so that phones and TV apps find the server by themselves (discovery over UDP, DLNA).
+    # Ports: 8420/tcp (web and API), 7421/udp (discovery), 7359/udp (Jellyfin-compatible discovery), 8200/tcp (DLNA).
+    network_mode: host
+    environment:
+      TZ: $TZ
+      PUID: $PUID
+      PGID: $PGID
+      NIELIX_ADDR: ":8420"
+      NIELIX_NAME: Nielix
+      NIELIX_MEDIA_ROOTS: /media
+      NIELIX_INSTALL_SOURCE: casaos
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+      - type: bind
+        source: /DATA/Media
+        target: /media
+        read_only: true
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+x-casaos:
+  id: net.nielix.nielix
+  main: nielix
+  index: /admin/
+  port_map: "8420"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Nielix/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Nielix/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Nielix/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Nielix/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Nielix/screenshot-3.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Nielix/screenshot-4.png
+  title:
+    en_US: Nielix
+  tagline:
+    en_US: Media server for your own films, series, music and photos
+  description:
+    en_US: |
+      Nielix is a media server for your own films, series, music, photos and live TV, on your own hardware. Nielix is only the player: no content is included.
+
+      - Apps for Android, Android TV and the web
+      - Finds your files from folder and file names; NFO files and images are read too
+      - Hardware transcoding with Intel/AMD (VAAPI)
+      - Remote access through Tailscale or Cloudflare Tunnel, off by default
+      - Free to use for up to two user accounts. Nielix Premium (optional) removes the limit and adds a few extra features, see https://nielix.net
+
+      Put your media in /DATA/Media. Open the app and follow the setup guide.
+  author: Nielix
+  developer: Nielix
+  category: Media
+  architectures:
+    - amd64
+    - arm64
+  version: "0.4.4"
+  website: https://nielix.net
+  repo: https://github.com/TheMSN/nielix-apps
+  support: https://github.com/TheMSN/nielix-apps/issues
+  docs: https://nielix.net/en/docs
+  update_at: "2026-12-23"
+  release_notes:
+    en_US: First release in the CasaOS app store.
+  tips:
+    before_install:
+      en_US: |
+        Put your films, series and music in /DATA/Media, for example in the folders Movies, TV Shows and Music that CasaOS creates. Nielix only reads them and never changes your files.
+
+        After installing, open Nielix and follow the setup guide: create the administrator and let Nielix suggest a library for each folder.
+
+        Nielix uses the host network so phones and TV apps find it by themselves. It listens on port 8420.
