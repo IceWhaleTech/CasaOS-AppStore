@@ -1,0 +1,60 @@
+name: vestigo
+services:
+  vestigo:
+    image: ghcr.io/cmgfender/vestigo:1.3.0
+    container_name: vestigo
+    restart: unless-stopped
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+    ports:
+      - target: 7720
+        published: "7720"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+x-casaos:
+  id: com.github.cmgfender.vestigo
+  architectures:
+    - amd64
+    - arm64
+  main: vestigo
+  category: Media
+  developer: cmgfender
+  author: cmgfender
+  title:
+    en_US: Vestigo
+  tagline:
+    en_US: Your playtime from every console in one place
+  description:
+    en_US: |
+      Vestigo is a self-hosted game tracker. It keeps your playtime, sessions and achievements from Steam, Xbox, PlayStation, Nintendo and more in one place.
+
+      **Key Features:**
+      - Playtime, sessions and achievements for each game and platform
+      - Activity charts, insights and a review of each year
+      - A status, rating and notes for every game
+      - One SQLite database that stays on your server
+
+      **Learn More:**
+      - [Vestigo on GitHub](https://github.com/cmgfender/playtracker)
+  tips:
+    before_install:
+      en_US: |
+        Vestigo has no password at first. Set one under **Settings** after the first start.
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Vestigo/icon.png
+  thumbnail: ""
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Vestigo/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Vestigo/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Vestigo/screenshot-3.png
+  index: /
+  port_map: "7720"
+  scheme: http
+  version: "1.3.0"
+  website: https://github.com/cmgfender/playtracker
+  repo: https://github.com/cmgfender/playtracker
+  support: https://github.com/cmgfender/playtracker/issues
