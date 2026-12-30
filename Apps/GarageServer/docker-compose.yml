@@ -1,7 +1,7 @@
 name: garage-server
 services:
   garage-server:
-    image: ghcr.io/fearmikey/garage-server:1.2.0
+    image: ghcr.io/fearmikey/garage-server:1.7.0
     container_name: garage-server
     restart: unless-stopped
     # Any non-root uid/gid works as long as it can write /data; garage-server-init gives /data to it.
@@ -24,6 +24,9 @@ services:
       # Listen on the published port so the setup link in the log shows the right port.
       GARAGE_PORT: "30659"
       TZ: $TZ
+      # The first account, filled in by the user (tips below). Blank counts as unset; only used while there is no account.
+      GARAGE_ADMIN_USER: ""
+      GARAGE_ADMIN_PASSWORD: ""
     volumes:
       - type: bind
         source: /DATA/AppData/$AppID/data
@@ -36,6 +39,12 @@ services:
         - container: TZ
           description:
             en_US: Default time zone for dates (Settings › Server can override it)
+        - container: GARAGE_ADMIN_USER
+          description:
+            en_US: Username for your first account (3 to 32 letters, digits, dots, dashes or underscores). Only used while there is no account
+        - container: GARAGE_ADMIN_PASSWORD
+          description:
+            en_US: Password for your first account, at least 12 characters, without a $ sign. Only used while there is no account; change it later in the app
         - container: GARAGE_PORT
           description:
             en_US: Port inside the container; keep it equal to the WebUI port
@@ -51,7 +60,7 @@ services:
   # Docker creates a missing bind-mount folder as root. This one-shot container (same image, as root)
   # gives /data to the user the server runs as, then exits. It touches nothing outside /data.
   garage-server-init:
-    image: ghcr.io/fearmikey/garage-server:1.2.0
+    image: ghcr.io/fearmikey/garage-server:1.7.0
     container_name: garage-server-init
     restart: "no"
     user: "0:0"
@@ -94,16 +103,16 @@ x-casaos:
   tips:
     before_install:
       en_US: |
-        After installing, open the app's logs and follow the one-time setup link ("Finish setup at: http://<this-server>:30659/setup?token=..."; replace <this-server> with your ZimaOS address). It creates your account; there are no default credentials.
+        After installing, open the app's settings, fill in the environment variables GARAGE_ADMIN_USER and GARAGE_ADMIN_PASSWORD (at least 12 characters, without a $ sign) and save. Then open Vectura Garage Server and sign in with them. There are no default credentials. Prefer not to? The app's logs have a one-time setup link ("Finish setup at: ...") that does the same.
 
-        Then add the environment variable GARAGE_BASE_URL with the address you open Vectura Garage Server at (for example http://192.168.1.10:30659, or your HTTPS address and GARAGE_SECURE_COOKIES=true behind a reverse proxy) so the WebDAV URL shown in the app and notification links are right.
+        In the same settings, add the environment variable GARAGE_BASE_URL with the address you open Vectura Garage Server at (for example http://192.168.1.10:30659, or your HTTPS address and GARAGE_SECURE_COOKIES=true behind a reverse proxy) so the WebDAV URL shown in the app and notification links are right.
 
         On the Backups & settings page, create an app password for your phone and enter the WebDAV URL, username and app password in Vectura Garage (Settings › Data, Backup & Sync › WebDAV Cloud Sync).
   website: https://github.com/fearmikey/Vectura-Garage-Server
   repo: https://github.com/fearmikey/Vectura-Garage-Server
   support: https://github.com/fearmikey/Vectura-Garage-Server/issues
   docs: https://github.com/fearmikey/Vectura-Garage-Server#readme
-  version: "1.2.0"
-  update_at: "2026-12-26"
+  version: "1.7.0"
+  update_at: "2026-12-29"
   release_notes:
     en_US: First version in the ZimaOS App Store.
