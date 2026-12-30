@@ -1,0 +1,83 @@
+name: avenvail
+services:
+  avenvail:
+    image: ghcr.io/avenvail/avenvail:latest
+    container_name: avenvail
+    restart: unless-stopped
+    user: "0:0"
+    ports:
+      - target: 8080
+        published: "8456"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/avenvail/data
+        target: /data
+      - type: bind
+        source: /DATA/AppData/avenvail/backups
+        target: /backups
+    environment:
+      Avenvail__BaseUrl: http://casaos.local:8456
+      PUID: $PUID
+      PGID: $PGID
+    x-casaos:
+      envs:
+        - container: Avenvail__BaseUrl
+          description:
+            en_us: The address you open Avenvail at, such as http://192.168.1.10:8456. Sign-in only works from it.
+        - container: PUID
+          description:
+            en_us: User Avenvail runs as and gives its folders to
+        - container: PGID
+          description:
+            en_us: Group Avenvail runs as
+      ports:
+        - container: "8080"
+          description:
+            en_us: Web interface, API and share links
+      volumes:
+        - container: /data
+          description:
+            en_us: Database, keys and your files
+        - container: /backups
+          description:
+            en_us: Backups written by the admin backup command
+x-casaos:
+  id: dev.avenvail.avenvail
+  main: avenvail
+  index: /
+  port_map: "8456"
+  scheme: http
+  icon: icon.svg
+  thumbnail: thumbnail.png
+  screenshot_link:
+    - screenshot-1.png
+    - screenshot-2.png
+    - screenshot-3.png
+  title:
+    en_US: Avenvail
+  tagline:
+    en_US: Self-hosted file library, sharing and automation
+  description:
+    en_US: |
+      Open-source, self-hosted file library. Use it as a simple file uploader, a searchable library, or a powerful automation platform.
+
+      Upload from ShareX, your phone or the browser, organize files with folders, tags and fields, find them with full-text search that reads inside documents, and share them with links, passwords and upload requests. Visual workflows can sort, rename, tag and send files on for you. AI, OCR and the media worker are opt-in.
+  tips:
+    before_install:
+      en_US: |
+        Set Avenvail__BaseUrl to the exact address you will open Avenvail at, such as http://192.168.1.10:8456. Sign-in is refused from any other address.
+
+        After it starts, open the Files app and read AppData/avenvail/data/bootstrap-secret (or run `cat /data/bootstrap-secret` in the app's terminal). Enter that one-time secret to create the administrator.
+  author: Avenvail
+  developer: Avenvail
+  category: Productivity
+  version: "0.13.1"
+  update_at: "2026-12-09"
+  architectures:
+    - amd64
+    - arm64
+  website: https://avenvail.dev
+  repo: https://github.com/avenvail/avenvail
+  support: https://github.com/avenvail/avenvail/discussions
+  docs: https://docs.avenvail.dev/self-hosting/casaos
