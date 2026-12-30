@@ -1,0 +1,65 @@
+name: sonaflow
+services:
+  sonaflow:
+    container_name: sonaflow
+    image: sonaflow/sonaflow:latest
+    restart: unless-stopped
+    ports:
+      - target: 8000
+        published: "8040"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+      - type: bind
+        source: /DATA/Media/Music
+        target: /music
+        read_only: true
+    environment:
+      ADMIN_LOGIN: admin
+      ADMIN_PASSWORD: changeme
+      MUSIC_DIRS: /music
+    network_mode: bridge
+    privileged: false
+
+x-casaos:
+  id: org.sonaflow.server
+  main: sonaflow
+  index: /
+  port_map: "8040"
+  scheme: http
+  icon: https://raw.githubusercontent.com/SonaFlow-org/sonaflow/main/app/static/img/app-icon-maskable-512.png
+  title:
+    en_US: SonaFlow
+  tagline:
+    en_US: Music server and player for your own collection
+  description:
+    en_US: |-
+      SonaFlow indexes your music folders and serves them to a web player that installs as an app on a phone or a desktop and keeps playing cached tracks offline.
+
+      Free and open source: 15-band and parametric equalizer with AutoEQ import, live transcoding with seeking, visualizers, playlists, search with wildcards, five accounts with roles and a children profile, sign-in by QR code, plugins. No telemetry.
+
+      An optional Pro key adds a 31-band equalizer with studio effects, one-tap correction for headphones, session sync and remote control between devices, multi-room playback, similar tracks found by a neural network on your own server, and share links.
+  tips:
+    before_install:
+      en_US: |-
+        First sign-in: login admin, password changeme. Set your own password in the install settings (ADMIN_PASSWORD), or change it in Admin right after the first sign-in.
+
+        Put your music in /DATA/Media/Music. It is mounted read-only.
+  screenshot_link:
+    - screenshot-1.webp
+    - screenshot-2.webp
+    - screenshot-3.webp
+  author: SonaFlow
+  developer: SonaFlow
+  category: Media
+  architectures:
+    - amd64
+    - arm64
+  version: "1.0.76"
+  update_at: "2026-12-30"
+  website: https://sonaflow.org
+  repo: https://github.com/SonaFlow-org/sonaflow
+  support: https://github.com/SonaFlow-org/sonaflow/issues
+  docs: https://sonaflow.org/help/
