@@ -1,7 +1,7 @@
 name: wgrest
 services:
   wgrest:
-    image: ghcr.io/suquant/wgrest:3.1.0
+    image: ghcr.io/suquant/wgrest:3.2.0
     container_name: wgrest
     network_mode: bridge
     restart: unless-stopped
@@ -81,12 +81,13 @@ x-casaos:
   index: /
   port_map: "4443"
   scheme: https
-  version: "3.1.0"
-  update_at: "2026-12-28"
+  version: "3.2.0"
+  update_at: "2026-12-31"
   release_notes:
     en_US: |-
-      - First login without a shell: set WGREST_PASSWORD and log in as admin.
-      - Works behind a proxy in another container or on another machine, once you name it in Settings, Certificate.
+      - Add device says when the server's address works only in its own network, such as at home.
+      - A new code with Custom access to IPv6 ranges always has an IPv6 address. Without one, some systems sent that traffic beside the VPN.
+      - The image no longer holds GNU tar. A scan had three medium findings in it.
   website: "https://fvpn.net/en/wgrest/"
   repo: "https://github.com/suquant/wgrest"
   support: "https://github.com/suquant/wgrest/issues"
