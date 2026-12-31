@@ -3,7 +3,7 @@ name: staaash
 services:
   staaash:
     container_name: staaash_server
-    image: ghcr.io/itsmeares/staaash:v2.3.0
+    image: ghcr.io/itsmeares/staaash:v2.3.1
     # The image's own command, with the database password the db service made.
     # ZimaOS fills in dollar signs itself, so no script in this file uses one.
     command:
@@ -42,7 +42,7 @@ services:
 
   worker:
     container_name: staaash_worker
-    image: ghcr.io/itsmeares/staaash:v2.3.0
+    image: ghcr.io/itsmeares/staaash:v2.3.1
     command:
       - sh
       - -c
@@ -132,7 +132,7 @@ x-casaos:
   repo: https://github.com/itsmeares/staaash
   docs: https://staaash.org/docs/
   support: https://github.com/itsmeares/staaash/issues
-  version: "2.3.0"
-  update_at: "2026-12-28"
+  version: "2.3.1"
+  update_at: "2026-12-31"
   release_notes:
     en_US: First version in the ZimaOS App Store.
