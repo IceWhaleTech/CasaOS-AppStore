@@ -1,0 +1,138 @@
+name: staaash
+
+services:
+  staaash:
+    container_name: staaash_server
+    image: ghcr.io/itsmeares/staaash:v2.3.1
+    # The image's own command, with the database password the db service made.
+    # ZimaOS fills in dollar signs itself, so no script in this file uses one.
+    command:
+      - sh
+      - -c
+      - |
+        export DB_PASSWORD=`cat /secrets/db-password`
+        node dist/server/prepare-database.mjs && exec node --initial-old-space-size=128 dist/server/main.mjs
+    environment:
+      NODE_ENV: production
+      PORT: "2113"
+      UPLOAD_LOCATION: /data/files
+      STAAASH_PUBLIC_URL: ""
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/library
+        target: /data/files
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+        read_only: true
+    ports:
+      - target: 2113
+        published: "2113"
+        protocol: tcp
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:2113/api/health/live"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+
+  worker:
+    container_name: staaash_worker
+    image: ghcr.io/itsmeares/staaash:v2.3.1
+    command:
+      - sh
+      - -c
+      - |
+        export DB_PASSWORD=`cat /secrets/db-password`
+        exec node /worker/dist/index.js
+    environment:
+      NODE_ENV: production
+      UPLOAD_LOCATION: /data/files
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/library
+        target: /data/files
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+        read_only: true
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    container_name: staaash_postgres
+    image: postgres:18-alpine
+    # Makes a random password on the first start and keeps it, so every install
+    # has its own.
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        if [ ! -s /secrets/db-password ]; then
+          (umask 077; head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n' > /secrets/db-password.tmp)
+          mv /secrets/db-password.tmp /secrets/db-password
+        fi
+        exec docker-entrypoint.sh postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /secrets/db-password
+      POSTGRES_DB: staaash
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/postgres
+        target: /var/lib/postgresql
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d staaash"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+x-casaos:
+  id: io.github.itsmeares.staaash
+  main: staaash
+  index: /
+  port_map: "2113"
+  scheme: http
+  architectures:
+    - amd64
+    - arm64
+  author: itsmeares
+  developer: itsmeares
+  category: Productivity
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Staaash/icon.svg
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Staaash/thumbnail.jpg
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Staaash/screenshot-1.jpg
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Staaash/screenshot-2.jpg
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Staaash/screenshot-3.jpg
+  title:
+    en_US: Staaash
+  tagline:
+    en_US: The drive for your homelab
+  description:
+    en_US: A free, open-source file drive you run on your own server. Open any file in the browser, share it with a link, and sync folders with your computer.
+  tips:
+    before_install:
+      en_US: |
+        After installing, open Staaash and create the owner account on the first screen.
+
+        Your files are stored as normal folders in /DATA/AppData/staaash/library, so you can back them up with any tool.
+
+        If people open Staaash through a domain name, set STAAASH_PUBLIC_URL (for example https://drive.example.com) so share links use that address.
+  website: https://staaash.org
+  repo: https://github.com/itsmeares/staaash
+  docs: https://staaash.org/docs/
+  support: https://github.com/itsmeares/staaash/issues
+  version: "2.3.1"
+  update_at: "2026-12-31"
+  release_notes:
+    en_US: First version in the ZimaOS App Store.
