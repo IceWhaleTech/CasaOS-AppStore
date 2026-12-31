@@ -1,0 +1,65 @@
+name: enramada-community
+services:
+  enramada-community:
+    image: ghcr.io/sharpccess/enramada-community:v0.84.4
+    container_name: enramada-community
+    environment:
+      ENRAMADA_DATA_DIR: /var/lib/enramada
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    network_mode: bridge
+    ports:
+      - target: 80
+        published: "8080"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/enramada-community/data
+        target: /var/lib/enramada
+    x-casaos:
+      envs:
+        - container: ENRAMADA_DATA_DIR
+          description:
+            en_US: Data directory inside the container
+      ports:
+        - container: "80"
+          description:
+            en_US: WebUI HTTP Port
+      volumes:
+        - container: /var/lib/enramada
+          description:
+            en_US: Enramada Community data directory.
+x-casaos:
+  id: org.icewhale.enramada-community
+  architectures:
+    - amd64
+  main: enramada-community
+  category: Productivity
+  developer: sharpccess
+  author: sharpccess
+  tagline:
+    en_US: Self-hosted mind maps that look alive
+  description:
+    en_US: |
+      Self-hosted mind maps that look alive — full visual editor, maps stored only on your server. AGPL-3.0, no database, no accounts.
+
+      **Learn More:**
+      - [Enramada Community GitHub](https://github.com/sharpccess/Enramada-Community)
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/EnramadaCommunity/icon.png
+  screenshot_link: []
+  thumbnail: ""
+  scheme: http
+  port_map: "8080"
+  index: /
+  title:
+    en_US: Enramada Community
+  version: "0.84.4"
+  update_at: "2026-12-30"
+  release_notes: ""
+  website: "https://github.com/sharpccess/Enramada-Community"
+  repo: "https://github.com/sharpccess/Enramada-Community"
+  support: "https://github.com/sharpccess/Enramada-Community/issues"
+  docs: "https://github.com/sharpccess/Enramada-Community"
