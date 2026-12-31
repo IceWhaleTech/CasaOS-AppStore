@@ -17,7 +17,7 @@ services:
         max-size: 5m
         max-file: '3'
     container_name: nexus-frontend
-    image: docker.io/pecque/nexus-mega-store-frontend:1.2.1
+    image: docker.io/pecque/nexus-mega-store-frontend:1.2.2
     ports:
     - target: 8080
       published: '13400'
@@ -45,7 +45,7 @@ services:
         max-size: 5m
         max-file: '3'
     container_name: nexus-backend
-    image: docker.io/pecque/nexus-mega-store-backend:1.2.1
+    image: docker.io/pecque/nexus-mega-store-backend:1.2.2
     user: 1000:1000
     environment:
       NEXUS_PUBLIC_PORT: '13400'
@@ -92,7 +92,7 @@ services:
         max-size: 5m
         max-file: '3'
     container_name: nexus-docker-agent
-    image: docker.io/pecque/nexus-mega-store-docker-agent:1.2.1
+    image: docker.io/pecque/nexus-mega-store-docker-agent:1.2.2
     user: 0:0
     cap_add:
     - CHOWN
@@ -144,7 +144,7 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: 1.2.1
+  version: 1.2.2
   author: paco59140
   developer: paco59140
   icon: https://raw.githubusercontent.com/paco59140/nexus-mega-store/main/frontend/public/icon.svg
