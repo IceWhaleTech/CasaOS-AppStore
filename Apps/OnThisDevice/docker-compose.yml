@@ -1,0 +1,74 @@
+name: onthisdevice
+services:
+  onthisdevice:
+    image: ghcr.io/zhom/onthisdevice:2026.12.31
+    container_name: onthisdevice
+    restart: unless-stopped
+    network_mode: bridge
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    ports:
+      - target: 8080
+        published: "8794"
+        protocol: tcp
+    x-casaos:
+      ports:
+        - container: "8080"
+          description:
+            en_US: Web UI HTTP port
+            zh_CN: Web 界面 HTTP 端口
+
+x-casaos:
+  id: com.onthisdevice.app
+  main: onthisdevice
+  index: /
+  port_map: "8794"
+  scheme: http
+  title:
+    en_US: OnThisDevice
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OnThisDevice/icon.png
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OnThisDevice/thumbnail.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OnThisDevice/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OnThisDevice/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/OnThisDevice/screenshot-3.png
+  tagline:
+    en_US: PDF, image and video tools that never upload your files
+    zh_CN: 不上传文件的 PDF、图片和视频工具
+  description:
+    en_US: |
+      OnThisDevice is a set of over 1,200 tools for PDFs, images, video, audio, documents, AI and calculations. Merge and compress PDFs, shrink photos to a size limit, convert video, remove a background, turn speech into text, or redact a screenshot.
+
+      Each tool works in the browser of the device that opens it. Your server only sends the pages and the AI models, so it never receives your files. The pages load nothing from other servers.
+    zh_CN: |
+      OnThisDevice 提供 1,200 多个工具，用于处理 PDF、图片、视频、音频、文档、AI 和计算。你可以合并和压缩 PDF、把照片压缩到指定大小、转换视频、去除背景、把语音转成文字，或给截图打码。
+
+      每个工具都在打开它的设备的浏览器中运行。你的服务器只发送页面和 AI 模型，不会收到你的文件。页面不会从其他服务器加载任何内容。
+  tips:
+    before_install:
+      en_US: |
+        There is no account and nothing to set up. Open the Web UI on port 8794.
+
+        Camera, recording, hash and encryption tools need HTTPS, because the browser blocks them on a plain HTTP address.
+      zh_CN: |
+        无需账户，也无需设置。安装后通过 8794 端口打开 Web 界面。
+
+        摄像头、录制、哈希和加密工具需要 HTTPS，因为浏览器会在普通 HTTP 地址上禁用它们。
+  author: OnThisDevice
+  developer: OnThisDevice
+  category: Productivity
+  architectures:
+    - amd64
+    - arm64
+  version: "2026.12.31"
+  update_at: "2026-12-31"
+  release_notes:
+    en_US: First version in the App Store.
+    zh_CN: 首次加入应用商店。
+  website: https://onthisdevice.com
+  repo: https://github.com/zhom/onthisdevice-docker
+  support: https://github.com/zhom/onthisdevice-docker/issues
+  docs: https://github.com/zhom/onthisdevice-docker#readme
