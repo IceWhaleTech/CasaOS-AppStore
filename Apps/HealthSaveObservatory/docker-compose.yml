@@ -1,0 +1,154 @@
+name: healthsave-observatory
+
+services:
+  init:
+    image: ghcr.io/umutkeltek/healthsave-observatory:v1.10.0
+    user: "0:0"
+    command: ["sh", "-ec", "chmod 700 /app/genetics && exec python -m scripts.first_start"]
+    restart: "no"
+    volumes:
+      - /DATA/AppData/healthsave-observatory/secrets:/secrets
+      - /DATA/AppData/healthsave-observatory/web_data:/app/data
+      - /DATA/AppData/healthsave-observatory/genetics_reference:/app/genetics
+
+  db:
+    image: timescale/timescaledb:2.17.2-pg16
+    restart: unless-stopped
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    command: ["postgres", "-c", "max_locks_per_transaction=1024", "-c", "timescaledb.telemetry_level=off"]
+    environment:
+      POSTGRES_DB: healthsave
+      POSTGRES_USER: healthsave
+      POSTGRES_PASSWORD_FILE: /secrets/db_password
+    volumes:
+      - /DATA/AppData/healthsave-observatory/secrets:/secrets:ro
+      - /DATA/AppData/healthsave-observatory/db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "healthsave"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 120s
+
+  migrate:
+    image: ghcr.io/umutkeltek/healthsave-observatory:v1.10.0
+    command: ["python", "-m", "scripts.migrate"]
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://healthsave@db:5432/healthsave
+      DB_PASSWORD_FILE: /secrets/db_password
+    volumes:
+      - /DATA/AppData/healthsave-observatory/secrets:/secrets:ro
+
+  api:
+    image: ghcr.io/umutkeltek/healthsave-observatory:v1.10.0
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql+asyncpg://healthsave@db:5432/healthsave
+      DB_PASSWORD_FILE: /secrets/db_password
+      API_KEY_FILE: /secrets/api_key
+      HDH_TOKEN_ENC_KEY_FILE: /secrets/token_encryption_key
+      ALLOW_NO_AUTH: "false"
+      GENETICS_REFERENCE_DIR: /app/genetics
+    volumes:
+      - /DATA/AppData/healthsave-observatory/secrets:/secrets:ro
+      - /DATA/AppData/healthsave-observatory/genetics_reference:/app/genetics
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://api:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  healthsave-observatory:
+    deploy:
+      resources:
+        reservations:
+          memory: 1024M
+    image: ghcr.io/umutkeltek/healthsave-observatory:v1.10.0
+    restart: unless-stopped
+    command: ["python", "-m", "worker.main"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql+asyncpg://healthsave@db:5432/healthsave
+      DB_PASSWORD_FILE: /secrets/db_password
+      HDH_TOKEN_ENC_KEY_FILE: /secrets/token_encryption_key
+    volumes:
+      - /DATA/AppData/healthsave-observatory/secrets:/secrets:ro
+
+  web:
+    image: ghcr.io/umutkeltek/healthsave-observatory-web:v1.10.0
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_BASE: http://api:8000
+      API_HOST_PORT: "8000"
+      API_KEY_FILE: /secrets/api_key
+      WEB_SESSION_SECRET_FILE: /secrets/web_session_secret
+      WEB_FIRST_VISIT_PASSWORD: "true"
+    volumes:
+      - /DATA/AppData/healthsave-observatory/secrets:/secrets:ro
+      - /DATA/AppData/healthsave-observatory/web_data:/app/data
+    ports:
+      - "4173:4173"
+
+x-casaos:
+  id: app.healthsave.observatory
+  main: web
+  index: /
+  port_map: "4173"
+  scheme: http
+  title:
+    en_US: HealthSave Observatory
+  tagline:
+    en_US: View Apple Health data from your iPhone on your home server
+  description:
+    en_US: |
+      See your steps, sleep and other Apple Health readings in [HealthSave Observatory](https://healthsave.app/observatory/?utm_source=casaos). You choose what to send from your iPhone. No HealthSave account is needed.
+
+      The server is free, and on a new HealthSave iPhone install you can send the last seven days by hand for free or buy HealthSave Pro once for automatic sync and full history.
+
+      **Before installing**, plan for 10 GB of disk space and use a trusted home network. Keep ports 4173 and 8000 free and private. Both use unencrypted HTTP. Do not forward them on your router. The first visitor sets the password.
+
+      1. Install HealthSave on your iPhone from the [App Store](https://apps.apple.com/app/apple-store/id6759843047?pt=127599056&ct=casaos&mt=8). Connect to your home Wi-Fi.
+      2. Open Observatory immediately after installation using your server’s home address on port 4173. Enter a new dashboard password twice and save it. If a new install asks you to sign in before you chose a password, stop and check who set it up.
+      3. Scan the code with your iPhone Camera. Keep it private. If you opened the dashboard on your iPhone, tap **Open HealthSave on this phone** instead. Confirm the server in HealthSave, choose what to share and tap **Sync Latest Changes**.
+      4. Check **Today** for your readings. To see the code again, open **Settings** and choose **Pair a phone with this server**.
+
+      Stop Observatory and back up /DATA/AppData/healthsave-observatory before updating or uninstalling. On CasaOS, leave **Delete userdata** unchecked to keep your readings and keys. Checking it removes them.
+
+      The pictures show sample data. The optional local AI model shown is not included. Server source is available under the Elastic License 2.0.
+  tips:
+    before_install:
+      en_US: |
+        Use a trusted home network only. The first visitor sets the password. Open the dashboard immediately. The dashboard (4173) and iPhone sync (8000) use unencrypted HTTP. Keep both ports free and private. Do not forward them on your router.
+
+        Stop Observatory and back up /DATA/AppData/healthsave-observatory before updating or uninstalling. On CasaOS, leave Delete userdata unchecked to keep your readings and keys. Checking it removes them.
+  category: Home
+  author: HealthSave
+  developer: HealthSave
+  architectures:
+    - amd64
+    - arm64
+  version: "1.10.0"
+  update_at: "2027-01-01"
+  release_notes:
+    en_US: Set the dashboard password on first visit, then pair your iPhone.
+  website: https://healthsave.app/observatory/?utm_source=casaos
+  icon: https://raw.githubusercontent.com/umutkeltek/healthsave-observatory/v1.10.0/docs/assets/observatory-icon-400.png
+  screenshot_link:
+    - https://raw.githubusercontent.com/umutkeltek/healthsave-observatory/v1.10.0/docs/assets/readme/explore-light.png
+    - https://raw.githubusercontent.com/umutkeltek/healthsave-observatory/v1.10.0/docs/assets/readme/sleep-dark.png
