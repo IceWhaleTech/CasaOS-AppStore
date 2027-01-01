@@ -1,0 +1,117 @@
+name: metube
+services:
+  metube:
+    image: ghcr.io/alexta69/metube:2026.12.25
+    container_name: metube
+    restart: unless-stopped
+    network_mode: bridge
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    ports:
+      - target: 8081
+        published: "8081"
+        protocol: tcp
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      UMASK: "022"
+      DEFAULT_THEME: auto
+      MAX_CONCURRENT_DOWNLOADS: "3"
+      DOWNLOAD_DIR: /downloads
+      STATE_DIR: /state
+    volumes:
+      - type: bind
+        source: /DATA/Media/Downloads
+        target: /downloads
+        bind:
+          create_host_path: true
+      - type: bind
+        source: /DATA/AppData/metube/state
+        target: /state
+        bind:
+          create_host_path: true
+    x-casaos:
+      ports:
+        - container: "8081"
+          description:
+            en_US: WebUI HTTP Port
+      volumes:
+        - container: /downloads
+          description:
+            en_US: Directory where downloaded video and audio files are saved.
+        - container: /state
+          description:
+            en_US: Persistent MeTube queue, history, subscriptions, and cookie data.
+      envs:
+        - container: PUID
+          description:
+            en_US: User ID used to run MeTube and own downloaded files.
+        - container: PGID
+          description:
+            en_US: Group ID used to run MeTube and own downloaded files.
+        - container: UMASK
+          description:
+            en_US: File creation mask for downloaded files.
+        - container: DEFAULT_THEME
+          description:
+            en_US: Default WebUI theme (light, dark, or auto).
+        - container: MAX_CONCURRENT_DOWNLOADS
+          description:
+            en_US: Maximum number of simultaneous downloads.
+x-casaos:
+  id: io.github.alexta69.metube
+  main: metube
+  index: /
+  port_map: "8081"
+  scheme: http
+  version: "2026.12.25"
+  update_at: "2026-12-25"
+  release_notes:
+    en_US: |
+      Release 2026.12.25 includes queue and shutdown reliability fixes, faster
+      stop handling for unresponsive sites, UI redraw batching improvements,
+      restoration of configured cookiefiles when uploaded cookies are deleted,
+      and safer input validation for untrusted requests.
+  architectures:
+    - amd64
+    - arm64
+  category: Media
+  author: Pepperjack-svg
+  developer: alexta69
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/MeTube/icon.png
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/MeTube/screenshot-1.png
+  title:
+    en_US: MeTube
+  tagline:
+    en_US: Self-hosted web UI for yt-dlp video and audio downloads
+  description:
+    en_US: |
+      MeTube is a self-hosted web UI for yt-dlp that lets you paste links from
+      YouTube and hundreds of other supported sites to download video, audio,
+      subtitles, and thumbnails directly to your server.
+
+      Key features:
+      - Download single videos, full playlists, or entire channels
+      - Channel and playlist subscriptions to automatically queue new uploads
+      - Per-download choices for quality, format, codec, and destination folder
+      - Persistent download queue, history, and subscription state
+      - Customizable yt-dlp options, presets, and light/dark/auto themes
+  tips:
+    before_install:
+      en_US: |
+        Downloads are saved to /DATA/Media/Downloads and persistent queue state
+        is stored in /DATA/AppData/metube/state.
+
+        By default MeTube changes ownership of its download and state folders to
+        PUID:PGID on startup. Set CHOWN_DIRS=false if you manage folder
+        permissions separately.
+
+        Note: Port 8081 is also the default port for Medusa and Sickchill;
+        change the published port if you already run one of those apps.
+  website: https://github.com/alexta69/metube
+  repo: https://github.com/alexta69/metube
+  support: https://github.com/alexta69/metube/issues
+  docs: https://github.com/alexta69/metube/wiki
