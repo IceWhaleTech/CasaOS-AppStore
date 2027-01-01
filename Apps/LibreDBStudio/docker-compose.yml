@@ -1,7 +1,7 @@
 name: libredb-studio
 services:
   libredb-studio:
-    image: libredb/libredb-studio:1.2.0
+    image: libredb/libredb-studio:2.9.0
     container_name: libredb-studio
     restart: unless-stopped
     ports:
@@ -99,21 +99,21 @@ x-casaos:
   index: /
   scheme: http
   port_map: "3016"
-  version: "1.2.0"
-  update_at: "2026-11-01"
+  version: "2.9.0"
+  update_at: "2027-01-01"
   release_notes:
     en_US: |-
-      - Updates LibreDB Studio to 1.0.0, a major release. Twelve connection types join, taking the count to forty-one engines: BigQuery, MQTT, Firestore, RabbitMQ, Snowflake, OPC UA, Apache Spark, MTConnect, Modbus, Sparkplug B, NETCONF and SNMP.
-      - It carries one security fix: a disconnect request now closes only the caller's own connections (GHSA-78jw-7pvp-64h3), so a server that several accounts share should be upgraded.
-      - Studio can now run under a control plane that decides who may open which database with which credential. It stays off unless an operator sets `GOVERNANCE_SOURCE`, and an install without that variable behaves as 0.18.3 did.
-      - Agent mode now executes statements on MySQL and MariaDB, MongoDB and Kubernetes.
-      - For anyone calling the HTTP API: a refusal for a missing privilege answers 403 instead of 401, and a statement timeout 504 instead of 408.
+      - Updates LibreDB Studio to 2.9.0. The upgrade crosses 2.0.0 and 2.8.0, and each asks something of you before you start it.
+      - Action required: back up this app's data first. From 2.0.0 the first save rewrites the stored credentials in an envelope that 1.3.0 and earlier cannot read, so going back needs that backup.
+      - Action required: keep `JWT_SECRET` as it is. From 2.8.0 it also opens the saved database passwords, so a new value leaves them unreadable.
+      - From 2.9.0 the server sizes its heap from the container's memory, half of it up to 2 GiB. This app sets a reservation and no limit, so the heap follows the machine; add a memory limit to hold it lower.
+      - If you keep an OPC UA seed connection, it must declare `agentReadRoots`, or agents and MCP stop reading it.
     zh_CN: |-
-      - 将 LibreDB Studio 更新至 1.0.0，这是一个大版本。新增十二种连接类型，总数达到四十一种引擎：BigQuery、MQTT、Firestore、RabbitMQ、Snowflake、OPC UA、Apache Spark、MTConnect、Modbus、Sparkplug B、NETCONF 和 SNMP。
-      - 本版本包含一项安全修复：断开连接请求现在只关闭调用者自己的连接（GHSA-78jw-7pvp-64h3），因此多个账号共用的服务器应当升级。
-      - Studio 现在可以运行在一个控制平面之下，由它决定谁可以用哪个凭据打开哪个数据库。除非运维人员设置 `GOVERNANCE_SOURCE`，该功能保持关闭；未设置该变量的安装与 0.18.3 的行为一致。
-      - 代理模式现在可以在 MySQL 和 MariaDB、MongoDB 以及 Kubernetes 上执行语句。
-      - 调用 HTTP API 的一方需注意：权限不足的拒绝现在返回 403 而不是 401，语句超时返回 504 而不是 408。
+      - 将 LibreDB Studio 更新至 2.9.0。本次升级跨越 2.0.0 和 2.8.0，这两个版本在升级前各有一项要求。
+      - 需要操作：请先备份本应用的数据。自 2.0.0 起，首次保存会以新的封装格式重写已保存的凭据，1.3.0 及更早版本无法读取，因此回退需要这份备份。
+      - 需要操作：保持 `JWT_SECRET` 不变。自 2.8.0 起，它同时用于解开已保存的数据库密码，更换后这些密码将无法读取。
+      - 自 2.9.0 起，服务器依据容器内存决定堆大小，取其一半，最多 2 GiB。本应用只设置了预留而没有上限，因此堆大小跟随整机内存；如需更小，请添加内存上限。
+      - 如果保留了 OPC UA 种子连接，它必须声明 `agentReadRoots`，否则代理和 MCP 将不再读取该连接。
   website: https://libredb.org
   repo: https://github.com/libredb/libredb-studio
   support: https://github.com/libredb/libredb-studio/issues
