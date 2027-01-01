@@ -1,0 +1,115 @@
+name: dockge
+services:
+  dockge:
+    image: louislam/dockge:1.5.0
+    container_name: dockge
+    restart: unless-stopped
+    network_mode: bridge
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    ports:
+      - target: 5001
+        published: "5001"
+        protocol: tcp
+    environment:
+      DOCKGE_STACKS_DIR: /DATA/AppData/dockge/stacks
+      DOCKGE_ENABLE_CONSOLE: "false"
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+      - type: bind
+        source: /DATA/AppData/dockge/data
+        target: /app/data
+        bind:
+          create_host_path: true
+      - type: bind
+        source: /DATA/AppData/dockge/stacks
+        target: /DATA/AppData/dockge/stacks
+        bind:
+          create_host_path: true
+    x-casaos:
+      ports:
+        - container: "5001"
+          description:
+            en_US: WebUI HTTP Port
+      volumes:
+        - container: /app/data
+          description:
+            en_US: Persistent Dockge database and application settings.
+        - container: /DATA/AppData/dockge/stacks
+          description:
+            en_US: Directory where managed Docker Compose stacks are stored (must match host path and DOCKGE_STACKS_DIR).
+      envs:
+        - container: DOCKGE_STACKS_DIR
+          description:
+            en_US: Absolute path to the stacks directory (must match both sides of the stacks volume mount).
+        - container: DOCKGE_ENABLE_CONSOLE
+          description:
+            en_US: Enable the web terminal console feature (disabled by default in 1.5.0 for security).
+x-casaos:
+  id: io.github.louislam.dockge
+  main: dockge
+  index: /
+  port_map: "5001"
+  scheme: http
+  version: "1.5.0"
+  update_at: "2025-03-30"
+  release_notes:
+    en_US: |
+      Breaking change: For security reasons, the web Console feature is now
+      disabled by default. Set DOCKGE_ENABLE_CONSOLE=true only if you need it
+      and understand the risk.
+
+      Other updates in 1.5.0:
+      - Updated Docker client to 28.0.4
+      - Updated Docker Compose to 2.34.0
+      - Console improvements and UI/compose fixes
+  architectures:
+    - amd64
+    - arm64
+    - arm
+  category: Developer
+  author: Pepperjack-svg
+  developer: Louis Lam
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Dockge/icon.svg
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Dockge/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Dockge/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Dockge/screenshot-3.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Dockge/screenshot-4.png
+  title:
+    en_US: Dockge
+  tagline:
+    en_US: A fancy, easy-to-use, reactive Docker Compose stack manager
+  description:
+    en_US: |
+      Dockge is a self-hosted, reactive Docker Compose stack manager built by
+      Louis Lam (creator of Uptime Kuma). Manage compose.yaml files with an
+      interactive visual editor, real-time terminal output, and live container
+      status tracking—all while storing plain YAML stacks on disk.
+
+      Key features:
+      - Create, edit, start, stop, restart, and update Compose stacks
+      - Interactive compose.yaml editor synced with YAML in real time
+      - Real-time deployment logs and container status monitoring
+      - Convert `docker run` commands into Docker Compose YAML
+      - Multi-agent support to manage stacks across multiple Docker hosts
+  tips:
+    before_install:
+      en_US: |
+        Dockge requires access to /var/run/docker.sock to manage your Docker
+        stacks and containers.
+
+        Keep the host path, container path, and DOCKGE_STACKS_DIR identical
+        (default: /DATA/AppData/dockge/stacks) so Dockge resolves stack files
+        correctly.
+
+        For security, the web Console is disabled by default in v1.5.0. Set
+        DOCKGE_ENABLE_CONSOLE=true to enable it.
+  website: https://dockge.kuma.pet
+  repo: https://github.com/louislam/dockge
+  support: https://github.com/louislam/dockge/issues
+  docs: https://github.com/louislam/dockge#readme
