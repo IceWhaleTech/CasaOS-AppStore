@@ -1,0 +1,65 @@
+name: kanyard
+services:
+  kanyard:
+    image: ghcr.io/n0xious1/kanyard:2.2.0
+    container_name: kanyard
+    restart: unless-stopped
+    init: true
+    environment:
+      TZ: $TZ
+      DATA_DIR: /data
+    ports:
+      - target: 4400
+        published: "4400"
+        protocol: tcp
+      - target: 4401
+        published: "4401"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/kanyard
+        target: /data
+x-casaos:
+  id: io.github.n0xious1.kanyard
+  main: kanyard
+  index: /
+  port_map: "4400"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Kanyard/icon.svg
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Kanyard/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Kanyard/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Kanyard/screenshot-3.png
+  title:
+    en_US: Kanyard
+  tagline:
+    en_US: A Kanban board for you and your AI
+  description:
+    en_US: |-
+      Kanyard is a self-hosted Kanban board where you and your AI pass cards back and forth.
+
+      - Boards, lists, checklists, labels, attachments, templates, plans and a review inbox.
+      - Connect Claude, Codex, ChatGPT or any MCP app with its own key, so it can read and change cards.
+      - An optional Windows helper lets Claude Code or Codex work on cards on your PC. Only you can approve the work.
+      - Everything stays on your own server. The board also works without any AI.
+
+      Free to use and share, not for resale (MIT licence with the Commons Clause).
+  tips:
+    before_install:
+      en_US: |-
+        Open Kanyard as soon as it is installed. Whoever opens it first chooses the password.
+
+        Use it on your home network only. Do not forward ports 4400 or 4401 on your router.
+
+        Already running Kanyard or Handoff from a pasted compose file? Keep updating that copy. This one starts with an empty board in its own folder.
+  author: n0xious1
+  developer: Kanyard contributors
+  category: Productivity
+  architectures:
+    - amd64
+    - arm64
+  version: "2.2.0"
+  website: https://github.com/n0xious1/kanyard
+  repo: https://github.com/n0xious1/kanyard
+  support: https://github.com/n0xious1/kanyard/issues
+  docs: https://github.com/n0xious1/kanyard#readme
