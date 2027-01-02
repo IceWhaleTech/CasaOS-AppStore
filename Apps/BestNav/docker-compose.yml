@@ -1,0 +1,91 @@
+name: bestnav
+services:
+  bestnav:
+    image: winchtester/bestnav:2.6.0
+    container_name: bestnav
+    restart: unless-stopped
+    network_mode: bridge
+    environment:
+      TZ: $TZ
+      BESTNAV_HOST_PLATFORM: casaos
+      GOMEMLIMIT: 200MiB
+    ports:
+      - target: 3000
+        published: "10788"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/bestnav
+        target: /app/data
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    x-casaos:
+      envs:
+        - container: TZ
+          description:
+            en_US: "Timezone (e.g. Asia/Shanghai)"
+            zh_CN: "时区（如 Asia/Shanghai）"
+        - container: BESTNAV_HOST_PLATFORM
+          description:
+            en_US: "Host platform identifier"
+            zh_CN: "宿主平台标识"
+        - container: GOMEMLIMIT
+          description:
+            en_US: "Go runtime memory soft limit"
+            zh_CN: "Go 运行时内存软上限"
+      ports:
+        - container: "3000"
+          description:
+            en_US: WebUI HTTP Port
+            zh_CN: WebUI HTTP 端口
+      volumes:
+        - container: /app/data
+          description:
+            en_US: BestNav persistent data directory
+            zh_CN: BestNav 持久化数据目录
+x-casaos:
+  id: top.bestu.bestnav
+  architectures:
+    - amd64
+    - arm64
+  main: bestnav
+  author: BestNav Team
+  category: Productivity
+  description:
+    en_US: |
+      BestNav is a modern self-hosted navigation dashboard and system monitoring panel for NAS, servers, and homelabs.
+
+      Features include smart app auto-discovery with crisp icons, seven distinct UI templates, custom RSS/news feeds with a daily brief, color-dot search engine quick-switch, SSL certificate checks, LAN Kiosk / OpsWall mode, and Docker management. Companion Android app and browser extensions (Chrome / Edge / Firefox) are also available.
+    zh_CN: |
+      BestNav 是一款专为 NAS、服务器与家庭实验室打造的现代化自托管导航仪表盘与系统监控面板。
+
+      核心特性包括：智能自动发现应用与真实小图标、七套风格迥异的界面模板、自定义信息流与每日简报、搜索引擎色点快切、SSL 证书检测、局域网免密展示屏 / OpsWall 大屏，以及 Docker 管理。同时提供 Android 客户端与 Chrome / Edge / Firefox 新标签页扩展。
+  developer: BestNav Team
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/BestNav/icon.png
+  tagline:
+    en_US: Modern self-hosted navigation dashboard with smart app discovery and 7 UI templates.
+    zh_CN: 智能自动发现应用、七套界面模板与每日简报的现代化自托管导航面板。
+  tips: {}
+  title:
+    en_US: BestNav
+    zh_CN: BestNav
+  port_map: "10788"
+  version: "2.6.0"
+  update_at: "2027-01-02"
+  release_notes:
+    en_US: |-
+      - Added Feeds & Daily Brief with 230+ curated sources and event deduplication
+      - Unified color-dot search engine quick-switch and quiet history across all 7 templates
+      - Upgraded Smart App Auto-Discovery and LAN Kiosk / OpsWall mode
+      - Added Android 1.0.0 companion app and browser extensions (Edge Add-ons live)
+    zh_CN: |-
+      - 全新信息流与每日简报（230+ 精选源、事件聚合去重、双栏完整版）
+      - 七套模板统一「圆形色点」搜索引擎快切与静默历史
+      - 升级智能自动发现应用与局域网模式 / OpsWall 大屏
+      - 同步上线 Android 1.0.0 客户端与浏览器扩展（Edge 商店已上架）
+  website: "https://nav.bestu.top/"
+  repo: "https://github.com/860016/bestnav"
+  support: "https://nav.bestu.top/docs/install"
+  docs: "https://nav.bestu.top/docs/install"
